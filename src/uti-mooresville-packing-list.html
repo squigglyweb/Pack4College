@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -226,7 +229,13 @@ h2 { scroll-margin-top: 16px; }
 .why { list-style: none; margin: 0; padding: 0; counter-reset: why; }
 .why li { counter-increment: why; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .why li::before { content: counter(why); font-family: var(--display); font-size: 1.7rem; line-height: 1; color: var(--tape); }
-.why b { display: block; font-weight: 600; }
+.why b { font-weight: 600; }
+.whyd { border: 0; min-width: 0; }
+.whyd > summary { list-style: none; cursor: pointer; padding: 0; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.whyd > summary::-webkit-details-marker { display: none; }
+.whyd > summary::after { content: "+"; color: var(--muted); font-weight: 700; }
+.whyd[open] > summary::after { content: "\2212"; }
+.whyd > span { display: block; margin-top: 4px; }
 .why span { color: var(--muted); font-size: 0.92rem; }
 .chs h3 { margin-top: 0.5rem; }
 .tablewrap { overflow-x: auto; }
@@ -262,14 +271,14 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">UTI Mooresville housing quick facts</h2>
-    <dl class="facts"><div><dt>Housing</dt><dd>Furnished shared apartments<small>Run by Collegiate Housing Services, usually within 10 miles of campus.</small></dd></div><div><dt>Bed size</dt><dd>Twin<small>Standard twin sheets, not the Twin XL that dorms use.</small></dd></div><div><dt>Already there</dt><dd>Furniture, heat and A/C<small>Living room, dining room and bedroom furniture, with a utility allowance.</small></dd></div><div><dt>You bring</dt><dd>Linens, cookware, food<small>Plus clothes and cleaning supplies.</small></dd></div><div><dt>Roommates</dt><dd>Two to a shared bedroom<small>No apartment has a private bathroom.</small></dd></div><div><dt>Tools</dt><dd>Mostly provided by UTI<small>Some programs may need a digital multimeter.</small></dd></div><div><dt>Next class starts</dt><dd>Jan 4, Jan 25, Feb 15<small>The 2027 dates UTI lists, with more through the year.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Housing</dt><dd>Furnished shared apartments<small>Run by Collegiate Housing Services, usually within 10 miles of campus.</small></dd></div><div><dt>Bed size</dt><dd>Twin<small>Standard twin sheets, not the Twin XL that dorms use.</small></dd></div><div><dt>Already there</dt><dd>Furniture, heat and A/C<small>Living room, dining room and bedroom furniture, with a utility allowance.</small></dd></div><div><dt>You bring</dt><dd>Linens, cookware, food<small>Plus clothes and cleaning supplies.</small></dd></div></dl><details class="fold"><summary>Show all 7 quick facts</summary><dl class="facts"><div><dt>Roommates</dt><dd>Two to a shared bedroom<small>No apartment has a private bathroom.</small></dd></div><div><dt>Tools</dt><dd>Mostly provided by UTI<small>Some programs may need a digital multimeter.</small></dd></div><div><dt>Next class starts</dt><dd>Jan 4, Jan 25, Feb 15<small>The 2027 dates UTI lists, with more through the year.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">Most apartments have a dishwasher and full-size appliances, and the communities typically have laundry on site. CHS does not say whether internet is included, so ask before you sign.</p>
     <p class="src">Source: <a href="https://housingservices.com/uti/mooresville-nc/">Collegiate Housing Services: UTI Mooresville housing</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Mooresville: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>52° high, 32° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>90° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>3.5 inches a year<small>Average annual snowfall.</small></dd></div><div><dt>Rain</dt><dd>44 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>52° high, 32° low</dd></div><div><dt>July</dt><dd>90° high</dd></div><div><dt>Snow</dt><dd>3.5 inches a year</dd></div><div><dt>Rain</dt><dd>44 inches a year</dd></div></dl>
     <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li><li>Lake Norman is next door. Pack a swimsuit.</li></ul>
     <p class="src">Numbers: <a href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals">NOAA 1991 to 2020 climate normals</a> for Charlotte Douglas Airport, the nearest major station, about 30 miles south. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -281,7 +290,7 @@ h2 { scroll-margin-top: 16px; }
     <h2 id="chs-h">Where UTI Mooresville students live: Collegiate Housing Services</h2>
     <p class="lead">UTI Mooresville sends students who need a place to live to Collegiate Housing Services. If you are moving to Mooresville on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why.</p>
     <div class="photo" role="img" aria-label="Photo placeholder">Photo of a real CHS apartment near campus goes here</div>
-    <ol class="why"><li><div><b>One payment covers it</b><span>Rent, furniture and basic utilities are in a single monthly payment. There is no power bill to split and no couch to buy.</span></div></li><li><div><b>Your lease is yours alone</b><span>Every student signs an individual lease. If a roommate leaves, you do not owe extra rent.</span></div></li><li><div><b>The lease ends when school does</b><span>CHS can tailor the lease to your graduation date, so you are not stuck paying for months you do not need.</span></div></li><li><div><b>It is furnished before you get there</b><span>Living room, dining room and bedroom furniture, with twin beds. You carry in bags, not a mattress.</span></div></li><li><div><b>Roommates are sorted for you</b><span>CHS coordinates roommates by lifestyle preferences. Friends can apply together by listing each other on their applications.</span></div></li><li><div><b>No security deposit with a guarantor</b><span>CHS does not require one when you have an approved lease guarantor, and its credit review is built for students and military.</span></div></li><li><div><b>There is someone to call</b><span>UTI lists a housing coordinator for Mooresville, and CHS has Resident Assistants in most markets.</span></div></li></ol>
+    <ol class="why"><li><details class="whyd"><summary><b>One payment covers it</b></summary><span>Rent, furniture and basic utilities are in a single monthly payment. There is no power bill to split and no couch to buy.</span></details></li><li><details class="whyd"><summary><b>Your lease is yours alone</b></summary><span>Every student signs an individual lease. If a roommate leaves, you do not owe extra rent.</span></details></li><li><details class="whyd"><summary><b>The lease ends when school does</b></summary><span>CHS can tailor the lease to your graduation date, so you are not stuck paying for months you do not need.</span></details></li><li><details class="whyd"><summary><b>It is furnished before you get there</b></summary><span>Living room, dining room and bedroom furniture, with twin beds. You carry in bags, not a mattress.</span></details></li><li><details class="whyd"><summary><b>Roommates are sorted for you</b></summary><span>CHS coordinates roommates by lifestyle preferences. Friends can apply together by listing each other on their applications.</span></details></li><li><details class="whyd"><summary><b>No security deposit with a guarantor</b></summary><span>CHS does not require one when you have an approved lease guarantor, and its credit review is built for students and military.</span></details></li><li><details class="whyd"><summary><b>There is someone to call</b></summary><span>UTI lists a housing coordinator for Mooresville, and CHS has Resident Assistants in most markets.</span></details></li></ol>
     <p class="note">The other route is renting your own place. UTI says that option tends to be more expensive and typically requires good credit or a cosigner. It is the better fit if you are bringing family or a pet, and CHS helps with that search too.</p>
     <p class="src">Source: <a href="https://www.uti.edu/support-services/housing-assistance/mooresville-student-housing">UTI: Mooresville student housing assistance</a>. Checked November 26, 2026.</p>
 
@@ -319,7 +328,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">What not to bring to CHS housing</h2>
-    <ul class="banned"><li>Candles and incense</li><li>Animals and pets</li><li>Extension cords</li><li>Pocket knives and Swiss Army knives</li><li>Portable heaters</li><li>Charcoal, electric, gas and George Foreman grills</li><li>Electric fry pans</li><li>Appliances with an exposed heating coil</li></ul><details class="fold"><summary>Show all 15</summary><ul class="banned"><li>Lamps with halogen bulbs</li><li>Fireworks</li><li>Compressed gas containers</li><li>Firearms and ammunition</li><li>Paintball and pellet guns</li><li>Hunting knives and swords</li><li>Martial arts equipment</li></ul></details><ul hidden></ul>
+    <ul class="banned"><li>Candles and incense</li><li>Animals and pets</li><li>Extension cords</li><li>Pocket knives and Swiss Army knives</li><li>Portable heaters</li><li>Charcoal, electric, gas and George Foreman grills</li></ul><details class="fold"><summary>Show all 15</summary><ul class="banned"><li>Electric fry pans</li><li>Appliances with an exposed heating coil</li><li>Lamps with halogen bulbs</li><li>Fireworks</li><li>Compressed gas containers</li><li>Firearms and ammunition</li><li>Paintball and pellet guns</li><li>Hunting knives and swords</li><li>Martial arts equipment</li></ul></details><ul hidden></ul>
     <p class="note">Toaster ovens appear on both the suggested list and the do-not-bring list, so ask CHS before you pack one. Smoking and vaping are not allowed inside any apartment.</p>
     <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Furniture.</b> <span>The apartment comes with living room, dining room and bedroom furniture.</span></li><li><b>Twin XL sheets.</b> <span>The beds are standard twin.</span></li><li><b>A pet.</b> <span>Not allowed in shared housing.</span></li><li><b>Candles.</b> <span>Bring a candle warmer if you want one.</span></li><li><b>Extension cords.</b> <span>Bring a power strip.</span></li><li><b>A grill.</b> <span>Charcoal, gas, electric and George Foreman grills are all on the do-not-bring list.</span></li><li><b>A pocket knife.</b> <span>On the do-not-bring list, along with hunting knives.</span></li><li><b>A full tool chest.</b> <span>UTI provides most of the tools and equipment for training.</span></li></ul></details>
     <p class="src">Source: <a href="https://www.housingservices.com/suggested-items/">Collegiate Housing Services: suggested items to bring</a>. Checked November 26, 2026.</p>
@@ -335,7 +344,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Bedroom</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Bedroom</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Standard twin sheets</b><span>The beds are twin. Twin XL dorm sheets will be too long.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Twin sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Pillow and pillowcases</b><span>On the CHS list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-3"><div><b>Blankets and a comforter</b><span>On the CHS list.</span></div></label></li>
@@ -417,7 +426,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By February 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every fact here comes from UTI Mooresville's and Collegiate Housing Services's own pages, which are linked at the bottom. Where they do not say, this page says so. Where their pages disagree, both versions are shown. The editor works for Collegiate Housing Services. Prices are checked more often than rules because they change through the year.</p>
+    </details>
     <p class="flag"><b>Worth knowing</b>The CHS suggested items page lists toaster ovens under both what to bring and what not to bring. CHS and UTI also describe apartment occupancy slightly differently, so both versions are shown.</p>
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>
@@ -505,7 +516,7 @@ h2 { scroll-margin-top: 16px; }
   });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
   if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
-    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold, details.whyd"), function (d) { d.open = true; });
   }
   check(FIRST, true);
   render();

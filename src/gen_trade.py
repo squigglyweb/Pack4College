@@ -16,7 +16,13 @@ XCSS = '''
 .why { list-style: none; margin: 0; padding: 0; counter-reset: why; }
 .why li { counter-increment: why; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .why li::before { content: counter(why); font-family: var(--display); font-size: 1.7rem; line-height: 1; color: var(--tape); }
-.why b { display: block; font-weight: 600; }
+.why b { font-weight: 600; }
+.whyd { border: 0; min-width: 0; }
+.whyd > summary { list-style: none; cursor: pointer; padding: 0; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.whyd > summary::-webkit-details-marker { display: none; }
+.whyd > summary::after { content: "+"; color: var(--muted); font-weight: 700; }
+.whyd[open] > summary::after { content: "\\2212"; }
+.whyd > span { display: block; margin-top: 4px; }
 .why span { color: var(--muted); font-size: 0.92rem; }
 .chs h3 { margin-top: 0.5rem; }
 .tablewrap { overflow-x: auto; }
@@ -47,18 +53,21 @@ def tpage(s):
             lis += ('<li><label><input type="checkbox" id="i-%d"><div><b>%s</b><span>%s</span></div></label>%s</li>\n'
                     % (n, e(it[0]), e(it[1]), p))
         groups += ('<details class="group"%s><summary><h3>%s</h3><span class="gc"></span></summary><ul class="items">\n%s</ul></details>\n'
-                   % (' open' if gi == 0 else '', e(gname), lis))
+                   % ('', e(gname), lis))
         if gi == 1:
             groups += AD + '\n'
     facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in s['facts'])
+    if len(s['facts']) > 4:
+        fl = ['<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in s['facts']]
+        facts = ''.join(fl[:4]) + '</dl><details class="fold"><summary>Show all %d quick facts</summary><dl class="facts">%s</dl></details><dl hidden>' % (len(fl), ''.join(fl[4:]))
     bl = ['<li>%s</li>' % e(b) for b in s['banned']]
-    banned = ''.join(bl[:8]) + '</ul><details class="fold"><summary>Show all %d</summary><ul class="banned">%s</ul></details><ul hidden>' % (len(bl), ''.join(bl[8:]))
+    banned = ''.join(bl[:6]) + '</ul><details class="fold"><summary>Show all %d</summary><ul class="banned">%s</ul></details><ul hidden>' % (len(bl), ''.join(bl[6:]))
     chips = ''.join('<button type="button" id="chip-%d" data-q="%s">%s</button>' % (i, e(c.lower()), e(c)) for i, c in enumerate(s['chips']))
     skip = ''.join('<li><b>%s</b> <span>%s</span></li>' % (e(a), e(b)) for a, b in s['skip'])
     faq = ''.join('<details id="faq-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(s['faq']))
     srcs = ''.join('<li><a href="%s">%s</a></li>' % (e(u), e(t)) for t, u in s['sources'])
     others = ''.join('<li>%s</li>' % e(o) for o in s['others'])
-    why = ''.join('<li><div><b>%s</b><span>%s</span></div></li>' % (e(a), e(b)) for a, b in s['why'])
+    why = ''.join('<li><details class="whyd"><summary><b>%s</b></summary><span>%s</span></details></li>' % (e(a), e(b)) for a, b in s['why'])
     know = ''.join('<li>%s</li>' % e(k) for k in s['know'])
     prices = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (e(a), e(b), e(c)) for a, b, c in s['prices'])
     gear = [('Zip moving totes', 'Soft bags fold flat once they are empty, which matters in a shared apartment.', 'Heavy-duty zip moving totes, set of 4'),
@@ -214,7 +223,9 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
       <div><dt>Next check</dt><dd>By February 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every fact here comes from [[short]]'s and [[partner]]'s own pages, which are linked at the bottom. Where they do not say, this page says so. Where their pages disagree, both versions are shown. The editor works for [[partner]]. Prices are checked more often than rules because they change through the year.</p>
+    </details>
     [[flag]]
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>
@@ -302,7 +313,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
   });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
   if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
-    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold, details.whyd"), function (d) { d.open = true; });
   }
   check(FIRST, true);
   render();

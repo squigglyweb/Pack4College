@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -235,14 +238,14 @@ h2 { scroll-margin-top: 16px; }
   
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">UNCP dorm quick facts</h2>
-    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>80 x 36 inch mattress.</small></dd></div><div><dt>Microwave</dt><dd>One per room, 1200 watts max<small>It must be attended while in use.</small></dd></div><div><dt>Mini-fridge</dt><dd>One per resident<small>4.5 cubic feet max.</small></dd></div><div><dt>Hanging things</dt><dd>Poster putty or Command strips<small>Anything that will not damage surfaces.</small></dd></div><div><dt>Pets</dt><dd>Freshwater fish only<small>One aquarium under 10 gallons per room.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>80 x 36 inch mattress.</small></dd></div><div><dt>Microwave</dt><dd>One per room, 1200 watts max<small>It must be attended while in use.</small></dd></div><div><dt>Mini-fridge</dt><dd>One per resident<small>4.5 cubic feet max.</small></dd></div><div><dt>Hanging things</dt><dd>Poster putty or Command strips<small>Anything that will not damage surfaces.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Freshwater fish only<small>One aquarium under 10 gallons per room.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">Each resident gets a bed, a dresser, a desk and chair, and a wardrobe or closet. Courtyard Apartment units include a washer and dryer.</p>
     <p class="src">Source: <a href="https://uncp.edu/_files/braves-pack-for-sucess.pdf">UNC Pembroke: Braves Pack for Success (PDF)</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Pembroke: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>54° high, 33° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>91° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>Not in the record<small>The source table has no snowfall figure.</small></dd></div><div><dt>Rain</dt><dd>51 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>54° high, 33° low</dd></div><div><dt>July</dt><dd>91° high</dd></div><div><dt>Snow</dt><dd>Not in the record</dd></div><div><dt>Rain</dt><dd>51 inches a year</dd></div></dl>
     <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>It rains a lot here, about 51 inches a year. Pack a rain jacket and shoes that can get wet.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Lumberton, the nearest station with a full record, as listed in <a href="https://en.wikipedia.org/wiki/Lumberton,_North_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -290,7 +293,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets (80 x 36 in)</b><span>The mattress size UNCP lists.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNCP rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Mattress pad, pillows and blankets</b><span>Bedding is not provided.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNCP rules</span><b>Twin XL mattress pad</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
 </ul></details>
@@ -353,7 +356,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from UNC Pembroke's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     <p class="flag"><b>Worth knowing</b>The source guide carries no date.</p>
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>

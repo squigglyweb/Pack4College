@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -235,14 +238,14 @@ h2 { scroll-margin-top: 16px; }
   
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">UNCG dorm quick facts</h2>
-    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL or full XL<small>It depends on the hall, so check your hall description.</small></dd></div><div><dt>Microwave</dt><dd>Under 800 watts<small>Allowed in all halls. A MicroFridge is preferred.</small></dd></div><div><dt>Mini-fridge</dt><dd>3.5 cubic feet or smaller<small>Larger ones are prohibited.</small></dd></div><div><dt>Hanging things</dt><dd>Depends on hall style<small>Command strips and blue tape in traditional halls. Thumb tacks in suites and apartments.</small></dd></div><div><dt>Power strip</dt><dd>Surge protector with breaker<small>Extension cords of any type are prohibited.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL or full XL<small>It depends on the hall, so check your hall description.</small></dd></div><div><dt>Microwave</dt><dd>Under 800 watts<small>Allowed in all halls. A MicroFridge is preferred.</small></dd></div><div><dt>Mini-fridge</dt><dd>3.5 cubic feet or smaller<small>Larger ones are prohibited.</small></dd></div><div><dt>Hanging things</dt><dd>Depends on hall style<small>Command strips and blue tape in traditional halls. Thumb tacks in suites and apartments.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Power strip</dt><dd>Surge protector with breaker<small>Extension cords of any type are prohibited.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">Coffee makers and rice cookers are listed for apartments with kitchens only.</p>
     <p class="src">Source: <a href="https://hrl.uncg.edu/residents/move-in/what-to-pack/">UNCG Housing and Residence Life: what to pack</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Greensboro: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>49° high, 30° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>89° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>7.1 inches a year<small>Average annual snowfall.</small></dd></div><div><dt>Rain</dt><dd>44 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>49° high, 30° low</dd></div><div><dt>July</dt><dd>89° high</dd></div><div><dt>Snow</dt><dd>7.1 inches a year</dd></div><div><dt>Rain</dt><dd>44 inches a year</dd></div></dl>
     <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Piedmont Triad Airport, as listed in <a href="https://en.wikipedia.org/wiki/Greensboro,_North_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -274,7 +277,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Not allowed</h2>
-    <ul class="banned"><li>Air fryers</li><li>Electric blankets</li><li>Essential oil diffusers</li><li>Coffee mug warmers and wall plug-ins</li><li>LED light strips and hanging lights</li><li>Extension cords of any type</li><li>Lofts</li><li>Hot plates, hotpots and deep fryers</li></ul><details class="fold"><summary>Show all 25</summary><ul class="banned"><li>Electric skillets, woks and griddles</li><li>Grills of any type</li><li>Candles, incense and other open-flame items</li><li>Halogen lamps and oil lamps</li><li>Space heaters and air conditioners</li><li>Ceiling fans and track lights</li><li>Refrigerators over 3.5 cubic feet, and freezers</li><li>Cleaners with bleach, and abrasive bathroom cleaners</li><li>Baby wipes and flushable wipes</li><li>Contact paper, wallpaper and glow-in-the-dark stickers</li><li>Wireless routers and access points</li><li>Surveillance devices</li><li>Hoverboards and electric bikes, scooters and skateboards</li><li>Cinder blocks</li><li>Dartboards</li><li>Power tools</li><li>Pets, except fish</li></ul></details><ul hidden></ul>
+    <ul class="banned"><li>Air fryers</li><li>Electric blankets</li><li>Essential oil diffusers</li><li>Coffee mug warmers and wall plug-ins</li><li>LED light strips and hanging lights</li><li>Extension cords of any type</li></ul><details class="fold"><summary>Show all 25</summary><ul class="banned"><li>Lofts</li><li>Hot plates, hotpots and deep fryers</li><li>Electric skillets, woks and griddles</li><li>Grills of any type</li><li>Candles, incense and other open-flame items</li><li>Halogen lamps and oil lamps</li><li>Space heaters and air conditioners</li><li>Ceiling fans and track lights</li><li>Refrigerators over 3.5 cubic feet, and freezers</li><li>Cleaners with bleach, and abrasive bathroom cleaners</li><li>Baby wipes and flushable wipes</li><li>Contact paper, wallpaper and glow-in-the-dark stickers</li><li>Wireless routers and access points</li><li>Surveillance devices</li><li>Hoverboards and electric bikes, scooters and skateboards</li><li>Cinder blocks</li><li>Dartboards</li><li>Power tools</li><li>Pets, except fish</li></ul></details><ul hidden></ul>
     <div class="except"><h3>Apartments with kitchens only</h3><p>Coffee makers, which must be a commercial type with automatic shut-off, and rice cookers with no exposed coil.</p></div>
     <p class="note">Curtains and extra furniture are allowed only if UL listed with flame-retardant material.</p>
     <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>An air fryer.</b> <span>Prohibited.</span></li><li><b>An essential oil diffuser.</b> <span>Prohibited.</span></li><li><b>An electric blanket.</b> <span>Prohibited.</span></li><li><b>Plug-in air fresheners.</b> <span>Wall plug-ins are prohibited.</span></li><li><b>LED strip or hanging lights.</b> <span>Prohibited.</span></li><li><b>Cleaners with bleach.</b> <span>Prohibited.</span></li><li><b>A coffee maker, unless you have an apartment kitchen.</b> <span>Listed for apartments with kitchens only.</span></li></ul></details>
@@ -290,7 +293,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Sheets, after checking your hall</b><span>Halls have either Twin XL or full XL beds.</span></div></label></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Pillows and blankets</b><span>Electric blankets are prohibited.</span></div></label></li>
 </ul></details>
@@ -357,7 +360,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from UNC Greensboro's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>

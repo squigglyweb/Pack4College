@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -235,14 +238,14 @@ h2 { scroll-margin-top: 16px; }
   
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">Texas A&amp;M dorm quick facts</h2>
-    <dl class="facts"><div><dt>Hall mattress</dt><dd>36 x 77 inches<small>Longer than a standard twin, shorter than a Twin XL. Apartments are 54 x 75.</small></dd></div><div><dt>Microwave</dt><dd>700 watts max<small>Check the wattage before you buy.</small></dd></div><div><dt>Mini-fridge</dt><dd>4.4 cubic feet max<small>A fridge and microwave combo can be rented.</small></dd></div><div><dt>Coffee maker</dt><dd>2 to 4 cups<small>Larger machines are over the limit.</small></dd></div><div><dt>Power strip</dt><dd>Needs a circuit breaker<small>Extension cords and plain power strips are prohibited.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>The last fall move-in listed ran August 18 to 23.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Hall mattress</dt><dd>36 x 77 inches<small>Longer than a standard twin, shorter than a Twin XL. Apartments are 54 x 75.</small></dd></div><div><dt>Microwave</dt><dd>700 watts max<small>Check the wattage before you buy.</small></dd></div><div><dt>Mini-fridge</dt><dd>4.4 cubic feet max<small>A fridge and microwave combo can be rented.</small></dd></div><div><dt>Coffee maker</dt><dd>2 to 4 cups<small>Larger machines are over the limit.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Power strip</dt><dd>Needs a circuit breaker<small>Extension cords and plain power strips are prohibited.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>The last fall move-in listed ran August 18 to 23.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">The Corps of Cadets halls follow a much stricter list than the one on this page.</p>
     <p class="src">Source: <a href="https://reslife.tamu.edu/movein">Texas A&amp;M Residence Life: move-in</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in College Station: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>62° high, 41° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>95° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>Not in the record<small>The source table has no snowfall figure.</small></dd></div><div><dt>Rain</dt><dd>42 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>62° high, 41° low</dd></div><div><dt>July</dt><dd>95° high</dd></div><div><dt>Snow</dt><dd>Not in the record</dd></div><div><dt>Rain</dt><dd>42 inches a year</dd></div></dl>
     <ul class="plain wx"><li>Winters are mild. A medium jacket covers most days.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Easterwood Airport, as listed in <a href="https://en.wikipedia.org/wiki/College_Station,_Texas">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -274,7 +277,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Not allowed in the residence halls</h2>
-    <ul class="banned"><li>Toasters and toaster ovens</li><li>Hot plates, electric skillets, griddles and grills</li><li>Pressure cookers and induction cookers</li><li>Sandwich makers</li><li>Hot oil popcorn poppers</li><li>Camping stoves</li><li>Candles</li><li>Halogen lamps</li></ul><details class="fold"><summary>Show all 16</summary><ul class="banned"><li>Space heaters</li><li>Extension cords and power strips without circuit breakers</li><li>Wireless routers not issued by the university</li><li>Nails for wall hangings</li><li>Power tools</li><li>Road signs</li><li>Fireworks and explosives</li><li>Weapons, apart from what Texas law permits</li></ul></details><ul hidden></ul>
+    <ul class="banned"><li>Toasters and toaster ovens</li><li>Hot plates, electric skillets, griddles and grills</li><li>Pressure cookers and induction cookers</li><li>Sandwich makers</li><li>Hot oil popcorn poppers</li><li>Camping stoves</li></ul><details class="fold"><summary>Show all 16</summary><ul class="banned"><li>Candles</li><li>Halogen lamps</li><li>Space heaters</li><li>Extension cords and power strips without circuit breakers</li><li>Wireless routers not issued by the university</li><li>Nails for wall hangings</li><li>Power tools</li><li>Road signs</li><li>Fireworks and explosives</li><li>Weapons, apart from what Texas law permits</li></ul></details><ul hidden></ul>
     <div class="except"><h3>Corps of Cadets halls are stricter</h3><p>No microwaves, refrigerators, coffee makers, floor rugs, mattress pads, posters or gaming consoles. Cadets bring two sets of white twin sheets.</p></div>
     <p class="note">Pets are covered by a separate university policy. Apartments have their own list, which also bans air conditioning units.</p>
     <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A toaster.</b> <span>Prohibited in residence halls.</span></li><li><b>A microwave over 700 watts.</b> <span>Check the label. Many are over the limit.</span></li><li><b>An Instant Pot or other pressure cooker.</b> <span>Prohibited.</span></li><li><b>A Wi-Fi router.</b> <span>Only university-issued routers are allowed.</span></li><li><b>A full-size coffee maker.</b> <span>The limit is 2 to 4 cups.</span></li><li><b>Nails.</b> <span>Not allowed for wall hangings.</span></li></ul></details>
@@ -290,7 +293,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Sheets that fit a 36 x 77 inch mattress</b><span>A standard twin is 75 inches long and a Twin XL is 80, so check the fit before buying.</span></div></label></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Pillows, pillowcases and a blanket or comforter</b><span>On the Texas A&amp;M bring list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-3"><div><b>Bed risers (optional)</b><span>If they have outlets, they must be UL approved with a built-in circuit breaker.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Texas A&amp;M rules</span><b>Bed risers without outlets</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
@@ -361,7 +364,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from Texas A&amp;M University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     <p class="flag"><b>Worth knowing</b>The school&#x27;s page lists fall move-in dates without a year.</p>
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>

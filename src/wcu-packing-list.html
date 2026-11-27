@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -235,14 +238,14 @@ h2 { scroll-margin-top: 16px; }
   
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">WCU dorm quick facts</h2>
-    <dl class="facts"><div><dt>Bed size</dt><dd>Extra-long<small>All beds. They can be lofted or bunked.</small></dd></div><div><dt>Microwave</dt><dd>800 watts or less<small>One per room is recommended.</small></dd></div><div><dt>Mini-fridge</dt><dd>4.5 cubic feet or 5 amps<small>One per room is recommended.</small></dd></div><div><dt>Coffee maker</dt><dd>Not allowed<small>Listed with exposed heating element appliances.</small></dd></div><div><dt>Laundry</dt><dd>Free in the halls<small>Use HE detergent only.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Extra-long<small>All beds. They can be lofted or bunked.</small></dd></div><div><dt>Microwave</dt><dd>800 watts or less<small>One per room is recommended.</small></dd></div><div><dt>Mini-fridge</dt><dd>4.5 cubic feet or 5 amps<small>One per room is recommended.</small></dd></div><div><dt>Coffee maker</dt><dd>Not allowed<small>Listed with exposed heating element appliances.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Laundry</dt><dd>Free in the halls<small>Use HE detergent only.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">Each room comes with two loftable beds, two desks and chairs, two drawer sets and closets, desk lights, blinds and two Ethernet ports.</p>
     <p class="src">Source: <a href="https://www.wcu.edu/experience/life-on-campus/housing-residence-life/about/faq.aspx">WCU Housing and Residence Life: frequently asked questions</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Cullowhee: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>49° high, 26° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>85° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>4.3 inches a year<small>Average annual snowfall.</small></dd></div><div><dt>Rain</dt><dd>54 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>49° high, 26° low</dd></div><div><dt>July</dt><dd>85° high</dd></div><div><dt>Snow</dt><dd>4.3 inches a year</dd></div><div><dt>Rain</dt><dd>54 inches a year</dd></div></dl>
     <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>It rains a lot here, about 54 inches a year. Pack a rain jacket and shoes that can get wet.</li><li>The Smokies are close. Pack hiking shoes.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Cullowhee, as listed in <a href="https://en.wikipedia.org/wiki/Cullowhee,_North_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -274,7 +277,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Not allowed</h2>
-    <ul class="banned"><li>Coffee makers and crockpots</li><li>Air fryers, toasters and toaster ovens</li><li>Hot plates, indoor grills and induction cooktops</li><li>Pressure cookers and Instant Pots</li><li>Electric blankets</li><li>Extension cords</li><li>Halogen and incandescent lights</li><li>Television mounts and other wall installations</li></ul><details class="fold"><summary>Show all 23</summary><ul class="banned"><li>Contact paper, wallpaper and stickers, including glow-in-the-dark stars</li><li>Space heaters and air conditioners</li><li>Ceiling fans</li><li>Candles, incense and hookahs</li><li>Wireless routers</li><li>Drones</li><li>Amplifiers</li><li>Weights and weightlifting equipment</li><li>Portable laundry equipment</li><li>Icemakers that need a water line</li><li>Hoverboards and electric scooters</li><li>Darts and dartboards</li><li>Power tools</li><li>Knives, toy guns and other weapons</li><li>Pets, except freshwater fish</li></ul></details><ul hidden></ul>
+    <ul class="banned"><li>Coffee makers and crockpots</li><li>Air fryers, toasters and toaster ovens</li><li>Hot plates, indoor grills and induction cooktops</li><li>Pressure cookers and Instant Pots</li><li>Electric blankets</li><li>Extension cords</li></ul><details class="fold"><summary>Show all 23</summary><ul class="banned"><li>Halogen and incandescent lights</li><li>Television mounts and other wall installations</li><li>Contact paper, wallpaper and stickers, including glow-in-the-dark stars</li><li>Space heaters and air conditioners</li><li>Ceiling fans</li><li>Candles, incense and hookahs</li><li>Wireless routers</li><li>Drones</li><li>Amplifiers</li><li>Weights and weightlifting equipment</li><li>Portable laundry equipment</li><li>Icemakers that need a water line</li><li>Hoverboards and electric scooters</li><li>Darts and dartboards</li><li>Power tools</li><li>Knives, toy guns and other weapons</li><li>Pets, except freshwater fish</li></ul></details><ul hidden></ul>
     
     <p class="note">WCU says this list is not all-inclusive and takes questions at its housing office.</p>
     <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A coffee maker.</b> <span>Prohibited.</span></li><li><b>A crockpot.</b> <span>Prohibited.</span></li><li><b>An electric blanket.</b> <span>Prohibited.</span></li><li><b>A desk lamp.</b> <span>Desk lights are provided.</span></li><li><b>A TV mount.</b> <span>Wall installations are prohibited.</span></li><li><b>Quarters for laundry.</b> <span>Laundry is free.</span></li><li><b>A drone.</b> <span>Prohibited.</span></li></ul></details>
@@ -290,7 +293,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Extra-long twin sheets</b><span>All WCU beds are extra-long.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WCU rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Mattress pad, pillow and pillowcases</b><span>On the WCU bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WCU rules</span><b>Twin XL mattress pad</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-3"><div><b>Blanket and bedspread</b><span>Electric blankets are prohibited, so pack warm regular ones.</span></div></label></li>
@@ -365,7 +368,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from Western Carolina University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>

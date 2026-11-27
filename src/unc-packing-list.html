@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -235,14 +238,14 @@ h2 { scroll-margin-top: 16px; }
   
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">UNC dorm quick facts</h2>
-    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>36 x 80 inch mattress in all furnished halls and apartments. Beds can be lofted.</small></dd></div><div><dt>Mini-fridge</dt><dd>One per student, 4.5 cubic feet<small>Approved MicroFridge units are also allowed.</small></dd></div><div><dt>Appliance power</dt><dd>1000 watts per item<small>And no more than 1800 watts running in a room at once.</small></dd></div><div><dt>Air fryer</dt><dd>Approved<small>Unusual. Most schools ban them.</small></dd></div><div><dt>Lights</dt><dd>No string or strip lights<small>String lights, fairy lights and flexible LED strips are all prohibited.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>36 x 80 inch mattress in all furnished halls and apartments. Beds can be lofted.</small></dd></div><div><dt>Mini-fridge</dt><dd>One per student, 4.5 cubic feet<small>Approved MicroFridge units are also allowed.</small></dd></div><div><dt>Appliance power</dt><dd>1000 watts per item<small>And no more than 1800 watts running in a room at once.</small></dd></div><div><dt>Air fryer</dt><dd>Approved<small>Unusual. Most schools ban them.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Lights</dt><dd>No string or strip lights<small>String lights, fairy lights and flexible LED strips are all prohibited.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">Every bed comes with a safety rail. Rooms include a dresser, desk and chair, window blinds and a small recycling bin.</p>
     <p class="src">Source: <a href="https://housing.unc.edu/live/future-residents/your-room">Carolina Housing: your room</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Chapel Hill: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>51° high, 29° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>90° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>2.8 inches a year<small>Average annual snowfall.</small></dd></div><div><dt>Rain</dt><dd>49 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>51° high, 29° low</dd></div><div><dt>July</dt><dd>90° high</dd></div><div><dt>Snow</dt><dd>2.8 inches a year</dd></div><div><dt>Rain</dt><dd>49 inches a year</dd></div></dl>
     <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Chapel Hill, as listed in <a href="https://en.wikipedia.org/wiki/Chapel_Hill,_North_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -274,7 +277,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Not allowed in residence hall rooms</h2>
-    <ul class="banned"><li>String lights, including Christmas and fairy lights</li><li>Flexible LED strip lights</li><li>Crock pots, Instant Pots and rice cookers</li><li>Toaster ovens and hot plates</li><li>Deep fryers, electric frying pans, griddles and woks</li><li>Hot oil popcorn poppers</li><li>Personal air conditioners and ceiling fans</li><li>Candles and other fire hazards</li></ul><details class="fold"><summary>Show all 16</summary><ul class="banned"><li>Halogen bulbs and lamps</li><li>Multi-bulb octopus or spider lamps</li><li>Pre-lit Christmas trees</li><li>Two-prong extension cords</li><li>Personal Wi-Fi routers</li><li>Electric scooters and electric bicycles</li><li>Hoverboards</li><li>Fog and smoke machines</li></ul></details><ul hidden></ul>
+    <ul class="banned"><li>String lights, including Christmas and fairy lights</li><li>Flexible LED strip lights</li><li>Crock pots, Instant Pots and rice cookers</li><li>Toaster ovens and hot plates</li><li>Deep fryers, electric frying pans, griddles and woks</li><li>Hot oil popcorn poppers</li></ul><details class="fold"><summary>Show all 16</summary><ul class="banned"><li>Personal air conditioners and ceiling fans</li><li>Candles and other fire hazards</li><li>Halogen bulbs and lamps</li><li>Multi-bulb octopus or spider lamps</li><li>Pre-lit Christmas trees</li><li>Two-prong extension cords</li><li>Personal Wi-Fi routers</li><li>Electric scooters and electric bicycles</li><li>Hoverboards</li><li>Fog and smoke machines</li></ul></details><ul hidden></ul>
     <div class="except"><h3>Allowed in Baity Hill and Ram Village apartment kitchens</h3><p>Crock pots and Instant Pots, rice cookers, toaster ovens, toasters, electric griddles and electric woks.</p></div>
     <p class="note">Microwaves and approved MicroFridges must plug directly into a wall outlet. Power strips must have surge protection.</p>
     <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>String lights and LED strips.</b> <span>Both are prohibited.</span></li><li><b>A crock pot or Instant Pot.</b> <span>Apartment kitchens only.</span></li><li><b>A toaster.</b> <span>Apartment kitchens only.</span></li><li><b>A Wi-Fi router.</b> <span>Prohibited.</span></li><li><b>An octopus lamp.</b> <span>Multi-bulb fixtures are prohibited.</span></li><li><b>A dresser or desk.</b> <span>Rooms come with both.</span></li></ul></details>
@@ -290,7 +293,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets (36 x 80 in)</b><span>The standard mattress in every furnished hall and apartment.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNC rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Mattress topper, pillows and blankets</b><span>Bedding is not on the provided list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNC rules</span><b>Twin XL mattress topper</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
 </ul></details>
@@ -360,7 +363,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from UNC Chapel Hill's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>

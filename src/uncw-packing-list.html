@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -235,14 +238,14 @@ h2 { scroll-margin-top: 16px; }
   
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">UNCW dorm quick facts</h2>
-    <dl class="facts"><div><dt>Bed size</dt><dd>Full or Twin XL<small>It depends on the hall, so check your residence hall page.</small></dd></div><div><dt>Hanging things</dt><dd>Depends on the hall<small>Some halls call for Command strips and others for thumbtacks.</small></dd></div><div><dt>Power strip</dt><dd>Needs a circuit breaker<small>Extension cords are prohibited.</small></dd></div><div><dt>Lamps</dt><dd>Non-halogen<small>Incandescent bulbs are prohibited too.</small></dd></div><div><dt>Pets</dt><dd>Fish only<small>Tank of 20 gallons or less.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Full or Twin XL<small>It depends on the hall, so check your residence hall page.</small></dd></div><div><dt>Hanging things</dt><dd>Depends on the hall<small>Some halls call for Command strips and others for thumbtacks.</small></dd></div><div><dt>Power strip</dt><dd>Needs a circuit breaker<small>Extension cords are prohibited.</small></dd></div><div><dt>Lamps</dt><dd>Non-halogen<small>Incandescent bulbs are prohibited too.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>Tank of 20 gallons or less.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">This list comes from an undated UNCW document, so confirm the details with UNCW Housing before buying.</p>
     <p class="src">Source: <a href="https://testsite.uncw.edu/seahawk-life/dining-housing/housing/media/pdf/what-to-pack-for-the-residence-halls.pdf">UNCW Housing: what to pack for the residence halls (PDF)</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Wilmington: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>57° high, 36° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>90° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>0.9 inches a year<small>Average annual snowfall.</small></dd></div><div><dt>Rain</dt><dd>60 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>57° high, 36° low</dd></div><div><dt>July</dt><dd>90° high</dd></div><div><dt>Snow</dt><dd>0.9 inches a year</dd></div><div><dt>Rain</dt><dd>60 inches a year</dd></div></dl>
     <ul class="plain wx"><li>Winters are mild. A medium jacket covers most days.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>It rains a lot here, about 60 inches a year. Pack a rain jacket and shoes that can get wet.</li><li>Wrightsville Beach is a short drive. Pack a swimsuit and a beach towel.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Wilmington International Airport, as listed in <a href="https://en.wikipedia.org/wiki/Wilmington,_North_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -274,7 +277,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Not allowed</h2>
-    <ul class="banned"><li>LED light strips</li><li>Extension cords</li><li>Toaster ovens and George Foreman grills</li><li>Deep fryers, electric skillets and oil popcorn poppers</li><li>Candles, incense and hookahs</li><li>Halogen lamps, lava lamps and oil lamps</li><li>Incandescent bulbs</li><li>Space heaters and ceiling fans</li></ul><details class="fold"><summary>Show all 19</summary><ul class="banned"><li>Double-sided sticky tape</li><li>Wall-mounted bookshelves, mirrors or frames</li><li>Curtains that are not flame retardant</li><li>Wireless routers</li><li>Third-party loft beds</li><li>Hoverboards, scooters and electronic skateboards</li><li>Water, Nerf and other toy guns</li><li>Road signs and safety cones</li><li>Waterbeds and personal mattresses</li><li>Pets, except fish</li><li>Weapons of any kind</li></ul></details><ul hidden></ul>
+    <ul class="banned"><li>LED light strips</li><li>Extension cords</li><li>Toaster ovens and George Foreman grills</li><li>Deep fryers, electric skillets and oil popcorn poppers</li><li>Candles, incense and hookahs</li><li>Halogen lamps, lava lamps and oil lamps</li></ul><details class="fold"><summary>Show all 19</summary><ul class="banned"><li>Incandescent bulbs</li><li>Space heaters and ceiling fans</li><li>Double-sided sticky tape</li><li>Wall-mounted bookshelves, mirrors or frames</li><li>Curtains that are not flame retardant</li><li>Wireless routers</li><li>Third-party loft beds</li><li>Hoverboards, scooters and electronic skateboards</li><li>Water, Nerf and other toy guns</li><li>Road signs and safety cones</li><li>Waterbeds and personal mattresses</li><li>Pets, except fish</li><li>Weapons of any kind</li></ul></details><ul hidden></ul>
     
     <p class="note">The document also advises leaving expensive jewelry at home.</p>
     <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>LED strip lights.</b> <span>Prohibited.</span></li><li><b>A loft bed.</b> <span>Third-party lofts are prohibited.</span></li><li><b>Wall-mounted shelves or mirrors.</b> <span>Prohibited.</span></li><li><b>A Wi-Fi router.</b> <span>Prohibited.</span></li><li><b>A toaster oven or George Foreman grill.</b> <span>Prohibited.</span></li><li><b>Expensive jewelry.</b> <span>The school advises leaving it at home.</span></li></ul></details>
@@ -290,7 +293,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Sheets, after checking your hall</b><span>Halls have either full or Twin XL beds.</span></div></label></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Pillows, blankets and a mattress pad</b><span>Match the pad to your hall&#x27;s bed size.</span></div></label></li>
 </ul></details>
@@ -353,7 +356,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from UNC Wilmington's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     <p class="flag"><b>Worth knowing</b>The only list found was an undated document on a UNCW test site. Treat this page as provisional until it is checked against the live housing site.</p>
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>

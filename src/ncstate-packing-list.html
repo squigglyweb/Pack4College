@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -235,14 +238,14 @@ h2 { scroll-margin-top: 16px; }
   
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">NC State dorm quick facts</h2>
-    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL in residence halls<small>36 x 80 inches. Wolf Village and Wolf Ridge need full-size sheets.</small></dd></div><div><dt>Cooking</dt><dd>Toasters: apartments only<small>NC State&#x27;s own pages disagree on air fryers, so ask before buying one.</small></dd></div><div><dt>Hanging things</dt><dd>Removable strips or painter&#x27;s tape<small>Both are on the school&#x27;s bring list.</small></dd></div><div><dt>Laundry</dt><dd>HE detergent<small>The bring list specifies high-efficiency detergent.</small></dd></div><div><dt>Pets</dt><dd>Fish only<small>10 gallon tank limit.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL in residence halls<small>36 x 80 inches. Wolf Village and Wolf Ridge need full-size sheets.</small></dd></div><div><dt>Cooking</dt><dd>Toasters: apartments only<small>NC State&#x27;s own pages disagree on air fryers, so ask before buying one.</small></dd></div><div><dt>Hanging things</dt><dd>Removable strips or painter&#x27;s tape<small>Both are on the school&#x27;s bring list.</small></dd></div><div><dt>Laundry</dt><dd>HE detergent<small>The bring list specifies high-efficiency detergent.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>10 gallon tank limit.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">Decorations can cover no more than 75 percent of any wall, and appliances must be third-party certified.</p>
     <p class="src">Source: <a href="https://housing.dasa.ncsu.edu/resident-resources/faqs/what-to-bring">NC State University Housing: what to bring</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Raleigh: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>52° high, 32° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>91° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>5.2 inches a year<small>Average annual snowfall.</small></dd></div><div><dt>Rain</dt><dd>46 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>52° high, 32° low</dd></div><div><dt>July</dt><dd>91° high</dd></div><div><dt>Snow</dt><dd>5.2 inches a year</dd></div><div><dt>Rain</dt><dd>46 inches a year</dd></div></dl>
     <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Raleigh-Durham Airport, as listed in <a href="https://en.wikipedia.org/wiki/Raleigh,_North_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -274,7 +277,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Not allowed in the residence halls</h2>
-    <ul class="banned"><li>Toasters, outside apartments</li><li>Hot plates and burners</li><li>Extension cords</li><li>Air conditioners and heaters</li><li>Lava lamps and halogen lamps</li><li>Candles and incense</li><li>Hoverboards, electric scooters and similar devices</li><li>Dart boards</li></ul><details class="fold"><summary>Show all 12</summary><ul class="banned"><li>Water beds</li><li>Pets other than fish</li><li>Weapons and ammunition</li><li>Fireworks, explosives and unsafe chemicals</li></ul></details><ul hidden></ul>
+    <ul class="banned"><li>Toasters, outside apartments</li><li>Hot plates and burners</li><li>Extension cords</li><li>Air conditioners and heaters</li><li>Lava lamps and halogen lamps</li><li>Candles and incense</li></ul><details class="fold"><summary>Show all 12</summary><ul class="banned"><li>Hoverboards, electric scooters and similar devices</li><li>Dart boards</li><li>Water beds</li><li>Pets other than fish</li><li>Weapons and ammunition</li><li>Fireworks, explosives and unsafe chemicals</li></ul></details><ul hidden></ul>
     <div class="except"><h3>NC State&#x27;s pages disagree on air fryers</h3><p>The community standards say certified air fryers, toaster ovens, microwaves and coffee makers may be used in rooms. The what-to-bring page says air fryers are not for residence halls. Ask University Housing before buying one.</p></div>
     <p class="note">Apartments and hotel-style halls also need hand soap and toilet tissue.</p>
     <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A toaster.</b> <span>Apartments only.</span></li><li><b>A hot plate.</b> <span>Prohibited.</span></li><li><b>Extension cords.</b> <span>Prohibited.</span></li><li><b>A lava lamp.</b> <span>Prohibited, along with halogen lamps.</span></li><li><b>A hoverboard or electric scooter.</b> <span>Prohibited.</span></li><li><b>A dart board.</b> <span>Prohibited.</span></li></ul></details>
@@ -290,7 +293,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets (36 x 80 in)</b><span>Full-size if you are in Wolf Village or Wolf Ridge.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits NC State rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Mattress pad, pillows, comforter and blankets</b><span>On the NC State bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits NC State rules</span><b>Twin XL mattress pad</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
 </ul></details>
@@ -364,7 +367,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from NC State University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     <p class="flag"><b>Worth knowing</b>NC State&#x27;s community standards and its what-to-bring page disagree about air fryers. Both versions are shown above.</p>
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>

@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -235,14 +238,14 @@ h2 { scroll-margin-top: 16px; }
   
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">App State dorm quick facts</h2>
-    <dl class="facts"><div><dt>Sheets</dt><dd>Wait for your room<small>The school says to choose the size after you get your assignment.</small></dd></div><div><dt>Microwave</dt><dd>One per room<small>1200 watts or 10 amps max. None extra in a MicroFridge room.</small></dd></div><div><dt>Mini-fridge</dt><dd>One per room<small>None extra in a MicroFridge room or in Appalachian Heights.</small></dd></div><div><dt>Power strip</dt><dd>One, UL approved<small>No more than 6 sockets. Extension cords are banned.</small></dd></div><div><dt>Hanging things</dt><dd>Poster putty or painter&#x27;s tape<small>Command strips are on the banned list.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Sheets</dt><dd>Wait for your room<small>The school says to choose the size after you get your assignment.</small></dd></div><div><dt>Microwave</dt><dd>One per room<small>1200 watts or 10 amps max. None extra in a MicroFridge room.</small></dd></div><div><dt>Mini-fridge</dt><dd>One per room<small>None extra in a MicroFridge room or in Appalachian Heights.</small></dd></div><div><dt>Power strip</dt><dd>One, UL approved<small>No more than 6 sockets. Extension cords are banned.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Hanging things</dt><dd>Poster putty or painter&#x27;s tape<small>Command strips are on the banned list.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">Rooms in APH, App Heights, Mountaineer, Doughton, Gardner, LLC, Lovill, Newland and White are already carpeted, so skip the rug there.</p>
     <p class="src">Source: <a href="https://housing.appstate.edu/pagesmith/12">App State University Housing: what to bring</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Boone: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>41° high, 22° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>79° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>25.6 inches a year<small>Average annual snowfall.</small></dd></div><div><dt>Rain</dt><dd>59 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>41° high, 22° low</dd></div><div><dt>July</dt><dd>79° high</dd></div><div><dt>Snow</dt><dd>25.6 inches a year</dd></div><div><dt>Rain</dt><dd>59 inches a year</dd></div></dl>
     <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>It rains a lot here, about 59 inches a year. Pack a rain jacket and shoes that can get wet.</li><li>The Blue Ridge Parkway is minutes away. Pack hiking shoes.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Boone, as listed in <a href="https://en.wikipedia.org/wiki/Boone,_North_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -274,7 +277,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Banned in the residence halls</h2>
-    <ul class="banned"><li>Command strips, duct tape, double-sided tape and clear tape</li><li>Extension cords and multi-plug adapters</li><li>Any appliance over 1200 watts or 10 amps</li><li>Toasters, toaster ovens, hot plates and coffee pots with open coils</li><li>Deep fryers and electric grills</li><li>Electric blankets</li><li>Electric and kerosene heaters</li><li>Air conditioners and ceiling fans</li></ul><details class="fold"><summary>Show all 20</summary><ul class="banned"><li>Candles and incense, even as decoration</li><li>Halogen lamps and lava lamps</li><li>Multi-bulb lamps with plastic shades</li><li>Wireless routers</li><li>Lofts, unless the University provides them</li><li>Personal mattresses and waterbeds</li><li>Cinder blocks</li><li>Nails and screws in walls</li><li>Power tools</li><li>Mopeds, motorbikes and scooters</li><li>Pets, except fish in a tank of 10 gallons or less</li><li>Knives and other weapons, with narrow exceptions</li></ul></details><ul hidden></ul>
+    <ul class="banned"><li>Command strips, duct tape, double-sided tape and clear tape</li><li>Extension cords and multi-plug adapters</li><li>Any appliance over 1200 watts or 10 amps</li><li>Toasters, toaster ovens, hot plates and coffee pots with open coils</li><li>Deep fryers and electric grills</li><li>Electric blankets</li></ul><details class="fold"><summary>Show all 20</summary><ul class="banned"><li>Electric and kerosene heaters</li><li>Air conditioners and ceiling fans</li><li>Candles and incense, even as decoration</li><li>Halogen lamps and lava lamps</li><li>Multi-bulb lamps with plastic shades</li><li>Wireless routers</li><li>Lofts, unless the University provides them</li><li>Personal mattresses and waterbeds</li><li>Cinder blocks</li><li>Nails and screws in walls</li><li>Power tools</li><li>Mopeds, motorbikes and scooters</li><li>Pets, except fish in a tank of 10 gallons or less</li><li>Knives and other weapons, with narrow exceptions</li></ul></details><ul hidden></ul>
     <div class="except"><h3>Bed risers: six halls only</h3><p>Bed risers are banned except in Cannon, Cone, Frank, Mountaineer, East and Summit.</p></div>
     <p class="note">The knife rule has exceptions for food preparation tools and personal shaving razors.</p>
     <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Command strips.</b> <span>Banned as an adhesive that may damage walls.</span></li><li><b>A coffee pot or toaster.</b> <span>Both are on the open-coil banned list.</span></li><li><b>An electric blanket.</b> <span>Banned.</span></li><li><b>Bed risers, unless you are in one of six halls.</b> <span>Cannon, Cone, Frank, Mountaineer, East and Summit only.</span></li><li><b>A second microwave or fridge.</b> <span>One of each per room, and none extra in a MicroFridge room.</span></li><li><b>Your own mattress.</b> <span>Personal mattresses are banned.</span></li></ul></details>
@@ -290,7 +293,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Sheets, after you get your room</b><span>Sizes vary, so the school says to wait for your assignment.</span></div></label></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Mattress pad</b><span>On the App State bring list. Match it to your assigned bed.</span></div></label></li>
 <li><label><input type="checkbox" id="i-3"><div><b>Pillows, blankets and comforter</b><span>Electric blankets are banned, so pack warm regular ones.</span></div></label></li>
@@ -364,7 +367,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from Appalachian State University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>

@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -235,14 +238,14 @@ h2 { scroll-margin-top: 16px; }
   
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">WSSU dorm quick facts</h2>
-    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL, 80 inches<small>Rams Commons has full-size beds.</small></dd></div><div><dt>Hanging things</dt><dd>Double-sided tape only<small>Command strips, putty, pushpins and nails are all prohibited.</small></dd></div><div><dt>Microwave</dt><dd>900 watts max<small>Not allowed at all in Atkins, Brown, MSX, Moore and Wilson.</small></dd></div><div><dt>Mini-fridge</dt><dd>4 cubic feet, 1.3 amps<small>Not allowed in Covington.</small></dd></div><div><dt>Bed risers</dt><dd>Not allowed<small>Including plastic risers and cinder blocks.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL, 80 inches<small>Rams Commons has full-size beds.</small></dd></div><div><dt>Hanging things</dt><dd>Double-sided tape only<small>Command strips, putty, pushpins and nails are all prohibited.</small></dd></div><div><dt>Microwave</dt><dd>900 watts max<small>Not allowed at all in Atkins, Brown, MSX, Moore and Wilson.</small></dd></div><div><dt>Mini-fridge</dt><dd>4 cubic feet, 1.3 amps<small>Not allowed in Covington.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Bed risers</dt><dd>Not allowed<small>Including plastic risers and cinder blocks.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">Decorations can cover no more than 10 percent of any wall. The school&#x27;s page still mentions face masks, so it may not be fully current.</p>
     <p class="src">Source: <a href="https://ramadmissions.wssu.edu/student-life/housing-and-residence-life/move-in/what-to-bring-and-what-not-to-bring.html">WSSU Housing and Residence Life: what to bring and what not to bring</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Winston-Salem: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>49° high, 31° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>88° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>Not in the record<small>The source table has no snowfall figure.</small></dd></div><div><dt>Rain</dt><dd>43 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>49° high, 31° low</dd></div><div><dt>July</dt><dd>88° high</dd></div><div><dt>Snow</dt><dd>Not in the record</dd></div><div><dt>Rain</dt><dd>43 inches a year</dd></div></dl>
     <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Smith Reynolds Airport, as listed in <a href="https://en.wikipedia.org/wiki/Winston-Salem,_North_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -274,7 +277,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Not allowed</h2>
-    <ul class="banned"><li>Command strips, wall putty, pushpins, nails and most tapes</li><li>Bed risers</li><li>Air fryers, crockpots, Instant Pots and rice cookers</li><li>Toasters, toaster ovens and waffle irons</li><li>Hot plates, deep fryers and electric griddles</li><li>Electric blankets</li><li>Plug-in air fresheners</li><li>LED strip, rope and adhesive lights</li></ul><details class="fold"><summary>Show all 20</summary><ul class="banned"><li>Incandescent bulbs, lava lamps and neon signs</li><li>Halogen torchiere lamps</li><li>Subwoofers</li><li>Candles with or without a wick, and candle warmers</li><li>Curtains that are not fire retardant</li><li>Christmas trees and wreaths</li><li>Futons, recliners, ottomans and your own mattress</li><li>Wireless routers, hubs and switches</li><li>Space heaters</li><li>Extra door locks</li><li>Hoverboards, scooters and skateboards</li><li>Pets</li></ul></details><ul hidden></ul>
+    <ul class="banned"><li>Command strips, wall putty, pushpins, nails and most tapes</li><li>Bed risers</li><li>Air fryers, crockpots, Instant Pots and rice cookers</li><li>Toasters, toaster ovens and waffle irons</li><li>Hot plates, deep fryers and electric griddles</li><li>Electric blankets</li></ul><details class="fold"><summary>Show all 20</summary><ul class="banned"><li>Plug-in air fresheners</li><li>LED strip, rope and adhesive lights</li><li>Incandescent bulbs, lava lamps and neon signs</li><li>Halogen torchiere lamps</li><li>Subwoofers</li><li>Candles with or without a wick, and candle warmers</li><li>Curtains that are not fire retardant</li><li>Christmas trees and wreaths</li><li>Futons, recliners, ottomans and your own mattress</li><li>Wireless routers, hubs and switches</li><li>Space heaters</li><li>Extra door locks</li><li>Hoverboards, scooters and skateboards</li><li>Pets</li></ul></details><ul hidden></ul>
     <div class="except"><h3>What is allowed</h3><p>Double-sided tape for the walls, a standard pocketknife, and fire-retardant curtains.</p></div>
     <p class="note">Door decorations are limited to the name tag staff provide. Emotional support and service animals need Disability Services approval before arrival.</p>
     <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Command strips and poster putty.</b> <span>Both are prohibited.</span></li><li><b>Bed risers.</b> <span>Prohibited.</span></li><li><b>A crockpot, air fryer or toaster.</b> <span>Prohibited.</span></li><li><b>A futon or recliner.</b> <span>Extra furniture is prohibited.</span></li><li><b>LED strip lights.</b> <span>Prohibited.</span></li><li><b>Plug-in air fresheners.</b> <span>Prohibited.</span></li><li><b>A subwoofer.</b> <span>Prohibited.</span></li></ul></details>
@@ -290,7 +293,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets (80 inch mattress)</b><span>Full-size if you are in Rams Commons.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WSSU rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Pillows and blankets</b><span>Electric blankets are prohibited.</span></div></label></li>
 </ul></details>
@@ -358,7 +361,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from Winston-Salem State University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     <p class="flag"><b>Worth knowing</b>The school&#x27;s page still mentions face masks, which suggests parts of it are out of date.</p>
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>

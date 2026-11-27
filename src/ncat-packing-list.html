@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -235,14 +238,14 @@ h2 { scroll-margin-top: 16px; }
   
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">NC A&amp;T dorm quick facts</h2>
-    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>36 x 80 inch mattress.</small></dd></div><div><dt>Microwave and fridge</dt><dd>Already in the room<small>A MicroFridge is provided. Bringing your own is not allowed.</small></dd></div><div><dt>Hanging things</dt><dd>Ask before you buy<small>Nails, thumbtacks and Command strips are all on the prohibited list.</small></dd></div><div><dt>Lights</dt><dd>No LED lights<small>They are on the prohibited list.</small></dd></div><div><dt>Pets</dt><dd>Fish only<small>Tank no larger than 20 gallons.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>36 x 80 inch mattress.</small></dd></div><div><dt>Microwave and fridge</dt><dd>Already in the room<small>A MicroFridge is provided. Bringing your own is not allowed.</small></dd></div><div><dt>Hanging things</dt><dd>Ask before you buy<small>Nails, thumbtacks and Command strips are all on the prohibited list.</small></dd></div><div><dt>Lights</dt><dd>No LED lights<small>They are on the prohibited list.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>Tank no larger than 20 gallons.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">Rooms come with a bed, a dresser, a desk and chair, a closet or wardrobe, a MicroFridge, cable and Wi-Fi.</p>
     <p class="src">Source: <a href="https://ncat.edu/campus-life/student-affairs/departments/housing-and-residence-life/resident-resources/index.php">NC A&amp;T Housing and Residence Life: resident resources</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Greensboro: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>49° high, 30° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>89° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>7.1 inches a year<small>Average annual snowfall.</small></dd></div><div><dt>Rain</dt><dd>44 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>49° high, 30° low</dd></div><div><dt>July</dt><dd>89° high</dd></div><div><dt>Snow</dt><dd>7.1 inches a year</dd></div><div><dt>Rain</dt><dd>44 inches a year</dd></div></dl>
     <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Piedmont Triad Airport, as listed in <a href="https://en.wikipedia.org/wiki/Greensboro,_North_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -274,7 +277,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Not allowed in the residence halls</h2>
-    <ul class="banned"><li>Your own microwave or mini-fridge</li><li>Toasters and hot plates</li><li>Air fryers, George Foreman grills and skillets</li><li>Appliances without automatic shutoff</li><li>LED lights</li><li>Nails, thumbtacks and removable Command strips</li><li>Plug-in and electric air fresheners</li><li>Candles and incense burners</li></ul><details class="fold"><summary>Show all 17</summary><ul class="banned"><li>Extension cords</li><li>Lofts</li><li>Space heaters</li><li>Air conditioners, humidifiers and dehumidifiers</li><li>Ceiling fans and dimmer switches</li><li>Wallpaper or contact paper on furniture</li><li>Hoverboards</li><li>Pets, except fish</li><li>Weapons, including knives</li></ul></details><ul hidden></ul>
+    <ul class="banned"><li>Your own microwave or mini-fridge</li><li>Toasters and hot plates</li><li>Air fryers, George Foreman grills and skillets</li><li>Appliances without automatic shutoff</li><li>LED lights</li><li>Nails, thumbtacks and removable Command strips</li></ul><details class="fold"><summary>Show all 17</summary><ul class="banned"><li>Plug-in and electric air fresheners</li><li>Candles and incense burners</li><li>Extension cords</li><li>Lofts</li><li>Space heaters</li><li>Air conditioners, humidifiers and dehumidifiers</li><li>Ceiling fans and dimmer switches</li><li>Wallpaper or contact paper on furniture</li><li>Hoverboards</li><li>Pets, except fish</li><li>Weapons, including knives</li></ul></details><ul hidden></ul>
     <div class="except"><h3>One medical exception</h3><p>Air conditioners, humidifiers and dehumidifiers are allowed with a doctor&#x27;s statement.</p></div>
     <p class="note">The school&#x27;s page bans nails, thumbtacks and Command strips but does not name an approved way to hang things, so ask Housing and Residence Life.</p>
     <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A microwave or mini-fridge.</b> <span>A MicroFridge is already in the room.</span></li><li><b>Command strips.</b> <span>Prohibited.</span></li><li><b>LED lights.</b> <span>Prohibited.</span></li><li><b>Plug-in air fresheners.</b> <span>Prohibited.</span></li><li><b>A toaster or air fryer.</b> <span>Prohibited.</span></li><li><b>A dresser or desk.</b> <span>Rooms come with both.</span></li></ul></details>
@@ -290,7 +293,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets (36 x 80 in)</b><span>The mattress size the school lists.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits NC A&amp;T rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Mattress pad, pillows and blankets</b><span>On the NC A&amp;T bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits NC A&amp;T rules</span><b>Twin XL mattress pad</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
 </ul></details>
@@ -358,7 +361,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from North Carolina A&amp;T State University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>

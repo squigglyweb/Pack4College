@@ -74,7 +74,9 @@ def trust(name, note):
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from %s's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     %s
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>
@@ -135,12 +137,12 @@ def weather(slug):
     cells = [('January', '%d° high, %d° low' % (rnd(jh), rnd(jl)), 'Average for the month.'), ('July', '%d° high' % rnd(sh), 'Average for the month.'),
              ('Snow', ('%s inches a year' % ('%g' % snow)) if snow is not None else 'Not in the record', 'Average annual snowfall.' if snow is not None else 'The source table has no snowfall figure.'),
              ('Rain', '%d inches a year' % rnd(rain), 'Average annual precipitation.')]
-    facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in cells)
+    facts = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(a), e(b)) for a, b, c in cells)
     src = ('NOAA 1991 to 2020 climate normals for %s, as listed in <a href="%s">Wikipedia\'s climate table</a>' % (e(station), e(url)) if wiki
            else '<a href="%s">NOAA 1991 to 2020 climate normals</a> for %s' % (e(url), e(station)))
     return """<section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in %s: what to pack for</h2>
-    <dl class="facts">%s</dl>
+    <dl class="facts tight">%s</dl>
     <ul class="plain wx">%s</ul>
     <p class="src">Numbers: %s. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -282,12 +284,15 @@ def page(s):
             lis += ('<li%s><label><input type="checkbox" id="i-%d"><div><b>%s</b><span>%s%s</span></div></label>%s</li>\n'
                     % (only(R, 'only', name), n, e(name), e(why), more, p))
         groups += ('<details class="group"%s><summary><h3>%s</h3><span class="gc"></span></summary><ul class="items">\n%s</ul></details>\n'
-                   % (' open' if not groups else '', e(gname), lis))
+                   % ('', e(gname), lis))
         if gname == s['list'][min(1, len(s['list']) - 1)][0]:
             groups += AD + '\n'
     facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in s['facts'])
+    if len(s['facts']) > 4:
+        fl = ['<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in s['facts']]
+        facts = ''.join(fl[:4]) + '</dl><details class="fold"><summary>Show all %d quick facts</summary><dl class="facts">%s</dl></details><dl hidden>' % (len(fl), ''.join(fl[4:]))
     bl = ['<li%s>%s</li>' % (only(R, 'banned', b), e(b)) for b in s['banned']]
-    banned = ''.join(bl[:8]) + ('</ul><details class="fold"><summary>Show all %d</summary><ul class="banned">%s</ul></details><ul hidden>' % (len(bl), ''.join(bl[8:])) if len(bl) > 10 else ''.join(bl[8:]))
+    banned = ''.join(bl[:6]) + ('</ul><details class="fold"><summary>Show all %d</summary><ul class="banned">%s</ul></details><ul hidden>' % (len(bl), ''.join(bl[6:])) if len(bl) > 8 else ''.join(bl[6:]))
     exc = ''
     if s.get('exception'):
         exc = '<div class="except"><h3>%s</h3><p>%s</p></div>' % (e(s['exception'][0]), e(s['exception'][1]))

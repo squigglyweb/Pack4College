@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -235,14 +238,14 @@ h2 { scroll-margin-top: 16px; }
   
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">Chowan dorm quick facts</h2>
-    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>Sheets and a comforter in Twin XL.</small></dd></div><div><dt>Mini-fridge</dt><dd>4.0 cubic feet or less<small>A compact refrigerator is on the bring list.</small></dd></div><div><dt>Microwave</dt><dd>1 cubic foot or less<small>Chowan limits the size, not the wattage.</small></dd></div><div><dt>Indoor grill</dt><dd>Allowed if electric<small>Propane grills are not.</small></dd></div><div><dt>Laundry</dt><dd>HE detergent only<small>The list is specific about it.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>Sheets and a comforter in Twin XL.</small></dd></div><div><dt>Mini-fridge</dt><dd>4.0 cubic feet or less<small>A compact refrigerator is on the bring list.</small></dd></div><div><dt>Microwave</dt><dd>1 cubic foot or less<small>Chowan limits the size, not the wattage.</small></dd></div><div><dt>Indoor grill</dt><dd>Allowed if electric<small>Propane grills are not.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Laundry</dt><dd>HE detergent only<small>The list is specific about it.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">Residence halls are Belk, Dunn, Mixon, Parker and Simons, plus the Whites Crossing apartments. Full-time students live on campus, with a few exceptions.</p>
     <p class="src">Source: <a href="https://www.chowan.edu/wp-content/uploads/2024/05/Chowan_PackingList.pdf">Chowan University: packing list (PDF)</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Murfreesboro: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>50° high, 29° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>88° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>2.6 inches a year<small>Average annual snowfall.</small></dd></div><div><dt>Rain</dt><dd>50 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>50° high, 29° low</dd></div><div><dt>July</dt><dd>88° high</dd></div><div><dt>Snow</dt><dd>2.6 inches a year</dd></div><div><dt>Rain</dt><dd>50 inches a year</dd></div></dl>
     <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Murfreesboro, as listed in <a href="https://en.wikipedia.org/wiki/Murfreesboro,_North_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -274,7 +277,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Please do not bring</h2>
-    <ul class="banned"><li>Candles and incense</li><li>Propane grills</li><li>Electric frying pans</li><li>Deep fryers</li><li>Appliances with glowing elements</li><li>Space heaters</li><li>Halogen bulbs</li><li>Pets, except non-carnivorous fish</li><li>Alcohol and drugs</li><li>Weapons and explosives</li></ul>
+    <ul class="banned"><li>Candles and incense</li><li>Propane grills</li><li>Electric frying pans</li><li>Deep fryers</li><li>Appliances with glowing elements</li><li>Space heaters</li></ul><details class="fold"><summary>Show all 10</summary><ul class="banned"><li>Halogen bulbs</li><li>Pets, except non-carnivorous fish</li><li>Alcohol and drugs</li><li>Weapons and explosives</li></ul></details><ul hidden></ul>
     <div class="except"><h3>Allowed here, unlike many schools</h3><p>An indoor, electrically heated grill is on the bring list.</p></div>
     <p class="note">Chowan is not liable for lost, stolen or damaged belongings, and suggests checking what your family insurance covers.</p>
     <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Candles and incense.</b> <span>On the do-not-bring list.</span></li><li><b>A propane grill.</b> <span>Not allowed. An indoor electric one is.</span></li><li><b>A deep fryer or electric frying pan.</b> <span>On the do-not-bring list.</span></li><li><b>A space heater.</b> <span>On the do-not-bring list.</span></li><li><b>Halogen bulbs.</b> <span>Not allowed in lamps.</span></li></ul></details>
@@ -290,7 +293,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets</b><span>The size on the Chowan list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Chowan rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Twin XL comforter, bedspread or quilt</b><span>Also listed in Twin XL.</span></div></label></li>
 <li><label><input type="checkbox" id="i-3"><div><b>Blankets and pillows</b><span>On the Chowan bring list.</span></div></label></li>
@@ -373,7 +376,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from Chowan University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     <p class="flag"><b>Worth knowing</b>The packing list carries no date, and it does not say what furniture the room includes.</p>
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>

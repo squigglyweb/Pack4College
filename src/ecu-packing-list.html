@@ -203,6 +203,9 @@ h2 { scroll-margin-top: 16px; }
 .go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .go a { font-weight: 700; }
 .go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -235,14 +238,14 @@ h2 { scroll-margin-top: 16px; }
   
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">ECU dorm quick facts</h2>
-    <dl class="facts"><div><dt>Mattress</dt><dd>80 inches long<small>Buy linens to fit an 80 inch mattress.</small></dd></div><div><dt>Microwave</dt><dd>Already in the room<small>Bringing your own is not allowed.</small></dd></div><div><dt>Refrigerator</dt><dd>Already in the room<small>Bringing your own is not allowed.</small></dd></div><div><dt>Hanging things</dt><dd>Depends on the wall<small>Command strips on concrete or cinder block only. Poster tape or small tacks on drywall only.</small></dd></div><div><dt>Power strip</dt><dd>Fused or surge protected<small>Extension cords are prohibited.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <dl class="facts"><div><dt>Mattress</dt><dd>80 inches long<small>Buy linens to fit an 80 inch mattress.</small></dd></div><div><dt>Microwave</dt><dd>Already in the room<small>Bringing your own is not allowed.</small></dd></div><div><dt>Refrigerator</dt><dd>Already in the room<small>Bringing your own is not allowed.</small></dd></div><div><dt>Hanging things</dt><dd>Depends on the wall<small>Command strips on concrete or cinder block only. Poster tape or small tacks on drywall only.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Power strip</dt><dd>Fused or surge protected<small>Extension cords are prohibited.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
     <p class="note">Because the room comes with a refrigerator and microwave, this is one of the lighter lists to pack.</p>
     <p class="src">Source: <a href="https://housing.ecu.edu/what-to-bring-what-leave-at-home/">ECU Campus Living: what to bring, what to leave at home</a>. Checked November 26, 2026.</p>
   </section>
 
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Greenville: what to pack for</h2>
-    <dl class="facts"><div><dt>January</dt><dd>53° high, 33° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>90° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>3.3 inches a year<small>Average annual snowfall.</small></dd></div><div><dt>Rain</dt><dd>53 inches a year<small>Average annual precipitation.</small></dd></div></dl>
+    <dl class="facts tight"><div><dt>January</dt><dd>53° high, 33° low</dd></div><div><dt>July</dt><dd>90° high</dd></div><div><dt>Snow</dt><dd>3.3 inches a year</dd></div><div><dt>Rain</dt><dd>53 inches a year</dd></div></dl>
     <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>It rains a lot here, about 53 inches a year. Pack a rain jacket and shoes that can get wet.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Greenville, as listed in <a href="https://en.wikipedia.org/wiki/Greenville,_North_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
   </section>
@@ -274,7 +277,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Leave at home</h2>
-    <ul class="banned"><li>Your own microwave, refrigerator or mattress</li><li>Air fryers, toasters and toaster ovens</li><li>Instant Pots and pressure cookers</li><li>Hot plates, electric fry pans and deep fryers</li><li>Blink and Ring cameras</li><li>Extension cords</li><li>Candles, wax warmers and other flammables</li><li>Self-adhesive LED strip lights</li></ul><details class="fold"><summary>Show all 22</summary><ul class="banned"><li>Incandescent light bulbs</li><li>Lava lamps and oil lamps</li><li>TV wall mounts</li><li>Contact paper, wallpaper and non-removable stickers</li><li>Glow-in-the-dark stickers</li><li>Air conditioners and space heaters</li><li>Ceiling fans</li><li>E-bikes, e-scooters and e-skateboards</li><li>Weight sets</li><li>Dartboards</li><li>Nerf guns and water guns</li><li>Cinder blocks and bricks</li><li>Bed lofts that are not approved</li><li>Pets, except freshwater fish</li></ul></details><ul hidden></ul>
+    <ul class="banned"><li>Your own microwave, refrigerator or mattress</li><li>Air fryers, toasters and toaster ovens</li><li>Instant Pots and pressure cookers</li><li>Hot plates, electric fry pans and deep fryers</li><li>Blink and Ring cameras</li><li>Extension cords</li></ul><details class="fold"><summary>Show all 22</summary><ul class="banned"><li>Candles, wax warmers and other flammables</li><li>Self-adhesive LED strip lights</li><li>Incandescent light bulbs</li><li>Lava lamps and oil lamps</li><li>TV wall mounts</li><li>Contact paper, wallpaper and non-removable stickers</li><li>Glow-in-the-dark stickers</li><li>Air conditioners and space heaters</li><li>Ceiling fans</li><li>E-bikes, e-scooters and e-skateboards</li><li>Weight sets</li><li>Dartboards</li><li>Nerf guns and water guns</li><li>Cinder blocks and bricks</li><li>Bed lofts that are not approved</li><li>Pets, except freshwater fish</li></ul></details><ul hidden></ul>
     <div class="except"><h3>Two that are allowed</h3><p>Crock pots are allowed even though Instant Pots are not. UL-listed bed lifts are allowed even though other lofts are not.</p></div>
     <p class="note">ECU points to its resident handbook for the full policy.</p>
     <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A microwave.</b> <span>One is already in the room.</span></li><li><b>A mini-fridge.</b> <span>One is already in the room.</span></li><li><b>An air fryer or toaster.</b> <span>Prohibited.</span></li><li><b>An Instant Pot.</b> <span>Prohibited. A crock pot is fine.</span></li><li><b>A Ring or Blink camera.</b> <span>Prohibited.</span></li><li><b>A TV wall mount.</b> <span>Prohibited.</span></li><li><b>Weights.</b> <span>Weight sets are prohibited.</span></li></ul></details>
@@ -290,7 +293,7 @@ h2 { scroll-margin-top: 16px; }
     </div>
     <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Sheets for an 80 inch mattress</b><span>That is the Twin XL length.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits ECU rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Mattress topper, pillows and blankets</b><span>The mattress is supplied. Bedding is not.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits ECU rules</span><b>Twin XL mattress topper</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-3"><div><b>UL-listed bed lifts (optional)</b><span>The only way to raise the bed. Other lofts are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits ECU rules</span><b>UL-listed bed risers</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
@@ -355,7 +358,9 @@ h2 { scroll-margin-top: 16px; }
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
+    <details class="fold"><summary>How we check</summary>
     <p class="note">Every rule here comes from East Carolina University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
     
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>
