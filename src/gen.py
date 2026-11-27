@@ -88,6 +88,13 @@ ROOMCSS = """
 .sponsor p { font-size: 0.95rem; }
 .sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
 .switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
@@ -126,11 +133,13 @@ def page(s):
             more = ' <a href="%s">%s</a>' % (e(lk[1]), e(lk[0])) if lk else ''
             lis += ('<li%s><label><input type="checkbox" id="i-%d"><div><b>%s</b><span>%s%s</span></div></label>%s</li>\n'
                     % (only(R, 'only', name), n, e(name), e(why), more, p))
-        groups += '<div class="group"><h3>%s</h3><ul class="items">\n%s</ul></div>\n' % (e(gname), lis)
+        groups += ('<details class="group"%s><summary><h3>%s</h3><span class="gc"></span></summary><ul class="items">\n%s</ul></details>\n'
+                   % (' open' if not groups else '', e(gname), lis))
         if gname == s['list'][min(1, len(s['list']) - 1)][0]:
             groups += AD + '\n'
     facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in s['facts'])
-    banned = ''.join('<li%s>%s</li>' % (only(R, 'banned', b), e(b)) for b in s['banned'])
+    bl = ['<li%s>%s</li>' % (only(R, 'banned', b), e(b)) for b in s['banned']]
+    banned = ''.join(bl[:8]) + ('</ul><details class="fold"><summary>Show all %d</summary><ul class="banned">%s</ul></details><ul hidden>' % (len(bl), ''.join(bl[8:])) if len(bl) > 10 else ''.join(bl[8:]))
     exc = ''
     if s.get('exception'):
         exc = '<div class="except"><h3>%s</h3><p>%s</p></div>' % (e(s['exception'][0]), e(s['exception'][1]))
@@ -217,7 +226,7 @@ def page(s):
   <section aria-labelledby="gear-h">
     <h2 id="gear-h">Getting it to campus</h2>
     <p class="note">What you pack with matters as much as what you pack. These make move-in day shorter.</p>
-    <ul class="gear">%(gear)s</ul>
+    <details class="fold"><summary>Show the 4 things we pack with</summary><ul class="gear">%(gear)s</ul></details>
   </section>
 
   <section aria-labelledby="skip-h">
@@ -246,7 +255,7 @@ def page(s):
   <section aria-labelledby="qa-h">
     <h2 id="qa-h">%(short)s dorm rules, item by item</h2>
     <p class="note">One direct answer per item, taken from the school's published lists.</p>
-    <div>%(qahtml)s</div>
+    <details class="fold"><summary>Show all %(qan)d answers</summary><div>%(qahtml)s</div></details>
   </section>
 
   <section aria-labelledby="next-h">
@@ -278,6 +287,10 @@ def page(s):
     count.textContent = n + " of " + live.length + " packed";
     if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
     fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -321,6 +334,9 @@ def page(s):
   });
   document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
   function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
   function setType(t) {
     TYPE = t;
@@ -346,7 +362,7 @@ def page(s):
            first=e(first), chips=chips, bannedtitle=e(s['bannedtitle']), banned=banned, exc=exc, bannednote=e(s['bannednote']),
            groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others, srcs=srcs, slug=s['slug'],
            rules=json.dumps([r + [R['rules'][r[2]]] if r[2] in R.get('rules', {}) else r for r in s['rules']]), switch=roomswitch(R),
-           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
+           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
 
 NO2027 = ('Move-in', '2027 dates not posted', 'Check back in spring.')
 S = []

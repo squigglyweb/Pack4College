@@ -158,7 +158,7 @@ h2 { scroll-margin-top: 16px; }
   .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
   .gear li { justify-content: space-between; }
   .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
   .signup { padding: 30px 32px; }
 }
 @media (min-width: 1040px) {
@@ -183,6 +183,13 @@ h2 { scroll-margin-top: 16px; }
 .sponsor p { font-size: 0.95rem; }
 .sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
 .switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
@@ -229,7 +236,7 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Banned in the residence halls</h2>
-    <ul class="banned"><li>Command strips, duct tape, double-sided tape and clear tape</li><li>Extension cords and multi-plug adapters</li><li>Any appliance over 1200 watts or 10 amps</li><li>Toasters, toaster ovens, hot plates and coffee pots with open coils</li><li>Deep fryers and electric grills</li><li>Electric blankets</li><li>Electric and kerosene heaters</li><li>Air conditioners and ceiling fans</li><li>Candles and incense, even as decoration</li><li>Halogen lamps and lava lamps</li><li>Multi-bulb lamps with plastic shades</li><li>Wireless routers</li><li>Lofts, unless the University provides them</li><li>Personal mattresses and waterbeds</li><li>Cinder blocks</li><li>Nails and screws in walls</li><li>Power tools</li><li>Mopeds, motorbikes and scooters</li><li>Pets, except fish in a tank of 10 gallons or less</li><li>Knives and other weapons, with narrow exceptions</li></ul>
+    <ul class="banned"><li>Command strips, duct tape, double-sided tape and clear tape</li><li>Extension cords and multi-plug adapters</li><li>Any appliance over 1200 watts or 10 amps</li><li>Toasters, toaster ovens, hot plates and coffee pots with open coils</li><li>Deep fryers and electric grills</li><li>Electric blankets</li><li>Electric and kerosene heaters</li><li>Air conditioners and ceiling fans</li></ul><details class="fold"><summary>Show all 20</summary><ul class="banned"><li>Candles and incense, even as decoration</li><li>Halogen lamps and lava lamps</li><li>Multi-bulb lamps with plastic shades</li><li>Wireless routers</li><li>Lofts, unless the University provides them</li><li>Personal mattresses and waterbeds</li><li>Cinder blocks</li><li>Nails and screws in walls</li><li>Power tools</li><li>Mopeds, motorbikes and scooters</li><li>Pets, except fish in a tank of 10 gallons or less</li><li>Knives and other weapons, with narrow exceptions</li></ul></details><ul hidden></ul>
     <div class="except"><h3>Bed risers: six halls only</h3><p>Bed risers are banned except in Cannon, Cone, Frank, Mountaineer, East and Summit.</p></div>
     <p class="note">The knife rule has exceptions for food preparation tools and personal shaving razors.</p>
     <p class="src">Source: <a href="https://housing.appstate.edu/pagesmith/12">App State University Housing: what to bring</a>. Checked November 26, 2026.</p>
@@ -243,24 +250,24 @@ h2 { scroll-margin-top: 16px; }
       <button type="button" id="reset">Clear</button>
     </div>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<div class="group"><h3>Sleep</h3><ul class="items">
+<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Sheets, after you get your room</b><span>Sizes vary, so the school says to wait for your assignment.</span></div></label></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Mattress pad</b><span>On the App State bring list. Match it to your assigned bed.</span></div></label></li>
 <li><label><input type="checkbox" id="i-3"><div><b>Pillows, blankets and comforter</b><span>Electric blankets are banned, so pack warm regular ones.</span></div></label></li>
-</ul></div>
-<div class="group"><h3>Power and tech</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-4"><div><b>One UL-approved power strip, 6 sockets or fewer</b><span>The only way to add outlets. Extension cords and multi-plug adapters are banned.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits App State rules</span><b>UL-listed 6-outlet power strip</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-5"><div><b>Computer and Ethernet cable</b><span>On the App State bring list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-6"><div><b>Desk lamp</b><span>Not halogen, and no multi-bulb lamps with plastic shades.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits App State rules</span><b>Single-bulb LED desk lamp</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-7"><div><b>Flashlight</b><span>On the App State bring list.</span></div></label></li>
-</ul></div>
+</ul></details>
 <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
-<div class="group"><h3>Bath and laundry</h3><ul class="items">
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-8"><div><b>Shower flip-flops and shower caddy</b><span>For shared bathrooms.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits App State rules</span><b>Mesh shower caddy</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-9"><div><b>Towels, washcloths and toiletries</b><span>On the App State bring list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-10"><div><b>Laundry basket, detergent and dryer sheets</b><span>On the App State bring list.</span></div></label></li>
-</ul></div>
-<div class="group"><h3>Room</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-11"><div><b>Poster putty and painter&#x27;s tape</b><span>What the bring list names for walls. Command strips are banned.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits App State rules</span><b>Poster putty and painter&#x27;s tape</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-12"><div><b>Free-standing fan</b><span>On the bring list. Air conditioners are banned.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits App State rules</span><b>Free-standing fan</b><button type="button" class="shop" id="shop-l12">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-13"><div><b>Rug, if your hall is not carpeted</b><span>Check the carpeted halls list under Quick facts first.</span></div></label></li>
@@ -270,7 +277,7 @@ h2 { scroll-margin-top: 16px; }
 <li><label><input type="checkbox" id="i-17"><div><b>Umbrella, rain coat and boots</b><span>All three are on the school&#x27;s own list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-18"><div><b>Bicycle with a U-lock (optional)</b><span>On the App State bring list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-19"><div><b>Prescriptions and health insurance information</b><span>Filled and up to date, including glasses and contacts.</span></div></label></li>
-</ul></div>
+</ul></details>
 
     </div>
   </section>
@@ -278,7 +285,7 @@ h2 { scroll-margin-top: 16px; }
   <section aria-labelledby="gear-h">
     <h2 id="gear-h">Getting it to campus</h2>
     <p class="note">What you pack with matters as much as what you pack. These make move-in day shorter.</p>
-    <ul class="gear"><li><div><h3>Zip moving totes</h3><p>Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Heavy-duty zip moving totes, set of 4</b><button type="button" class="shop" id="shop-g0">Shop this pick</button></div></div></li><li><div><h3>Folding hand truck</h3><p>One cart cuts the trips between the car and the room.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Folding hand truck with bungee cords</b><button type="button" class="shop" id="shop-g1">Shop this pick</button></div></div></li><li><div><h3>Packing tape and labels</h3><p>Duct tape and most household tapes are banned on walls and doors, so keep packing tape for the boxes only.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Packing tape and adhesive labels</b><button type="button" class="shop" id="shop-g2">Shop this pick</button></div></div></li><li><div><h3>Small tool kit</h3><p>For furniture and bed adjustments on move-in day.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact household tool kit</b><button type="button" class="shop" id="shop-g3">Shop this pick</button></div></div></li></ul>
+    <details class="fold"><summary>Show the 4 things we pack with</summary><ul class="gear"><li><div><h3>Zip moving totes</h3><p>Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Heavy-duty zip moving totes, set of 4</b><button type="button" class="shop" id="shop-g0">Shop this pick</button></div></div></li><li><div><h3>Folding hand truck</h3><p>One cart cuts the trips between the car and the room.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Folding hand truck with bungee cords</b><button type="button" class="shop" id="shop-g1">Shop this pick</button></div></div></li><li><div><h3>Packing tape and labels</h3><p>Duct tape and most household tapes are banned on walls and doors, so keep packing tape for the boxes only.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Packing tape and adhesive labels</b><button type="button" class="shop" id="shop-g2">Shop this pick</button></div></div></li><li><div><h3>Small tool kit</h3><p>For furniture and bed adjustments on move-in day.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact household tool kit</b><button type="button" class="shop" id="shop-g3">Shop this pick</button></div></div></li></ul></details>
   </section>
 
   <section aria-labelledby="skip-h">
@@ -307,7 +314,7 @@ h2 { scroll-margin-top: 16px; }
   <section aria-labelledby="qa-h">
     <h2 id="qa-h">App State dorm rules, item by item</h2>
     <p class="note">One direct answer per item, taken from the school's published lists.</p>
-    <div><details id="qa-0"><summary>Can you use Command strips at App State?</summary><p>No. On the banned list as adhesives that may damage walls. The bring list names poster putty and painter&#x27;s tape.</p></details><details id="qa-1"><summary>Can you bring bed risers to App State?</summary><p>Only in some housing. Allowed only in Cannon, Cone, Frank, Mountaineer, East and Summit.</p></details><details id="qa-2"><summary>Can you bring a coffee pot to App State?</summary><p>No. Coffee pots are listed with open-coil appliances on the banned list. Ask University Housing about a pod machine before buying.</p></details><details id="qa-3"><summary>Can you bring an electric blanket to App State?</summary><p>No. On the banned list.</p></details><details id="qa-4"><summary>Can you bring a microwave to App State?</summary><p>Yes, with limits. One per room, 1200 watts or 10 amps max. Not allowed in rooms that have a MicroFridge, or in Appalachian Heights.</p></details><details id="qa-5"><summary>Can you bring a small refrigerator to App State?</summary><p>Yes, with limits. One per room. Not allowed in rooms that have a MicroFridge, or in Appalachian Heights.</p></details><details id="qa-6"><summary>Can you bring open-coil cooking appliances to App State?</summary><p>No. Toasters, toaster ovens, hot plates, deep fryers and electric grills are banned.</p></details><details id="qa-7"><summary>Can you bring extension cords and multi-plug adapters to App State?</summary><p>No. Banned. One UL-approved power strip with up to 6 sockets is allowed.</p></details><details id="qa-8"><summary>Can you bring a power strip to App State?</summary><p>Yes, with limits. One, UL approved, with no more than 6 sockets.</p></details><details id="qa-9"><summary>Can you bring a loft bed to App State?</summary><p>No. Not allowed unless provided by the University.</p></details><details id="qa-10"><summary>Can you bring a heater to App State?</summary><p>No. Electric and kerosene heaters are banned.</p></details><details id="qa-11"><summary>Can you bring candles and incense to App State?</summary><p>No. Banned, including for decoration.</p></details><details id="qa-12"><summary>Can you bring a lava or halogen lamp to App State?</summary><p>No. Banned.</p></details><details id="qa-13"><summary>Can you bring a wireless router to App State?</summary><p>No. Banned.</p></details><details id="qa-14"><summary>Can you bring a free-standing fan to App State?</summary><p>Yes. On the bring list. Ceiling fans are banned.</p></details><details id="qa-15"><summary>Can you bring a rug to App State?</summary><p>Yes. On the bring list. Several halls are already carpeted.</p></details><details id="qa-16"><summary>Can you keep fish at App State?</summary><p>Yes, with limits. The only pet allowed, in a tank of 10 gallons or less.</p></details><details id="qa-17"><summary>Are pets allowed at App State?</summary><p>No. Banned, except fish.</p></details><details id="qa-18"><summary>Can you bring a bicycle to App State?</summary><p>Yes. On the bring list, with a U-lock.</p></details><details id="qa-19"><summary>Can you bring a TV to App State?</summary><p>Yes. A digital cable-ready TV is on the bring list.</p></details><details id="qa-20"><summary>Can you bring your own mattress to App State?</summary><p>No. Personal mattresses are banned.</p></details></div>
+    <details class="fold"><summary>Show all 21 answers</summary><div><details id="qa-0"><summary>Can you use Command strips at App State?</summary><p>No. On the banned list as adhesives that may damage walls. The bring list names poster putty and painter&#x27;s tape.</p></details><details id="qa-1"><summary>Can you bring bed risers to App State?</summary><p>Only in some housing. Allowed only in Cannon, Cone, Frank, Mountaineer, East and Summit.</p></details><details id="qa-2"><summary>Can you bring a coffee pot to App State?</summary><p>No. Coffee pots are listed with open-coil appliances on the banned list. Ask University Housing about a pod machine before buying.</p></details><details id="qa-3"><summary>Can you bring an electric blanket to App State?</summary><p>No. On the banned list.</p></details><details id="qa-4"><summary>Can you bring a microwave to App State?</summary><p>Yes, with limits. One per room, 1200 watts or 10 amps max. Not allowed in rooms that have a MicroFridge, or in Appalachian Heights.</p></details><details id="qa-5"><summary>Can you bring a small refrigerator to App State?</summary><p>Yes, with limits. One per room. Not allowed in rooms that have a MicroFridge, or in Appalachian Heights.</p></details><details id="qa-6"><summary>Can you bring open-coil cooking appliances to App State?</summary><p>No. Toasters, toaster ovens, hot plates, deep fryers and electric grills are banned.</p></details><details id="qa-7"><summary>Can you bring extension cords and multi-plug adapters to App State?</summary><p>No. Banned. One UL-approved power strip with up to 6 sockets is allowed.</p></details><details id="qa-8"><summary>Can you bring a power strip to App State?</summary><p>Yes, with limits. One, UL approved, with no more than 6 sockets.</p></details><details id="qa-9"><summary>Can you bring a loft bed to App State?</summary><p>No. Not allowed unless provided by the University.</p></details><details id="qa-10"><summary>Can you bring a heater to App State?</summary><p>No. Electric and kerosene heaters are banned.</p></details><details id="qa-11"><summary>Can you bring candles and incense to App State?</summary><p>No. Banned, including for decoration.</p></details><details id="qa-12"><summary>Can you bring a lava or halogen lamp to App State?</summary><p>No. Banned.</p></details><details id="qa-13"><summary>Can you bring a wireless router to App State?</summary><p>No. Banned.</p></details><details id="qa-14"><summary>Can you bring a free-standing fan to App State?</summary><p>Yes. On the bring list. Ceiling fans are banned.</p></details><details id="qa-15"><summary>Can you bring a rug to App State?</summary><p>Yes. On the bring list. Several halls are already carpeted.</p></details><details id="qa-16"><summary>Can you keep fish at App State?</summary><p>Yes, with limits. The only pet allowed, in a tank of 10 gallons or less.</p></details><details id="qa-17"><summary>Are pets allowed at App State?</summary><p>No. Banned, except fish.</p></details><details id="qa-18"><summary>Can you bring a bicycle to App State?</summary><p>Yes. On the bring list, with a U-lock.</p></details><details id="qa-19"><summary>Can you bring a TV to App State?</summary><p>Yes. A digital cable-ready TV is on the bring list.</p></details><details id="qa-20"><summary>Can you bring your own mattress to App State?</summary><p>No. Personal mattresses are banned.</p></details></div></details>
   </section>
 
   <section aria-labelledby="next-h">
@@ -350,6 +357,10 @@ h2 { scroll-margin-top: 16px; }
     count.textContent = n + " of " + live.length + " packed";
     if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
     fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -393,6 +404,9 @@ h2 { scroll-margin-top: 16px; }
   });
   document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
   function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
   function setType(t) {
     TYPE = t;
