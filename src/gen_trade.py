@@ -92,7 +92,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
 
 <header class="hero">
   <div class="wrap wide">
-    <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
     <span class="track">Trade school</span>
     <h1>What to pack for <em>[[name]]</em></h1>
     <p class="lede">[[lede]]</p>
@@ -235,6 +235,19 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
   var count = document.getElementById("count"), fill = document.getElementById("fill");
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
   function render() {
     var n = boxes.filter(function (b) { return b.checked; }).length;
     count.textContent = n + " of " + boxes.length + " packed";
@@ -246,7 +259,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
     });
   }
   var saved = load();
-  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
   document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
   document.getElementById("signup-form").addEventListener("submit", function (e) {
     e.preventDefault();

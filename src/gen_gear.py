@@ -23,7 +23,7 @@ PAGE = '''<title>Packing Gear Guide</title>
 
 <header class="hero">
   <div class="wrap mid">
-    <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
     <p class="crumb"><a href="%(home)s">Home</a> / Guides / Pack</p>
     <h1>Totes, bins and tape: <em>what to pack with</em></h1>
     <p class="lede">What you pack with matters as much as what you pack. These four things make move-in day shorter at any school.</p>
