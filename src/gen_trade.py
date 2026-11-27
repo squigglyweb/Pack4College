@@ -544,8 +544,9 @@ for q, a in av['faq']:
 av['faq'] = faq
 av['sources'] = av['sources'] + [('UTI: Avondale campus', 'https://www.uti.edu/locations/arizona/avondale')]
 ALL.append(av)
+TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az'}
 for d in ALL:
-    out = D + '/%s-packing-list.html' % d['slug']
+    out = outfile(d['slug'], TRADE_STATES[d['slug']])
     open(out, 'w').write(tpage(d))
     open(D + '/chk-%s.js' % d['slug'], 'w').write(re.search(r'<script>(.*?)</script>', open(out).read(), re.S).group(1))
     print(out, len(open(out).read()))

@@ -16,7 +16,7 @@ Everything here is a **sample**. Nothing is live on pack4college.com yet.
 | `collect.py` | Tallies rules across every school for the chart |
 | `jmu-packing-list.html` | The hand-built JMU page. Every other page takes its styles from this file |
 | `p4c-homepage.html` | The homepage, hand-built |
-| `nc/`, `sc/`, `tx/` | College pages produced by the scripts above, one folder per state |
+| `nc/`, `sc/`, `tx/`, `pa/`, `az/` | College and trade school pages produced by the scripts above, one folder per state |
 | other `.html` files | Guides and trade school pages produced by the scripts above |
 
 ## Rebuilding pages
