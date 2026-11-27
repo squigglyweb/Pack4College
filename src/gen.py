@@ -132,6 +132,7 @@ def weather(slug):
     if sh >= 88: tips.append('Move-in is hot. Bring a fan and a water bottle.')
     else: tips.append('Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.')
     if rain >= 50: tips.append('It rains a lot here, about %d inches a year. Pack a rain jacket and shoes that can get wet.' % rnd(rain))
+    elif rain < 15: tips.append('It barely rains here, about %d inches a year. Skip the rain gear and pack for sun: sunscreen, sunglasses and a hat.' % rnd(rain))
     else: tips.append('Pack an umbrella. Rain is spread through the year.')
     if slug in LOCAL: tips.append(LOCAL[slug])
     cells = [('January', '%d° high, %d° low' % (rnd(jh), rnd(jl)), 'Average for the month.'), ('July', '%d° high' % rnd(sh), 'Average for the month.'),
@@ -219,7 +220,8 @@ ROOMSRC = {
 }
 LOCAL = {'appstate': 'The Blue Ridge Parkway is minutes away. Pack hiking shoes.', 'uncw': 'Wrightsville Beach is a short drive. Pack a swimsuit and a beach towel.',
          'clemson': 'Campus sits on Lake Hartwell. Pack a swimsuit.', 'wcu': 'The Smokies are close. Pack hiking shoes.',
-         'uti-mooresville': 'Lake Norman is next door. Pack a swimsuit.'}
+         'uti-mooresville': 'Lake Norman is next door. Pack a swimsuit.',
+         'uti-avondale': 'Highs stay at or above 100 degrees from June through August. If you drive, a windshield sunshade earns its keep.'}
 def room(slug, short, base):
     if slug not in ROOM: return ''
     facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in ROOM[slug])

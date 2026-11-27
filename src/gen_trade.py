@@ -476,6 +476,74 @@ ALL = [s,
          'It helps. UTI calls public transportation limited at this campus. The school keeps a carpool list, and a shuttle runs between campus and Center City Philadelphia. Ask the campus for the details.',
          ['UTI Mooresville', 'UTI Houston', 'UTI Avondale', 'Tulsa Welding School', 'Northwest Lineman College'])]
 s['others'] = ['UTI Houston', 'UTI Exton', 'UTI Avondale', 'Tulsa Welding School', 'Northwest Lineman College']
+
+# UTI Avondale. Facts checked November 27, 2026 against UTI's Avondale housing and campus pages and the CHS Avondale shared housing page.
+# The CHS Avondale page lists no Premium Plus price. UTI's own housing page names CHS in its text, but its meta description names Compass Rose.
+WEATHER['uti-avondale'] = ('Avondale', 'Avondale', 65, 42, 105, 8.9, None, W + 'Avondale,_AZ', True,
+    'Monthly averages from <a href="%sAvondale,_AZ">Wikipedia\'s climate table for Avondale</a>, which names no station. These are not NOAA normals' % W)
+av = campus('Avondale', 'Arizona', 'uti-avondale', 'https://www.uti.edu/support-services/housing-assistance/avondale-student-housing', 'https://www.housingservices.com/uti/avondale-az/shared/',
+     [('Budget', '$799', '$1,229'), ('Basic', '$849', '$1,349'), ('Moderate', '$899', '$1,429'), ('Premium', '$919', '$1,469'), ('Premium Plus', 'Not listed', 'Not listed')],
+     'a shared bedroom at $799 to $919 a month and a private bedroom at $1,229 to $1,469 a month, depending on the category',
+     'Valley Metro runs buses here, and UTI sells monthly passes at the campus Accounting Office. Zoom is a city bus that serves Avondale and Goodyear.',
+     'Not always. Valley Metro runs bus service, and UTI sells monthly bus passes at the campus Accounting Office. Zoom is an in-city bus that serves Avondale and Goodyear.',
+     ['UTI Mooresville', 'UTI Houston', 'UTI Exton', 'Tulsa Welding School', 'Northwest Lineman College'])
+av['metadesc'] = 'The UTI Avondale packing list: what a CHS student apartment near Phoenix includes, what to bring for the desert heat, what is not allowed, and what student housing costs each month.'
+av['lede'] = 'Trade school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, where UTI Avondale students live, and how to pack for a desert where summer highs sit above 100 degrees for three months straight.'
+av['facts'] = [('Housing', 'Furnished shared apartments', 'Run by Collegiate Housing Services, typically within 10 miles of campus.'),
+         ('Bed size', 'Twin', 'Standard twin sheets, not the Twin XL that dorms use.'),
+         ('Already there', 'Furniture, heat and A/C', 'Living room, dining room and bedroom furniture, with a utility allowance.'),
+         ('You bring', 'Linens, cookware, food', 'Plus clothes and cleaning supplies.'),
+         ('Roommates', 'Two to a shared bedroom', 'No apartment has a private bathroom.'),
+         ('Programs', 'Auto, diesel, aviation, HVAC, welding', 'All five are taught at the Avondale campus.'),
+         ('Tools', 'Mostly provided by UTI', 'Some programs may need a digital multimeter.'),
+         ('Next class starts', 'Jan 4, Jan 25, Feb 15', 'The 2027 dates UTI lists for Avondale.')]
+av['factnote'] = 'CHS says most apartments have a dishwasher and full-size appliances, and the communities typically have on-site laundry, and often a pool or a gym. CHS does not say whether internet is included, so ask before you sign.'
+av['chslead'] = "UTI Avondale's Student Services team works with Collegiate Housing Services to house students. If you are moving to the Phoenix area on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why."
+av['why'] = [('One payment covers it', 'Rent, furniture, basic utilities and roommate matching are all in one monthly payment. Where the A/C runs half the year, not splitting a power bill matters.'),
+       ('Your lease is yours alone', 'Every student signs an individual lease, so your price is locked in and a roommate moving out does not change it.'),
+       ('It is furnished before you get there', 'Living room, dining room and bedroom furniture, with twin beds. You carry in bags, not a mattress.'),
+       ('Roommates are matched for you', 'Matching is part of the program. Some arrangements offer private bedrooms or a 21-and-older option.'),
+       ('No security deposit with a guarantor', 'CHS does not require one when you have an approved lease guarantor.'),
+       ('Pools are common', 'CHS says its communities typically have on-site laundry, clubhouses, pools or gyms. In Avondale, a pool earns its keep.'),
+       ('There is someone to call', 'UTI lists CHS as the housing contact for Avondale, at the number below.')]
+av['versus'] = 'The other route is independent housing: an apartment of your own or a rented room. UTI says it tends to be more expensive. It is the better fit if you are bringing family or a pet, and CHS helps with that search too.'
+av['pricenote'] = 'Per student, per month, as listed on November 27, 2026. CHS places students by price category, not by a specific apartment community, and you pick your top three categories on the application. There is also a $50 application fee, which is not refundable, and a $180 program service fee, which is refundable up to 30 days before your scheduled move-in.'
+av['know'] = [k.replace('Pets are not allowed in shared housing.', 'Pets are on the CHS do-not-bring list.') for k in av['know']]
+for r in av['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the do-not-bring list for shared housing. Ask CHS about independent housing.'
+    if r[2] == 'Vacuum': r[3] = 'On the suggested list. One per apartment is enough, so check with your roommates.'
+av['chips'] = ['Air fryer', 'Toaster oven', 'Pets', 'Extension cord', 'Grill']
+av['listnote'] = 'Built from the CHS suggested items list, plus a section for the desert sun. For shared things like a vacuum or a TV, see what your roommates bring before you buy.'
+sun = ('Desert sun', [('Big insulated water bottle', 'Summer highs average over 100 degrees. Ice water that stays cold through a shop day is worth it.', '40 oz insulated bottle'),
+                      ('Sunscreen and sunglasses', 'Avondale gets about 9 inches of rain a year, so expect sun most days.'),
+                      ('A hat with a brim', 'For the walk from the parking lot or the bus stop.'),
+                      ('Windshield sunshade', 'If you drive, a car parked in July gets too hot to touch.', 'Foldable windshield sunshade'),
+                      ('Light, breathable clothes and one hoodie', 'Mornings from December to February average in the low 40s.')])
+lst = []
+for gname, items in av['list']:
+    if gname.startswith('Power'):
+        items = items[:4] + [('Digital multimeter, if your program needs one', 'UTI provides most tools and equipment. Ask your program before you buy.')] + items[4:]
+    if gname == 'Kitchen':
+        items = [('Crock-Pot or air fryer (optional)', 'Both are on the CHS list. Neither heats up the kitchen like an oven in August.', 'Small air fryer') if it[0].startswith('Crock') else it for it in items]
+    lst.append((gname, items))
+    if gname == 'Bedroom': lst.append(sun)
+av['list'] = lst
+av['skip'] = [x for x in av['skip'] if 'pocket knife' not in x[0]] + [('A space heater.', 'On the do-not-bring list, and heat comes with the apartment.'), ('A full tool chest.', 'UTI provides most of the tools and equipment for training.')]
+av['skip'] = [('A pet.', 'On the do-not-bring list for shared housing.') if x[0] == 'A pet.' else x for x in av['skip']]
+faq = []
+for q, a in av['faq']:
+    if q.startswith('Where do'): a = 'UTI Avondale works with Collegiate Housing Services. Students moving alone usually choose CHS shared housing, a furnished apartment shared with other students, typically within 10 miles of campus. Students who want their own place can use CHS independent housing.'
+    if q.startswith('Is the apartment'): a = 'Yes. CHS provides living room, dining room and bedroom furniture, including twin beds. Heat and air conditioning are included in a utility allowance. You bring linens, cookware, food, clothes and cleaning supplies.'
+    if q.startswith('How many roommates'): a = 'UTI says the typical setup is four students in a two-bedroom, two-bathroom apartment. CHS says a two-bedroom is typically shared by three or four students and larger apartments by four to six, with two students in each shared bedroom.'
+    if q.startswith('Do you need a car'): q = 'Do you need a car in Avondale?'
+    if q.startswith('Can you bring a pet'): a = 'Not to CHS shared housing, where animals are on the do-not-bring list. Ask CHS about independent housing if you are bringing a pet.'
+    faq.append((q, a))
+    if q.startswith('How many roommates'):
+        faq.append(('How hot does it get in Avondale?', 'Very. Average highs are 103 to 105 degrees in June, July and August, and they stay at or above 100 all summer. Winters are mild, with highs in the mid 60s and lows in the low 40s.'))
+        faq.append(('Do you need your own tools?', 'UTI says it provides access to most of the industry-standard tools and equipment you need for training. Some programs may ask you to buy a digital multimeter.'))
+av['faq'] = faq
+av['sources'] = av['sources'] + [('UTI: Avondale campus', 'https://www.uti.edu/locations/arizona/avondale')]
+ALL.append(av)
 for d in ALL:
     out = D + '/%s-packing-list.html' % d['slug']
     open(out, 'w').write(tpage(d))
