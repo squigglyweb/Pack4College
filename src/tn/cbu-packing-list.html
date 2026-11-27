@@ -1,0 +1,511 @@
+<title>Pack4College CBU Sample</title>
+<meta name="description" content="The CBU dorm packing list: bed size, what to bring and what is banned in Christian Brothers University residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Christian Brothers University: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>Christian Brothers University</em></h1>
+    <p class="lede">The CBU dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against the CBU What to Bring checklist, the Maurelian Hall page and the 2021-22 Compass student handbook on November 27, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against CBU housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">CBU dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL in most halls<small>Maurelian, Rozier, Stritch and the Living Learning Center. The Capstone Apartments take full sheets.</small></dd></div><div><dt>Mini-fridge</dt><dd>7 cubic feet or less<small>From the 2021-22 handbook, the newest one CBU has posted.</small></dd></div><div><dt>Microwave</dt><dd>Not stated<small>Neither the checklist nor the 2021-22 handbook gives a microwave rule.</small></dd></div><div><dt>Hanging things</dt><dd>Command Strips<small>Nails and thumbtacks are on the not permitted list.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>In a small tank. Other pets bring a $500 fine.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Maurelian Hall is home to first-year students. Each four-bedroom suite shares a bathroom and two furnished dens, and each student gets an XL twin bed, mattress, desk, chair, chest of drawers and wardrobe space.</p>
+    <p class="src">Source: <a href="https://res.cloudinary.com/christian-brothers-university/images/v1657216710/cbu-website-assets/WelcomeWeekend-whattobring-checklist_27855d8b51/WelcomeWeekend-whattobring-checklist_27855d8b51.pdf?_i=AA">CBU: What to Bring checklist (PDF)</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Memphis: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>51° high, 33° low</dd></div><div><dt>July</dt><dd>92° high</dd></div><div><dt>Snow</dt><dd>2.7 inches a year</dd></div><div><dt>Rain</dt><dd>55 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>It rains a lot here, about 55 inches a year. Pack a rain jacket and shoes that can get wet.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Memphis International Airport, as listed in <a href="https://en.wikipedia.org/wiki/Memphis,_Tennessee">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">CBU rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Register for a decal<small>Every vehicle is registered online with Campus Police and Safety, with a new decal each year. The page does not give a cost.</small></dd></div><div><dt>Breaks</dt><dd>Closed fall and spring break<small>Per the 2021-22 handbook. Halls stay open for Thanksgiving and Easter.</small></dd></div><div><dt>Mail</dt><dd>Campus mailbox<small>Each resident gets a mailbox number. An unreturned key cost $35 in the 2021-22 handbook.</small></dd></div><div><dt>Laundry</dt><dd>Free in Maurelian<small>A laundry room on the first floor, free for residents.</small></dd></div><div><dt>Quiet hours</dt><dd>9 p.m. weeknights<small>9 p.m. to 9 a.m. Sunday through Thursday, midnight to noon on weekends, per the 2021-22 handbook.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.cbu.edu/student-life/wellness-and-safety/campus-police-safety/parking/">CBU parking</a>, <a href="https://www.cbu.edu/wp-content/uploads/2022/06/The-Compass-2021-22.pdf">CBU 2021-22 Compass handbook</a>, <a href="https://www.cbu.edu/student-life/housing-and-dining/maurelian-hall/">CBU Maurelian Hall</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">CBU page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for CBU.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to CBU?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like command strips" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="command strips">Command strips</button><button type="button" id="chip-1" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-2" data-q="christmas lights">Christmas lights</button><button type="button" id="chip-3" data-q="extension cord">Extension cord</button><button type="button" id="chip-4" data-q="fish">Fish</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from CBU's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Not permitted in the residence halls</h2>
+    <ul class="banned"><li>Candles, incense, scent pot burners and kerosene heaters</li><li>Hot plates, skillets, toasters, toaster ovens, rice cookers and grills</li><li>High-wattage appliances with exposed surfaces</li><li>Electric and space heaters, air conditioners and personal cooling units</li><li>Halogen lamps and bulbs, and Christmas lights</li><li>Two-prong extension cords and zip strips</li></ul><details class="fold"><summary>Show all 17</summary><ul class="banned"><li>Wireless routers and hubs</li><li>Nails and thumbtacks for hanging things</li><li>Wall-mounted TVs</li><li>Lofts, room dividers and moving out the room furniture</li><li>Waterbeds and personal mattresses</li><li>Oversized stereo speakers</li><li>Refrigerators over 7 cubic feet</li><li>Weight-lifting equipment and large games or furniture</li><li>Hookahs</li><li>Weapons, including pellet, water, paintball and BB guns, swords and knives</li><li>Pets other than fish</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Extension cords</h3><p>Three-prong, grounded extension cords are permitted. Two-prong cords and zip strips are not.</p></div>
+    <p class="note">The What to Bring checklist carries no date, and the newest handbook CBU has posted is from 2021-22. The Memphis Fire Department can fine $6000 for each grill found on the premises, according to that handbook.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Candles, incense or a scent pot burner.</b> <span>All on the not permitted list.</span></li><li><b>A toaster, rice cooker, hot plate or grill.</b> <span>Cooking appliances are not permitted.</span></li><li><b>Christmas lights.</b> <span>Not permitted.</span></li><li><b>A space heater or window AC unit.</b> <span>Not permitted.</span></li><li><b>Your own mattress or a loft.</b> <span>Neither is permitted.</span></li><li><b>A wireless router.</b> <span>Against campus policy.</span></li><li><b>Nails and thumbtacks.</b> <span>Use Command Strips.</span></li></ul></details>
+    <p class="src">Source: <a href="https://res.cloudinary.com/christian-brothers-university/images/v1657216710/cbu-website-assets/WelcomeWeekend-whattobring-checklist_27855d8b51/WelcomeWeekend-whattobring-checklist_27855d8b51.pdf?_i=AA">CBU: What to Bring checklist (PDF)</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to CBU</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets</b><span>For Maurelian, Rozier, Stritch and the Living Learning Center.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Full sheets (Capstone Apartments only)</b><span>O&#x27;Hara, Pender and Oakdale take full sheets.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Full size sheet set</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Comforter, blankets and pillows</b><span>On the CBU bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Mattress topper</b><span>On the bring list. Your own mattress is not allowed.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Twin XL mattress topper</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-5"><div><b>Surge protector</b><span>On the CBU bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits CBU rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Three-prong grounded extension cord</b><span>Two-prong cords and zip strips are not permitted.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits CBU rules</span><b>Three prong grounded extension cord</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Non-halogen desk or room lamp</b><span>Halogen lamps and bulbs are not permitted.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits CBU rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Fan</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits CBU rules</span><b>Portable fan</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Alarm clock and headphones</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-10"><div><b>TV (optional, not wall mounted)</b><span>Wall mounting is not allowed.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-11"><div><b>Compact fridge, 7 cubic feet or less (optional)</b><span>The limit in the 2021-22 handbook. Talk with your roommate first. <a href="https://www.cbu.edu/student-life/housing-and-dining/">See CBU&#x27;s housing and dining page</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits CBU rules</span><b>Compact refrigerator</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-12"><div><b>Towels and flip-flops</b><span>On the CBU bring list. Maurelian suites share a bathroom.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits CBU rules</span><b>Shower shoes</b><button type="button" class="shop" id="shop-l12">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Toilet paper and tissues</b><span>On the CBU bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Toiletries, hair dryer and styling tools</b><span>On the CBU bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Laundry basket, HE detergent and fabric softener</b><span>The list asks for HE detergent. Maurelian laundry is free.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-16"><div><b>Command Strips</b><span>What CBU recommends instead of nails and thumbtacks.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits CBU rules</span><b>Command strips variety pack</b><button type="button" class="shop" id="shop-l16">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-17"><div><b>Hangers, a shoe rack and plastic storage containers</b><span>On the CBU bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-18"><div><b>Mirror</b><span>On the CBU bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-19"><div><b>Trash can, small trash bags and cleaning supplies</b><span>On the CBU bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-20"><div><b>First aid kit, medicines and a digital thermometer</b><span>The list has a full first aid section.</span></div></label></li>
+<li><label><input type="checkbox" id="i-21"><div><b>Photo ID, insurance card and copies of key documents</b><span>The list names a Social Security card and birth certificate, originals or copies.</span></div></label></li>
+<li><label><input type="checkbox" id="i-22"><div><b>Batteries</b><span>Listed under emergency preparedness.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Move-in runs by assigned time slots, and early move-in is not permitted unless arranged ahead. Your Business Office account must be settled and vaccinations up to date. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>7 cubic feet or less. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Not stated, so leave it off both lists.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Christian+Brothers+University">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Christian+Brothers+University">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable CBU checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every CBU checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">CBU move-in questions</h2>
+    <div><details id="faq-0"><summary>Does my student have to live on campus?</summary><p>CBU expects full-time undergraduates to live in university housing for their freshman and sophomore years. Exceptions include living at home within 30 miles, being married, or being older than 25 at acceptance.</p></details><details id="faq-1"><summary>Where do first-year students live?</summary><p>Maurelian Hall is home to first-year students. Rooms are in four-bedroom suites with a shared bathroom and two dens.</p></details><details id="faq-2"><summary>What size sheets do we need?</summary><p>Twin XL for Maurelian, Rozier, Stritch and the Living Learning Center. Full sheets for the Capstone Apartments.</p></details><details id="faq-3"><summary>Are the halls open over breaks?</summary><p>The 2021-22 handbook says halls close at 6 p.m. on the last day of classes before fall and spring breaks, stay open for Thanksgiving and Easter, and must be left within 24 hours of your last exam.</p></details><details id="faq-4"><summary>What are visitation hours?</summary><p>The 2021-22 handbook lists 9 a.m. to midnight Sunday through Thursday and 9 a.m. to 2 a.m. Friday and Saturday.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">CBU dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 19 answers</summary><div><details id="qa-0"><summary>Can you bring Command Strips to CBU?</summary><p>Yes. The checklist recommends Command Strips for hanging things.</p></details><details id="qa-1"><summary>Can you use nails or thumbtacks at CBU?</summary><p>No. Not permitted for hanging things. Use Command Strips.</p></details><details id="qa-2"><summary>Can you bring a refrigerator to CBU?</summary><p>Yes, with limits. The 2021-22 handbook prohibits refrigerators over 7 cubic feet.</p></details><details id="qa-3"><summary>Can you bring a microwave to CBU?</summary><p>Yes, with limits. Neither the checklist nor the 2021-22 handbook gives a microwave rule. Ask Residence Life before you buy one.</p></details><details id="qa-4"><summary>Can you bring cooking appliances to CBU?</summary><p>No. Hot plates, skillets, toasters, toaster ovens, rice cookers and grills are not permitted. Air fryers are not named, so ask Residence Life.</p></details><details id="qa-5"><summary>Can you bring candles and incense to CBU?</summary><p>No. Candles, incense and scent pot burners are on the not permitted list.</p></details><details id="qa-6"><summary>Can you bring a candle warmer to CBU?</summary><p>Yes, with limits. The checklist bans scent pot burners. The 2021-22 handbook allowed melting candles in a candle warmer while the resident is present. Ask Residence Life.</p></details><details id="qa-7"><summary>Can you bring Christmas lights to CBU?</summary><p>No. On the not permitted list.</p></details><details id="qa-8"><summary>Can you bring lamps to CBU?</summary><p>Yes, with limits. A non-halogen desk or room lamp is on the bring list. Halogen lamps and bulbs are not permitted.</p></details><details id="qa-9"><summary>Can you bring extension cords and surge protectors to CBU?</summary><p>Yes, with limits. Surge protectors and three-prong grounded cords are on the bring list. Two-prong cords and zip strips are not permitted.</p></details><details id="qa-10"><summary>Can you bring heaters and AC units to CBU?</summary><p>No. Electric and space heaters, air conditioners and personal cooling units are not permitted.</p></details><details id="qa-11"><summary>Can you bring a fan to CBU?</summary><p>Yes. On the CBU bring list.</p></details><details id="qa-12"><summary>Can you bring a TV to CBU?</summary><p>Yes, with limits. On the bring list, but wall mounting a TV is not allowed.</p></details><details id="qa-13"><summary>Can you bring a wireless router to CBU?</summary><p>No. Against campus policy. The halls have wireless internet.</p></details><details id="qa-14"><summary>Can you bring lofts and room dividers to CBU?</summary><p>No. Not permitted. The room furniture must stay in the room.</p></details><details id="qa-15"><summary>Can you bring your own mattress to CBU?</summary><p>No. Personal mattresses and waterbeds are not permitted. A mattress topper is on the bring list.</p></details><details id="qa-16"><summary>Can you bring speakers to CBU?</summary><p>Yes, with limits. Oversized stereo speakers are not permitted.</p></details><details id="qa-17"><summary>Can you keep fish at CBU?</summary><p>Yes, with limits. Allowed. The checklist says a tank of 10 gallons or less. The 2021-22 handbook says under 10 gallons.</p></details><details id="qa-18"><summary>Are pets allowed at CBU?</summary><p>No. Not permitted except fish. The 2021-22 handbook lists a $500 fine.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 27, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Christian Brothers University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>The What to Bring checklist is undated, and the newest student handbook CBU has posted is from 2021-22, so the fridge size, visitation and break rules may have changed. Neither source gives a microwave rule. The two disagree on candle warmers.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Austin Peay</li><li>Belmont</li><li>Bethel</li><li>Bryan</li><li>Carson-Newman</li><li>Cumberland</li><li>ETSU</li><li>Freed-Hardeman</li><li>Fisk</li><li>Johnson</li><li>King</li><li>Lane</li><li>Lee</li><li>Lipscomb</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Christian Brothers University. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://res.cloudinary.com/christian-brothers-university/images/v1657216710/cbu-website-assets/WelcomeWeekend-whattobring-checklist_27855d8b51/WelcomeWeekend-whattobring-checklist_27855d8b51.pdf?_i=AA">CBU: What to Bring checklist (PDF)</a></li><li><a href="https://www.cbu.edu/wp-content/uploads/2020/07/what_to_bring_what_not_to_bring_201720.pdf">CBU: What to Bring/What Not to Bring (older PDF)</a></li><li><a href="https://www.cbu.edu/student-life/housing-and-dining/">CBU: Housing and Dining</a></li><li><a href="https://www.cbu.edu/student-life/housing-and-dining/maurelian-hall/">CBU: Maurelian Hall</a></li><li><a href="https://www.cbu.edu/wp-content/uploads/2022/06/The-Compass-2021-22.pdf">CBU: 2021-22 Compass student handbook (PDF)</a></li><li><a href="https://res.cloudinary.com/christian-brothers-university/images/v1774550815/cbu-website-assets/26-27.HousingSelection.Policies/26-27.HousingSelection.Policies.pdf">CBU: 2026-27 housing selection policies (PDF)</a></li><li><a href="https://www.cbu.edu/student-life/housing-and-dining/residence-applications/housing-move-in/">CBU: Housing Move-In</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-cbu-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["command", "3m", "poster", "picture"], "yes", "Command Strips", "The checklist recommends Command Strips for hanging things."], [["nail", "thumbtack", "tack"], "no", "Nails and thumbtacks", "Not permitted for hanging things. Use Command Strips."], [["fridge", "refrigerator"], "limits", "Refrigerator", "The 2021-22 handbook prohibits refrigerators over 7 cubic feet."], [["microwave"], "limits", "Microwave", "Neither the checklist nor the 2021-22 handbook gives a microwave rule. Ask Residence Life before you buy one."], [["hot plate", "toaster", "rice cooker", "skillet", "grill", "air fryer"], "no", "Cooking appliances", "Hot plates, skillets, toasters, toaster ovens, rice cookers and grills are not permitted. Air fryers are not named, so ask Residence Life."], [["candle", "incense", "scent"], "no", "Candles and incense", "Candles, incense and scent pot burners are on the not permitted list."], [["candle warmer", "wax warmer"], "limits", "Candle warmer", "The checklist bans scent pot burners. The 2021-22 handbook allowed melting candles in a candle warmer while the resident is present. Ask Residence Life."], [["christmas light", "string light", "fairy light"], "no", "Christmas lights", "On the not permitted list."], [["halogen", "lamp"], "limits", "Lamps", "A non-halogen desk or room lamp is on the bring list. Halogen lamps and bulbs are not permitted."], [["extension cord", "power strip", "surge", "zip strip"], "limits", "Extension cords and surge protectors", "Surge protectors and three-prong grounded cords are on the bring list. Two-prong cords and zip strips are not permitted."], [["heater", "air conditioner", "ac unit", "cooling"], "no", "Heaters and AC units", "Electric and space heaters, air conditioners and personal cooling units are not permitted."], [["fan"], "yes", "Fan", "On the CBU bring list."], [["tv", "television"], "limits", "TV", "On the bring list, but wall mounting a TV is not allowed."], [["router", "wifi", "wireless"], "no", "Wireless router", "Against campus policy. The halls have wireless internet."], [["loft", "divider"], "no", "Lofts and room dividers", "Not permitted. The room furniture must stay in the room."], [["mattress", "waterbed"], "no", "Your own mattress", "Personal mattresses and waterbeds are not permitted. A mattress topper is on the bring list."], [["speaker", "stereo"], "limits", "Speakers", "Oversized stereo speakers are not permitted."], [["fish", "aquarium"], "limits", "Fish", "Allowed. The checklist says a tank of 10 gallons or less. The 2021-22 handbook says under 10 gallons."], [["pet", "dog", "cat"], "no", "Pets", "Not permitted except fish. The 2021-22 handbook lists a $500 fine."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "CBU", FIRST = "command strips";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my student have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "CBU expects full-time undergraduates to live in university housing for their freshman and sophomore years. Exceptions include living at home within 30 miles, being married, or being older than 25 at acceptance."}}, {"@type": "Question", "name": "Where do first-year students live?", "acceptedAnswer": {"@type": "Answer", "text": "Maurelian Hall is home to first-year students. Rooms are in four-bedroom suites with a shared bathroom and two dens."}}, {"@type": "Question", "name": "What size sheets do we need?", "acceptedAnswer": {"@type": "Answer", "text": "Twin XL for Maurelian, Rozier, Stritch and the Living Learning Center. Full sheets for the Capstone Apartments."}}, {"@type": "Question", "name": "Are the halls open over breaks?", "acceptedAnswer": {"@type": "Answer", "text": "The 2021-22 handbook says halls close at 6 p.m. on the last day of classes before fall and spring breaks, stay open for Thanksgiving and Easter, and must be left within 24 hours of your last exam."}}, {"@type": "Question", "name": "What are visitation hours?", "acceptedAnswer": {"@type": "Answer", "text": "The 2021-22 handbook lists 9 a.m. to midnight Sunday through Thursday and 9 a.m. to 2 a.m. Friday and Saturday."}}, {"@type": "Question", "name": "Can you bring Command Strips to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The checklist recommends Command Strips for hanging things."}}, {"@type": "Question", "name": "Can you use nails or thumbtacks at CBU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Not permitted for hanging things. Use Command Strips."}}, {"@type": "Question", "name": "Can you bring a refrigerator to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The 2021-22 handbook prohibits refrigerators over 7 cubic feet."}}, {"@type": "Question", "name": "Can you bring a microwave to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Neither the checklist nor the 2021-22 handbook gives a microwave rule. Ask Residence Life before you buy one."}}, {"@type": "Question", "name": "Can you bring cooking appliances to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hot plates, skillets, toasters, toaster ovens, rice cookers and grills are not permitted. Air fryers are not named, so ask Residence Life."}}, {"@type": "Question", "name": "Can you bring candles and incense to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Candles, incense and scent pot burners are on the not permitted list."}}, {"@type": "Question", "name": "Can you bring a candle warmer to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The checklist bans scent pot burners. The 2021-22 handbook allowed melting candles in a candle warmer while the resident is present. Ask Residence Life."}}, {"@type": "Question", "name": "Can you bring Christmas lights to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the not permitted list."}}, {"@type": "Question", "name": "Can you bring lamps to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A non-halogen desk or room lamp is on the bring list. Halogen lamps and bulbs are not permitted."}}, {"@type": "Question", "name": "Can you bring extension cords and surge protectors to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Surge protectors and three-prong grounded cords are on the bring list. Two-prong cords and zip strips are not permitted."}}, {"@type": "Question", "name": "Can you bring heaters and AC units to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Electric and space heaters, air conditioners and personal cooling units are not permitted."}}, {"@type": "Question", "name": "Can you bring a fan to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the CBU bring list."}}, {"@type": "Question", "name": "Can you bring a TV to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. On the bring list, but wall mounting a TV is not allowed."}}, {"@type": "Question", "name": "Can you bring a wireless router to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Against campus policy. The halls have wireless internet."}}, {"@type": "Question", "name": "Can you bring lofts and room dividers to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Not permitted. The room furniture must stay in the room."}}, {"@type": "Question", "name": "Can you bring your own mattress to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Personal mattresses and waterbeds are not permitted. A mattress topper is on the bring list."}}, {"@type": "Question", "name": "Can you bring speakers to CBU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Oversized stereo speakers are not permitted."}}, {"@type": "Question", "name": "Can you keep fish at CBU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed. The checklist says a tank of 10 gallons or less. The 2021-22 handbook says under 10 gallons."}}, {"@type": "Question", "name": "Are pets allowed at CBU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Not permitted except fish. The 2021-22 handbook lists a $500 fine."}}]}</script>
