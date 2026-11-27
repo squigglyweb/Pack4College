@@ -28,3 +28,4 @@ Each source file in `src/` and the Claude artifact it is published to. Republish
 | uti-mooresville-packing-list.html | https://claude.ai/artifact/TbYrqtHjvysqvWu4B6Zfba |
 | uti-houston-packing-list.html | not published yet |
 | uti-exton-packing-list.html | not published yet |
+| uti-avondale-packing-list.html | not published yet |
