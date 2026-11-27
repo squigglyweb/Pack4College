@@ -126,7 +126,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
     <p class="note">[[versus]]</p>
     [[src_school]]
 
-    <h3>What it costs each month</h3>
+    <details class="fold"><summary>What it costs each month</summary>
     <div class="tablewrap">
       <table class="prices">
         <thead><tr><th>Category</th><th>Shared bedroom</th><th>Private bedroom</th></tr></thead>
@@ -135,9 +135,11 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
     </div>
     <p class="note">[[pricenote]]</p>
     [[src_partner]]
+    </details>
 
-    <h3>Know before you apply</h3>
+    <details class="fold"><summary>Know before you apply</summary>
     <ul class="know">[[know]]</ul>
+    </details>
 
     <div class="cta">
       <a class="btn" id="chs-apply" href="[[applyurl]]">See apartments and apply at [[pshort]]</a>
