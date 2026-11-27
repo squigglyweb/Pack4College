@@ -193,7 +193,13 @@ h2 { scroll-margin-top: 16px; }
 .group > summary h3 { font-size: 0.95rem; color: var(--ink); }
 .gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .group[open] > summary { border-bottom: 1px solid var(--rule); }
-.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
 .fold { border-bottom: 0; }
 .fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -330,12 +336,6 @@ h2 { scroll-margin-top: 16px; }
     <details class="fold"><summary>Show all 18 answers</summary><div><details id="qa-0"><summary>Can you bring a microwave to Clemson?</summary><p>Only in some housing. Prohibited in residence halls. Allowed only in apartment kitchens. Clemson offers MicroFridge rental.</p></details><details id="qa-1"><summary>Can you bring a toaster oven, rice cooker or hot plate to Clemson?</summary><p>No. Prohibited in all University Housing.</p></details><details id="qa-2"><summary>Can you bring a toaster to Clemson?</summary><p>Only in some housing. Allowed in apartment kitchens only. Toaster ovens are prohibited everywhere.</p></details><details id="qa-3"><summary>Can you bring a mini-fridge to Clemson?</summary><p>Yes, with limits. Allowed up to 3.6 cubic feet.</p></details><details id="qa-4"><summary>Can you use Command strips at Clemson?</summary><p>Yes, with limits. Not banned, but Clemson reports drywall damage and recommends other hooks. In cinder block halls they may be the best option.</p></details><details id="qa-5"><summary>Can you bring a loft kit to Clemson?</summary><p>No. Outside loft kits are not allowed. Beds are modular and can be raised without one.</p></details><details id="qa-6"><summary>Can you bring a printer to Clemson?</summary><p>Yes. Allowed, but Clemson says it is not needed. Students get a printing quota each semester.</p></details><details id="qa-7"><summary>Can you bring an extension cord to Clemson?</summary><p>No. Prohibited. Bring a power strip.</p></details><details id="qa-8"><summary>Can you put up LED strip lights at Clemson?</summary><p>Yes, with limits. Only if plugged directly into a wall outlet and not stuck on with adhesive strips.</p></details><details id="qa-9"><summary>Can you bring candles, wax warmers and incense to Clemson?</summary><p>No. Prohibited in all University Housing.</p></details><details id="qa-10"><summary>Can you bring a space heater or air conditioner to Clemson?</summary><p>No. Prohibited in all University Housing.</p></details><details id="qa-11"><summary>Can you bring a wireless router to Clemson?</summary><p>No. Prohibited in University Housing.</p></details><details id="qa-12"><summary>Can you bring a hoverboard to Clemson?</summary><p>No. Prohibited in all University Housing.</p></details><details id="qa-13"><summary>Can you keep fish at Clemson?</summary><p>Yes, with limits. The only pet allowed. The tank cannot be larger than 10 gallons.</p></details><details id="qa-14"><summary>Are pets allowed at Clemson?</summary><p>No. Only fish are allowed. For an emotional support animal, contact Student Accessibility Services.</p></details><details id="qa-15"><summary>Can you hang curtains at Clemson?</summary><p>Yes, with limits. Allowed if fire resistant. Clemson recommends a tension rod.</p></details><details id="qa-16"><summary>Can you bring a TV to Clemson?</summary><p>Yes. On the bring list. Clemson suggests a laptop, tablet or mini-projector to save space.</p></details><details id="qa-17"><summary>Can you put nails or screws in the walls at Clemson?</summary><p>No. No drilling or nailing. Use push pins or white sticky tack.</p></details></div></details>
   </section>
 
-  <section aria-labelledby="next-h">
-    <h2 id="next-h">More schools</h2>
-    <p class="note">Other lists in the pilot. On the live site each one links to its own page.</p>
-    <ul class="next"><li>James Madison</li><li>Appalachian State</li><li>UNC Charlotte</li><li>Texas A&amp;M</li></ul>
-  </section>
-
   <section class="trust" aria-labelledby="trust-h">
     <h2 id="trust-h">How this page was checked</h2>
     <dl class="trustgrid">
@@ -346,6 +346,12 @@ h2 { scroll-margin-top: 16px; }
     <p class="note">Every rule here comes from Clemson University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
     
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li class="on"><a href="https://claude.ai/artifact/V8H2ZJbSSJuGVxpcPnJTZc">James Madison</a></li><li class="on"><a href="https://claude.ai/artifact/QuJ7DiwDvadrcRGHJoYVhi">Appalachian State</a></li><li class="on"><a href="https://claude.ai/artifact/2snAeVNFT6PUXniGnPByu7">UNC Charlotte</a></li><li class="on"><a href="https://claude.ai/artifact/FuS1u3o2kTJUyEiQ3bvFde">Texas A&amp;M</a></li></ul>
   </section>
 
 </main>

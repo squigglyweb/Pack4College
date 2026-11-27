@@ -193,7 +193,13 @@ h2 { scroll-margin-top: 16px; }
 .group > summary h3 { font-size: 0.95rem; color: var(--ink); }
 .gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .group[open] > summary { border-bottom: 1px solid var(--rule); }
-.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
 .fold { border-bottom: 0; }
 .fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -325,12 +331,6 @@ h2 { scroll-margin-top: 16px; }
     <details class="fold"><summary>Show all 26 answers</summary><div><details id="qa-0"><summary>Can you bring an air fryer to UNC Charlotte?</summary><p>Only in some housing. Prohibited in residential areas. Permitted only in apartment kitchens.</p></details><details id="qa-1"><summary>Can you bring bed risers to UNC Charlotte?</summary><p>Yes. On the school&#x27;s bring list.</p></details><details id="qa-2"><summary>Can you bring a loft bed to UNC Charlotte?</summary><p>No. Prohibited in all residential areas.</p></details><details id="qa-3"><summary>Can you have a Ring camera at UNC Charlotte?</summary><p>No. Recording devices such as Ring cameras are prohibited.</p></details><details id="qa-4"><summary>Can you bring an electric tea kettle to UNC Charlotte?</summary><p>Yes. On the small appliance list. Stovetop kettles are for apartment kitchens only.</p></details><details id="qa-5"><summary>Can you bring a stovetop kettle to UNC Charlotte?</summary><p>Only in some housing. Apartment kitchens only. An electric tea kettle is allowed in rooms.</p></details><details id="qa-6"><summary>Can you bring countertop cooking appliances to UNC Charlotte?</summary><p>Only in some housing. Permitted only in apartment kitchens.</p></details><details id="qa-7"><summary>Can you bring a microwave to UNC Charlotte?</summary><p>Yes. On the small appliance list.</p></details><details id="qa-8"><summary>Can you bring a mini-fridge to UNC Charlotte?</summary><p>Yes, with limits. Allowed up to 4.5 cubic feet, including a MicroFridge combination unit.</p></details><details id="qa-9"><summary>Can you bring a power strip to UNC Charlotte?</summary><p>Yes, with limits. Must have an on/off switch or a built-in fuse or circuit breaker.</p></details><details id="qa-10"><summary>Can you bring an extension cord to UNC Charlotte?</summary><p>Yes, with limits. Multi-plug extension cords without a fuse are prohibited.</p></details><details id="qa-11"><summary>Can you bring a coffee maker to UNC Charlotte?</summary><p>Yes. On the small appliance list.</p></details><details id="qa-12"><summary>Can you bring an iron to UNC Charlotte?</summary><p>Yes, with limits. Allowed with automatic shutoff.</p></details><details id="qa-13"><summary>Can you put up LED strip lights at UNC Charlotte?</summary><p>No. Prohibited.</p></details><details id="qa-14"><summary>Can you hang a tapestry at UNC Charlotte?</summary><p>Yes, with limits. Ceiling tapestries are prohibited.</p></details><details id="qa-15"><summary>Can you use Command strips at UNC Charlotte?</summary><p>Yes, with limits. Not prohibited, but the school warns they damage walls when removed improperly and suggests tacks or push pins.</p></details><details id="qa-16"><summary>Can you keep an e-scooter or hoverboard at UNC Charlotte?</summary><p>No. Hoverboards, scooters and similar devices may not be kept in a room, unless approved through the Office of Disability.</p></details><details id="qa-17"><summary>Can you bring 3D printers and laminators to UNC Charlotte?</summary><p>No. Prohibited.</p></details><details id="qa-18"><summary>Can you bring a wireless router to UNC Charlotte?</summary><p>No. Personal routers are prohibited.</p></details><details id="qa-19"><summary>Can you bring a space heater to UNC Charlotte?</summary><p>No. Prohibited.</p></details><details id="qa-20"><summary>Can you bring candles and incense to UNC Charlotte?</summary><p>No. Candles with wicks, incense and open flames are prohibited.</p></details><details id="qa-21"><summary>Can you have a knife at UNC Charlotte?</summary><p>Yes, with limits. Kitchen knives for food preparation are permitted. A pocket or utility knife of 3 inches or less is allowed. Bowie knives, daggers and switchblades are prohibited.</p></details><details id="qa-22"><summary>Can you keep fish at UNC Charlotte?</summary><p>Yes, with limits. Allowed in a tank of 10 gallons or less.</p></details><details id="qa-23"><summary>Are pets allowed at UNC Charlotte?</summary><p>Only in some housing. Only in pet-friendly housing, or as an approved ESA or service animal.</p></details><details id="qa-24"><summary>Can you bring a printer to UNC Charlotte?</summary><p>Yes, with limits. A regular printer is on the bring list. 3D printers are prohibited.</p></details><details id="qa-25"><summary>Can you bring a fan to UNC Charlotte?</summary><p>Yes. An oscillating or box fan is on the bring list.</p></details></div></details>
   </section>
 
-  <section aria-labelledby="next-h">
-    <h2 id="next-h">More schools</h2>
-    <p class="note">Other lists in the pilot. On the live site each one links to its own page.</p>
-    <ul class="next"><li>James Madison</li><li>Clemson</li><li>Appalachian State</li><li>Texas A&amp;M</li></ul>
-  </section>
-
   <section class="trust" aria-labelledby="trust-h">
     <h2 id="trust-h">How this page was checked</h2>
     <dl class="trustgrid">
@@ -341,6 +341,12 @@ h2 { scroll-margin-top: 16px; }
     <p class="note">Every rule here comes from UNC Charlotte's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
     <p class="flag"><b>Worth knowing</b>The school&#x27;s packing list does not state a mattress size.</p>
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li class="on"><a href="https://claude.ai/artifact/V8H2ZJbSSJuGVxpcPnJTZc">James Madison</a></li><li class="on"><a href="https://claude.ai/artifact/P6jhN8eaQTAJMmrMm9E5UG">Clemson</a></li><li class="on"><a href="https://claude.ai/artifact/QuJ7DiwDvadrcRGHJoYVhi">Appalachian State</a></li><li class="on"><a href="https://claude.ai/artifact/FuS1u3o2kTJUyEiQ3bvFde">Texas A&amp;M</a></li></ul>
   </section>
 
 </main>

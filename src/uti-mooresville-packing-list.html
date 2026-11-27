@@ -193,7 +193,13 @@ h2 { scroll-margin-top: 16px; }
 .group > summary h3 { font-size: 0.95rem; color: var(--ink); }
 .gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .group[open] > summary { border-bottom: 1px solid var(--rule); }
-.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
 .fold { border-bottom: 0; }
 .fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -380,12 +386,6 @@ h2 { scroll-margin-top: 16px; }
     <details class="fold"><summary>Show all 22 answers</summary><div><details id="qa-0"><summary>Can you bring an air fryer to CHS housing?</summary><p>Yes. On the CHS suggested items list.</p></details><details id="qa-1"><summary>Can you bring a toaster oven to CHS housing?</summary><p>The list says both. It is on the suggested list and on the do-not-bring list. Ask CHS before you pack one.</p></details><details id="qa-2"><summary>Can you use a candle warmer in CHS housing?</summary><p>Yes. On the suggested list. Candles themselves are not allowed.</p></details><details id="qa-3"><summary>Can you burn candles in CHS housing?</summary><p>No. On the do-not-bring list. A candle warmer is fine.</p></details><details id="qa-4"><summary>Are pets allowed in CHS housing?</summary><p>No. Animals are on the do-not-bring list for shared housing. UTI points students with pets to independent housing.</p></details><details id="qa-5"><summary>Can you use an extension cord in CHS housing?</summary><p>No. On the do-not-bring list. A power strip is on the suggested list.</p></details><details id="qa-6"><summary>Can you bring a power strip to CHS housing?</summary><p>Yes. On the suggested items list.</p></details><details id="qa-7"><summary>Can you have a pocket knife in CHS housing?</summary><p>No. Pocket knives, Swiss Army knives and hunting knives are all on the do-not-bring list.</p></details><details id="qa-8"><summary>Are guns or other weapons allowed in CHS housing?</summary><p>No. Any weapon is on the do-not-bring list, including firearms, ammunition, paintball and pellet guns, swords and martial arts equipment.</p></details><details id="qa-9"><summary>Can you bring a grill to CHS housing?</summary><p>No. Charcoal, electric, gas and George Foreman grills are on the do-not-bring list.</p></details><details id="qa-10"><summary>Can you bring an electric frying pan to CHS housing?</summary><p>No. On the do-not-bring list.</p></details><details id="qa-11"><summary>Can you bring a space heater to CHS housing?</summary><p>No. On the do-not-bring list. Heat is included with the apartment.</p></details><details id="qa-12"><summary>Can you bring a halogen lamp to CHS housing?</summary><p>No. Any lamp with a halogen bulb is on the do-not-bring list.</p></details><details id="qa-13"><summary>Can you bring a desk lamp to CHS housing?</summary><p>Yes, with limits. On the suggested list, as long as it does not use a halogen bulb.</p></details><details id="qa-14"><summary>Can you bring a coffee maker to CHS housing?</summary><p>Yes. On the suggested items list.</p></details><details id="qa-15"><summary>Can you bring a Crock-Pot to CHS housing?</summary><p>Yes. On the suggested items list.</p></details><details id="qa-16"><summary>Can you bring a hot plate to CHS housing?</summary><p>No. On the do-not-bring list. Ask CHS about a specific appliance.</p></details><details id="qa-17"><summary>Can you keep fireworks or compressed gas in CHS housing?</summary><p>No. Both are on the do-not-bring list.</p></details><details id="qa-18"><summary>Can you bring a TV to CHS housing?</summary><p>Yes. On the suggested list. See what your roommates bring first.</p></details><details id="qa-19"><summary>Can you bring a fan to CHS housing?</summary><p>Yes. On the suggested items list.</p></details><details id="qa-20"><summary>Should you bring a vacuum to CHS housing?</summary><p>Yes. On the suggested list. CHS says shared items like this are worth bringing if you want them.</p></details><details id="qa-21"><summary>Can you smoke or vape in CHS housing?</summary><p>No. Not allowed inside any CHS apartment. Some communities ban it outdoors as well.</p></details></div></details>
   </section>
 
-  <section aria-labelledby="next-h">
-    <h2 id="next-h">More trade schools</h2>
-    <p class="note">Trade school lists we are building next. On the live site each one links to its own page.</p>
-    <ul class="next"><li>UTI Avondale</li><li>UTI Sacramento</li><li>Tulsa Welding School</li><li>Northwest Lineman College</li><li>Escoffier</li><li>LIFT Academy</li><li>Skyborne Airline Academy</li></ul>
-  </section>
-
   <section class="trust" aria-labelledby="trust-h">
     <h2 id="trust-h">How this page was checked</h2>
     <dl class="trustgrid">
@@ -396,6 +396,12 @@ h2 { scroll-margin-top: 16px; }
     <p class="note">Every fact here comes from UTI Mooresville's and Collegiate Housing Services's own pages, which are linked at the bottom. Where they do not say, this page says so. Where their pages disagree, both versions are shown. The editor works for Collegiate Housing Services. Prices are checked more often than rules because they change through the year.</p>
     <p class="flag"><b>Worth knowing</b>The CHS suggested items page lists toaster ovens under both what to bring and what not to bring. CHS and UTI also describe apartment occupancy slightly differently, so both versions are shown.</p>
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More trade schools</h2>
+    <p class="note">Trade school lists we are building next. On the live site each one links to its own page.</p>
+    <ul class="next"><li>UTI Avondale</li><li>UTI Sacramento</li><li>Tulsa Welding School</li><li>Northwest Lineman College</li><li>Escoffier</li><li>LIFT Academy</li><li>Skyborne Airline Academy</li></ul>
   </section>
 
 </main>

@@ -193,7 +193,13 @@ h2 { scroll-margin-top: 16px; }
 .group > summary h3 { font-size: 0.95rem; color: var(--ink); }
 .gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .group[open] > summary { border-bottom: 1px solid var(--rule); }
-.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
 .fold { border-bottom: 0; }
 .fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -320,12 +326,6 @@ h2 { scroll-margin-top: 16px; }
     <details class="fold"><summary>Show all 21 answers</summary><div><details id="qa-0"><summary>Can you use Command strips at App State?</summary><p>No. On the banned list as adhesives that may damage walls. The bring list names poster putty and painter&#x27;s tape.</p></details><details id="qa-1"><summary>Can you bring bed risers to App State?</summary><p>Only in some housing. Allowed only in Cannon, Cone, Frank, Mountaineer, East and Summit.</p></details><details id="qa-2"><summary>Can you bring a coffee pot to App State?</summary><p>No. Coffee pots are listed with open-coil appliances on the banned list. Ask University Housing about a pod machine before buying.</p></details><details id="qa-3"><summary>Can you bring an electric blanket to App State?</summary><p>No. On the banned list.</p></details><details id="qa-4"><summary>Can you bring a microwave to App State?</summary><p>Yes, with limits. One per room, 1200 watts or 10 amps max. Not allowed in rooms that have a MicroFridge, or in Appalachian Heights.</p></details><details id="qa-5"><summary>Can you bring a small refrigerator to App State?</summary><p>Yes, with limits. One per room. Not allowed in rooms that have a MicroFridge, or in Appalachian Heights.</p></details><details id="qa-6"><summary>Can you bring open-coil cooking appliances to App State?</summary><p>No. Toasters, toaster ovens, hot plates, deep fryers and electric grills are banned.</p></details><details id="qa-7"><summary>Can you bring extension cords and multi-plug adapters to App State?</summary><p>No. Banned. One UL-approved power strip with up to 6 sockets is allowed.</p></details><details id="qa-8"><summary>Can you bring a power strip to App State?</summary><p>Yes, with limits. One, UL approved, with no more than 6 sockets.</p></details><details id="qa-9"><summary>Can you bring a loft bed to App State?</summary><p>No. Not allowed unless provided by the University.</p></details><details id="qa-10"><summary>Can you bring a heater to App State?</summary><p>No. Electric and kerosene heaters are banned.</p></details><details id="qa-11"><summary>Can you bring candles and incense to App State?</summary><p>No. Banned, including for decoration.</p></details><details id="qa-12"><summary>Can you bring a lava or halogen lamp to App State?</summary><p>No. Banned.</p></details><details id="qa-13"><summary>Can you bring a wireless router to App State?</summary><p>No. Banned.</p></details><details id="qa-14"><summary>Can you bring a free-standing fan to App State?</summary><p>Yes. On the bring list. Ceiling fans are banned.</p></details><details id="qa-15"><summary>Can you bring a rug to App State?</summary><p>Yes. On the bring list. Several halls are already carpeted.</p></details><details id="qa-16"><summary>Can you keep fish at App State?</summary><p>Yes, with limits. The only pet allowed, in a tank of 10 gallons or less.</p></details><details id="qa-17"><summary>Are pets allowed at App State?</summary><p>No. Banned, except fish.</p></details><details id="qa-18"><summary>Can you bring a bicycle to App State?</summary><p>Yes. On the bring list, with a U-lock.</p></details><details id="qa-19"><summary>Can you bring a TV to App State?</summary><p>Yes. A digital cable-ready TV is on the bring list.</p></details><details id="qa-20"><summary>Can you bring your own mattress to App State?</summary><p>No. Personal mattresses are banned.</p></details></div></details>
   </section>
 
-  <section aria-labelledby="next-h">
-    <h2 id="next-h">More schools</h2>
-    <p class="note">Other lists in the pilot. On the live site each one links to its own page.</p>
-    <ul class="next"><li>James Madison</li><li>Clemson</li><li>UNC Charlotte</li><li>Texas A&amp;M</li></ul>
-  </section>
-
   <section class="trust" aria-labelledby="trust-h">
     <h2 id="trust-h">How this page was checked</h2>
     <dl class="trustgrid">
@@ -336,6 +336,12 @@ h2 { scroll-margin-top: 16px; }
     <p class="note">Every rule here comes from Appalachian State University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
     
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li class="on"><a href="https://claude.ai/artifact/V8H2ZJbSSJuGVxpcPnJTZc">James Madison</a></li><li class="on"><a href="https://claude.ai/artifact/P6jhN8eaQTAJMmrMm9E5UG">Clemson</a></li><li class="on"><a href="https://claude.ai/artifact/2snAeVNFT6PUXniGnPByu7">UNC Charlotte</a></li><li class="on"><a href="https://claude.ai/artifact/FuS1u3o2kTJUyEiQ3bvFde">Texas A&amp;M</a></li></ul>
   </section>
 
 </main>

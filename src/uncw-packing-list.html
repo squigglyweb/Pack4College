@@ -193,7 +193,13 @@ h2 { scroll-margin-top: 16px; }
 .group > summary h3 { font-size: 0.95rem; color: var(--ink); }
 .gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .group[open] > summary { border-bottom: 1px solid var(--rule); }
-.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
 .fold { border-bottom: 0; }
 .fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -309,12 +315,6 @@ h2 { scroll-margin-top: 16px; }
     <details class="fold"><summary>Show all 17 answers</summary><div><details id="qa-0"><summary>Can you put up LED strip lights at UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-1"><summary>Can you use Command strips at UNCW?</summary><p>Yes, with limits. Listed for some halls only. Others call for thumbtacks. Check your hall.</p></details><details id="qa-2"><summary>Can you use thumbtacks at UNCW?</summary><p>Yes, with limits. Listed for some halls only. Others call for Command strips. Check your hall.</p></details><details id="qa-3"><summary>Can you bring a third-party loft bed to UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-4"><summary>Can you hang curtains at UNCW?</summary><p>Yes, with limits. Only if flame retardant.</p></details><details id="qa-5"><summary>Can you keep fish at UNCW?</summary><p>Yes, with limits. The only pet allowed, in a tank of 20 gallons or less.</p></details><details id="qa-6"><summary>Are pets allowed at UNCW?</summary><p>No. Prohibited, except fish.</p></details><details id="qa-7"><summary>Can you bring an extension cord to UNCW?</summary><p>No. Prohibited. Use a plug strip with an integrated circuit breaker.</p></details><details id="qa-8"><summary>Can you bring a plug strip to UNCW?</summary><p>Yes, with limits. Must have an integrated circuit breaker.</p></details><details id="qa-9"><summary>Can you bring toaster ovens, grills and fryers to UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-10"><summary>Can you use tape on the walls at UNCW?</summary><p>Yes, with limits. Double-sided sticky tape is prohibited.</p></details><details id="qa-11"><summary>Can you hang a mirror or shelf at UNCW?</summary><p>Yes, with limits. Nothing wall-mounted. An over-the-door or free-standing mirror is fine.</p></details><details id="qa-12"><summary>Can you bring a wireless router to UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-13"><summary>Can you bring candles and incense to UNCW?</summary><p>No. Prohibited, including decorative ones.</p></details><details id="qa-14"><summary>Can you bring a lamp to UNCW?</summary><p>Yes, with limits. Non-halogen lamps only. Incandescent bulbs, lava lamps and oil lamps are prohibited.</p></details><details id="qa-15"><summary>Can you bring a space heater to UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-16"><summary>Can you keep a hoverboard or e-scooter at UNCW?</summary><p>No. Prohibited.</p></details></div></details>
   </section>
 
-  <section aria-labelledby="next-h">
-    <h2 id="next-h">More schools</h2>
-    <p class="note">Other lists in the pilot. On the live site each one links to its own page.</p>
-    <ul class="next"><li>Appalachian State</li><li>UNC Charlotte</li><li>NC State</li><li>UNC Chapel Hill</li><li>East Carolina</li><li>UNC Greensboro</li><li>Western Carolina</li><li>UNC Pembroke</li></ul>
-  </section>
-
   <section class="trust" aria-labelledby="trust-h">
     <h2 id="trust-h">How this page was checked</h2>
     <dl class="trustgrid">
@@ -325,6 +325,12 @@ h2 { scroll-margin-top: 16px; }
     <p class="note">Every rule here comes from UNC Wilmington's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
     <p class="flag"><b>Worth knowing</b>The only list found was an undated document on a UNCW test site. Treat this page as provisional until it is checked against the live housing site.</p>
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li class="on"><a href="https://claude.ai/artifact/QuJ7DiwDvadrcRGHJoYVhi">Appalachian State</a></li><li class="on"><a href="https://claude.ai/artifact/2snAeVNFT6PUXniGnPByu7">UNC Charlotte</a></li><li class="on"><a href="https://claude.ai/artifact/WDnsJz7a9XnkfdjGyg7bB2">NC State</a></li><li class="on"><a href="https://claude.ai/artifact/BZMHeQEbatXodQnTakME5x">UNC Chapel Hill</a></li><li class="on"><a href="https://claude.ai/artifact/7441846wgS5rHWnoqFugKz">East Carolina</a></li><li class="on"><a href="https://claude.ai/artifact/VZnkuKsejYsHvup1wkKfoN">UNC Greensboro</a></li><li class="on"><a href="https://claude.ai/artifact/Rr4bdL1fTgBARtWtkyrcT6">Western Carolina</a></li><li class="on"><a href="https://claude.ai/artifact/QLMa5CTA21nw4MCjJJDnXW">UNC Pembroke</a></li></ul>
   </section>
 
 </main>

@@ -193,7 +193,13 @@ h2 { scroll-margin-top: 16px; }
 .group > summary h3 { font-size: 0.95rem; color: var(--ink); }
 .gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .group[open] > summary { border-bottom: 1px solid var(--rule); }
-.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
 .fold { border-bottom: 0; }
 .fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -357,12 +363,6 @@ h2 { scroll-margin-top: 16px; }
     <details class="fold"><summary>Show all 29 answers</summary><div><details id="qa-0"><summary>Can you bring an air fryer to JMU?</summary><p>Only in one hall. Prohibited in every hall except the Apartments on Grace Street.</p></details><details id="qa-1"><summary>Can you bring a microwave to JMU?</summary><p>Only in one hall. Only in the Apartments on Grace Street, or as part of a MicroFridge rented through JMU&#x27;s partner. Every hall has a community kitchen with one.</p></details><details id="qa-2"><summary>Can you bring a toaster or toaster oven to JMU?</summary><p>Only in one hall. Prohibited in every hall except the Apartments on Grace Street.</p></details><details id="qa-3"><summary>Can you bring a George Foreman grill to JMU?</summary><p>Only in one hall. Prohibited in every hall except the Apartments on Grace Street.</p></details><details id="qa-4"><summary>Can you bring an extension cord to JMU?</summary><p>No. Banned in all halls. Use a circuit-protected power strip with an on/off switch.</p></details><details id="qa-5"><summary>Can you bring a wireless router or hub to JMU?</summary><p>No. Banned in all halls. Campus Wi-Fi and one wired port per resident are provided.</p></details><details id="qa-6"><summary>Can you bring candles, wax warmers and incense to JMU?</summary><p>No. Banned in all halls.</p></details><details id="qa-7"><summary>Can you bring an air conditioner or air cooler to JMU?</summary><p>No. Window units and personal air coolers are banned. Fans are allowed.</p></details><details id="qa-8"><summary>Can you bring a room heater to JMU?</summary><p>No. Banned in all halls.</p></details><details id="qa-9"><summary>Can you bring a halogen lamp to JMU?</summary><p>No. Banned in all halls.</p></details><details id="qa-10"><summary>Can you bring appliances with open heating elements to JMU?</summary><p>No. JMU bans appliances with open heating elements. Ask Residence Life about a specific model.</p></details><details id="qa-11"><summary>Can you use duct tape at JMU?</summary><p>No. Banned in all halls.</p></details><details id="qa-12"><summary>Are weapons allowed at JMU?</summary><p>No. Weapons of any kind are banned, including knives, guns and BB guns.</p></details><details id="qa-13"><summary>Are pets allowed at JMU?</summary><p>No. Not allowed, except fish and approved emotional support animals.</p></details><details id="qa-14"><summary>Can you keep fish at JMU?</summary><p>Yes. Fish are the one pet JMU allows.</p></details><details id="qa-15"><summary>Can you bring bed risers to JMU?</summary><p>Yes, with limits. Allowed if they have no electrical outlets. USB ports are fine. Many risers sold as USB risers also have outlets, so check the box.</p></details><details id="qa-16"><summary>Can you bring a desk lamp to JMU?</summary><p>Yes, with limits. Allowed if it has no built-in outlet and is not halogen. USB ports are fine.</p></details><details id="qa-17"><summary>Can you bring a power strip or surge protector to JMU?</summary><p>Yes, with limits. Must be circuit-protected and have a reset or on/off switch.</p></details><details id="qa-18"><summary>Can you hang curtains or a tapestry at JMU?</summary><p>Yes, with limits. Allowed only if tagged as fire retardant.</p></details><details id="qa-19"><summary>Can you loft your bed at JMU?</summary><p>Yes, with limits. Allowed if it meets JMU&#x27;s loft policies. JMU strongly recommends a safety rail.</p></details><details id="qa-20"><summary>Can you bring a MicroFridge to JMU?</summary><p>Yes, with limits. Only the unit rented through JMU&#x27;s partner. One per room.</p></details><details id="qa-21"><summary>Can you bring a mini-fridge to JMU?</summary><p>Yes, with limits. One per resident, and no more than two in a room.</p></details><details id="qa-22"><summary>Can you bring a TV to JMU?</summary><p>Yes, with limits. Allowed. It cannot be mounted on a wall or on university furniture. Bring a coaxial cable.</p></details><details id="qa-23"><summary>Can you bring a coffee maker to JMU?</summary><p>Yes, with limits. Allowed if it has automatic shut-off.</p></details><details id="qa-24"><summary>Can you bring a printer to JMU?</summary><p>Yes. Allowed. JMU warns that wireless printing can be unreliable, so bring a USB cable.</p></details><details id="qa-25"><summary>Can you bring a fan to JMU?</summary><p>Yes. Allowed, and worth bringing. Most halls have no air conditioning.</p></details><details id="qa-26"><summary>Can you bring a bicycle to JMU?</summary><p>Yes. On JMU&#x27;s bring list. Bring a lock.</p></details><details id="qa-27"><summary>Can you bring an Ethernet cable to JMU?</summary><p>Yes. Allowed. Each resident has one wired port.</p></details><details id="qa-28"><summary>Can you hang posters at JMU?</summary><p>Yes. On JMU&#x27;s bring list.</p></details></div></details>
   </section>
 
-  <section aria-labelledby="next-h">
-    <h2 id="next-h">More schools</h2>
-    <p class="note">These pages are next in the pilot. On the live site each one links to its own list.</p>
-    <ul class="next"><li>Clemson</li><li>Appalachian State</li><li>UNC Charlotte</li><li>Coastal Carolina</li></ul>
-  </section>
-
   <section class="trust" aria-labelledby="trust-h">
     <h2 id="trust-h">How this page was checked</h2>
     <dl class="trustgrid">
@@ -373,6 +373,12 @@ h2 { scroll-margin-top: 16px; }
     <p class="note">Every rule here comes from James Madison University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
     
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li class="on"><a href="https://claude.ai/artifact/P6jhN8eaQTAJMmrMm9E5UG">Clemson</a></li><li class="on"><a href="https://claude.ai/artifact/QuJ7DiwDvadrcRGHJoYVhi">Appalachian State</a></li><li class="on"><a href="https://claude.ai/artifact/2snAeVNFT6PUXniGnPByu7">UNC Charlotte</a></li><li class="on"><a href="https://claude.ai/artifact/WDnsJz7a9XnkfdjGyg7bB2">NC State</a></li><li class="on"><a href="https://claude.ai/artifact/FuS1u3o2kTJUyEiQ3bvFde">Texas A&amp;M</a></li></ul>
   </section>
 
 </main>

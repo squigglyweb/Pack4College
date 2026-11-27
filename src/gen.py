@@ -96,6 +96,8 @@ def only(R, kind, key):
     v = R.get(kind, {}).get(key)
     return ' data-only="%s"' % v if v else ''
 
+ART = 'https://claude.ai/artifact/'
+SCHOOL_URLS = {'James Madison': 'V8H2ZJbSSJuGVxpcPnJTZc', 'Clemson': 'P6jhN8eaQTAJMmrMm9E5UG', 'Appalachian State': 'QuJ7DiwDvadrcRGHJoYVhi', 'UNC Charlotte': '2snAeVNFT6PUXniGnPByu7', 'Texas A&M': 'FuS1u3o2kTJUyEiQ3bvFde', 'NC State': 'WDnsJz7a9XnkfdjGyg7bB2', 'UNC Chapel Hill': 'BZMHeQEbatXodQnTakME5x', 'East Carolina': '7441846wgS5rHWnoqFugKz', 'UNC Wilmington': '1gj7fs9AJQEtxcc2ExMb3i', 'UNC Greensboro': 'VZnkuKsejYsHvup1wkKfoN', 'Western Carolina': 'Rr4bdL1fTgBARtWtkyrcT6', 'UNC Pembroke': 'QLMa5CTA21nw4MCjJJDnXW', 'NC A&T': 'UaHtrFEk9TrnMB5B9ZPUfm', 'NC Central': 'UwghgjBA1jFq1RQA8cSrCg', 'Winston-Salem State': 'E4zzoF5SvzEFMCkeX7QD5y', 'Elizabeth City State': '6anDL8xV97kWkzhigLRRGn', 'Chowan': 'ArYNZg1Lt8vZ37UPdok2cA', 'UTI Mooresville': 'TbYrqtHjvysqvWu4B6Zfba'}
 AD = '''<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>'''
 
 def page(s):
@@ -131,7 +133,7 @@ def page(s):
     skip = ''.join('<li%s><b>%s</b> <span>%s</span></li>' % (only(R, 'skip', a), e(a), e(b)) for a, b in s['skip'])
     faq = ''.join('<details id="faq-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(s['faq']))
     srcs = ''.join('<li><a href="%s">%s</a></li>' % (e(u), e(t)) for t, u in s['sources'])
-    others = ''.join('<li>%s</li>' % e(o) for o in s['others'])
+    others = ''.join('<li class="on"><a href="%s%s">%s</a></li>' % (ART, SCHOOL_URLS[o], e(o)) if o in SCHOOL_URLS else '<li>%s</li>' % e(o) for o in s['others'])
     gear = [('Zip moving totes', 'Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.', 'Heavy-duty zip moving totes, set of 4', False),
             ('Folding hand truck', 'One cart cuts the trips between the car and the room.', 'Folding hand truck with bungee cords', False),
             ('Packing tape and labels', s['tape_note'], 'Packing tape and adhesive labels', False),
@@ -234,13 +236,13 @@ def page(s):
     <details class="fold"><summary>Show all %(qan)d answers</summary><div>%(qahtml)s</div></details>
   </section>
 
+%(trust)s
   <section aria-labelledby="next-h">
     <h2 id="next-h">More schools</h2>
-    <p class="note">Other lists in the pilot. On the live site each one links to its own page.</p>
+    <p class="note">Other schools we have checked.</p>
     <ul class="next">%(others)s</ul>
   </section>
 
-%(trust)s
 </main>
 
 <footer>

@@ -202,12 +202,6 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
     <details class="fold"><summary>Show all [[qan]] answers</summary><div>[[qahtml]]</div></details>
   </section>
 
-  <section aria-labelledby="next-h">
-    <h2 id="next-h">More trade schools</h2>
-    <p class="note">Trade school lists we are building next. On the live site each one links to its own page.</p>
-    <ul class="next">[[others]]</ul>
-  </section>
-
   <section class="trust" aria-labelledby="trust-h">
     <h2 id="trust-h">How this page was checked</h2>
     <dl class="trustgrid">
@@ -218,6 +212,12 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
     <p class="note">Every fact here comes from [[short]]'s and [[partner]]'s own pages, which are linked at the bottom. Where they do not say, this page says so. Where their pages disagree, both versions are shown. The editor works for [[partner]]. Prices are checked more often than rules because they change through the year.</p>
     [[flag]]
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More trade schools</h2>
+    <p class="note">Trade school lists we are building next. On the live site each one links to its own page.</p>
+    <ul class="next">[[others]]</ul>
   </section>
 
 </main>
