@@ -113,8 +113,10 @@ def page(s):
             n += 1
             name, why = it[0], it[1]
             p = pick('l%d' % n, it[2], it[3] if len(it) > 3 else True, short) if len(it) > 2 else ''
-            lis += ('<li%s><label><input type="checkbox" id="i-%d"><div><b>%s</b><span>%s</span></div></label>%s</li>\n'
-                    % (only(R, 'only', name), n, e(name), e(why), p))
+            lk = s.get('links', {}).get(name)
+            more = ' <a href="%s">%s</a>' % (e(lk[1]), e(lk[0])) if lk else ''
+            lis += ('<li%s><label><input type="checkbox" id="i-%d"><div><b>%s</b><span>%s%s</span></div></label>%s</li>\n'
+                    % (only(R, 'only', name), n, e(name), e(why), more, p))
         groups += '<div class="group"><h3>%s</h3><ul class="items">\n%s</ul></div>\n' % (e(gname), lis)
         if gname == s['list'][min(1, len(s['list']) - 1)][0]:
             groups += AD + '\n'
@@ -370,7 +372,7 @@ S.append(dict(slug='clemson', short='Clemson', name='Clemson University', srcnam
                    ('Mattress cover or topper', 'On the Clemson bring list. Match the size to your hall.', 'Twin XL mattress topper'),
                    ('Pillows and blankets', 'Bedding is not provided.')]),
         ('Power and tech', [('Power strip', 'Extension cords are prohibited, so this is the only way to add outlets.', 'Surge-protected power strip'),
-                            ('Laptop', 'Clemson publishes its own recommended laptop list.'),
+                            ('Laptop', 'Clemson recommends laptops by major. The newest list we found covers 2024-2025, so check with an advisor before buying.'),
                             ('Flashlight and batteries', 'On the Clemson bring list.')]),
         ('Bath and laundry', [('Shower flip-flops', 'For shared bathrooms.'),
                               ('Towels and toiletries', 'Bath, hand and washcloth.'),
@@ -388,6 +390,7 @@ S.append(dict(slug='clemson', short='Clemson', name='Clemson University', srcnam
                   ('Reusable water bottle', 'On the Clemson bring list.')]),
         ('Kitchen', [('A kitchen appliance or two', 'Apartment kitchens may have a microwave, toaster, slow cooker, blender, coffee maker, panini press or George Foreman grill.'),
                      ('Skip the toaster oven', 'Toasters are fine in an apartment kitchen. Toaster ovens are prohibited everywhere.')])],
+  links={'Laptop': ("See Clemson's recommended laptops", 'https://hdkb.clemson.edu/phpkb/article.php?id=1534')},
   rooms=dict(types=[('hall', 'Residence hall'), ('suite', 'Suite'), ('apartment', 'Apartment')],
     blurbs={'hall': 'Showing a residence hall room with a shared hall bathroom.',
             'suite': 'Showing a suite. You have your own bathroom, so you supply it and clean it. Appliance rules stay the same as a residence hall, because only apartment kitchens get the exceptions.',
