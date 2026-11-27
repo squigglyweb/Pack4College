@@ -1,0 +1,512 @@
+<title>Pack4College Charleston Southern Sample</title>
+<meta name="description" content="The Charleston Southern dorm packing list: bed size, what to bring and what is banned in Charleston Southern University residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Charleston Southern University: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>Charleston Southern University</em></h1>
+    <p class="lede">The Charleston Southern dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against the Charleston Southern Residence Life packing list and student handbook on November 27, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Charleston Southern housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Charleston Southern dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>The CSU packing list asks for Twin XL linens.</small></dd></div><div><dt>Mini-fridge</dt><dd>3.5 cubic feet or less<small>Students may bring their own.</small></dd></div><div><dt>Microwave</dt><dd>Low amp only<small>CSU does not give a wattage. Look for a low amp model.</small></dd></div><div><dt>Lofting</dt><dd>Approved bed risers only<small>No homemade lofts, and bunked beds may not be raised.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>In tanks of up to 10 gallons.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">The university provides basic furniture, including a bed, desk and dresser. Mead Hall rooms have a medium loft bed, study table and chair, dresser, wardrobe and nightstand for each resident.</p>
+    <p class="src">Source: <a href="https://www.charlestonsouthern.edu/student-life/residence-life/resources/">Charleston Southern University: Residence Life Resources (packing list, not permissible items, laundry, mail)</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in North Charleston: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>60° high, 39° low</dd></div><div><dt>July</dt><dd>91° high</dd></div><div><dt>Snow</dt><dd>0.3 inches a year</dd></div><div><dt>Rain</dt><dd>53 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>Winters are mild. A medium jacket covers most days.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>It rains a lot here, about 53 inches a year. Pack a rain jacket and shoes that can get wet.</li><li>Folly Beach and Sullivan&#x27;s Island are a short drive. Pack a swimsuit.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Charleston International Airport, in North Charleston, as listed in <a href="https://en.wikipedia.org/wiki/Charleston,_South_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Charleston Southern rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Registered, $82 permit<small>Per the 2024-2025 handbook. Residents park in their designated lot and may not drive to class. No separate first-year rule is stated.</small></dd></div><div><dt>Laundry</dt><dd>Free<small>Every hall has at least one laundry room. Use HE liquid detergent.</small></dd></div><div><dt>Breaks</dt><dd>Halls close for breaks<small>All students leave during official breaks and closings, and no one stays over Christmas break.</small></dd></div><div><dt>Mail</dt><dd>Campus Store pickup<small>On the first floor of the Student Center. Address mail with the student&#x27;s name and student ID number.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.charlestonsouthern.edu/wp-content/uploads/CSU-Student-Handbook-24-25.pdf">CSU 2024-2025 student handbook</a>, <a href="https://www.charlestonsouthern.edu/student-life/residence-life/resources/">CSU Residence Life resources</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Charleston Southern page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Charleston Southern.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Charleston Southern?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like air fryer" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="air fryer">Air fryer</button><button type="button" id="chip-1" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-2" data-q="string lights">String lights</button><button type="button" id="chip-3" data-q="electric blanket">Electric blanket</button><button type="button" id="chip-4" data-q="bed risers">Bed risers</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Charleston Southern's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Items that are not permissible</h2>
+    <ul class="banned"><li>Hot plates and any open burner device</li><li>Air fryers, toasters and toaster ovens</li><li>Crockpots and slow cookers</li><li>Any type of grill</li><li>Electric blankets</li><li>Electric heaters</li></ul><details class="fold"><summary>Show all 13</summary><ul class="banned"><li>Extension cords</li><li>Candles, incense, lighters and other flammables</li><li>Guns of any kind, including BB, airsoft and paintball guns</li><li>Metal point darts, dart boards and knives</li><li>Tobacco, vapes and e-cigarettes</li><li>Drugs and drug paraphernalia</li><li>Pets, except fish</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Small appliances that are allowed</h3><p>The handbook permits thermostatically controlled coffeepots, popcorn poppers and low amp microwaves.</p></div>
+    <p class="note">Banned items are confiscated during health and wellness inspections. The 2024-2025 handbook also lists LED lights, while the move-in page lists string lights as optional.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>An air fryer, toaster or toaster oven.</b> <span>All are prohibited.</span></li><li><b>A crockpot, slow cooker or grill.</b> <span>All are prohibited.</span></li><li><b>An electric blanket.</b> <span>Prohibited.</span></li><li><b>A space heater.</b> <span>Electric heaters are prohibited.</span></li><li><b>An extension cord.</b> <span>Surge protected power strips only.</span></li><li><b>Candles, incense or a lighter.</b> <span>All are prohibited.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.charlestonsouthern.edu/student-life/residence-life/resources/">Charleston Southern University: Residence Life Resources (packing list, not permissible items, laundry, mail)</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Charleston Southern</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets and a bedspread</b><span>The size on the CSU list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Charleston Southern rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Pillows</b><span>On the CSU packing list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Mattress cover or mattress pad (optional)</b><span>On the optional list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Charleston Southern rules</span><b>Twin XL mattress pad</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Housing approved bed risers (optional)</b><span>The only approved way to raise a bed.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Bed risers</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-5"><div><b>Surge protected power strips</b><span>No extension cords.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Charleston Southern rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Alarm clock and flashlight</b><span>On the CSU packing list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Laptop or tablet and chargers</b><span>On the optional list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Desk lamp (optional)</b><span>On the optional list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Charleston Southern rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-9"><div><b>Refrigerator, 3.5 cubic feet or less</b><span>Talk with roommates about who brings it.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Charleston Southern rules</span><b>Compact refrigerator, 3.2 cubic feet</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Low amp microwave</b><span>Talk with roommates about who brings it.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact low wattage microwave</b><button type="button" class="shop" id="shop-l10">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Coffee pot with thermostatic control</b><span>The kind the handbook permits.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Coffee maker with auto shut off</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-12"><div><b>Towels, washcloths and a bath mat</b><span>On the CSU packing list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Shower curtain and shower caddy</b><span>On the CSU lists.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Charleston Southern rules</span><b>Mesh shower caddy</b><button type="button" class="shop" id="shop-l13">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Toilet paper and hand soap</b><span>On the essentials list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>HE detergent and a laundry basket</b><span>The washers are high efficiency and need HE detergent.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Charleston Southern rules</span><b>HE laundry detergent</b><button type="button" class="shop" id="shop-l15">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Drying rack, hangers, an iron and a portable ironing board</b><span>On the CSU packing list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-17"><div><b>Heat protection mat for hair tools</b><span>Required with straighteners and curlers.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Charleston Southern rules</span><b>Heat resistant mat for hair tools</b><button type="button" class="shop" id="shop-l17">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-18"><div><b>3M Command strips and hooks</b><span>On the essentials list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Charleston Southern rules</span><b>Command strips variety pack</b><button type="button" class="shop" id="shop-l18">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-19"><div><b>Fire resistant curtains and a rod</b><span>Only flame proof curtains are permitted.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Charleston Southern rules</span><b>Flame retardant curtains</b><button type="button" class="shop" id="shop-l19">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-20"><div><b>Trash can and wastebasket</b><span>On the CSU lists.</span></div></label></li>
+<li><label><input type="checkbox" id="i-21"><div><b>Cleaning supplies, non-bleach wipes, broom and dustpan</b><span>On the essentials list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-22"><div><b>Airtight containers for snacks and microwave safe dishes</b><span>On the CSU lists.</span></div></label></li>
+<li><label><input type="checkbox" id="i-23"><div><b>First aid kit, prescriptions and a sewing kit</b><span>On the CSU lists.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Bring your CSU student ID to check-in, and be on time. Moving in without going through check-in brings a $100 fine. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>3.5 cubic feet or less. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Low amp only. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Charleston+Southern+University">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Charleston+Southern+University">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Charleston Southern checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Charleston Southern checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Charleston Southern move-in questions</h2>
+    <div><details id="faq-0"><summary>What size sheets do we need?</summary><p>Twin XL. The CSU packing list asks for Twin XL linens.</p></details><details id="faq-1"><summary>What size fridge and microwave?</summary><p>A refrigerator no larger than 3.5 cubic feet and a low amp microwave. CSU does not give a wattage.</p></details><details id="faq-2"><summary>Can my student bring an air fryer?</summary><p>No. Air fryers, toasters, toaster ovens, crockpots and grills are all on the prohibited list.</p></details><details id="faq-3"><summary>Can my student stay on campus over breaks?</summary><p>The 2024-2025 handbook says all students must leave during official breaks and closings, and no one may stay during Christmas break.</p></details><details id="faq-4"><summary>Does my student have to live on campus?</summary><p>The 2024-2025 handbook says full-time dependent students under 20 must live on campus, except veterans and married couples.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Charleston Southern dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 20 answers</summary><div><details id="qa-0"><summary>Can you bring a mini-fridge to Charleston Southern?</summary><p>Yes, with limits. Allowed at 3.5 cubic feet or less.</p></details><details id="qa-1"><summary>Can you bring a microwave to Charleston Southern?</summary><p>Yes, with limits. Low amp microwaves only. CSU does not give a number.</p></details><details id="qa-2"><summary>Can you bring a coffee pot or popcorn popper to Charleston Southern?</summary><p>Yes, with limits. Thermostatically controlled coffeepots and popcorn poppers are permitted.</p></details><details id="qa-3"><summary>Can you bring an air fryer to Charleston Southern?</summary><p>No. On the prohibited items list.</p></details><details id="qa-4"><summary>Can you bring a toaster or toaster oven to Charleston Southern?</summary><p>No. On the prohibited items list.</p></details><details id="qa-5"><summary>Can you bring a crockpot or slow cooker to Charleston Southern?</summary><p>No. On the prohibited items list.</p></details><details id="qa-6"><summary>Can you bring grills and hot plates to Charleston Southern?</summary><p>No. Any type of grill, hot plate or open burner device is prohibited.</p></details><details id="qa-7"><summary>Can you bring an electric blanket to Charleston Southern?</summary><p>No. On the prohibited items list.</p></details><details id="qa-8"><summary>Can you bring an electric heater to Charleston Southern?</summary><p>No. On the prohibited items list.</p></details><details id="qa-9"><summary>Can you bring an extension cord to Charleston Southern?</summary><p>No. Not allowed. Bring surge protected power strips only.</p></details><details id="qa-10"><summary>Can you bring a surge protected power strip to Charleston Southern?</summary><p>Yes. On the essentials list.</p></details><details id="qa-11"><summary>Can you bring string lights and LED lights to Charleston Southern?</summary><p>Yes, with limits. The move-in page lists string lights as optional. The 2024-2025 handbook lists LED lights as not permissible. Ask Residence Life.</p></details><details id="qa-12"><summary>Can you bring candles, incense and lighters to Charleston Southern?</summary><p>No. All are prohibited and confiscated at inspections.</p></details><details id="qa-13"><summary>Can you bring 3M Command strips and hooks to Charleston Southern?</summary><p>Yes. On the essentials list.</p></details><details id="qa-14"><summary>Can you hang curtains at Charleston Southern?</summary><p>Yes, with limits. Only flame proof curtains. The packing list says fire resistant curtains and a rod.</p></details><details id="qa-15"><summary>Can you bring lofting and bed risers to Charleston Southern?</summary><p>Yes, with limits. Use Housing approved bed risers. No homemade lofting systems, and bunked beds may not be raised.</p></details><details id="qa-16"><summary>Can you bring hair tools to Charleston Southern?</summary><p>Yes, with limits. Straighteners and curlers are on the optional list with a heat protection mat. Hair dryers are listed too.</p></details><details id="qa-17"><summary>Can you bring a TV to Charleston Southern?</summary><p>Yes, with limits. On the optional list, with a note to skip Dynex and Westinghouse brands.</p></details><details id="qa-18"><summary>Can you keep fish at Charleston Southern?</summary><p>Yes, with limits. Allowed in tanks of up to 10 gallons.</p></details><details id="qa-19"><summary>Are pets allowed at Charleston Southern?</summary><p>No. All pets except fish are prohibited.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 27, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Charleston Southern University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>The newest general student handbook we found is for 2024-2025. It lists LED lights as not permissible, while the current move-in page lists string lights as optional. Both versions are shown. The microwave rule says only low amp.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li class="on"><a href="https://claude.ai/artifact/P6jhN8eaQTAJMmrMm9E5UG">Clemson</a></li><li>Allen</li><li>Anderson</li><li>Benedict</li><li>Bob Jones</li><li>The Citadel</li><li>Columbia International</li><li>Claflin</li><li>Clinton College</li><li>Coastal Carolina</li><li>College of Charleston</li><li>Coker</li><li>Columbia College</li><li>Converse</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Charleston Southern University. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.charlestonsouthern.edu/student-life/residence-life/resources/">Charleston Southern University: Residence Life Resources (packing list, not permissible items, laundry, mail)</a></li><li><a href="https://www.charlestonsouthern.edu/student-life/residence-life/move-in/">Charleston Southern University: Residence Life Move-In</a></li><li><a href="https://www.charlestonsouthern.edu/student-life/residence-life/residence-halls/">Charleston Southern University: Residence Halls</a></li><li><a href="https://www.charlestonsouthern.edu/wp-content/uploads/CSU-Student-Handbook-24-25.pdf">Charleston Southern University: 2024-2025 Student Handbook (PDF)</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-csu-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator"], "limits", "Mini-fridge", "Allowed at 3.5 cubic feet or less."], [["microwave"], "limits", "Microwave", "Low amp microwaves only. CSU does not give a number."], [["coffee", "keurig", "popcorn"], "limits", "Coffee pot or popcorn popper", "Thermostatically controlled coffeepots and popcorn poppers are permitted."], [["air fryer"], "no", "Air fryer", "On the prohibited items list."], [["toaster"], "no", "Toaster or toaster oven", "On the prohibited items list."], [["crockpot", "crock pot", "slow cooker", "cooker"], "no", "Crockpot or slow cooker", "On the prohibited items list."], [["grill", "hot plate", "burner"], "no", "Grills and hot plates", "Any type of grill, hot plate or open burner device is prohibited."], [["electric blanket", "heated blanket"], "no", "Electric blanket", "On the prohibited items list."], [["heater"], "no", "Electric heater", "On the prohibited items list."], [["extension cord"], "no", "Extension cord", "Not allowed. Bring surge protected power strips only."], [["power strip", "surge"], "yes", "Surge protected power strip", "On the essentials list."], [["string light", "led", "fairy light"], "limits", "String lights and LED lights", "The move-in page lists string lights as optional. The 2024-2025 handbook lists LED lights as not permissible. Ask Residence Life."], [["candle", "incense", "lighter"], "no", "Candles, incense and lighters", "All are prohibited and confiscated at inspections."], [["command", "hook"], "yes", "3M Command strips and hooks", "On the essentials list."], [["curtain"], "limits", "Curtains", "Only flame proof curtains. The packing list says fire resistant curtains and a rod."], [["loft", "riser", "bunk"], "limits", "Lofting and bed risers", "Use Housing approved bed risers. No homemade lofting systems, and bunked beds may not be raised."], [["straightener", "curling iron", "curler", "hair dryer"], "limits", "Hair tools", "Straighteners and curlers are on the optional list with a heat protection mat. Hair dryers are listed too."], [["tv", "television"], "limits", "TV", "On the optional list, with a note to skip Dynex and Westinghouse brands."], [["fish", "aquarium"], "limits", "Fish", "Allowed in tanks of up to 10 gallons."], [["pet", "dog", "cat"], "no", "Pets", "All pets except fish are prohibited."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Charleston Southern", FIRST = "air fryer";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size sheets do we need?", "acceptedAnswer": {"@type": "Answer", "text": "Twin XL. The CSU packing list asks for Twin XL linens."}}, {"@type": "Question", "name": "What size fridge and microwave?", "acceptedAnswer": {"@type": "Answer", "text": "A refrigerator no larger than 3.5 cubic feet and a low amp microwave. CSU does not give a wattage."}}, {"@type": "Question", "name": "Can my student bring an air fryer?", "acceptedAnswer": {"@type": "Answer", "text": "No. Air fryers, toasters, toaster ovens, crockpots and grills are all on the prohibited list."}}, {"@type": "Question", "name": "Can my student stay on campus over breaks?", "acceptedAnswer": {"@type": "Answer", "text": "The 2024-2025 handbook says all students must leave during official breaks and closings, and no one may stay during Christmas break."}}, {"@type": "Question", "name": "Does my student have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "The 2024-2025 handbook says full-time dependent students under 20 must live on campus, except veterans and married couples."}}, {"@type": "Question", "name": "Can you bring a mini-fridge to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed at 3.5 cubic feet or less."}}, {"@type": "Question", "name": "Can you bring a microwave to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Low amp microwaves only. CSU does not give a number."}}, {"@type": "Question", "name": "Can you bring a coffee pot or popcorn popper to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Thermostatically controlled coffeepots and popcorn poppers are permitted."}}, {"@type": "Question", "name": "Can you bring an air fryer to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the prohibited items list."}}, {"@type": "Question", "name": "Can you bring a toaster or toaster oven to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the prohibited items list."}}, {"@type": "Question", "name": "Can you bring a crockpot or slow cooker to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the prohibited items list."}}, {"@type": "Question", "name": "Can you bring grills and hot plates to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "No. Any type of grill, hot plate or open burner device is prohibited."}}, {"@type": "Question", "name": "Can you bring an electric blanket to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the prohibited items list."}}, {"@type": "Question", "name": "Can you bring an electric heater to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the prohibited items list."}}, {"@type": "Question", "name": "Can you bring an extension cord to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "No. Not allowed. Bring surge protected power strips only."}}, {"@type": "Question", "name": "Can you bring a surge protected power strip to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the essentials list."}}, {"@type": "Question", "name": "Can you bring string lights and LED lights to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The move-in page lists string lights as optional. The 2024-2025 handbook lists LED lights as not permissible. Ask Residence Life."}}, {"@type": "Question", "name": "Can you bring candles, incense and lighters to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "No. All are prohibited and confiscated at inspections."}}, {"@type": "Question", "name": "Can you bring 3M Command strips and hooks to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the essentials list."}}, {"@type": "Question", "name": "Can you hang curtains at Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only flame proof curtains. The packing list says fire resistant curtains and a rod."}}, {"@type": "Question", "name": "Can you bring lofting and bed risers to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Use Housing approved bed risers. No homemade lofting systems, and bunked beds may not be raised."}}, {"@type": "Question", "name": "Can you bring hair tools to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Straighteners and curlers are on the optional list with a heat protection mat. Hair dryers are listed too."}}, {"@type": "Question", "name": "Can you bring a TV to Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. On the optional list, with a note to skip Dynex and Westinghouse brands."}}, {"@type": "Question", "name": "Can you keep fish at Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed in tanks of up to 10 gallons."}}, {"@type": "Question", "name": "Are pets allowed at Charleston Southern?", "acceptedAnswer": {"@type": "Answer", "text": "No. All pets except fish are prohibited."}}]}</script>
