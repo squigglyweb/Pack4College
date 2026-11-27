@@ -75,7 +75,7 @@ def tpage(s):
              srcs=srcs, slug=s['slug'], why=why, know=know, prices=prices, pricenote=e(s['pricenote']), chslead=e(s['chslead']),
              versus=e(s['versus']), applyurl=e(s['applyurl']), phone=e(s['phone']), listnote=e(s['listnote']),
              src_school=srcline(*s['sources'][0]), src_partner=srcline(*s['sources'][1]), src_list=srcline(*s['sources'][2]),
-             qahtml=qahtml, qan=str(len(qa)), ld=faq_ld(list(s['faq']) + qa), ad=AD, flag=flag,
+             qahtml=qahtml, qan=str(len(qa)), weather=weather(s['slug']), ld=faq_ld(list(s['faq']) + qa), ad=AD, flag=flag,
              rules=json.dumps([r[:4] for r in s['rules']]), shortjs=json.dumps(short), firstjs=json.dumps(first))
     out = PAGE
     for k, val in v.items():
@@ -102,7 +102,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
 </header>
 
 <div class="wrap wide">
-<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#chs-h">Housing</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#chs-h">Housing</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Pack4College was founded by Bryan Somers, who works in student housing at [[partner]]. This page recommends [[pshort]] housing, so you should know that up front. Some product links are affiliate links, and Pack4College may earn a commission at no extra cost to you.</p>
@@ -114,6 +114,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
     [[src_partner]]
   </section>
 
+  [[weather]]
   [[ad]]
 
   <section class="chs" aria-labelledby="chs-h">

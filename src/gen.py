@@ -96,6 +96,54 @@ def only(R, kind, key):
     v = R.get(kind, {}).get(key)
     return ' data-only="%s"' % v if v else ''
 
+W = 'https://en.wikipedia.org/wiki/'
+NOAA = 'https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals'
+# slug: town, station wording, Jan high, Jan low, Jul high, rain in/yr, snow in/yr (None = not in the table), source url, via Wikipedia?
+WEATHER = {
+ 'clemson': ('Clemson', 'the Clemson University station', 53.4, 32.5, 91.0, 52.38, 2.2, W + 'Clemson,_South_Carolina', True),
+ 'appstate': ('Boone', 'Boone', 41.4, 21.6, 79.0, 59.13, 25.6, W + 'Boone,_North_Carolina', True),
+ 'charlotte': ('Charlotte', 'Charlotte Douglas Airport', 52.3, 31.8, 90.3, 43.60, 3.5, NOAA, False),
+ 'uti-mooresville': ('Mooresville', 'Charlotte Douglas Airport, the nearest major station, about 30 miles south', 52.3, 31.8, 90.3, 43.60, 3.5, NOAA, False),
+ 'tamu': ('College Station', 'Easterwood Airport', 61.7, 41.3, 95.4, 41.75, None, W + 'College_Station,_Texas', True),
+ 'ncstate': ('Raleigh', 'Raleigh-Durham Airport', 51.9, 31.8, 90.8, 46.07, 5.2, W + 'Raleigh,_North_Carolina', True),
+ 'unc': ('Chapel Hill', 'Chapel Hill', 50.7, 29.4, 89.5, 48.86, 2.8, W + 'Chapel_Hill,_North_Carolina', True),
+ 'nccu': ('Durham', 'Raleigh-Durham Airport', 51.9, 31.8, 90.8, 46.07, 5.2, W + 'Durham,_North_Carolina', True),
+ 'ecu': ('Greenville', 'Greenville', 53.2, 33.0, 90.4, 53.44, 3.3, W + 'Greenville,_North_Carolina', True),
+ 'uncw': ('Wilmington', 'Wilmington International Airport', 57.2, 36.3, 90.0, 60.15, 0.9, W + 'Wilmington,_North_Carolina', True),
+ 'uncg': ('Greensboro', 'Piedmont Triad Airport', 49.3, 30.1, 88.5, 43.95, 7.1, W + 'Greensboro,_North_Carolina', True),
+ 'ncat': ('Greensboro', 'Piedmont Triad Airport', 49.3, 30.1, 88.5, 43.95, 7.1, W + 'Greensboro,_North_Carolina', True),
+ 'wssu': ('Winston-Salem', 'Smith Reynolds Airport', 48.8, 30.7, 88.0, 43.20, None, W + 'Winston-Salem,_North_Carolina', True),
+ 'wcu': ('Cullowhee', 'Cullowhee', 48.5, 25.6, 85.3, 54.18, 4.3, W + 'Cullowhee,_North_Carolina', True),
+ 'uncp': ('Pembroke', 'Lumberton, the nearest station with a full record', 54.4, 33.2, 90.8, 50.83, None, W + 'Lumberton,_North_Carolina', True),
+ 'ecsu': ('Elizabeth City', 'Elizabeth City', 53.2, 33.6, 88.9, 51.26, 0.2, W + 'Elizabeth_City,_North_Carolina', True),
+ 'chowan': ('Murfreesboro', 'Murfreesboro', 49.7, 28.7, 87.7, 49.63, 2.6, W + 'Murfreesboro,_North_Carolina', True),
+}
+def rnd(x): return int(x + 0.5)
+def weather(slug):
+    if slug not in WEATHER: return ''
+    town, station, jh, jl, sh, rain, snow, url, wiki = WEATHER[slug]
+    tips = []
+    if snow is not None and snow >= 10: tips.append('This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.')
+    elif jl <= 34: tips.append('Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.')
+    else: tips.append('Winters are mild. A medium jacket covers most days.')
+    if sh >= 88: tips.append('Move-in is hot. Bring a fan and a water bottle.')
+    else: tips.append('Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.')
+    if rain >= 50: tips.append('It rains a lot here, about %d inches a year. Pack a rain jacket and shoes that can get wet.' % rnd(rain))
+    else: tips.append('Pack an umbrella. Rain is spread through the year.')
+    cells = [('January', '%d° high, %d° low' % (rnd(jh), rnd(jl)), 'Average for the month.'), ('July', '%d° high' % rnd(sh), 'Average for the month.'),
+             ('Snow', ('%s inches a year' % ('%g' % snow)) if snow is not None else 'Not in the record', 'Average annual snowfall.' if snow is not None else 'The source table has no snowfall figure.'),
+             ('Rain', '%d inches a year' % rnd(rain), 'Average annual precipitation.')]
+    facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in cells)
+    src = ('NOAA 1991 to 2020 climate normals for %s, as listed in <a href="%s">Wikipedia\'s climate table</a>' % (e(station), e(url)) if wiki
+           else '<a href="%s">NOAA 1991 to 2020 climate normals</a> for %s' % (e(url), e(station)))
+    return """<section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in %s: what to pack for</h2>
+    <dl class="facts">%s</dl>
+    <ul class="plain wx">%s</ul>
+    <p class="src">Numbers: %s. The packing advice is ours. Checked November 26, 2026.</p>
+  </section>
+""" % (e(town), facts, ''.join('<li>%s</li>' % e(t) for t in tips), src)
+
 ART = 'https://claude.ai/artifact/'
 SCHOOL_URLS = {'James Madison': 'V8H2ZJbSSJuGVxpcPnJTZc', 'Clemson': 'P6jhN8eaQTAJMmrMm9E5UG', 'Appalachian State': 'QuJ7DiwDvadrcRGHJoYVhi', 'UNC Charlotte': '2snAeVNFT6PUXniGnPByu7', 'Texas A&M': 'FuS1u3o2kTJUyEiQ3bvFde', 'NC State': 'WDnsJz7a9XnkfdjGyg7bB2', 'UNC Chapel Hill': 'BZMHeQEbatXodQnTakME5x', 'East Carolina': '7441846wgS5rHWnoqFugKz', 'UNC Wilmington': '1gj7fs9AJQEtxcc2ExMb3i', 'UNC Greensboro': 'VZnkuKsejYsHvup1wkKfoN', 'Western Carolina': 'Rr4bdL1fTgBARtWtkyrcT6', 'UNC Pembroke': 'QLMa5CTA21nw4MCjJJDnXW', 'NC A&T': 'UaHtrFEk9TrnMB5B9ZPUfm', 'NC Central': 'UwghgjBA1jFq1RQA8cSrCg', 'Winston-Salem State': 'E4zzoF5SvzEFMCkeX7QD5y', 'Elizabeth City State': '6anDL8xV97kWkzhigLRRGn', 'Chowan': 'ArYNZg1Lt8vZ37UPdok2cA', 'UTI Mooresville': 'TbYrqtHjvysqvWu4B6Zfba'}
 AD = '''<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>'''
@@ -160,7 +208,7 @@ def page(s):
 </header>
 
 <div class="wrap wide">
-<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a>%(wxlink)s<a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against %(short)s housing rules first.</p>
@@ -173,6 +221,7 @@ def page(s):
     %(srcl)s
   </section>
 
+  %(weather)s
   <aside class="sponsor" aria-label="Page sponsor">
     <span class="tagline">%(short)s page sponsor</span>
     <p><b>This spot is open.</b> One local business per school page, shown to families packing for %(short)s.</p>
@@ -353,7 +402,7 @@ def page(s):
            first=e(first), chips=chips, bannedtitle=e(s['bannedtitle']), banned=banned, exc=exc, bannednote=e(s['bannednote']),
            groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others, srcs=srcs, slug=s['slug'],
            rules=json.dumps([r + [R['rules'][r[2]]] if r[2] in R.get('rules', {}) else r for r in s['rules']]), switch=roomswitch(R),
-           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), tape=e(s['tape_note']), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
+           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), weather=weather(s['slug']), wxlink='<a href="#wx-h">Weather</a>' if s['slug'] in WEATHER else '', tape=e(s['tape_note']), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
 
 NO2027 = ('Move-in', '2027 dates not posted', 'Check back in spring.')
 S = []
