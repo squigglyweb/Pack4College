@@ -65,12 +65,13 @@ TRUSTNOTE = {
  'ecsu': "The school's page does not state a mattress size, and its move-in dates carry no year.",
  'tamu': "The school's page lists fall move-in dates without a year.",
 }
+CHECKED = 'November 26, 2026'
 def trust(name, note):
     flag = '<p class="flag"><b>Worth knowing</b>%s</p>' % e(note) if note else ''
     return """  <section class="trust" aria-labelledby="trust-h">
     <h2 id="trust-h">How this page was checked</h2>
     <dl class="trustgrid">
-      <div><dt>Last checked</dt><dd>November 26, 2026</dd></div>
+      <div><dt>Last checked</dt><dd>%s</dd></div>
       <div><dt>Next check</dt><dd>By May 2027</dd></div>
       <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
     </dl>
@@ -80,9 +81,9 @@ def trust(name, note):
     %s
     <button type="button" class="fix" id="fix-btn">Report a correction</button>
   </section>
-""" % (e(name), flag)
+""" % (CHECKED, e(name), flag)
 def srcline(title, url):
-    return '<p class="src">Source: <a href="%s">%s</a>. Checked November 26, 2026.</p>' % (e(url), e(title))
+    return '<p class="src">Source: <a href="%s">%s</a>. Checked %s.</p>' % (e(url), e(title), CHECKED)
 
 ROOMCSS = ""
 def roomswitch(R):
@@ -327,7 +328,7 @@ def page(s):
     <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
     <h1>What to pack for <em>%(name)s</em></h1>
     <p class="lede">The %(short)s dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
-    <p class="checked">Facts checked against %(srcname)s on November 26, 2026. Product picks and photos are placeholders until the links are connected.</p>
+    <p class="checked">Facts checked against %(srcname)s on %(checked)s. Product picks and photos are placeholders until the links are connected.</p>
   </div>
 </header>
 
@@ -526,7 +527,7 @@ def page(s):
 </script>
 %(topbtn)s
 %(ld)s
-''' % dict(short=e(short), name=e(s['name']), css=CSS + ROOMCSS, srcname=e(s['srcname']), facts=facts, factnote=e(s['factnote']),
+''' % dict(checked=CHECKED, short=e(short), name=e(s['name']), css=CSS + ROOMCSS, srcname=e(s['srcname']), facts=facts, factnote=e(s['factnote']),
            first=e(first), chips=chips, bannedtitle=e(s['bannedtitle']), banned=banned, exc=exc, bannednote=e(s['bannednote']),
            groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others, srcs=srcs, slug=s['slug'],
            rules=json.dumps([r + [R['rules'][r[2]]] if r[2] in R.get('rules', {}) else r for r in s['rules']]), switch=roomswitch(R),
