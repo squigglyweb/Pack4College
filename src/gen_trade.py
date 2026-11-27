@@ -1,0 +1,406 @@
+"""Trade school page template. Housing is a furnished apartment, not a dorm, so the page leads with
+what the apartment includes, then the housing partner, then the list. Reuses the shared stylesheet and helpers."""
+import os, re, json
+D = os.path.dirname(os.path.abspath(__file__))
+exec(open(D + '/gen.py').read().split("\nNO2027")[0])
+
+CHECKED = 'November 26, 2026'
+XCSS = '''
+.track { display: inline-block; margin-top: 1.5rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--tape); border: 1px solid var(--tape); padding: 3px 8px; }
+.tagline { margin-top: 0.9rem; font-weight: 600; color: var(--band-ink); max-width: 34rem; }
+.track + h1 { margin-top: 0.75rem; }
+.chs { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); padding: 20px 16px; }
+.badge { align-self: flex-start; background: var(--tape); color: var(--tape-ink); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; padding: 4px 9px; }
+.chs .lead { font-size: 1.05rem; max-width: 38rem; }
+.photo { min-height: 150px; display: grid; place-items: center; text-align: center; padding: 14px; font-size: 0.8rem; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 9px, var(--rule) 9px 10px); }
+.why { list-style: none; margin: 0; padding: 0; counter-reset: why; }
+.why li { counter-increment: why; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.why li::before { content: counter(why); font-family: var(--display); font-size: 1.7rem; line-height: 1; color: var(--tape); }
+.why b { display: block; font-weight: 600; }
+.why span { color: var(--muted); font-size: 0.92rem; }
+.chs h3 { margin-top: 0.5rem; }
+.tablewrap { overflow-x: auto; }
+.prices { border-collapse: collapse; width: 100%; min-width: 300px; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.prices th, .prices td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+.prices th { font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.prices td:first-child { font-weight: 600; }
+.know { list-style: none; margin: 0; padding: 0; }
+.know li { padding: 9px 0 9px 14px; border-left: 4px solid var(--warn); margin-bottom: 8px; font-size: 0.95rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.cta a.btn { background: var(--tape); color: var(--tape-ink); font-weight: 700; text-decoration: none; padding: 12px 18px; }
+.cta span { font-size: 0.92rem; color: var(--muted); }
+.conn { font-size: 0.9rem; border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+'''
+
+TPL = open(D + '/trade_tpl.html').read() if os.path.exists(D + '/trade_tpl.html') else None
+
+def tpage(s):
+    short = s['short']
+    n = 0
+    groups = ''
+    for gi, (gname, items) in enumerate(s['list']):
+        lis = ''
+        for it in items:
+            n += 1
+            p = pick('l%d' % n, it[2], False, short) if len(it) > 2 else ''
+            lis += ('<li><label><input type="checkbox" id="i-%d"><div><b>%s</b><span>%s</span></div></label>%s</li>\n'
+                    % (n, e(it[0]), e(it[1]), p))
+        groups += '<div class="group"><h3>%s</h3><ul class="items">\n%s</ul></div>\n' % (e(gname), lis)
+        if gi == 1:
+            groups += AD + '\n'
+    facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in s['facts'])
+    banned = ''.join('<li>%s</li>' % e(b) for b in s['banned'])
+    chips = ''.join('<button type="button" id="chip-%d" data-q="%s">%s</button>' % (i, e(c.lower()), e(c)) for i, c in enumerate(s['chips']))
+    skip = ''.join('<li><b>%s</b> <span>%s</span></li>' % (e(a), e(b)) for a, b in s['skip'])
+    faq = ''.join('<details id="faq-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(s['faq']))
+    srcs = ''.join('<li><a href="%s">%s</a></li>' % (e(u), e(t)) for t, u in s['sources'])
+    others = ''.join('<li>%s</li>' % e(o) for o in s['others'])
+    why = ''.join('<li><div><b>%s</b><span>%s</span></div></li>' % (e(a), e(b)) for a, b in s['why'])
+    know = ''.join('<li>%s</li>' % e(k) for k in s['know'])
+    prices = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (e(a), e(b), e(c)) for a, b, c in s['prices'])
+    gear = [('Zip moving totes', 'Soft bags fold flat once they are empty, which matters in a shared apartment.', 'Heavy-duty zip moving totes, set of 4'),
+            ('Folding hand truck', 'Apartments can be a long walk from the parking lot, and some are upstairs.', 'Folding hand truck with bungee cords'),
+            ('Packing tape and labels', 'Put your name on every bag. Up to five roommates are moving in around the same time.', 'Packing tape and adhesive labels')]
+    gearhtml = ''.join('<li><div><h3>%s</h3><p>%s</p></div>%s</li>' % (e(a), e(b), pick('g%d' % i, c, False, short)) for i, (a, b, c) in enumerate(gear))
+    WORD = {'yes': 'Yes', 'no': 'No', 'limits': 'Yes, with limits', 'both': 'The list says both'}
+    qa = [(r[4], '%s. %s' % (WORD[r[1]], r[3])) for r in s['rules']]
+    qahtml = ''.join('<details id="qa-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(qa))
+    flag = '<p class="flag"><b>Worth knowing</b>%s</p>' % e(s['trustnote']) if s.get('trustnote') else ''
+    first = s['chips'][0].lower()
+    v = dict(short=e(short), name=e(s['name']), partner=e(s['partner']), pshort=e(s['pshort']), css=CSS + XCSS, checked=CHECKED,
+             lede=e(s['lede']), metadesc=e(s['metadesc']), facts=facts, factnote=e(s['factnote']), chips=chips, first=e(first),
+             banned=banned, bannednote=e(s['bannednote']), groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others,
+             srcs=srcs, slug=s['slug'], why=why, know=know, prices=prices, pricenote=e(s['pricenote']), chslead=e(s['chslead']),
+             versus=e(s['versus']), applyurl=e(s['applyurl']), phone=e(s['phone']), listnote=e(s['listnote']),
+             src_school=srcline(*s['sources'][0]), src_partner=srcline(*s['sources'][1]), src_list=srcline(*s['sources'][2]),
+             qahtml=qahtml, ld=faq_ld(list(s['faq']) + qa), ad=AD, flag=flag,
+             rules=json.dumps([r[:4] for r in s['rules']]), shortjs=json.dumps(short), firstjs=json.dumps(first))
+    out = PAGE
+    for k, val in v.items():
+        out = out.replace('[[%s]]' % k, val)
+    assert not re.findall(r'\[\[[a-z_]+\]\]', out), re.findall(r'\[\[[a-z_]+\]\]', out)
+    return out
+
+PAGE = '''<title>Pack4College [[short]] Sample</title>
+<meta name="description" content="[[metadesc]]">
+<meta property="og:title" content="What to Pack for [[name]]: Apartment Packing List and Student Housing">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>[[css]]</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
+    <span class="track">Trade school</span>
+    <h1>What to pack for <em>[[name]]</em></h1>
+    <p class="lede">[[lede]]</p>
+    <p class="tagline">We search the internet for student housing information so you don't have to.</p>
+    <p class="checked">Facts checked against [[short]] and [[partner]] pages on [[checked]]. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <p class="disclosure">Pack4College was founded by Bryan Somers, who works in student housing at [[partner]]. This page recommends [[pshort]] housing, so you should know that up front. Some product links are affiliate links, and Pack4College may earn a commission at no extra cost to you.</p>
+
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">[[short]] housing quick facts</h2>
+    <dl class="facts">[[facts]]</dl>
+    <p class="note">[[factnote]]</p>
+    [[src_partner]]
+  </section>
+
+  [[ad]]
+
+  <section class="chs" aria-labelledby="chs-h">
+    <span class="badge">Our housing pick</span>
+    <h2 id="chs-h">Where [[short]] students live: [[partner]]</h2>
+    <p class="lead">[[chslead]]</p>
+    <div class="photo" role="img" aria-label="Photo placeholder">Photo of a real [[pshort]] apartment near campus goes here</div>
+    <ol class="why">[[why]]</ol>
+    <p class="note">[[versus]]</p>
+    [[src_school]]
+
+    <h3>What it costs each month</h3>
+    <div class="tablewrap">
+      <table class="prices">
+        <thead><tr><th>Category</th><th>Shared bedroom</th><th>Private bedroom</th></tr></thead>
+        <tbody>[[prices]]</tbody>
+      </table>
+    </div>
+    <p class="note">[[pricenote]]</p>
+    [[src_partner]]
+
+    <h3>Know before you apply</h3>
+    <ul class="know">[[know]]</ul>
+
+    <div class="cta">
+      <a class="btn" id="chs-apply" href="[[applyurl]]">See apartments and apply at [[pshort]]</a>
+      <span>Or call [[pshort]] at <b>[[phone]]</b></span>
+    </div>
+    <p class="conn">Why we say this plainly: Pack4College's founder works for [[partner]]. That is how we know trade school housing, and it is why we tell you when we are recommending them.</p>
+  </section>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to [[pshort]] housing?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like [[first]]" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips">[[chips]]</div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from [[pshort]]'s published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">What not to bring to [[pshort]] housing</h2>
+    <ul class="banned">[[banned]]</ul>
+    <p class="note">[[bannednote]]</p>
+    [[src_list]]
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to [[short]]</h2>
+    <p class="note">[[listnote]]</p>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+[[groups]]
+    </div>
+    [[src_list]]
+  </section>
+
+  <section aria-labelledby="gear-h">
+    <h2 id="gear-h">Getting it there</h2>
+    <p class="note">Most trade school students drive in from out of town with everything in one vehicle. Pack so it carries in two or three trips.</p>
+    <ul class="gear">[[gear]]</ul>
+  </section>
+
+  <section aria-labelledby="skip-h">
+    <h2 id="skip-h">What to leave at home</h2>
+    <ul class="plain">[[skip]]</ul>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable [[short]] checklist</h2>
+    <p>One page for the truck dashboard. On the live site this form adds you to the email list.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">[[short]] housing questions</h2>
+    <div>[[faq]]</div>
+  </section>
+
+  [[ad]]
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">[[pshort]] housing rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from [[pshort]]'s published lists.</p>
+    <div>[[qahtml]]</div>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More trade schools</h2>
+    <p class="note">Trade school lists we are building next. On the live site each one links to its own page.</p>
+    <ul class="next">[[others]]</ul>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>[[checked]]</dd></div>
+      <div><dt>Next check</dt><dd>By February 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <p class="note">Every fact here comes from [[short]]'s and [[partner]]'s own pages, which are linked at the bottom. Where they do not say, this page says so. Where their pages disagree, both versions are shown. The editor works for [[partner]]. Prices are checked more often than rules because they change through the year.</p>
+    [[flag]]
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is not affiliated with or endorsed by [[name]]. Its founder works for [[partner]]. Prices and rules change, so confirm with [[pshort]] before you apply or buy.</p>
+  <p>Sources:</p>
+  <ul>[[srcs]]</ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-[[slug]]-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function render() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + boxes.length + " packed";
+    fill.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + "%";
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[rules]];
+  var SHORT = [[shortjs]], FIRST = [[firstjs]];
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", both: "The list says both" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", both: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[hit[1]] + '">' + WORD[hit[1]] + '</strong><p>' + esc(hit[3]) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the list</strong><p>The published list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  check(FIRST, true);
+  render();
+})();
+</script>
+[[ld]]
+'''
+
+UTI = 'https://www.uti.edu/support-services/housing-assistance/mooresville-student-housing'
+CHSU = 'https://housingservices.com/uti/mooresville-nc/'
+CHSL = 'https://www.housingservices.com/suggested-items/'
+s = dict(slug='uti-mooresville', short='UTI Mooresville', name='UTI Mooresville', partner='Collegiate Housing Services', pshort='CHS',
+  metadesc='The UTI Mooresville packing list: what a CHS student apartment includes, what to bring, what is not allowed, and what student housing costs each month.',
+  lede='Trade school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where UTI Mooresville students live. The campus was formerly NASCAR Technical Institute.',
+  facts=[('Housing', 'Furnished shared apartments', 'Run by Collegiate Housing Services, usually within 10 miles of campus.'),
+         ('Bed size', 'Twin', 'Standard twin sheets, not the Twin XL that dorms use.'),
+         ('Already there', 'Furniture, heat and A/C', 'Living room, dining room and bedroom furniture, with a utility allowance.'),
+         ('You bring', 'Linens, cookware, food', 'Plus clothes and cleaning supplies.'),
+         ('Roommates', 'Two to a shared bedroom', 'No apartment has a private bathroom.'),
+         ('Tools', 'Mostly provided by UTI', 'Some programs may need a digital multimeter.'),
+         ('Next class starts', 'Jan 4, Jan 25, Feb 15', 'The 2027 dates UTI lists, with more through the year.')],
+  factnote='Most apartments have a dishwasher and full-size appliances, and the communities typically have laundry on site. CHS does not say whether internet is included, so ask before you sign.',
+  chslead="UTI Mooresville sends students who need a place to live to Collegiate Housing Services. If you are moving to Mooresville on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why.",
+  why=[('One payment covers it', 'Rent, furniture and basic utilities are in a single monthly payment. There is no power bill to split and no couch to buy.'),
+       ('Your lease is yours alone', 'Every student signs an individual lease. If a roommate leaves, you do not owe extra rent.'),
+       ('The lease ends when school does', 'CHS can tailor the lease to your graduation date, so you are not stuck paying for months you do not need.'),
+       ('It is furnished before you get there', 'Living room, dining room and bedroom furniture, with twin beds. You carry in bags, not a mattress.'),
+       ('Roommates are sorted for you', 'CHS coordinates roommates by lifestyle preferences. Friends can apply together by listing each other on their applications.'),
+       ('No security deposit with a guarantor', 'CHS does not require one when you have an approved lease guarantor, and its credit review is built for students and military.'),
+       ('There is someone to call', 'UTI lists a housing coordinator for Mooresville, and CHS has Resident Assistants in most markets.')],
+  versus='The other route is renting your own place. UTI says that option tends to be more expensive and typically requires good credit or a cosigner. It is the better fit if you are bringing family or a pet, and CHS helps with that search too.',
+  prices=[('Budget', '$759', 'Not listed'), ('Basic', '$789', '$1,159'), ('Moderate', '$839', '$1,239'), ('Premium', '$859', '$1,279'), ('Premium Plus', '$889', '$1,359')],
+  pricenote='Per student, per month, as listed on November 26, 2026. CHS places students by category, not by a specific apartment community, and says categories tend to change each quarter. There is also a $50 application fee, which is not refundable, and a $180 program service fee, which is refundable until 30 days before your scheduled move-in.',
+  know=['No apartment has a private bathroom. A private bedroom is the only private space, and those are limited.',
+        'Pets are not allowed in shared housing. If you are bringing one, ask CHS about independent housing.',
+        'UTI says public transportation in Mooresville is limited. Plan on a car, or ask the school about its carpool list.',
+        'Placement goes by when you apply and pay the service fee, so earlier is better.',
+        'No smoking or vaping inside any CHS apartment. Some communities ban it outdoors too.',
+        'CHS does not say whether internet is included. Ask.'],
+  applyurl=CHSU, phone='1-800-866-8346',
+  chips=['Air fryer', 'Toaster oven', 'Pets', 'Extension cord', 'Pocket knife'],
+  rules=[[['air fryer', 'airfryer'], 'yes', 'Air fryer', 'On the CHS suggested items list.', 'Can you bring an air fryer to CHS housing?'],
+         [['toaster oven'], 'both', 'Toaster oven', 'It is on the suggested list and on the do-not-bring list. Ask CHS before you pack one.', 'Can you bring a toaster oven to CHS housing?'],
+         [['warmer'], 'yes', 'Candle warmer', 'On the suggested list. Candles themselves are not allowed.', 'Can you use a candle warmer in CHS housing?'],
+         [['candle', 'incense'], 'no', 'Candles and incense', 'On the do-not-bring list. A candle warmer is fine.', 'Can you burn candles in CHS housing?'],
+         [['pet', 'dog', 'cat', 'animal'], 'no', 'Pets', 'Animals are on the do-not-bring list for shared housing. UTI points students with pets to independent housing.', 'Are pets allowed in CHS housing?'],
+         [['extension cord'], 'no', 'Extension cord', 'On the do-not-bring list. A power strip is on the suggested list.', 'Can you use an extension cord in CHS housing?'],
+         [['power strip', 'surge'], 'yes', 'Power strip', 'On the suggested items list.', 'Can you bring a power strip to CHS housing?'],
+         [['pocket kni', 'swiss army', 'hunting kni', 'knife', 'knives'], 'no', 'Pocket and hunting knives', 'Pocket knives, Swiss Army knives and hunting knives are all on the do-not-bring list.', 'Can you have a pocket knife in CHS housing?'],
+         [['gun', 'firearm', 'weapon', 'ammo', 'paintball', 'pellet', 'sword', 'martial'], 'no', 'Weapons', 'Any weapon is on the do-not-bring list, including firearms, ammunition, paintball and pellet guns, swords and martial arts equipment.', 'Are guns or other weapons allowed in CHS housing?'],
+         [['george foreman', 'grill'], 'no', 'Grills', 'Charcoal, electric, gas and George Foreman grills are on the do-not-bring list.', 'Can you bring a grill to CHS housing?'],
+         [['fry pan', 'frying pan', 'skillet'], 'no', 'Electric fry pan', 'On the do-not-bring list.', 'Can you bring an electric frying pan to CHS housing?'],
+         [['heater'], 'no', 'Portable heater', 'On the do-not-bring list. Heat is included with the apartment.', 'Can you bring a space heater to CHS housing?'],
+         [['halogen'], 'no', 'Halogen lamp', 'Any lamp with a halogen bulb is on the do-not-bring list.', 'Can you bring a halogen lamp to CHS housing?'],
+         [['lamp'], 'limits', 'Desk lamp', 'On the suggested list, as long as it does not use a halogen bulb.', 'Can you bring a desk lamp to CHS housing?'],
+         [['coffee', 'keurig'], 'yes', 'Coffee maker', 'On the suggested items list.', 'Can you bring a coffee maker to CHS housing?'],
+         [['crock', 'slow cooker'], 'yes', 'Crock-Pot', 'On the suggested items list.', 'Can you bring a Crock-Pot to CHS housing?'],
+         [['hot plate', 'coil'], 'no', 'Appliances with an exposed heating coil', 'On the do-not-bring list. Ask CHS about a specific appliance.', 'Can you bring a hot plate to CHS housing?'],
+         [['firework', 'compressed gas', 'propane'], 'no', 'Fireworks and compressed gas', 'Both are on the do-not-bring list.', 'Can you keep fireworks or compressed gas in CHS housing?'],
+         [['tv', 'television'], 'yes', 'TV', 'On the suggested list. See what your roommates bring first.', 'Can you bring a TV to CHS housing?'],
+         [['fan'], 'yes', 'Fan', 'On the suggested items list.', 'Can you bring a fan to CHS housing?'],
+         [['vacuum'], 'yes', 'Vacuum', 'On the suggested list. CHS says shared items like this are worth bringing if you want them.', 'Should you bring a vacuum to CHS housing?'],
+         [['vape', 'smok', 'cigarette'], 'no', 'Smoking and vaping', 'Not allowed inside any CHS apartment. Some communities ban it outdoors as well.', 'Can you smoke or vape in CHS housing?']],
+  banned=['Candles and incense', 'Animals and pets', 'Extension cords', 'Pocket knives and Swiss Army knives', 'Portable heaters',
+          'Charcoal, electric, gas and George Foreman grills', 'Electric fry pans', 'Appliances with an exposed heating coil', 'Lamps with halogen bulbs',
+          'Fireworks', 'Compressed gas containers', 'Firearms and ammunition', 'Paintball and pellet guns', 'Hunting knives and swords', 'Martial arts equipment'],
+  bannednote='Toaster ovens appear on both the suggested list and the do-not-bring list, so ask CHS before you pack one. Smoking and vaping are not allowed inside any apartment.',
+  listnote='Taken from the CHS suggested items list. CHS suggests waiting to see what your roommates bring for shared spaces before you buy things like a vacuum or a TV.',
+  list=[('Bedroom', [('Standard twin sheets', 'The beds are twin. Twin XL dorm sheets will be too long.', 'Twin sheet set'),
+                     ('Pillow and pillowcases', 'On the CHS list.'),
+                     ('Blankets and a comforter', 'On the CHS list.'),
+                     ('Bed bug mattress cover', 'CHS lists one by name.', 'Zippered twin mattress cover')]),
+        ('Bathroom', [('Towels', 'On the CHS list.'),
+                      ('Shower liner and a bathroom rug', 'The apartment bathroom is yours and your roommates\' to set up.', 'Shower curtain liner'),
+                      ('Plunger and toilet paper', 'Both are on the CHS list.'),
+                      ('Toiletries and a hair dryer', 'On the CHS list.'),
+                      ('First aid kit and medications', 'On the CHS list.')]),
+        ('Kitchen', [('Pots and pans', 'Cookware is not provided.', 'Starter pots and pans set'),
+                     ('Dishes and silverware', 'Not provided.', 'Dishes and silverware set for one'),
+                     ('Can opener, dish rags and paper towels', 'On the CHS list, along with zip bags.'),
+                     ('Coffee maker (optional)', 'On the CHS list.'),
+                     ('Crock-Pot or air fryer (optional)', 'Both are on the CHS list.', 'Small slow cooker'),
+                     ('Food for the first few days', 'Food is not provided, and you may not have found the grocery store yet.')]),
+        ('Cleaning and laundry', [('Laundry basket, detergent and dryer sheets', 'Laundry is typically on site at the community.'),
+                                  ('Hangers', 'On the CHS list.'),
+                                  ('Broom and dustpan', 'On the CHS list.'),
+                                  ('Disinfecting wipes and a waste basket', 'Cleaning supplies are not provided.'),
+                                  ('Vacuum (check with roommates)', 'A shared item. One per apartment is enough.')]),
+        ('Power, school and shop', [('Power strip', 'Extension cords are not allowed, so this is how you add outlets.', 'Surge-protected power strip'),
+                                    ('Desk lamp, no halogen bulb', 'On the CHS list.', 'LED desk lamp'),
+                                    ('Fan and a flashlight', 'Both are on the CHS list.'),
+                                    ('Computer and school supplies', 'On the CHS list.'),
+                                    ('Digital multimeter, if your program needs one', 'UTI provides most tools and equipment. Ask your program before you buy.'),
+                                    ('TV (check with roommates)', 'On the CHS list as a shared item.')])],
+  skip=[('Furniture.', 'The apartment comes with living room, dining room and bedroom furniture.'),
+        ('Twin XL sheets.', 'The beds are standard twin.'),
+        ('A pet.', 'Not allowed in shared housing.'),
+        ('Candles.', 'Bring a candle warmer if you want one.'),
+        ('Extension cords.', 'Bring a power strip.'),
+        ('A grill.', 'Charcoal, gas, electric and George Foreman grills are all on the do-not-bring list.'),
+        ('A pocket knife.', 'On the do-not-bring list, along with hunting knives.'),
+        ('A full tool chest.', 'UTI provides most of the tools and equipment for training.')],
+  faq=[('Where do UTI Mooresville students live?', 'UTI works with Collegiate Housing Services. Most students who move alone choose CHS shared housing, which is a furnished apartment shared with other students, typically within 10 miles of campus. Students who want their own place use CHS independent housing.'),
+       ('What size sheets do you need?', 'Standard twin. CHS apartments come with twin beds, not the Twin XL beds most college dorms use.'),
+       ('How much is housing at UTI Mooresville?', 'On November 26, 2026, CHS listed a shared bedroom at $759 to $889 a month and a private bedroom at $1,159 to $1,359 a month, depending on the category. That covers rent, furniture and a utility allowance. There is also a $50 application fee and a $180 program service fee.'),
+       ('Is the apartment furnished?', 'Yes. CHS provides living room, dining room and bedroom furniture, including twin beds. Heat and air conditioning are included. You bring linens, cookware, food, clothes and cleaning supplies.'),
+       ('How many roommates will you have?', 'UTI says the typical setup is four students in a two-bedroom apartment. CHS says a two-bedroom holds two to four students and a three-bedroom holds three to six, with two students in each shared bedroom.'),
+       ('Do you need your own tools?', 'UTI says it provides access to most of the industry-standard tools and equipment you need for training. Some programs may ask you to buy a digital multimeter.'),
+       ('Do you need a car in Mooresville?', 'It helps a lot. UTI says public transportation is limited and that students commonly bike, walk or take a taxi. The school keeps a carpool list organized by where students live.'),
+       ('Can you bring a pet?', 'Not to CHS shared housing. UTI suggests independent housing for students relocating with pets, and CHS can help with that search.')],
+  trustnote="The CHS suggested items page lists toaster ovens under both what to bring and what not to bring. CHS and UTI also describe apartment occupancy slightly differently, so both versions are shown.",
+  sources=[('UTI: Mooresville student housing assistance', UTI),
+           ('Collegiate Housing Services: UTI Mooresville housing', CHSU),
+           ('Collegiate Housing Services: suggested items to bring', CHSL),
+           ('Collegiate Housing Services: FAQ', 'https://www.housingservices.com/faq/'),
+           ('UTI: Mooresville campus', 'https://www.uti.edu/locations/north-carolina/mooresville')],
+  others=['UTI Avondale', 'UTI Sacramento', 'Tulsa Welding School', 'Northwest Lineman College', 'Escoffier', 'LIFT Academy', 'Skyborne Airline Academy'])
+
+out = D + '/uti-mooresville-packing-list.html'
+open(out, 'w').write(tpage(s))
+open(D + '/chk-uti.js', 'w').write(re.search(r'<script>(.*?)</script>', open(out).read(), re.S).group(1))
+print(out, len(open(out).read()))

@@ -1,0 +1,30 @@
+# Pack4College
+
+School-by-school packing lists for pack4college.com, built from each school's own housing rules.
+
+Everything here is a **sample**. Nothing is live on pack4college.com yet.
+
+## What is in `src/`
+
+| File | What it does |
+|---|---|
+| `gen.py` | The college page template, plus Clemson, App State, UNC Charlotte and Texas A&M |
+| `gen_nc.py`, `gen_nc2.py`, `gen_chowan.py` | North Carolina schools and Chowan |
+| `gen_state.py` | The North Carolina comparison page |
+| `gen_trade.py` | The trade school template and UTI Mooresville |
+| `gen_banned.py` | The "what colleges ban most often" guide and chart |
+| `collect.py` | Tallies rules across every school for the chart |
+| `jmu-packing-list.html` | The hand-built JMU page. Every other page takes its styles from this file |
+| `p4c-homepage.html` | The homepage, hand-built |
+| other `.html` files | Pages produced by the scripts above |
+
+## Rebuilding pages
+
+Run a script from inside `src/`, for example `python3 gen.py`. Each one rewrites its own `.html` files.
+
+## Rules for the content
+
+- Every fact comes from the school's own pages, linked at the bottom of each page.
+- Where a school does not say, the page says so. Where its pages disagree, both versions are shown.
+- Facts were pulled by an automated reader and need a human spot-check before going live.
+- Pack4College's founder works for Collegiate Housing Services. Any page that recommends CHS says so.

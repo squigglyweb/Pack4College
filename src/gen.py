@@ -1,0 +1,638 @@
+import re, json, html, os
+D = os.path.dirname(os.path.abspath(__file__))
+CSS = re.search(r'<style>(.*?)</style>', open(D + '/jmu-packing-list.html').read(), re.S).group(1)
+e = html.escape
+
+def pick(pid, name, fits, short):
+    f = '<span class="fits">Fits %s rules</span>' % e(short) if fits else ''
+    return ('<div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body">%s<b>%s</b>'
+            '<button type="button" class="shop" id="shop-%s">Shop this pick</button></div></div>') % (f, e(name), pid)
+
+KEEP = ('Christmas', 'Ethernet', 'Command', 'Instant', 'George', 'Blink', 'LED', 'TV', 'UL', '3D', 'Nerf', 'MicroFridge', 'Wi-Fi', 'Ring', 'E-')
+NOART = ('Your', 'Lofting', 'Fish', 'Tape', 'Poster', 'Removable', 'Countertop', 'Cooking', 'Open-', 'Stick', 'Lithium')
+WORDS = {'yes': 'Yes', 'no': 'No', 'limits': 'Yes, with limits', 'some': 'Only in some housing', 'grace': 'Only in one hall'}
+def phrase(label):
+    t = label if label.startswith(KEEP) or (len(label) > 1 and label[1].isupper()) else label[0].lower() + label[1:]
+    if not label.startswith(NOART) and not label.endswith('s') and ' and ' not in label:
+        t = ('an ' if t[0].lower() in 'aeiou' else 'a ') + t
+    return t
+QOVER = {
+ 'Nails and thumbtacks': 'Can you use nails or thumbtacks at {s}?', 'Contact paper and wallpaper': 'Can you use contact paper or wallpaper at {s}?',
+ 'Lofting the bed': 'Can you loft your bed at {s}?', 'Lofting or bunking': 'Can you loft or bunk the beds at {s}?',
+ 'Bed loft': 'Can you loft your bed at {s}?', 'Loft': 'Can you bring a loft bed to {s}?',
+ 'Bed lifts and lofts': 'Can you raise or loft your bed at {s}?', 'Your own mattress': 'Can you bring your own mattress to {s}?',
+ 'Pets': 'Are pets allowed at {s}?', 'Fish': 'Can you keep fish at {s}?', 'Knives': 'Can you have a knife at {s}?',
+ 'Weapons': 'Are weapons allowed at {s}?', 'Tape': 'Can you use tape on the walls at {s}?',
+ 'Command strips': 'Can you use Command strips at {s}?', 'Command strips and blue tape': 'Can you use Command strips at {s}?',
+ 'Command strips and most tapes': 'Can you use Command strips at {s}?', 'Removable Command strips': 'Can you use Command strips at {s}?',
+ 'Poster putty or Command strips': 'Can you use poster putty or Command strips at {s}?',
+ 'Poster tape or small tacks': 'Can you use poster tape or tacks at {s}?', 'Thumb tacks': 'Can you use thumbtacks at {s}?',
+ 'Thumbtacks': 'Can you use thumbtacks at {s}?', 'Nails': 'Can you put nails in the walls at {s}?',
+ 'Nails and screws': 'Can you put nails or screws in the walls at {s}?', 'Posters': 'Can you hang posters at {s}?',
+ 'Mirrors and shelves': 'Can you hang a mirror or shelf at {s}?', 'Curtains': 'Can you hang curtains at {s}?',
+ 'Curtains and tapestries': 'Can you hang curtains or a tapestry at {s}?', 'Tapestry': 'Can you hang a tapestry at {s}?',
+ 'Recording devices': 'Can you have a Ring camera at {s}?', 'Lamps and bulbs': 'Can you bring a lamp to {s}?',
+ 'Lithium-ion ride-ons': 'Can you keep an e-scooter or hoverboard at {s}?',
+ 'Hoverboards and electric ride-ons': 'Can you keep a hoverboard or e-scooter at {s}?',
+ 'Wall plug-ins': 'Can you use plug-in air fresheners at {s}?', 'Plug-in air fresheners': 'Can you use plug-in air fresheners at {s}?',
+ 'Baby wipes and flushable wipes': 'Can you use flushable wipes at {s}?', 'Cleaners with bleach': 'Can you use bleach cleaners at {s}?',
+ 'Duct tape': 'Can you use duct tape at {s}?', 'Double-sided tape': 'Can you use double-sided tape at {s}?',
+ 'LED light strips with adhesive': 'Can you put up LED strip lights at {s}?', 'LED light strips': 'Can you put up LED strip lights at {s}?',
+ 'LED strip lights': 'Can you put up LED strip lights at {s}?', 'Self-adhesive LED strip lights': 'Can you put up LED strip lights at {s}?',
+ 'Flexible LED strip lights': 'Can you put up LED strip lights at {s}?', 'LED strips and hanging lights': 'Can you put up LED strips or hanging lights at {s}?',
+ 'LED lights': 'Can you put up LED lights at {s}?', 'String lights': 'Can you hang string lights at {s}?',
+ 'Contact paper, wallpaper and stickers': 'Can you use contact paper or stickers at {s}?',
+ 'Stickers, contact paper and wallpaper': 'Can you use contact paper or stickers at {s}?',
+ 'Wall decorations': 'How much of the wall can you decorate at {s}?',
+}
+def qa_pairs(short, rules):
+    out = []
+    for r in rules:
+        q = QOVER[r[2]].format(s=short) if r[2] in QOVER else 'Can you bring %s to %s?' % (phrase(r[2]), short)
+        out.append((q, '%s. %s' % (WORDS[r[1]], r[3])))
+    return out
+def faq_ld(pairs):
+    d = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in pairs]}
+    return '<script type="application/ld+json">' + json.dumps(d).replace('</', '<\\/') + '</script>'
+
+TRUSTNOTE = {
+ 'ncstate': "NC State's community standards and its what-to-bring page disagree about air fryers. Both versions are shown above.",
+ 'uncw': 'The only list found was an undated document on a UNCW test site. Treat this page as provisional until it is checked against the live housing site.',
+ 'wssu': "The school's page still mentions face masks, which suggests parts of it are out of date.",
+ 'uncp': 'The source guide carries no date.',
+ 'charlotte': "The school's packing list does not state a mattress size.",
+ 'ecsu': "The school's page does not state a mattress size, and its move-in dates carry no year.",
+ 'tamu': "The school's page lists fall move-in dates without a year.",
+}
+def trust(name, note):
+    flag = '<p class="flag"><b>Worth knowing</b>%s</p>' % e(note) if note else ''
+    return """  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 26, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <p class="note">Every rule here comes from %s's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    %s
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+""" % (e(name), flag)
+def srcline(title, url):
+    return '<p class="src">Source: <a href="%s">%s</a>. Checked November 26, 2026.</p>' % (e(url), e(title))
+
+ROOMCSS = """
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+"""
+def roomswitch(R):
+    if not R: return ''
+    btns = ''.join('<button type="button" id="room-%s" data-t="%s" aria-pressed="false">%s</button>' % (k, k, e(l)) for k, l in R['types'])
+    return """<section aria-labelledby="room-h">
+    <h2 id="room-h">Which housing is it?</h2>
+    <div class="switch" id="room-switch" role="group" aria-label="Housing type">%s</div>
+    <p class="note" id="room-blurb" role="status"></p>
+  </section>
+""" % btns
+def only(R, kind, key):
+    v = R.get(kind, {}).get(key)
+    return ' data-only="%s"' % v if v else ''
+
+AD = '''<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>'''
+
+def page(s):
+    short = s['short']
+    R = s.get('rooms', {})
+    n = 0
+    groups = ''
+    for gname, items in s['list']:
+        lis = ''
+        for it in items:
+            n += 1
+            name, why = it[0], it[1]
+            p = pick('l%d' % n, it[2], it[3] if len(it) > 3 else True, short) if len(it) > 2 else ''
+            lis += ('<li%s><label><input type="checkbox" id="i-%d"><div><b>%s</b><span>%s</span></div></label>%s</li>\n'
+                    % (only(R, 'only', name), n, e(name), e(why), p))
+        groups += '<div class="group"><h3>%s</h3><ul class="items">\n%s</ul></div>\n' % (e(gname), lis)
+        if gname == s['list'][min(1, len(s['list']) - 1)][0]:
+            groups += AD + '\n'
+    facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in s['facts'])
+    banned = ''.join('<li%s>%s</li>' % (only(R, 'banned', b), e(b)) for b in s['banned'])
+    exc = ''
+    if s.get('exception'):
+        exc = '<div class="except"><h3>%s</h3><p>%s</p></div>' % (e(s['exception'][0]), e(s['exception'][1]))
+    chips = ''.join('<button type="button" id="chip-%d" data-q="%s">%s</button>' % (i, e(c.lower()), e(c)) for i, c in enumerate(s['chips']))
+    skip = ''.join('<li%s><b>%s</b> <span>%s</span></li>' % (only(R, 'skip', a), e(a), e(b)) for a, b in s['skip'])
+    faq = ''.join('<details id="faq-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(s['faq']))
+    srcs = ''.join('<li><a href="%s">%s</a></li>' % (e(u), e(t)) for t, u in s['sources'])
+    others = ''.join('<li>%s</li>' % e(o) for o in s['others'])
+    gear = [('Zip moving totes', 'Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.', 'Heavy-duty zip moving totes, set of 4', False),
+            ('Folding hand truck', 'One cart cuts the trips between the car and the room.', 'Folding hand truck with bungee cords', False),
+            ('Packing tape and labels', s['tape_note'], 'Packing tape and adhesive labels', False),
+            ('Small tool kit', 'For furniture and bed adjustments on move-in day.', 'Compact household tool kit', False)]
+    gearhtml = ''.join('<li><div><h3>%s</h3><p>%s</p></div>%s</li>' % (e(a), e(b), pick('g%d' % i, c, f, short)) for i, (a, b, c, f) in enumerate(gear))
+    first = s['chips'][0].lower()
+    qa = qa_pairs(short, s['rules'])
+    qahtml = ''.join('<details id="qa-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(qa))
+    ld = faq_ld(list(s['faq']) + qa)
+    return '''<title>Pack4College %(short)s Sample</title>
+<meta name="description" content="The %(short)s dorm packing list: bed size, what to bring and what is banned in %(name)s residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for %(name)s: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>%(css)s</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>%(name)s</em></h1>
+    <p class="lede">The %(short)s dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against %(srcname)s on November 26, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against %(short)s housing rules first.</p>
+
+  %(switch)s
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">%(short)s dorm quick facts</h2>
+    <dl class="facts">%(facts)s</dl>
+    <p class="note">%(factnote)s</p>
+    %(srcl)s
+  </section>
+
+  %(ad)s
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to %(short)s?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like %(first)s" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips">%(chips)s</div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from %(short)s's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">%(bannedtitle)s</h2>
+    <ul class="banned">%(banned)s</ul>
+    %(exc)s
+    <p class="note">%(bannednote)s</p>
+    %(srcl)s
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to %(short)s</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+%(groups)s
+    </div>
+  </section>
+
+  <section aria-labelledby="gear-h">
+    <h2 id="gear-h">Getting it to campus</h2>
+    <p class="note">What you pack with matters as much as what you pack. These make move-in day shorter.</p>
+    <ul class="gear">%(gear)s</ul>
+  </section>
+
+  <section aria-labelledby="skip-h">
+    <h2 id="skip-h">What not to bring to %(short)s</h2>
+    <ul class="plain">%(skip)s</ul>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable %(short)s checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">%(short)s move-in questions</h2>
+    <div>%(faq)s</div>
+  </section>
+
+  %(ad)s
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">%(short)s dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <div>%(qahtml)s</div>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other lists in the pilot. On the live site each one links to its own page.</p>
+    <ul class="next">%(others)s</ul>
+  </section>
+
+%(trust)s
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by %(name)s. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul>%(srcs)s</ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-%(slug)s-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%%";
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = %(rules)s;
+  var ROOMS = %(roomsjs)s, TYPE = null;
+  var SHORT = %(shortjs)s, FIRST = %(firstjs)s;
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+%(ld)s
+''' % dict(short=e(short), name=e(s['name']), css=CSS + ROOMCSS, srcname=e(s['srcname']), facts=facts, factnote=e(s['factnote']),
+           first=e(first), chips=chips, bannedtitle=e(s['bannedtitle']), banned=banned, exc=exc, bannednote=e(s['bannednote']),
+           groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others, srcs=srcs, slug=s['slug'],
+           rules=json.dumps([r + [R['rules'][r[2]]] if r[2] in R.get('rules', {}) else r for r in s['rules']]), switch=roomswitch(R),
+           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
+
+NO2027 = ('Move-in', '2027 dates not posted', 'Check back in spring.')
+S = []
+
+S.append(dict(slug='clemson', short='Clemson', name='Clemson University', srcname='Clemson Home pages',
+  facts=[('Bed size', 'Twin XL', 'Full-size in Douthit Hills West, Buildings A to D'),
+         ('Microwave', 'Not in residence halls', 'Allowed only in apartment kitchens. MicroFridge rental is offered.'),
+         ('Mini-fridge', 'Up to 3.6 cubic feet', 'Anything larger is prohibited.'),
+         ('Hanging things', 'Push pins or white tack', 'No screws or nails. Clemson reports drywall damage from Command strips.'),
+         ('Laundry and printing', 'Both included', 'No laundry change needed, and each student gets a printing quota.'),
+         NO2027],
+  factnote='Beds are modular and can be raised without a kit. Outside loft kits are not allowed.',
+  bannedtitle='Not allowed in University Housing',
+  banned=['Microwaves in residence halls', 'Rice cookers, toaster ovens and hot plates', 'Extension cords', 'Air conditioners and space heaters',
+          'Candles, wax warmers and incense', 'Halogen lamps', 'Refrigerators over 3.6 cubic feet', 'LED strip lights stuck on with adhesive',
+          'Screws and nails in walls', 'Ceiling parachute canopies', 'Hoverboards', 'Grills', 'Fog, smoke and haze machines',
+          'Wireless routers', 'Outside loft kits', 'Pets other than fish (10 gallon tank max)', 'Weapons, explosives and fireworks'],
+  exception=('Different in apartments', 'Apartment kitchens may have microwaves, toasters (not toaster ovens), George Foreman grills, panini presses, slow cookers, blenders and coffee makers.'),
+  bannednote='Curtains must be fire resistant. Clemson asks residents not to flush wipes, even ones labeled flushable.',
+  chips=['Microwave', 'Mini fridge', 'Command strips', 'Loft kit', 'Printer'],
+  rules=[[['microwave'], 'some', 'Microwave', 'Prohibited in residence halls. Allowed only in apartment kitchens. Clemson offers MicroFridge rental.'],
+         [['toaster oven', 'rice cooker', 'hot plate'], 'no', 'Toaster oven, rice cooker or hot plate', 'Prohibited in all University Housing.'],
+         [['toaster'], 'some', 'Toaster', 'Allowed in apartment kitchens only. Toaster ovens are prohibited everywhere.'],
+         [['fridge', 'refrigerator'], 'limits', 'Mini-fridge', 'Allowed up to 3.6 cubic feet.'],
+         [['command', 'hook'], 'limits', 'Command strips', 'Not banned, but Clemson reports drywall damage and recommends other hooks. In cinder block halls they may be the best option.'],
+         [['loft'], 'no', 'Loft kit', 'Outside loft kits are not allowed. Beds are modular and can be raised without one.'],
+         [['printer'], 'yes', 'Printer', 'Allowed, but Clemson says it is not needed. Students get a printing quota each semester.'],
+         [['extension cord'], 'no', 'Extension cord', 'Prohibited. Bring a power strip.'],
+         [['led', 'strip light'], 'limits', 'LED strip lights', 'Only if plugged directly into a wall outlet and not stuck on with adhesive strips.'],
+         [['candle', 'wax', 'incense'], 'no', 'Candles, wax warmers and incense', 'Prohibited in all University Housing.'],
+         [['heater', 'air condition'], 'no', 'Space heater or air conditioner', 'Prohibited in all University Housing.'],
+         [['router'], 'no', 'Wireless router', 'Prohibited in University Housing.'],
+         [['hoverboard'], 'no', 'Hoverboard', 'Prohibited in all University Housing.'],
+         [['fish', 'aquarium'], 'limits', 'Fish', 'The only pet allowed. The tank cannot be larger than 10 gallons.'],
+         [['pet', 'dog', 'cat'], 'no', 'Pets', 'Only fish are allowed. For an emotional support animal, contact Student Accessibility Services.'],
+         [['curtain'], 'limits', 'Curtains', 'Allowed if fire resistant. Clemson recommends a tension rod.'],
+         [['tv', 'television'], 'yes', 'TV', 'On the bring list. Clemson suggests a laptop, tablet or mini-projector to save space.'],
+         [['nail', 'screw'], 'no', 'Nails and screws', 'No drilling or nailing. Use push pins or white sticky tack.']],
+  list=[('Sleep', [('Twin XL sheets, two sets', 'Twin XL everywhere except Douthit Hills West, which needs full-size bedding.', 'Twin XL sheet set'),
+                   ('Mattress cover or topper', 'On the Clemson bring list. Match the size to your hall.', 'Twin XL mattress topper'),
+                   ('Pillows and blankets', 'Bedding is not provided.')]),
+        ('Power and tech', [('Power strip', 'Extension cords are prohibited, so this is the only way to add outlets.', 'Surge-protected power strip'),
+                            ('Laptop', 'Clemson publishes its own recommended laptop list.'),
+                            ('Flashlight and batteries', 'On the Clemson bring list.')]),
+        ('Bath and laundry', [('Shower flip-flops', 'For shared bathrooms.'),
+                              ('Towels and toiletries', 'Bath, hand and washcloth.'),
+                              ('Laundry basket, HE detergent and softener', 'Machines are high efficiency. Laundry is included, so skip the quarters.'),
+                              ('Shower curtain and toilet paper (suites and apartments)', 'Residents with their own bathroom supply and clean it themselves.')]),
+        ('Room', [('Push pins or white sticky tack', 'What Clemson says to hang posters with.', 'Push pins and white mounting tack'),
+                  ('Storage bins or crates', 'Clemson suggests crates for storage.'),
+                  ('Broom and dustpan or small vacuum', 'On the Clemson bring list.'),
+                  ('Bowl, plate, flatware and a can opener', 'On the Clemson bring list.'),
+                  ('Trash can', 'On the Clemson bring list.'),
+                  ('Hangers', 'On the Clemson bring list.'),
+                  ('Folding chair or inflatable seating', 'Clemson suggests these over a futon.'),
+                  ('Umbrella, raincoat and boots', 'On the Clemson bring list.'),
+                  ('First aid kit and medicine', 'On the Clemson bring list.'),
+                  ('Reusable water bottle', 'On the Clemson bring list.')]),
+        ('Kitchen', [('A kitchen appliance or two', 'Apartment kitchens may have a microwave, toaster, slow cooker, blender, coffee maker, panini press or George Foreman grill.'),
+                     ('Skip the toaster oven', 'Toasters are fine in an apartment kitchen. Toaster ovens are prohibited everywhere.')])],
+  rooms=dict(types=[('hall', 'Residence hall'), ('suite', 'Suite'), ('apartment', 'Apartment')],
+    blurbs={'hall': 'Showing a residence hall room with a shared hall bathroom.',
+            'suite': 'Showing a suite. You have your own bathroom, so you supply it and clean it. Appliance rules stay the same as a residence hall, because only apartment kitchens get the exceptions.',
+            'apartment': 'Showing an apartment. The kitchen opens up microwaves, toasters and a few other appliances, and you supply and clean your own bathroom.'},
+    only={'Shower curtain and toilet paper (suites and apartments)': 'suite apartment', 'Shower flip-flops': 'hall',
+          'A kitchen appliance or two': 'apartment', 'Skip the toaster oven': 'apartment'},
+    banned={'Microwaves in residence halls': 'hall suite'},
+    skip={'A microwave.': 'hall suite'},
+    rules={'Microwave': {'hall': ['no', 'Prohibited in residence halls. Clemson offers MicroFridge rental.'],
+                         'suite': ['no', 'Allowed only in apartment kitchens. Clemson offers MicroFridge rental.'],
+                         'apartment': ['yes', 'Allowed in apartment kitchens.']},
+           'Toaster': {'hall': ['no', 'Allowed in apartment kitchens only.'], 'suite': ['no', 'Allowed in apartment kitchens only.'],
+                       'apartment': ['yes', 'Allowed in apartment kitchens. Toaster ovens are still prohibited.']}}),
+  tape_note='Label every bag with name, hall and room number. Clemson asks families to use as few boxes as possible.',
+  skip=[('A microwave.', 'Prohibited in residence halls. Rent the MicroFridge if you want one.'),
+        ('A printer.', 'Clemson gives each student a printing quota.'),
+        ('Quarters for laundry.', 'Laundry is included.'),
+        ('A loft kit.', 'Not allowed, and the beds raise without one.'),
+        ('A futon.', 'Clemson suggests folding or inflatable seating to save space.'),
+        ('A big refrigerator.', 'The limit is 3.6 cubic feet.')],
+  faq=[('Which beds are not Twin XL?', 'Douthit Hills West, Buildings A, B, C and D, has full-size beds. Everywhere else is Twin XL.'),
+       ('What can I hang things with?', 'Push pins or white sticky tack. No screws or nails. Clemson has seen drywall damage from Command strips and suggests over-the-door, magnetic or suction hooks, though in cinder block halls Command strips may be the best option.'),
+       ('Who cleans the bathroom?', 'Custodial staff clean common bathrooms. If your room, suite or apartment has its own sink, bathroom or kitchenette, you clean it.'),
+       ('Can my student have a pet?', 'Fish only, in a tank of 10 gallons or less. For an emotional support animal, contact Student Accessibility Services.')],
+  sources=[('Clemson Home: packing list', 'https://www.clemson.edu/housing-dining/residential-resources/packing-list.html'),
+           ('Clemson Home: housing policies', 'https://www.clemson.edu/housing-dining/residential-resources/policies-1.html')],
+  others=['James Madison', 'Appalachian State', 'UNC Charlotte', 'Texas A&M']))
+
+S.append(dict(slug='appstate', short='App State', name='Appalachian State University', srcname='App State University Housing pages',
+  facts=[('Sheets', 'Wait for your room', 'The school says to choose the size after you get your assignment.'),
+         ('Microwave', 'One per room', '1200 watts or 10 amps max. None extra in a MicroFridge room.'),
+         ('Mini-fridge', 'One per room', 'None extra in a MicroFridge room or in Appalachian Heights.'),
+         ('Power strip', 'One, UL approved', 'No more than 6 sockets. Extension cords are banned.'),
+         ('Hanging things', 'Poster putty or painter\'s tape', 'Command strips are on the banned list.'),
+         NO2027],
+  factnote='Rooms in APH, App Heights, Mountaineer, Doughton, Gardner, LLC, Lovill, Newland and White are already carpeted, so skip the rug there.',
+  bannedtitle='Banned in the residence halls',
+  banned=['Command strips, duct tape, double-sided tape and clear tape', 'Extension cords and multi-plug adapters', 'Any appliance over 1200 watts or 10 amps',
+          'Toasters, toaster ovens, hot plates and coffee pots with open coils', 'Deep fryers and electric grills', 'Electric blankets',
+          'Electric and kerosene heaters', 'Air conditioners and ceiling fans', 'Candles and incense, even as decoration', 'Halogen lamps and lava lamps',
+          'Multi-bulb lamps with plastic shades', 'Wireless routers', 'Lofts, unless the University provides them', 'Personal mattresses and waterbeds',
+          'Cinder blocks', 'Nails and screws in walls', 'Power tools', 'Mopeds, motorbikes and scooters', 'Pets, except fish in a tank of 10 gallons or less',
+          'Knives and other weapons, with narrow exceptions'],
+  exception=('Bed risers: six halls only', 'Bed risers are banned except in Cannon, Cone, Frank, Mountaineer, East and Summit.'),
+  bannednote='The knife rule has exceptions for food preparation tools and personal shaving razors.',
+  chips=['Command strips', 'Bed risers', 'Coffee pot', 'Electric blanket', 'Microwave'],
+  rules=[[['command', 'duct tape', 'scotch', 'double-sided', 'masking'], 'no', 'Command strips and most tapes', 'On the banned list as adhesives that may damage walls. The bring list names poster putty and painter\'s tape.'],
+         [['riser'], 'some', 'Bed risers', 'Allowed only in Cannon, Cone, Frank, Mountaineer, East and Summit.'],
+         [['coffee'], 'no', 'Coffee pot', 'Coffee pots are listed with open-coil appliances on the banned list. Ask University Housing about a pod machine before buying.'],
+         [['electric blanket'], 'no', 'Electric blanket', 'On the banned list.'],
+         [['microwave'], 'limits', 'Microwave', 'One per room, 1200 watts or 10 amps max. Not allowed in rooms that have a MicroFridge, or in Appalachian Heights.'],
+         [['fridge', 'refrigerator'], 'limits', 'Small refrigerator', 'One per room. Not allowed in rooms that have a MicroFridge, or in Appalachian Heights.'],
+         [['toaster', 'hot plate', 'fryer', 'grill'], 'no', 'Open-coil cooking appliances', 'Toasters, toaster ovens, hot plates, deep fryers and electric grills are banned.'],
+         [['extension cord', 'adapter'], 'no', 'Extension cords and multi-plug adapters', 'Banned. One UL-approved power strip with up to 6 sockets is allowed.'],
+         [['power strip', 'surge'], 'limits', 'Power strip', 'One, UL approved, with no more than 6 sockets.'],
+         [['loft'], 'no', 'Loft', 'Not allowed unless provided by the University.'],
+         [['heater'], 'no', 'Heater', 'Electric and kerosene heaters are banned.'],
+         [['candle', 'incense'], 'no', 'Candles and incense', 'Banned, including for decoration.'],
+         [['lava', 'halogen'], 'no', 'Lava or halogen lamp', 'Banned.'],
+         [['router'], 'no', 'Wireless router', 'Banned.'],
+         [['fan'], 'yes', 'Free-standing fan', 'On the bring list. Ceiling fans are banned.'],
+         [['rug', 'carpet'], 'yes', 'Rug', 'On the bring list. Several halls are already carpeted.'],
+         [['fish', 'aquarium'], 'limits', 'Fish', 'The only pet allowed, in a tank of 10 gallons or less.'],
+         [['pet', 'dog', 'cat'], 'no', 'Pets', 'Banned, except fish.'],
+         [['bike', 'bicycle'], 'yes', 'Bicycle', 'On the bring list, with a U-lock.'],
+         [['tv', 'television'], 'yes', 'TV', 'A digital cable-ready TV is on the bring list.'],
+         [['mattress'], 'no', 'Your own mattress', 'Personal mattresses are banned.']],
+  list=[('Sleep', [('Sheets, after you get your room', 'Sizes vary, so the school says to wait for your assignment.'),
+                   ('Mattress pad', 'On the App State bring list. Match it to your assigned bed.'),
+                   ('Pillows, blankets and comforter', 'Electric blankets are banned, so pack warm regular ones.')]),
+        ('Power and tech', [('One UL-approved power strip, 6 sockets or fewer', 'The only way to add outlets. Extension cords and multi-plug adapters are banned.', 'UL-listed 6-outlet power strip'),
+                            ('Computer and Ethernet cable', 'On the App State bring list.'),
+                            ('Desk lamp', 'Not halogen, and no multi-bulb lamps with plastic shades.', 'Single-bulb LED desk lamp'),
+                            ('Flashlight', 'On the App State bring list.')]),
+        ('Bath and laundry', [('Shower flip-flops and shower caddy', 'For shared bathrooms.', 'Mesh shower caddy'),
+                              ('Towels, washcloths and toiletries', 'On the App State bring list.'),
+                              ('Laundry basket, detergent and dryer sheets', 'On the App State bring list.')]),
+        ('Room', [('Poster putty and painter\'s tape', 'What the bring list names for walls. Command strips are banned.', 'Poster putty and painter\'s tape'),
+                  ('Free-standing fan', 'On the bring list. Air conditioners are banned.', 'Free-standing fan'),
+                  ('Rug, if your hall is not carpeted', 'Check the carpeted halls list under Quick facts first.'),
+                  ('Storage containers', 'On the App State bring list.'),
+                  ('Hangers and a trash can', 'On the App State bring list.'),
+                  ('Mop, broom and cleaning supplies', 'On the App State bring list.'),
+                  ('Umbrella, rain coat and boots', 'All three are on the school\'s own list.'),
+                  ('Bicycle with a U-lock (optional)', 'On the App State bring list.'),
+                  ('Prescriptions and health insurance information', 'Filled and up to date, including glasses and contacts.')])],
+  tape_note='Duct tape and most household tapes are banned on walls and doors, so keep packing tape for the boxes only.',
+  skip=[('Command strips.', 'Banned as an adhesive that may damage walls.'),
+        ('A coffee pot or toaster.', 'Both are on the open-coil banned list.'),
+        ('An electric blanket.', 'Banned.'),
+        ('Bed risers, unless you are in one of six halls.', 'Cannon, Cone, Frank, Mountaineer, East and Summit only.'),
+        ('A second microwave or fridge.', 'One of each per room, and none extra in a MicroFridge room.'),
+        ('Your own mattress.', 'Personal mattresses are banned.')],
+  faq=[('Which sheets should we buy?', 'Wait. App State tells students to choose a sheet size after they receive a room assignment.'),
+       ('Can we bring a microwave and fridge?', 'One of each per room, each under 1200 watts or 10 amps. If the room has a MicroFridge, neither is allowed. Appalachian Heights apartments have a full kitchen, so no extras there.'),
+       ('How do we hang posters?', 'The bring list names poster putty and painter\'s tape. Command strips, duct tape, double-sided tape, nails and screws are banned.'),
+       ('Can my student smoke or vape in the hall?', 'No. App State is a smoke-free campus, and electronic cigarettes are on the banned list.')],
+  sources=[('App State University Housing: what to bring', 'https://housing.appstate.edu/pagesmith/12'),
+           ('App State University Housing: what not to bring', 'https://housing.appstate.edu/pagesmith/13')],
+  others=['James Madison', 'Clemson', 'UNC Charlotte', 'Texas A&M']))
+
+S.append(dict(slug='charlotte', short='UNC Charlotte', name='UNC Charlotte', srcname='the UNC Charlotte Housing packing list',
+  facts=[('Bed size', 'Check your hall', 'The school\'s packing list does not give a mattress size.'),
+         ('Microwave', 'Allowed', 'On the school\'s small appliance list.'),
+         ('Mini-fridge', 'Up to 4.5 cubic feet', 'Fridge or MicroFridge combination unit.'),
+         ('Power strip', 'Needs a switch or fuse', 'Multi-plug cords and outlets without a fuse are prohibited.'),
+         ('Hanging things', 'Small tacks or push pins', 'The school warns that Command strips can damage walls.'),
+         NO2027],
+  factnote='Bed risers are on the bring list. Loft beds are prohibited.',
+  bannedtitle='Prohibited in all residential areas',
+  banned=['Air fryers, deep fryers, rice cookers and popcorn machines', 'Hot plates and open-coil burners', 'Space heaters', 'Candles with wicks and incense',
+          'Halogen lamps and bulbs', 'Loft beds', 'Personal wireless routers and antennas', 'LED light strips with adhesive', 'Ceiling tapestries',
+          'Multi-plug extension cords and outlets without a fuse', 'Devices that are not UL approved', 'Hoverboards, e-scooters and other lithium-ion ride-ons',
+          'Recording devices such as Ring cameras', '3D printers and laminators', 'Extra door locks', 'Live Christmas trees', 'Aquariums over 10 gallons',
+          'Pets other than fish, outside approved cases', 'Weapons, as defined by University Policy 702'],
+  exception=('Allowed only in apartment kitchens', 'Air fryers, regular toasters, toaster ovens, George Foreman grills, Instant Pots, rice cookers, electric woks and griddles, and stovetop kettles.'),
+  bannednote='Pet-friendly housing, approved emotional support animals and service animals are the exceptions to the pet rule.',
+  chips=['Air fryer', 'Bed risers', 'Loft bed', 'Ring camera', 'Electric kettle'],
+  rules=[[['air fryer', 'airfryer'], 'some', 'Air fryer', 'Prohibited in residential areas. Permitted only in apartment kitchens.'],
+         [['riser'], 'yes', 'Bed risers', 'On the school\'s bring list.'],
+         [['loft'], 'no', 'Loft bed', 'Prohibited in all residential areas.'],
+         [['ring', 'camera', 'recording'], 'no', 'Recording devices', 'Recording devices such as Ring cameras are prohibited.'],
+         [['electric kettle', 'electric tea'], 'yes', 'Electric tea kettle', 'On the small appliance list. Stovetop kettles are for apartment kitchens only.'],
+         [['kettle'], 'some', 'Stovetop kettle', 'Apartment kitchens only. An electric tea kettle is allowed in rooms.'],
+         [['toaster', 'instant pot', 'rice cooker', 'pressure cooker', 'george foreman', 'grill', 'griddle', 'wok'], 'some', 'Countertop cooking appliances', 'Permitted only in apartment kitchens.'],
+         [['microwave'], 'yes', 'Microwave', 'On the small appliance list.'],
+         [['fridge', 'refrigerator'], 'limits', 'Mini-fridge', 'Allowed up to 4.5 cubic feet, including a MicroFridge combination unit.'],
+         [['power strip', 'surge'], 'limits', 'Power strip', 'Must have an on/off switch or a built-in fuse or circuit breaker.'],
+         [['extension cord'], 'limits', 'Extension cord', 'Multi-plug extension cords without a fuse are prohibited.'],
+         [['coffee'], 'yes', 'Coffee maker', 'On the small appliance list.'],
+         [['iron'], 'limits', 'Iron', 'Allowed with automatic shutoff.'],
+         [['led', 'strip light'], 'no', 'LED light strips with adhesive', 'Prohibited.'],
+         [['tapestry', 'tapestries'], 'limits', 'Tapestry', 'Ceiling tapestries are prohibited.'],
+         [['command'], 'limits', 'Command strips', 'Not prohibited, but the school warns they damage walls when removed improperly and suggests tacks or push pins.'],
+         [['hoverboard', 'scooter', 'e-bike', 'ebike'], 'no', 'Lithium-ion ride-ons', 'Hoverboards, scooters and similar devices may not be kept in a room, unless approved through the Office of Disability.'],
+         [['3d printer', 'laminator'], 'no', '3D printers and laminators', 'Prohibited.'],
+         [['router'], 'no', 'Wireless router', 'Personal routers are prohibited.'],
+         [['heater'], 'no', 'Space heater', 'Prohibited.'],
+         [['candle', 'incense'], 'no', 'Candles and incense', 'Candles with wicks, incense and open flames are prohibited.'],
+         [['knife', 'knives'], 'limits', 'Knives', 'Kitchen knives for food preparation are permitted. A pocket or utility knife of 3 inches or less is allowed. Bowie knives, daggers and switchblades are prohibited.'],
+         [['fish', 'aquarium'], 'limits', 'Fish', 'Allowed in a tank of 10 gallons or less.'],
+         [['pet', 'dog', 'cat'], 'some', 'Pets', 'Only in pet-friendly housing, or as an approved ESA or service animal.'],
+         [['printer'], 'limits', 'Printer', 'A regular printer is on the bring list. 3D printers are prohibited.'],
+         [['fan'], 'yes', 'Fan', 'An oscillating or box fan is on the bring list.']],
+  list=[('Sleep', [('Pillow, sheets and blankets', 'Confirm your hall\'s mattress size before buying sheets. The school\'s list does not state one.'),
+                   ('Bed risers', 'On the bring list. Loft beds are prohibited, so risers are how you gain storage.', 'Adjustable bed risers')]),
+        ('Power and tech', [('Power strip with an on/off switch or fuse', 'The school requires a switch or a built-in fuse or circuit breaker.', 'Power strip with switch and circuit breaker'),
+                            ('Ethernet cable (RJ-45)', 'On the bring list. Personal routers are prohibited.'),
+                            ('Coaxial cable, if bringing a TV', 'The list calls for a CATV-grade coaxial jumper.'),
+                            ('Desk lamp', 'Not halogen.', 'LED desk lamp'),
+                            ('Portable phone charger', 'On the bring list.')]),
+        ('Small appliances', [('Mini-fridge, 4.5 cubic feet or less', 'The one stated appliance limit.', 'Compact refrigerator, 4.5 cubic feet or less'),
+                              ('Microwave', 'On the small appliance list.'),
+                              ('Coffee maker or electric tea kettle', 'Both are on the list. Stovetop kettles are not for rooms.'),
+                              ('Iron with automatic shutoff', 'Only with auto shutoff. A steamer is also listed.')]),
+        ('Bath and laundry', [('Towels and toiletries', 'On the bring list.'),
+                              ('Toilet paper (suites and apartments)', 'On the bring list for those room types.'),
+                              ('Laundry basket and detergent', 'On the bring list.')]),
+        ('Room', [('Small tacks or push pins', 'What the school suggests for decor.', 'Push pins and small tacks'),
+                  ('Oscillating or box fan', 'On the bring list.', 'Oscillating fan'),
+                  ('Lockable container for valuables', 'On the bring list.', 'Small lockable storage box', False),
+                  ('Cleaning supplies and trash bags', 'Disinfectant, broom, mop or vacuum.'),
+                  ('Hangers', 'On the bring list.'),
+                  ('First aid kit and labeled prescriptions', 'Thermometer, bandages and the basics.'),
+                  ('Bicycle and lock (optional)', 'On the bring list.'),
+                  ('Umbrella', 'On the bring list.')])],
+  tape_note='Label each box with name, building, room number and cell phone number, which is what the school asks for on move-in day.',
+  skip=[('An air fryer.', 'Prohibited outside apartment kitchens.'),
+        ('A loft bed.', 'Prohibited. Bring risers.'),
+        ('Stick-on LED strip lights.', 'Prohibited when they use adhesive.'),
+        ('A Ring camera or video doorbell.', 'Recording devices are prohibited.'),
+        ('A hoverboard or e-scooter.', 'Lithium-ion ride-ons cannot be kept in a room.'),
+        ('A Wi-Fi router.', 'Personal routers are prohibited.')],
+  faq=[('Can my student raise the bed?', 'With bed risers, yes. They are on the school\'s bring list. Loft beds are prohibited.'),
+       ('Is an air fryer allowed?', 'Only in apartment kitchens. In other residential areas, air fryers, deep fryers and rice cookers are prohibited.'),
+       ('Are pets allowed?', 'Fish in a tank of 10 gallons or less. Other pets only in pet-friendly housing, or as an approved emotional support or service animal.'),
+       ('What about a pocket knife?', 'A pocket or utility knife of 3 inches or less from handle to tip is permitted, along with kitchen knives for food preparation.')],
+  sources=[('UNC Charlotte Housing and Residence Life: packing list and prohibited items', 'https://housing.charlotte.edu/campus-living/about-your-room/packing-list')],
+  others=['James Madison', 'Clemson', 'Appalachian State', 'Texas A&M']))
+
+S.append(dict(slug='tamu', short='Texas A&M', name='Texas A&M University', srcname='the Texas A&M Residence Life move-in page',
+  facts=[('Hall mattress', '36 x 77 inches', 'Longer than a standard twin, shorter than a Twin XL. Apartments are 54 x 75.'),
+         ('Microwave', '700 watts max', 'Check the wattage before you buy.'),
+         ('Mini-fridge', '4.4 cubic feet max', 'A fridge and microwave combo can be rented.'),
+         ('Coffee maker', '2 to 4 cups', 'Larger machines are over the limit.'),
+         ('Power strip', 'Needs a circuit breaker', 'Extension cords and plain power strips are prohibited.'),
+         ('Move-in', '2027 dates not posted', 'The last fall move-in listed ran August 18 to 23.')],
+  factnote='The Corps of Cadets halls follow a much stricter list than the one on this page.',
+  bannedtitle='Not allowed in the residence halls',
+  banned=['Toasters and toaster ovens', 'Hot plates, electric skillets, griddles and grills', 'Pressure cookers and induction cookers', 'Sandwich makers',
+          'Hot oil popcorn poppers', 'Camping stoves', 'Candles', 'Halogen lamps', 'Space heaters',
+          'Extension cords and power strips without circuit breakers', 'Wireless routers not issued by the university', 'Nails for wall hangings',
+          'Power tools', 'Road signs', 'Fireworks and explosives', 'Weapons, apart from what Texas law permits'],
+  exception=('Corps of Cadets halls are stricter', 'No microwaves, refrigerators, coffee makers, floor rugs, mattress pads, posters or gaming consoles. Cadets bring two sets of white twin sheets.'),
+  bannednote='Pets are covered by a separate university policy. Apartments have their own list, which also bans air conditioning units.',
+  chips=['Microwave', 'Toaster', 'Coffee maker', 'Instant Pot', 'Mini fridge'],
+  rules=[[['microwave'], 'limits', 'Microwave', 'Allowed up to 700 watts. Not allowed in Corps of Cadets halls.'],
+         [['toaster'], 'no', 'Toaster or toaster oven', 'Prohibited in residence halls.'],
+         [['coffee', 'keurig'], 'limits', 'Coffee maker', 'Allowed at 2 to 4 cups. Not allowed in Corps of Cadets halls.'],
+         [['instant pot', 'pressure cooker'], 'no', 'Pressure cooker', 'Prohibited in residence halls.'],
+         [['fridge', 'refrigerator'], 'limits', 'Refrigerator', 'Allowed up to 4.4 cubic feet. Not allowed in Corps of Cadets halls.'],
+         [['crock', 'slow cooker'], 'yes', 'Crock pot', 'On the allowed list.'],
+         [['rice cooker'], 'yes', 'Rice cooker', 'On the allowed list.'],
+         [['hot plate', 'skillet', 'griddle', 'grill', 'sandwich maker', 'induction'], 'no', 'Countertop cooking appliances', 'Hot plates, electric skillets, griddles, grills, sandwich makers and induction cookers are prohibited.'],
+         [['extension cord'], 'no', 'Extension cord', 'Prohibited. Use a power strip with a built-in circuit breaker.'],
+         [['power strip', 'surge'], 'limits', 'Power strip', 'Must have a built-in circuit breaker.'],
+         [['riser'], 'limits', 'Bed risers', 'Risers with outlets must be UL approved and have a built-in circuit breaker.'],
+         [['router'], 'no', 'Wireless router', 'Only university-issued routers are allowed.'],
+         [['candle'], 'no', 'Candles', 'Prohibited.'],
+         [['heater'], 'no', 'Space heater', 'Prohibited.'],
+         [['halogen'], 'no', 'Halogen lamp', 'Prohibited.'],
+         [['nail'], 'no', 'Nails', 'Nails for wall hangings are prohibited.'],
+         [['iron'], 'yes', 'Iron', 'An iron and small ironing board are on the bring list.'],
+         [['road sign'], 'no', 'Road signs', 'Prohibited.']],
+  list=[('Sleep', [('Sheets that fit a 36 x 77 inch mattress', 'A standard twin is 75 inches long and a Twin XL is 80, so check the fit before buying.'),
+                   ('Pillows, pillowcases and a blanket or comforter', 'On the Texas A&M bring list.'),
+                   ('Bed risers (optional)', 'If they have outlets, they must be UL approved with a built-in circuit breaker.', 'Bed risers without outlets')]),
+        ('Power and tech', [('Power strip with a built-in circuit breaker', 'Extension cords and plain power strips are prohibited.', 'UL-listed power strip with circuit breaker'),
+                            ('Ethernet cable, 10 to 15 feet', 'The length the school lists. Personal routers are not allowed.')]),
+        ('Small appliances', [('Microwave, 700 watts or less', 'The limit is lower than most full-size microwaves.', 'Compact 700-watt microwave'),
+                              ('Mini-fridge, 4.4 cubic feet or less', 'Or rent the fridge and microwave combo through Residence Life.', 'Compact refrigerator, 4.4 cubic feet or less'),
+                              ('Coffee maker, 2 to 4 cups', 'Larger machines are over the limit.', 'Small coffee maker, 4 cups or less'),
+                              ('Crock pot or rice cooker (optional)', 'Both are on the allowed list.')]),
+        ('Bath and laundry', [('Bath towels, hand towels and washcloths', 'On the Texas A&M bring list.'),
+                              ('Bathrobe', 'On the Texas A&M bring list.'),
+                              ('Iron and small ironing board', 'On the Texas A&M bring list.')]),
+        ('Room', [('Extra hangers', 'The school says students collect a lot of free T-shirts.'),
+                  ('Removable wall hooks or putty', 'Nails for wall hangings are prohibited.')])],
+  tape_note='Label every bag with name, hall and room number.',
+  skip=[('A toaster.', 'Prohibited in residence halls.'),
+        ('A microwave over 700 watts.', 'Check the label. Many are over the limit.'),
+        ('An Instant Pot or other pressure cooker.', 'Prohibited.'),
+        ('A Wi-Fi router.', 'Only university-issued routers are allowed.'),
+        ('A full-size coffee maker.', 'The limit is 2 to 4 cups.'),
+        ('Nails.', 'Not allowed for wall hangings.')],
+  faq=[('What sheets fit the bed?', 'Residence hall mattresses are 36 x 77 inches. That is between a standard twin and a Twin XL, so check the fitted sheet\'s dimensions. Apartment mattresses are 54 x 75 inches.'),
+       ('Is this list right for the Corps of Cadets?', 'No. Corps halls prohibit microwaves, refrigerators, coffee makers, rugs, mattress pads, posters and gaming consoles, and cadets bring two sets of white twin sheets. Use the Corps checklist from Residence Life.'),
+       ('When is move-in?', 'Fall 2027 dates are not posted yet. The most recent fall move-in on the school\'s page ran Tuesday, August 18 through Sunday, August 23.'),
+       ('Can we rent a fridge and microwave?', 'Yes. Residence Life offers a refrigerator and microwave combo as an add-on, along with linen packages and personal safes.')],
+  sources=[('Texas A&M Residence Life: move-in', 'https://reslife.tamu.edu/movein')],
+  others=['James Madison', 'Clemson', 'Appalachian State', 'UNC Charlotte']))
+
+for s in S:
+    out = D + '/%s-packing-list.html' % s['slug']
+    open(out, 'w').write(page(s))
+    js = re.search(r'<script>(.*?)</script>', open(out).read(), re.S).group(1)
+    open(D + '/chk-%s.js' % s['slug'], 'w').write(js)
+    print(out)

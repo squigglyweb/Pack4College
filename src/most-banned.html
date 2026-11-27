@@ -1,0 +1,306 @@
+<title>Most-Banned Dorm Items</title>
+<meta name="description" content="What colleges ban most often in dorms, counted from the housing rules of 17 schools: candles, space heaters, air fryers, Command strips and more.">
+<meta property="og:title" content="What Colleges Ban Most Often in Dorms: 17 Schools Counted">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+.chart { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); }
+.row { border-bottom: 1px solid var(--rule); }
+.row:last-child { border-bottom: 0; }
+.row details { border: 0; }
+.row summary { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 14px; list-style: none; font-weight: 400; }
+.row summary::-webkit-details-marker { display: none; }
+.lab { font-weight: 600; min-width: 0; }
+.lab::after { content: " +"; color: var(--muted); font-weight: 400; }
+.row details[open] .lab::after { content: " \2212"; }
+.val { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.track { grid-column: 1 / -1; height: 12px; background: var(--bg); }
+.track i { display: block; height: 100%; background: var(--ink); border-radius: 0 4px 4px 0; }
+.row summary:hover .track i { background: var(--tape); }
+.more { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; color: var(--muted); }
+.more p { padding: 0; max-width: none; }
+.more b { color: var(--ink); font-weight: 600; }
+.more ul { margin: 0; padding-left: 18px; }
+.take { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+.take li { counter-increment: t; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.take li::before { content: counter(t); font-family: var(--display); font-size: 1.7rem; line-height: 1; color: var(--tape); }
+.take b { display: block; font-weight: 600; }
+.take span { color: var(--muted); font-size: 0.95rem; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.links li { border: 1px solid var(--rule); padding: 7px 12px; font-size: 0.9rem; background: var(--surface); }
+.links a { font-weight: 600; }
+.crumb { font-size: 0.85rem; color: var(--band-muted); margin-top: 1.5rem; }
+.crumb + h1 { margin-top: 0.6rem; }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
+    <p class="crumb"><a href="https://claude.ai/artifact/CYXJ1dUWknL13t4LPhRnh8">Home</a> / Guides / Plan</p>
+    <h1>What colleges <em>ban most often</em></h1>
+    <p class="lede">We read the housing rules at 17 schools and counted. Here is what gets banned in dorm rooms, from almost everywhere to only a few.</p>
+    <p class="checked">Counted from each school's own housing pages on November 26, 2026. 17 schools is a small sample, mostly in North Carolina, and it grows as we add schools.</p>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <section aria-labelledby="chart-h">
+    <h2 id="chart-h">Banned in dorm rooms, out of 17 schools</h2>
+    <p class="note">Each bar counts schools that ban the item in standard residence hall rooms. Tap a row to see which schools, and what the others say.</p>
+    <ol class="chart">
+<li class="row"><details id="item-0"><summary>
+      <span class="lab">Candles</span><span class="val">16 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:94.1%"></i></span>
+    </summary><div class="more"><p>Buy a flameless one. A few schools ban wax warmers too.</p><p><b>Banned at:</b> JMU, Clemson, App State, UNC Charlotte, Texas A&amp;M, NC State, UNC, ECU, UNCW, UNCG, WCU, NC A&amp;T, NCCU, WSSU, ECSU, Chowan.</p><p><b>Not on the list at:</b> UNCP. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-1"><summary>
+      <span class="lab">Space heaters</span><span class="val">16 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:94.1%"></i></span>
+    </summary><div class="more"><p>Pack a warm blanket instead.</p><p><b>Banned at:</b> JMU, Clemson, App State, UNC Charlotte, Texas A&amp;M, NC State, ECU, UNCW, UNCG, WCU, UNCP, NC A&amp;T, NCCU, WSSU, ECSU, Chowan.</p><p><b>Not on the list at:</b> UNC. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-2"><summary>
+      <span class="lab">Pets other than fish</span><span class="val">14 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:82.4%"></i></span>
+    </summary><div class="more"><p>Fish are the usual exception, often with a 10 gallon limit.</p><p><b>Banned at:</b> JMU, Clemson, App State, NC State, ECU, UNCW, UNCG, WCU, UNCP, NC A&amp;T, NCCU, WSSU, ECSU, Chowan.</p><ul><li><b>UNC Charlotte:</b> only in pet-friendly housing</li></ul><p><b>Not on the list at:</b> Texas A&amp;M, UNC. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-3"><summary>
+      <span class="lab">Halogen lamps</span><span class="val">14 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:82.4%"></i></span>
+    </summary><div class="more"><p>Any LED desk lamp is fine.</p><p><b>Banned at:</b> JMU, Clemson, App State, UNC Charlotte, Texas A&amp;M, NC State, UNC, UNCW, UNCG, WCU, NCCU, WSSU, ECSU, Chowan.</p><p><b>Not on the list at:</b> ECU, UNCP, NC A&amp;T. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-4"><summary>
+      <span class="lab">Hot plates</span><span class="val">13 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:76.5%"></i></span>
+    </summary><div class="more"><p>Leave it home.</p><p><b>Banned at:</b> Clemson, App State, UNC Charlotte, Texas A&amp;M, NC State, UNC, ECU, UNCG, WCU, NC A&amp;T, NCCU, WSSU, ECSU.</p><ul><li><b>UNCP:</b> listed as permitted</li><li><b>JMU:</b> bans open heating elements without naming hot plates</li><li><b>Chowan:</b> bans glowing elements without naming hot plates</li></ul><p><b>Not on the list at:</b> UNCW. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-5"><summary>
+      <span class="lab">Toasters and toaster ovens</span><span class="val">12 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:70.6%"></i></span>
+    </summary><div class="more"><p>Apartment kitchens are the common exception.</p><p><b>Banned at:</b> JMU, Clemson, App State, UNC Charlotte, Texas A&amp;M, UNC, ECU, UNCW, WCU, NC A&amp;T, NCCU, WSSU.</p><ul><li><b>NC State:</b> its two pages disagree</li><li><b>JMU:</b> allowed in one apartment building</li><li><b>UNC Charlotte:</b> allowed in apartment kitchens</li><li><b>UNC:</b> allowed in apartment kitchens</li></ul><p><b>Not on the list at:</b> UNCG, UNCP, ECSU, Chowan. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-6"><summary>
+      <span class="lab">Extension cords</span><span class="val">11 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:64.7%"></i></span>
+    </summary><div class="more"><p>Bring a power strip with a breaker or surge protection.</p><p><b>Banned at:</b> JMU, Clemson, App State, Texas A&amp;M, NC State, ECU, UNCW, UNCG, WCU, NC A&amp;T, NCCU.</p><ul><li><b>UNC Charlotte:</b> only with a fuse</li><li><b>UNC:</b> three-prong only</li><li><b>WSSU:</b> no daisy chains</li></ul><p><b>Not on the list at:</b> UNCP, ECSU, Chowan. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-7"><summary>
+      <span class="lab">Hoverboards and e-scooters</span><span class="val">10 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:58.8%"></i></span>
+    </summary><div class="more"><p>The worry is lithium batteries charging indoors.</p><p><b>Banned at:</b> Clemson, UNC Charlotte, NC State, UNC, UNCW, UNCG, WCU, UNCP, NC A&amp;T, WSSU.</p><p><b>Not on the list at:</b> JMU, App State, Texas A&amp;M, ECU, NCCU, ECSU, Chowan. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-8"><summary>
+      <span class="lab">Wi-Fi routers</span><span class="val">10 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:58.8%"></i></span>
+    </summary><div class="more"><p>They interfere with campus Wi-Fi. Bring an Ethernet cable.</p><p><b>Banned at:</b> JMU, Clemson, App State, UNC Charlotte, Texas A&amp;M, UNC, UNCW, UNCG, WCU, WSSU.</p><p><b>Not on the list at:</b> NC State, ECU, UNCP, NC A&amp;T, NCCU, ECSU, Chowan. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-9"><summary>
+      <span class="lab">Air fryers</span><span class="val">9 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:52.9%"></i></span>
+    </summary><div class="more"><p>The least settled item on the list. Check your school before you buy.</p><p><b>Banned at:</b> JMU, UNC Charlotte, ECU, UNCG, WCU, UNCP, NC A&amp;T, NCCU, WSSU.</p><ul><li><b>UNC:</b> allowed under 1000 watts</li><li><b>NC State:</b> its two pages disagree</li><li><b>JMU:</b> allowed in one apartment building</li><li><b>UNC Charlotte:</b> allowed in apartment kitchens</li><li><b>NCCU:</b> allowed in two apartment kitchens</li></ul><p><b>Not on the list at:</b> Clemson, App State, Texas A&amp;M, UNCW, ECSU, Chowan. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-10"><summary>
+      <span class="lab">LED strip lights</span><span class="val">8 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:47.1%"></i></span>
+    </summary><div class="more"><p>The adhesive is usually the problem, not the lights.</p><p><b>Banned at:</b> UNC Charlotte, UNC, ECU, UNCW, UNCG, NC A&amp;T, NCCU, WSSU.</p><ul><li><b>Clemson:</b> allowed if not stuck on with adhesive</li></ul><p><b>Not on the list at:</b> JMU, App State, Texas A&amp;M, NC State, WCU, UNCP, ECSU, Chowan. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-11"><summary>
+      <span class="lab">Loft kits from home</span><span class="val">6 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:35.3%"></i></span>
+    </summary><div class="more"><p>Many beds raise or loft on their own.</p><p><b>Banned at:</b> Clemson, App State, UNC Charlotte, UNCW, UNCG, NC A&amp;T.</p><ul><li><b>JMU:</b> allowed if it meets the loft policy</li><li><b>ECU:</b> UL-listed bed lifts only</li><li><b>UNC:</b> beds already loft</li><li><b>WCU:</b> beds already loft</li></ul><p><b>Not on the list at:</b> Texas A&amp;M, NC State, UNCP, NCCU, WSSU, ECSU, Chowan. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-12"><summary>
+      <span class="lab">Your own microwave</span><span class="val">4 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:23.5%"></i></span>
+    </summary><div class="more"><p>These four supply one or rent one.</p><p><b>Banned at:</b> JMU, Clemson, ECU, NC A&amp;T.</p><ul><li><b>12 other schools:</b> allowed, most with a wattage limit between 700 and 1200</li></ul><p><b>Not on the list at:</b> UNCW. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-13"><summary>
+      <span class="lab">Electric blankets</span><span class="val">4 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:23.5%"></i></span>
+    </summary><div class="more"><p>Easy to miss on a winter shopping list.</p><p><b>Banned at:</b> App State, UNCG, WCU, WSSU.</p><p><b>Not on the list at:</b> JMU, Clemson, UNC Charlotte, Texas A&amp;M, NC State, UNC, ECU, UNCW, UNCP, NC A&amp;T, NCCU, ECSU, Chowan. That is not the same as allowed.</p></div></details></li>
+<li class="row"><details id="item-14"><summary>
+      <span class="lab">Command strips</span><span class="val">3 of 17</span>
+      <span class="track" aria-hidden="true"><i style="width:17.6%"></i></span>
+    </summary><div class="more"><p>The item parents assume is always safe. It is not.</p><p><b>Banned at:</b> App State, NC A&amp;T, WSSU.</p><ul><li><b>Clemson:</b> allowed, but it warns about drywall</li><li><b>UNC Charlotte:</b> allowed, but it warns about wall damage</li><li><b>ECU:</b> cinder block walls only</li><li><b>UNCW:</b> some halls only</li><li><b>UNCG:</b> traditional halls only</li><li><b>UNCP:</b> recommended</li></ul><p><b>Not on the list at:</b> JMU, Texas A&amp;M, NC State, UNC, WCU, NCCU, ECSU, Chowan. That is not the same as allowed.</p></div></details></li>
+    </ol>
+    <p class="note">If an item is not on a school's list, that does not mean it is allowed. It means the school did not say.</p>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="take-h">
+    <h2 id="take-h">What this means for your shopping list</h2>
+    <ol class="take">
+      <li><div><b>Skip anything with a flame or a glowing coil.</b><span>Candles, space heaters, hot plates and halogen lamps are banned almost everywhere we looked.</span></div></li>
+      <li><div><b>Do not buy an air fryer until you check.</b><span>Nine schools ban them in dorm rooms, one allows them, and one cannot agree with itself.</span></div></li>
+      <li><div><b>Command strips are not a safe bet.</b><span>Three schools ban them and five more limit where they can go. Look up your hall first.</span></div></li>
+      <li><div><b>Wait on the microwave.</b><span>Four schools supply or rent one, and the rest set wattage limits that many store models exceed.</span></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="schools-h">
+    <h2 id="schools-h">Check your own school</h2>
+    <p class="note">Every count above comes from these pages. Each one has the full list and the school's sources.</p>
+    <ul class="links"><li><a href="https://claude.ai/artifact/V8H2ZJbSSJuGVxpcPnJTZc">JMU</a></li><li><a href="https://claude.ai/artifact/P6jhN8eaQTAJMmrMm9E5UG">Clemson</a></li><li><a href="https://claude.ai/artifact/QuJ7DiwDvadrcRGHJoYVhi">App State</a></li><li><a href="https://claude.ai/artifact/2snAeVNFT6PUXniGnPByu7">UNC Charlotte</a></li><li><a href="https://claude.ai/artifact/FuS1u3o2kTJUyEiQ3bvFde">Texas A&amp;M</a></li><li><a href="https://claude.ai/artifact/WDnsJz7a9XnkfdjGyg7bB2">NC State</a></li><li><a href="https://claude.ai/artifact/BZMHeQEbatXodQnTakME5x">UNC</a></li><li><a href="https://claude.ai/artifact/7441846wgS5rHWnoqFugKz">ECU</a></li><li><a href="https://claude.ai/artifact/1gj7fs9AJQEtxcc2ExMb3i">UNCW</a></li><li><a href="https://claude.ai/artifact/VZnkuKsejYsHvup1wkKfoN">UNCG</a></li><li><a href="https://claude.ai/artifact/Rr4bdL1fTgBARtWtkyrcT6">WCU</a></li><li><a href="https://claude.ai/artifact/QLMa5CTA21nw4MCjJJDnXW">UNCP</a></li><li><a href="https://claude.ai/artifact/UaHtrFEk9TrnMB5B9ZPUfm">NC A&amp;T</a></li><li><a href="https://claude.ai/artifact/UwghgjBA1jFq1RQA8cSrCg">NCCU</a></li><li><a href="https://claude.ai/artifact/E4zzoF5SvzEFMCkeX7QD5y">WSSU</a></li><li><a href="https://claude.ai/artifact/6anDL8xV97kWkzhigLRRGn">ECSU</a></li><li><a href="https://claude.ai/artifact/ArYNZg1Lt8vZ37UPdok2cA">Chowan</a></li></ul>
+    <p class="note">Coming from North Carolina? <a href="https://claude.ai/artifact/9zpAh8bDwkHcr1w2F1Nr4M"><b>Compare 14 NC schools side by side</b></a>.</p>
+  </section>
+
+  <section aria-labelledby="read-h">
+    <h2 id="read-h">Read next</h2>
+    <ul class="next"><li>Twin XL, explained (soon)</li><li>What to buy after you arrive (soon)</li><li>The general packing list for any school (soon)</li></ul>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Quick answers</h2>
+    <div><details id="faq-0"><summary>What do colleges ban most often in dorms?</summary><p>At the 17 schools Pack4College has checked, candles and space heaters are each banned at 16, pets other than fish at 14, and halogen lamps at 14.</p></details><details id="faq-1"><summary>Are air fryers allowed in college dorms?</summary><p>It depends on the school. Of 17 schools checked, 9 ban air fryers in standard dorm rooms, one allows them under 1000 watts, one has pages that disagree, and 6 do not mention them.</p></details><details id="faq-2"><summary>Are Command strips allowed in dorms?</summary><p>Not everywhere. Three of 17 schools checked ban them outright, and five more limit them to certain halls or wall types.</p></details><details id="faq-3"><summary>Can you bring a microwave to college?</summary><p>Usually, with a wattage limit. Four of 17 schools checked do not let students bring their own because the room has one or the school rents one.</p></details></div>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this was counted</h2>
+    <dl class="trustgrid">
+      <div><dt>Last counted</dt><dd>November 26, 2026</dd></div>
+      <div><dt>Schools</dt><dd>17</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <p class="note">A school counts only when its own housing page names the item as banned in standard rooms. Apartment-only exceptions still count as banned. Where a school limits an item, allows it, or contradicts itself, the row says so when you open it. We do not guess at schools that say nothing.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+</main>
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by any school named here. Rules change, so confirm with your housing office before you buy.</p>
+</footer>
+</div>
+<script>
+document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do colleges ban most often in dorms?", "acceptedAnswer": {"@type": "Answer", "text": "At the 17 schools Pack4College has checked, candles and space heaters are each banned at 16, pets other than fish at 14, and halogen lamps at 14."}}, {"@type": "Question", "name": "Are air fryers allowed in college dorms?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the school. Of 17 schools checked, 9 ban air fryers in standard dorm rooms, one allows them under 1000 watts, one has pages that disagree, and 6 do not mention them."}}, {"@type": "Question", "name": "Are Command strips allowed in dorms?", "acceptedAnswer": {"@type": "Answer", "text": "Not everywhere. Three of 17 schools checked ban them outright, and five more limit them to certain halls or wall types."}}, {"@type": "Question", "name": "Can you bring a microwave to college?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, with a wattage limit. Four of 17 schools checked do not let students bring their own because the room has one or the school rents one."}}]}</script>

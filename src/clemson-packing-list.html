@@ -1,0 +1,380 @@
+<title>Pack4College Clemson Sample</title>
+<meta name="description" content="The Clemson dorm packing list: bed size, what to bring and what is banned in Clemson University residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Clemson University: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>Clemson University</em></h1>
+    <p class="lede">The Clemson dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against Clemson Home pages on November 26, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Clemson housing rules first.</p>
+
+  <section aria-labelledby="room-h">
+    <h2 id="room-h">Which housing is it?</h2>
+    <div class="switch" id="room-switch" role="group" aria-label="Housing type"><button type="button" id="room-hall" data-t="hall" aria-pressed="false">Residence hall</button><button type="button" id="room-suite" data-t="suite" aria-pressed="false">Suite</button><button type="button" id="room-apartment" data-t="apartment" aria-pressed="false">Apartment</button></div>
+    <p class="note" id="room-blurb" role="status"></p>
+  </section>
+
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Clemson dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>Full-size in Douthit Hills West, Buildings A to D</small></dd></div><div><dt>Microwave</dt><dd>Not in residence halls<small>Allowed only in apartment kitchens. MicroFridge rental is offered.</small></dd></div><div><dt>Mini-fridge</dt><dd>Up to 3.6 cubic feet<small>Anything larger is prohibited.</small></dd></div><div><dt>Hanging things</dt><dd>Push pins or white tack<small>No screws or nails. Clemson reports drywall damage from Command strips.</small></dd></div><div><dt>Laundry and printing</dt><dd>Both included<small>No laundry change needed, and each student gets a printing quota.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <p class="note">Beds are modular and can be raised without a kit. Outside loft kits are not allowed.</p>
+    <p class="src">Source: <a href="https://www.clemson.edu/housing-dining/residential-resources/packing-list.html">Clemson Home: packing list</a>. Checked November 26, 2026.</p>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Clemson?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like microwave" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="microwave">Microwave</button><button type="button" id="chip-1" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-2" data-q="command strips">Command strips</button><button type="button" id="chip-3" data-q="loft kit">Loft kit</button><button type="button" id="chip-4" data-q="printer">Printer</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Clemson's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Not allowed in University Housing</h2>
+    <ul class="banned"><li data-only="hall suite">Microwaves in residence halls</li><li>Rice cookers, toaster ovens and hot plates</li><li>Extension cords</li><li>Air conditioners and space heaters</li><li>Candles, wax warmers and incense</li><li>Halogen lamps</li><li>Refrigerators over 3.6 cubic feet</li><li>LED strip lights stuck on with adhesive</li><li>Screws and nails in walls</li><li>Ceiling parachute canopies</li><li>Hoverboards</li><li>Grills</li><li>Fog, smoke and haze machines</li><li>Wireless routers</li><li>Outside loft kits</li><li>Pets other than fish (10 gallon tank max)</li><li>Weapons, explosives and fireworks</li></ul>
+    <div class="except"><h3>Different in apartments</h3><p>Apartment kitchens may have microwaves, toasters (not toaster ovens), George Foreman grills, panini presses, slow cookers, blenders and coffee makers.</p></div>
+    <p class="note">Curtains must be fire resistant. Clemson asks residents not to flush wipes, even ones labeled flushable.</p>
+    <p class="src">Source: <a href="https://www.clemson.edu/housing-dining/residential-resources/packing-list.html">Clemson Home: packing list</a>. Checked November 26, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Clemson</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<div class="group"><h3>Sleep</h3><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets, two sets</b><span>Twin XL everywhere except Douthit Hills West, which needs full-size bedding.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Clemson rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Mattress cover or topper</b><span>On the Clemson bring list. Match the size to your hall.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Clemson rules</span><b>Twin XL mattress topper</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Pillows and blankets</b><span>Bedding is not provided.</span></div></label></li>
+</ul></div>
+<div class="group"><h3>Power and tech</h3><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>Power strip</b><span>Extension cords are prohibited, so this is the only way to add outlets.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Clemson rules</span><b>Surge-protected power strip</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Laptop</b><span>Clemson publishes its own recommended laptop list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Flashlight and batteries</b><span>On the Clemson bring list.</span></div></label></li>
+</ul></div>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<div class="group"><h3>Bath and laundry</h3><ul class="items">
+<li data-only="hall"><label><input type="checkbox" id="i-7"><div><b>Shower flip-flops</b><span>For shared bathrooms.</span></div></label></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Towels and toiletries</b><span>Bath, hand and washcloth.</span></div></label></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Laundry basket, HE detergent and softener</b><span>Machines are high efficiency. Laundry is included, so skip the quarters.</span></div></label></li>
+<li data-only="suite apartment"><label><input type="checkbox" id="i-10"><div><b>Shower curtain and toilet paper (suites and apartments)</b><span>Residents with their own bathroom supply and clean it themselves.</span></div></label></li>
+</ul></div>
+<div class="group"><h3>Room</h3><ul class="items">
+<li><label><input type="checkbox" id="i-11"><div><b>Push pins or white sticky tack</b><span>What Clemson says to hang posters with.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Clemson rules</span><b>Push pins and white mounting tack</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Storage bins or crates</b><span>Clemson suggests crates for storage.</span></div></label></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Broom and dustpan or small vacuum</b><span>On the Clemson bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Bowl, plate, flatware and a can opener</b><span>On the Clemson bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Trash can</b><span>On the Clemson bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Hangers</b><span>On the Clemson bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-17"><div><b>Folding chair or inflatable seating</b><span>Clemson suggests these over a futon.</span></div></label></li>
+<li><label><input type="checkbox" id="i-18"><div><b>Umbrella, raincoat and boots</b><span>On the Clemson bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-19"><div><b>First aid kit and medicine</b><span>On the Clemson bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-20"><div><b>Reusable water bottle</b><span>On the Clemson bring list.</span></div></label></li>
+</ul></div>
+<div class="group"><h3>Kitchen</h3><ul class="items">
+<li data-only="apartment"><label><input type="checkbox" id="i-21"><div><b>A kitchen appliance or two</b><span>Apartment kitchens may have a microwave, toaster, slow cooker, blender, coffee maker, panini press or George Foreman grill.</span></div></label></li>
+<li data-only="apartment"><label><input type="checkbox" id="i-22"><div><b>Skip the toaster oven</b><span>Toasters are fine in an apartment kitchen. Toaster ovens are prohibited everywhere.</span></div></label></li>
+</ul></div>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="gear-h">
+    <h2 id="gear-h">Getting it to campus</h2>
+    <p class="note">What you pack with matters as much as what you pack. These make move-in day shorter.</p>
+    <ul class="gear"><li><div><h3>Zip moving totes</h3><p>Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Heavy-duty zip moving totes, set of 4</b><button type="button" class="shop" id="shop-g0">Shop this pick</button></div></div></li><li><div><h3>Folding hand truck</h3><p>One cart cuts the trips between the car and the room.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Folding hand truck with bungee cords</b><button type="button" class="shop" id="shop-g1">Shop this pick</button></div></div></li><li><div><h3>Packing tape and labels</h3><p>Label every bag with name, hall and room number. Clemson asks families to use as few boxes as possible.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Packing tape and adhesive labels</b><button type="button" class="shop" id="shop-g2">Shop this pick</button></div></div></li><li><div><h3>Small tool kit</h3><p>For furniture and bed adjustments on move-in day.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact household tool kit</b><button type="button" class="shop" id="shop-g3">Shop this pick</button></div></div></li></ul>
+  </section>
+
+  <section aria-labelledby="skip-h">
+    <h2 id="skip-h">What not to bring to Clemson</h2>
+    <ul class="plain"><li data-only="hall suite"><b>A microwave.</b> <span>Prohibited in residence halls. Rent the MicroFridge if you want one.</span></li><li><b>A printer.</b> <span>Clemson gives each student a printing quota.</span></li><li><b>Quarters for laundry.</b> <span>Laundry is included.</span></li><li><b>A loft kit.</b> <span>Not allowed, and the beds raise without one.</span></li><li><b>A futon.</b> <span>Clemson suggests folding or inflatable seating to save space.</span></li><li><b>A big refrigerator.</b> <span>The limit is 3.6 cubic feet.</span></li></ul>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Clemson checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Clemson move-in questions</h2>
+    <div><details id="faq-0"><summary>Which beds are not Twin XL?</summary><p>Douthit Hills West, Buildings A, B, C and D, has full-size beds. Everywhere else is Twin XL.</p></details><details id="faq-1"><summary>What can I hang things with?</summary><p>Push pins or white sticky tack. No screws or nails. Clemson has seen drywall damage from Command strips and suggests over-the-door, magnetic or suction hooks, though in cinder block halls Command strips may be the best option.</p></details><details id="faq-2"><summary>Who cleans the bathroom?</summary><p>Custodial staff clean common bathrooms. If your room, suite or apartment has its own sink, bathroom or kitchenette, you clean it.</p></details><details id="faq-3"><summary>Can my student have a pet?</summary><p>Fish only, in a tank of 10 gallons or less. For an emotional support animal, contact Student Accessibility Services.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Clemson dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <div><details id="qa-0"><summary>Can you bring a microwave to Clemson?</summary><p>Only in some housing. Prohibited in residence halls. Allowed only in apartment kitchens. Clemson offers MicroFridge rental.</p></details><details id="qa-1"><summary>Can you bring a toaster oven, rice cooker or hot plate to Clemson?</summary><p>No. Prohibited in all University Housing.</p></details><details id="qa-2"><summary>Can you bring a toaster to Clemson?</summary><p>Only in some housing. Allowed in apartment kitchens only. Toaster ovens are prohibited everywhere.</p></details><details id="qa-3"><summary>Can you bring a mini-fridge to Clemson?</summary><p>Yes, with limits. Allowed up to 3.6 cubic feet.</p></details><details id="qa-4"><summary>Can you use Command strips at Clemson?</summary><p>Yes, with limits. Not banned, but Clemson reports drywall damage and recommends other hooks. In cinder block halls they may be the best option.</p></details><details id="qa-5"><summary>Can you bring a loft kit to Clemson?</summary><p>No. Outside loft kits are not allowed. Beds are modular and can be raised without one.</p></details><details id="qa-6"><summary>Can you bring a printer to Clemson?</summary><p>Yes. Allowed, but Clemson says it is not needed. Students get a printing quota each semester.</p></details><details id="qa-7"><summary>Can you bring an extension cord to Clemson?</summary><p>No. Prohibited. Bring a power strip.</p></details><details id="qa-8"><summary>Can you put up LED strip lights at Clemson?</summary><p>Yes, with limits. Only if plugged directly into a wall outlet and not stuck on with adhesive strips.</p></details><details id="qa-9"><summary>Can you bring candles, wax warmers and incense to Clemson?</summary><p>No. Prohibited in all University Housing.</p></details><details id="qa-10"><summary>Can you bring a space heater or air conditioner to Clemson?</summary><p>No. Prohibited in all University Housing.</p></details><details id="qa-11"><summary>Can you bring a wireless router to Clemson?</summary><p>No. Prohibited in University Housing.</p></details><details id="qa-12"><summary>Can you bring a hoverboard to Clemson?</summary><p>No. Prohibited in all University Housing.</p></details><details id="qa-13"><summary>Can you keep fish at Clemson?</summary><p>Yes, with limits. The only pet allowed. The tank cannot be larger than 10 gallons.</p></details><details id="qa-14"><summary>Are pets allowed at Clemson?</summary><p>No. Only fish are allowed. For an emotional support animal, contact Student Accessibility Services.</p></details><details id="qa-15"><summary>Can you hang curtains at Clemson?</summary><p>Yes, with limits. Allowed if fire resistant. Clemson recommends a tension rod.</p></details><details id="qa-16"><summary>Can you bring a TV to Clemson?</summary><p>Yes. On the bring list. Clemson suggests a laptop, tablet or mini-projector to save space.</p></details><details id="qa-17"><summary>Can you put nails or screws in the walls at Clemson?</summary><p>No. No drilling or nailing. Use push pins or white sticky tack.</p></details></div>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other lists in the pilot. On the live site each one links to its own page.</p>
+    <ul class="next"><li>James Madison</li><li>Appalachian State</li><li>UNC Charlotte</li><li>Texas A&amp;M</li></ul>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 26, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <p class="note">Every rule here comes from Clemson University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Clemson University. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.clemson.edu/housing-dining/residential-resources/packing-list.html">Clemson Home: packing list</a></li><li><a href="https://www.clemson.edu/housing-dining/residential-resources/policies-1.html">Clemson Home: housing policies</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-clemson-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["microwave"], "some", "Microwave", "Prohibited in residence halls. Allowed only in apartment kitchens. Clemson offers MicroFridge rental.", {"hall": ["no", "Prohibited in residence halls. Clemson offers MicroFridge rental."], "suite": ["no", "Allowed only in apartment kitchens. Clemson offers MicroFridge rental."], "apartment": ["yes", "Allowed in apartment kitchens."]}], [["toaster oven", "rice cooker", "hot plate"], "no", "Toaster oven, rice cooker or hot plate", "Prohibited in all University Housing."], [["toaster"], "some", "Toaster", "Allowed in apartment kitchens only. Toaster ovens are prohibited everywhere.", {"hall": ["no", "Allowed in apartment kitchens only."], "suite": ["no", "Allowed in apartment kitchens only."], "apartment": ["yes", "Allowed in apartment kitchens. Toaster ovens are still prohibited."]}], [["fridge", "refrigerator"], "limits", "Mini-fridge", "Allowed up to 3.6 cubic feet."], [["command", "hook"], "limits", "Command strips", "Not banned, but Clemson reports drywall damage and recommends other hooks. In cinder block halls they may be the best option."], [["loft"], "no", "Loft kit", "Outside loft kits are not allowed. Beds are modular and can be raised without one."], [["printer"], "yes", "Printer", "Allowed, but Clemson says it is not needed. Students get a printing quota each semester."], [["extension cord"], "no", "Extension cord", "Prohibited. Bring a power strip."], [["led", "strip light"], "limits", "LED strip lights", "Only if plugged directly into a wall outlet and not stuck on with adhesive strips."], [["candle", "wax", "incense"], "no", "Candles, wax warmers and incense", "Prohibited in all University Housing."], [["heater", "air condition"], "no", "Space heater or air conditioner", "Prohibited in all University Housing."], [["router"], "no", "Wireless router", "Prohibited in University Housing."], [["hoverboard"], "no", "Hoverboard", "Prohibited in all University Housing."], [["fish", "aquarium"], "limits", "Fish", "The only pet allowed. The tank cannot be larger than 10 gallons."], [["pet", "dog", "cat"], "no", "Pets", "Only fish are allowed. For an emotional support animal, contact Student Accessibility Services."], [["curtain"], "limits", "Curtains", "Allowed if fire resistant. Clemson recommends a tension rod."], [["tv", "television"], "yes", "TV", "On the bring list. Clemson suggests a laptop, tablet or mini-projector to save space."], [["nail", "screw"], "no", "Nails and screws", "No drilling or nailing. Use push pins or white sticky tack."]];
+  var ROOMS = {"first": "hall", "blurbs": {"hall": "Showing a residence hall room with a shared hall bathroom.", "suite": "Showing a suite. You have your own bathroom, so you supply it and clean it. Appliance rules stay the same as a residence hall, because only apartment kitchens get the exceptions.", "apartment": "Showing an apartment. The kitchen opens up microwaves, toasters and a few other appliances, and you supply and clean your own bathroom."}}, TYPE = null;
+  var SHORT = "Clemson", FIRST = "microwave";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which beds are not Twin XL?", "acceptedAnswer": {"@type": "Answer", "text": "Douthit Hills West, Buildings A, B, C and D, has full-size beds. Everywhere else is Twin XL."}}, {"@type": "Question", "name": "What can I hang things with?", "acceptedAnswer": {"@type": "Answer", "text": "Push pins or white sticky tack. No screws or nails. Clemson has seen drywall damage from Command strips and suggests over-the-door, magnetic or suction hooks, though in cinder block halls Command strips may be the best option."}}, {"@type": "Question", "name": "Who cleans the bathroom?", "acceptedAnswer": {"@type": "Answer", "text": "Custodial staff clean common bathrooms. If your room, suite or apartment has its own sink, bathroom or kitchenette, you clean it."}}, {"@type": "Question", "name": "Can my student have a pet?", "acceptedAnswer": {"@type": "Answer", "text": "Fish only, in a tank of 10 gallons or less. For an emotional support animal, contact Student Accessibility Services."}}, {"@type": "Question", "name": "Can you bring a microwave to Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Prohibited in residence halls. Allowed only in apartment kitchens. Clemson offers MicroFridge rental."}}, {"@type": "Question", "name": "Can you bring a toaster oven, rice cooker or hot plate to Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited in all University Housing."}}, {"@type": "Question", "name": "Can you bring a toaster to Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Allowed in apartment kitchens only. Toaster ovens are prohibited everywhere."}}, {"@type": "Question", "name": "Can you bring a mini-fridge to Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed up to 3.6 cubic feet."}}, {"@type": "Question", "name": "Can you use Command strips at Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Not banned, but Clemson reports drywall damage and recommends other hooks. In cinder block halls they may be the best option."}}, {"@type": "Question", "name": "Can you bring a loft kit to Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "No. Outside loft kits are not allowed. Beds are modular and can be raised without one."}}, {"@type": "Question", "name": "Can you bring a printer to Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Allowed, but Clemson says it is not needed. Students get a printing quota each semester."}}, {"@type": "Question", "name": "Can you bring an extension cord to Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited. Bring a power strip."}}, {"@type": "Question", "name": "Can you put up LED strip lights at Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only if plugged directly into a wall outlet and not stuck on with adhesive strips."}}, {"@type": "Question", "name": "Can you bring candles, wax warmers and incense to Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited in all University Housing."}}, {"@type": "Question", "name": "Can you bring a space heater or air conditioner to Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited in all University Housing."}}, {"@type": "Question", "name": "Can you bring a wireless router to Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited in University Housing."}}, {"@type": "Question", "name": "Can you bring a hoverboard to Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited in all University Housing."}}, {"@type": "Question", "name": "Can you keep fish at Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The only pet allowed. The tank cannot be larger than 10 gallons."}}, {"@type": "Question", "name": "Are pets allowed at Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only fish are allowed. For an emotional support animal, contact Student Accessibility Services."}}, {"@type": "Question", "name": "Can you hang curtains at Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed if fire resistant. Clemson recommends a tension rod."}}, {"@type": "Question", "name": "Can you bring a TV to Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the bring list. Clemson suggests a laptop, tablet or mini-projector to save space."}}, {"@type": "Question", "name": "Can you put nails or screws in the walls at Clemson?", "acceptedAnswer": {"@type": "Answer", "text": "No. No drilling or nailing. Use push pins or white sticky tack."}}]}</script>

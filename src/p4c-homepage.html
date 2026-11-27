@@ -1,0 +1,378 @@
+<title>Pack4College Homepage Sample</title>
+<meta name="description" content="Free college packing lists by school. See what to bring to your dorm, what your college bans, and what to skip, checked against each school's housing rules.">
+<meta property="og:title" content="Pack4College: College Packing Lists by School">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: the foam hand holds up four fingers, so the page is built on four stages of the move (Plan, Pack, Move in, Settle in). Navy band states the promise and holds the school search; the four stages are the spine; schools and the checker follow. Foam yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --foam: #f2b705;
+  --foam-ink: #2b2200;
+  --no: #b3261e;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --foam: #f2b705; --foam-ink: #2b2200; --no: #ff8a80; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --foam: #f2b705; --foam-ink: #2b2200; --no: #ff8a80; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 880px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--foam); outline-offset: 2px; }
+.label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 40rem; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); padding-bottom: 2.25rem; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 8px; }
+.logo svg { width: 30px; height: 38px; flex: none; }
+.logo b { font-family: var(--display); font-weight: 400; font-size: 1.45rem; letter-spacing: 0.04em; }
+.logo b span { color: var(--foam); }
+.top nav { display: flex; gap: 16px; font-size: 0.9rem; font-weight: 600; }
+.top nav a { text-decoration: none; color: var(--band-muted); }
+.sample { background: var(--foam); color: var(--foam-ink); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.pitch { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end; margin-top: 2rem; }
+.pitch > div { min-width: 0; }
+.hero h1 { font-size: clamp(2.7rem, 11vw, 5rem); }
+.hero h1 em { font-style: normal; color: var(--foam); }
+.hero .lede { margin-top: 0.9rem; max-width: 32rem; color: var(--band-muted); }
+.hand { width: clamp(84px, 24vw, 170px); height: auto; transform: rotate(8deg); transform-origin: bottom center; }
+.find { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 6px; }
+.find label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--band-muted); }
+.find input { font: inherit; font-size: 1.05rem; width: 100%; padding: 14px; border: 0; border-bottom: 5px solid var(--foam); background: var(--bg); color: var(--ink); border-radius: 0; }
+
+main { display: flex; flex-direction: column; gap: 3rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; scroll-margin-top: 1rem; }
+section > h2 { font-size: 2.1rem; }
+
+.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.stages > li { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--foam); padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.stage-head { display: flex; align-items: baseline; gap: 10px; }
+.stage-head .n { font-family: var(--display); font-size: 3rem; line-height: 0.85; color: var(--foam); -webkit-text-stroke: 1px var(--ink); }
+.stage-head h3 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; letter-spacing: 0.03em; line-height: 1; }
+.stages .when { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.stages p { font-size: 0.95rem; }
+.links { list-style: none; margin: 0; padding: 0; }
+.links li { border-top: 1px solid var(--rule); padding: 8px 0; font-size: 0.95rem; display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.links a { font-weight: 600; }
+.soon { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+.schools { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px; }
+.schools li { border-bottom: 1px solid var(--rule); padding: 10px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-width: 0; }
+.schools a { font-weight: 600; }
+.schools .ready { color: var(--ok); }
+.empty { border: 1px dashed var(--rule); padding: 14px 16px; color: var(--muted); }
+
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.row label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.checker input, .checker select { font: inherit; width: 100%; padding: 11px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); border-radius: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+
+.request { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--foam); padding: 20px 16px; }
+.request form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; align-items: end; }
+.request label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.request input { font: inherit; width: 100%; padding: 11px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); border-radius: 0; }
+.request button { font: inherit; font-weight: 700; padding: 13px 18px; border: 0; background: var(--ink); color: var(--bg); cursor: pointer; }
+.request [role="status"] { font-size: 0.9rem; color: var(--ok); min-height: 1.3em; }
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--foam); color: var(--foam-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--foam); min-height: 1.3em; }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hand" viewBox="0 0 120 160">
+    <rect x="34" y="128" width="52" height="28" rx="5" fill="var(--foam)"/>
+    <rect x="22" y="72" width="76" height="66" rx="18" fill="var(--foam)"/>
+    <rect x="24" y="22" width="16" height="70" rx="8" fill="var(--foam)"/>
+    <rect x="43" y="8" width="16" height="84" rx="8" fill="var(--foam)"/>
+    <rect x="62" y="14" width="16" height="78" rx="8" fill="var(--foam)"/>
+    <rect x="81" y="32" width="16" height="60" rx="8" fill="var(--foam)"/>
+    <rect x="26" y="98" width="50" height="17" rx="8.5" fill="var(--foam)" stroke="var(--band)" stroke-width="3"/>
+  </symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="logo"><svg aria-hidden="true"><use href="#hand"/></svg><b>PACK<span>4</span>COLLEGE</b></div>
+      <nav aria-label="Main"><a href="#schools">Schools</a><a href="#four">Guides</a><a href="#request">Request a school</a><a href="#check">Can I bring it?</a></nav>
+      <span class="sample">Sample</span>
+    </div>
+    <div class="pitch">
+      <div>
+        <h1>Everything they need. <em>Nothing they'll send home.</em></h1>
+        <p class="lede">Free college packing lists by school. See what to bring to the dorm and what your college bans, checked against each school's own housing rules.</p>
+        <p class="lede"><b>We search the internet for student housing information so you don't have to.</b></p>
+      </div>
+      <svg class="hand" viewBox="0 0 120 160" role="img" aria-label="Foam hand holding up four fingers (placeholder for the Pack4College logo)"><use href="#hand"/></svg>
+    </div>
+    <div class="find">
+      <label for="school-search">Find your school's list</label>
+      <input type="search" id="school-search" placeholder="Start typing, like James Madison" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <section id="four" aria-labelledby="four-h">
+    <h2 id="four-h">Four steps to move-in</h2>
+    <p class="note">The move happens in four stages. Start wherever you are.</p>
+    <ol class="stages">
+      <li>
+        <div class="stage-head"><span class="n" aria-hidden="true">1</span><h3>Plan</h3></div>
+        <span class="when">About 8 weeks out</span>
+        <p>Learn the rules before you spend anything.</p>
+        <ul class="links">
+          <li><a href="#check">Can I bring it? Check an item</a></li>
+          <li><a href="https://claude.ai/artifact/6xz3Jo9vCa8CEjVURNwAPJ">What colleges ban most often</a><span class="soon ready">Ready</span></li>
+          <li><span>The paperwork an 18-year-old needs</span><span class="soon">Soon</span></li>
+          <li><span>Do you need renters insurance?</span><span class="soon">Soon</span></li>
+        </ul>
+      </li>
+      <li>
+        <div class="stage-head"><span class="n" aria-hidden="true">2</span><h3>Pack</h3></div>
+        <span class="when">About 4 weeks out</span>
+        <p>The list for your school, and the right things to pack it in.</p>
+        <ul class="links">
+          <li><a href="#schools">Find your school's packing list</a></li>
+          <li><span>The general packing list for any school</span><span class="soon">Soon</span></li>
+          <li><span>Twin XL, explained</span><span class="soon">Soon</span></li>
+          <li><span>Totes, bins and tape: what to pack with</span><span class="soon">Soon</span></li>
+        </ul>
+      </li>
+      <li>
+        <div class="stage-head"><span class="n" aria-hidden="true">3</span><h3>Move in</h3></div>
+        <span class="when">The big day</span>
+        <p>Get it from the car to the room in as few trips as possible.</p>
+        <ul class="links">
+          <li><span>Move-in day, hour by hour</span><span class="soon">Soon</span></li>
+          <li><span>Ship it, fly it or drive it</span><span class="soon">Soon</span></li>
+          <li><span>What to buy after you arrive</span><span class="soon">Soon</span></li>
+        </ul>
+      </li>
+      <li>
+        <div class="stage-head"><span class="n" aria-hidden="true">4</span><h3>Settle in</h3></div>
+        <span class="when">First semester and after</span>
+        <p>The first-time-on-your-own things nobody packs for.</p>
+        <ul class="links">
+          <li><span>Opening a first bank account</span><span class="soon">Soon</span></li>
+          <li><span>Laundry and other firsts</span><span class="soon">Soon</span></li>
+          <li><span>Move-out and summer storage</span><span class="soon">Soon</span></li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="schools" aria-labelledby="schools-h">
+    <h2 id="schools-h">College packing lists by school</h2>
+    <p class="note">Browse by state: <a href="https://claude.ai/artifact/9zpAh8bDwkHcr1w2F1Nr4M"><b>North Carolina</b>, 14 schools compared</a></p>
+    <ul class="schools" id="school-list">
+      <li data-k="james madison university jmu harrisonburg virginia"><a href="https://claude.ai/artifact/V8H2ZJbSSJuGVxpcPnJTZc">James Madison</a><span class="soon ready">Ready</span></li>
+      <li data-k="clemson university south carolina"><a href="https://claude.ai/artifact/P6jhN8eaQTAJMmrMm9E5UG">Clemson</a><span class="soon ready">Ready</span></li>
+      <li data-k="appalachian state app state boone north carolina"><a href="https://claude.ai/artifact/QuJ7DiwDvadrcRGHJoYVhi">Appalachian State</a><span class="soon ready">Ready</span></li>
+      <li data-k="unc charlotte north carolina uncc"><a href="https://claude.ai/artifact/2snAeVNFT6PUXniGnPByu7">UNC Charlotte</a><span class="soon ready">Ready</span></li>
+      <li data-k="nc state ncsu raleigh wolfpack north carolina"><a href="https://claude.ai/artifact/WDnsJz7a9XnkfdjGyg7bB2">NC State</a><span class="soon ready">Ready</span></li>
+      <li data-k="unc chapel hill carolina tar heels north carolina"><a href="https://claude.ai/artifact/BZMHeQEbatXodQnTakME5x">UNC Chapel Hill</a><span class="soon ready">Ready</span></li>
+      <li data-k="east carolina university ecu greenville north carolina"><a href="https://claude.ai/artifact/7441846wgS5rHWnoqFugKz">East Carolina</a><span class="soon ready">Ready</span></li>
+      <li data-k="unc wilmington uncw north carolina"><a href="https://claude.ai/artifact/1gj7fs9AJQEtxcc2ExMb3i">UNC Wilmington</a><span class="soon ready">Ready</span></li>
+      <li data-k="unc greensboro uncg north carolina"><a href="https://claude.ai/artifact/VZnkuKsejYsHvup1wkKfoN">UNC Greensboro</a><span class="soon ready">Ready</span></li>
+      <li data-k="western carolina university wcu cullowhee north carolina"><a href="https://claude.ai/artifact/Rr4bdL1fTgBARtWtkyrcT6">Western Carolina</a><span class="soon ready">Ready</span></li>
+      <li data-k="unc pembroke uncp north carolina"><a href="https://claude.ai/artifact/QLMa5CTA21nw4MCjJJDnXW">UNC Pembroke</a><span class="soon ready">Ready</span></li>
+      <li data-k="nc a&t north carolina a&t aggies greensboro"><a href="https://claude.ai/artifact/UaHtrFEk9TrnMB5B9ZPUfm">NC A&amp;T</a><span class="soon ready">Ready</span></li>
+      <li data-k="nc central nccu north carolina central durham eagles"><a href="https://claude.ai/artifact/UwghgjBA1jFq1RQA8cSrCg">NC Central</a><span class="soon ready">Ready</span></li>
+      <li data-k="winston-salem state wssu rams north carolina"><a href="https://claude.ai/artifact/E4zzoF5SvzEFMCkeX7QD5y">Winston-Salem State</a><span class="soon ready">Ready</span></li>
+      <li data-k="elizabeth city state ecsu vikings north carolina"><a href="https://claude.ai/artifact/6anDL8xV97kWkzhigLRRGn">Elizabeth City State</a><span class="soon ready">Ready</span></li>
+      <li data-k="chowan university murfreesboro north carolina hawks"><a href="https://claude.ai/artifact/ArYNZg1Lt8vZ37UPdok2cA">Chowan</a><span class="soon ready">Ready</span></li>
+      <li data-k="coastal carolina university conway south carolina ccu"><span>Coastal Carolina</span><span class="soon">Soon</span></li>
+      <li data-k="penn state pennsylvania university park"><span>Penn State</span><span class="soon">Soon</span></li>
+      <li data-k="ohio state columbus osu buckeyes"><span>Ohio State</span><span class="soon">Soon</span></li>
+      <li data-k="university of alabama tuscaloosa bama"><span>Alabama</span><span class="soon">Soon</span></li>
+      <li data-k="texas a&m aggies college station"><a href="https://claude.ai/artifact/FuS1u3o2kTJUyEiQ3bvFde">Texas A&amp;M</a><span class="soon ready">Ready</span></li>
+      <li data-k="arizona state asu tempe"><span>Arizona State</span><span class="soon">Soon</span></li>
+    </ul>
+    <h3 id="trade-h" style="margin-top:1.25rem">Trade school packing lists</h3>
+    <ul class="schools" id="trade-list">
+      <li><a href="https://claude.ai/artifact/TbYrqtHjvysqvWu4B6Zfba">UTI Mooresville</a><span class="soon ready">Ready</span></li>
+      <li><span>UTI Avondale</span><span class="soon">Soon</span></li>
+      <li><span>Northwest Lineman College</span><span class="soon">Soon</span></li>
+      <li><span>Tulsa Welding School</span><span class="soon">Soon</span></li>
+    </ul>
+    <p class="empty" id="school-empty" hidden>We have not covered that school yet. Use the request form below and we will add it. The general packing list works for any school in the meantime.</p>
+  </section>
+
+  <section id="check" aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it?</h2>
+    <div class="checker">
+      <div class="row">
+        <label><span class="label">School</span>
+          <select id="check-school">
+            <option value="jmu">James Madison University</option>
+            <option value="clemson">Clemson</option>
+          </select>
+        </label>
+        <label><span class="label">Item</span>
+          <input type="search" id="check-input" placeholder="Like toaster oven" autocomplete="off">
+        </label>
+      </div>
+      <div class="chips" id="check-chips">
+        <button type="button" id="chip-toaster" data-q="toaster oven">Toaster oven</button>
+        <button type="button" id="chip-loft" data-q="loft kit">Loft kit</button>
+        <button type="button" id="chip-router" data-q="router">Router</button>
+        <button type="button" id="chip-fish" data-q="fish">Fish</button>
+      </div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">The same item can get a different answer at each school. The sample covers two schools and a short list of items.</p>
+  </section>
+
+  <section class="request" id="request" aria-labelledby="request-h">
+    <h2 id="request-h">Request a school</h2>
+    <p class="note">Is your college or trade school missing? Tell us and we will build its list from the school's own housing rules. Requests decide which schools we add next.</p>
+    <form id="request-form" novalidate>
+      <label><span class="label">School name</span><input type="text" id="request-school" placeholder="Like Elon University" autocomplete="off"></label>
+      <label><span class="label">Your email, if you want to hear when it is ready</span><input type="email" id="request-email" placeholder="you@example.com" autocomplete="email"></label>
+      <button type="submit" id="request-btn">Request it</button>
+    </form>
+    <div role="status" id="request-status"></div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the countdown</h2>
+    <p>A short email at each of the four steps, with the printable checklist in the first one. On the live site this form adds a parent to the list.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Sign up</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by any school listed here. Rules change, so confirm with your school's housing office before you buy.</p>
+  <p>Some links on this site are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you.</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var search = document.getElementById("school-search");
+  var items = Array.prototype.slice.call(document.querySelectorAll("#school-list li"));
+  var empty = document.getElementById("school-empty");
+  var jumped = false;
+  search.addEventListener("input", function () {
+    var q = search.value.toLowerCase().trim(), shown = 0;
+    items.forEach(function (li) {
+      var hit = !q || li.getAttribute("data-k").indexOf(q) !== -1;
+      li.hidden = !hit; if (hit) shown++;
+    });
+    empty.hidden = shown > 0;
+    if (q && !jumped) { jumped = true; document.getElementById("schools").scrollIntoView(); search.focus({ preventScroll: true }); }
+    if (!q) jumped = false;
+  });
+
+  var RULES = {
+    jmu: [
+      [["toaster"], "grace", "Toaster or toaster oven", "Prohibited in every hall except the Apartments on Grace Street."],
+      [["air fryer"], "grace", "Air fryer", "Prohibited in every hall except the Apartments on Grace Street."],
+      [["loft"], "limits", "Bed loft", "Allowed if it meets JMU's loft policies. JMU strongly recommends a safety rail."],
+      [["router"], "no", "Wireless router", "Banned in all halls."],
+      [["candle", "incense", "wax"], "no", "Candles, wax warmers and incense", "Banned in all halls."],
+      [["heater"], "no", "Room heater", "Banned in all halls."],
+      [["extension cord"], "no", "Extension cord", "Banned in all halls."],
+      [["fish"], "yes", "Fish", "Fish are the one pet JMU allows."]
+    ],
+    clemson: [
+      [["toaster", "rice cooker", "hot plate"], "no", "Cooking appliances", "Clemson bans cooking appliances such as toaster ovens, rice cookers and hot plates."],
+      [["loft"], "no", "Loft kit", "Outside loft kits are banned. Clemson beds are modular and can be raised without one."],
+      [["router"], "no", "Wireless router", "Banned in University Housing."],
+      [["candle", "incense", "wax", "lava lamp", "halogen"], "no", "Candles, incense, wax warmers, lava and halogen lamps", "Banned in University Housing."],
+      [["heater", "air condition"], "no", "Space heater or air conditioner", "Banned in University Housing."],
+      [["hoverboard"], "no", "Hoverboard", "Banned in University Housing."],
+      [["fish"], "limits", "Fish", "The only pet allowed. The tank cannot be larger than 10 gallons."]
+    ]
+  };
+  var NAME = { jmu: "JMU", clemson: "Clemson" };
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", grace: "One hall only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", grace: "limits" };
+  var sel = document.getElementById("check-school"), cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    var school = sel.value, list = RULES[school], hit = null;
+    for (var i = 0; i < list.length && !hit; i++) {
+      for (var j = 0; j < list[i][0].length; j++) {
+        var k = list[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = list[i]; break; }
+      }
+    }
+    var head = '<span class="label">' + (example ? "Example: " : "") + esc(NAME[school]) + " · ";
+    if (hit) {
+      cout.innerHTML = head + esc(hit[2]) + '</span><strong class="' + CLS[hit[1]] + '">' + WORD[hit[1]] + "</strong><p>" + esc(hit[3]) + "</p>";
+    } else {
+      cout.innerHTML = head + esc(q) + '</span><strong class="unknown">Not in this sample</strong><p>The sample holds only a few items per school. On the live site, an item missing from the school\'s list says so and points to the housing office.</p>';
+    }
+  }
+  var current = "toaster oven", isExample = true;
+  function run() { check(current, isExample); }
+  cin.addEventListener("input", function () {
+    if (cin.value.trim()) { current = cin.value; isExample = false; } else { current = "toaster oven"; isExample = true; }
+    run();
+  });
+  sel.addEventListener("change", run);
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); current = cin.value; isExample = false; run(); });
+  });
+  document.getElementById("request-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = document.getElementById("request-school").value.trim();
+    document.getElementById("request-status").textContent = v ? "Sample only. On the live site, " + v + " would be added to the request list." : "Type a school name first.";
+  });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  run();
+})();
+</script>

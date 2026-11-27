@@ -1,0 +1,353 @@
+<title>Pack4College Chowan Sample</title>
+<meta name="description" content="The Chowan dorm packing list: bed size, what to bring and what is banned in Chowan University residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Chowan University: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>Chowan University</em></h1>
+    <p class="lede">The Chowan dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against the Chowan University packing list and student handbook on November 26, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Chowan housing rules first.</p>
+
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Chowan dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>Sheets and a comforter in Twin XL.</small></dd></div><div><dt>Mini-fridge</dt><dd>4.0 cubic feet or less<small>A compact refrigerator is on the bring list.</small></dd></div><div><dt>Microwave</dt><dd>1 cubic foot or less<small>Chowan limits the size, not the wattage.</small></dd></div><div><dt>Indoor grill</dt><dd>Allowed if electric<small>Propane grills are not.</small></dd></div><div><dt>Laundry</dt><dd>HE detergent only<small>The list is specific about it.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
+    <p class="note">Residence halls are Belk, Dunn, Mixon, Parker and Simons, plus the Whites Crossing apartments. Full-time students live on campus, with a few exceptions.</p>
+    <p class="src">Source: <a href="https://www.chowan.edu/wp-content/uploads/2024/05/Chowan_PackingList.pdf">Chowan University: packing list (PDF)</a>. Checked November 26, 2026.</p>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Chowan?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like electric grill" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="electric grill">Electric grill</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-3" data-q="candles">Candles</button><button type="button" id="chip-4" data-q="fish">Fish</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Chowan's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Please do not bring</h2>
+    <ul class="banned"><li>Candles and incense</li><li>Propane grills</li><li>Electric frying pans</li><li>Deep fryers</li><li>Appliances with glowing elements</li><li>Space heaters</li><li>Halogen bulbs</li><li>Pets, except non-carnivorous fish</li><li>Alcohol and drugs</li><li>Weapons and explosives</li></ul>
+    <div class="except"><h3>Allowed here, unlike many schools</h3><p>An indoor, electrically heated grill is on the bring list.</p></div>
+    <p class="note">Chowan is not liable for lost, stolen or damaged belongings, and suggests checking what your family insurance covers.</p>
+    <p class="src">Source: <a href="https://www.chowan.edu/wp-content/uploads/2024/05/Chowan_PackingList.pdf">Chowan University: packing list (PDF)</a>. Checked November 26, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Chowan</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<div class="group"><h3>Sleep</h3><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets</b><span>The size on the Chowan list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Chowan rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Twin XL comforter, bedspread or quilt</b><span>Also listed in Twin XL.</span></div></label></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Blankets and pillows</b><span>On the Chowan bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Egg crate mattress topper (optional)</b><span>Chowan lists it as optional.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Chowan rules</span><b>Twin XL egg crate mattress topper</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+</ul></div>
+<div class="group"><h3>Power and tech</h3><ul class="items">
+<li><label><input type="checkbox" id="i-5"><div><b>Surge protector</b><span>On the Chowan bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Chowan rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Extra lamp, no halogen bulbs</b><span>Lamps are welcome. Halogen bulbs are not.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Chowan rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Computer, accessories and a flash drive</b><span>On the Chowan bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-8"><div><b>TV (optional)</b><span>On the Chowan bring list.</span></div></label></li>
+</ul></div>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<div class="group"><h3>Small appliances</h3><ul class="items">
+<li><label><input type="checkbox" id="i-9"><div><b>Compact refrigerator, 4.0 cubic feet or less</b><span>The stated limit.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Chowan rules</span><b>Compact refrigerator, 4.0 cubic feet or less</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Microwave, 1 cubic foot or less</b><span>Check the size on the box, not the wattage.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Chowan rules</span><b>Compact microwave, 1 cubic foot or less</b><button type="button" class="shop" id="shop-l10">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Indoor electric grill (optional)</b><span>Allowed at Chowan, which is unusual.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Chowan rules</span><b>Indoor electric grill</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+</ul></div>
+<div class="group"><h3>Bath and laundry</h3><ul class="items">
+<li><label><input type="checkbox" id="i-12"><div><b>Shower caddy and shower shoes</b><span>On the Chowan bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Chowan rules</span><b>Mesh shower caddy</b><button type="button" class="shop" id="shop-l12">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Towels, washcloths and a bathrobe</b><span>On the Chowan bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Laundry basket and HE detergent</b><span>HE detergent only.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Hair dryer</b><span>On the Chowan bring list.</span></div></label></li>
+</ul></div>
+<div class="group"><h3>Room</h3><ul class="items">
+<li><label><input type="checkbox" id="i-16"><div><b>Mounting tape or sticky putty</b><span>What the list names for posters and pictures.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Chowan rules</span><b>Mounting tape and poster putty</b><button type="button" class="shop" id="shop-l16">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-17"><div><b>Closet door curtains and a tension rod</b><span>Both are on the Chowan bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-18"><div><b>Throw rug</b><span>On the Chowan bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-19"><div><b>Fan</b><span>On the Chowan bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Chowan rules</span><b>Portable fan</b><button type="button" class="shop" id="shop-l19">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-20"><div><b>Trash can and cleaning supplies</b><span>On the Chowan bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-21"><div><b>Dishes, silverware, a can opener and dish soap</b><span>On the Chowan bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-22"><div><b>Hangers and an iron</b><span>On the Chowan bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-23"><div><b>First aid kit and sewing kit</b><span>On the Chowan bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-24"><div><b>Umbrella</b><span>On the Chowan bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-25"><div><b>Quarters</b><span>The list suggests them for vending machines.</span></div></label></li>
+<li><label><input type="checkbox" id="i-26"><div><b>A chair</b><span>On the Chowan bring list.</span></div></label></li>
+</ul></div>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="gear-h">
+    <h2 id="gear-h">Getting it to campus</h2>
+    <p class="note">What you pack with matters as much as what you pack. These make move-in day shorter.</p>
+    <ul class="gear"><li><div><h3>Zip moving totes</h3><p>Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Heavy-duty zip moving totes, set of 4</b><button type="button" class="shop" id="shop-g0">Shop this pick</button></div></div></li><li><div><h3>Folding hand truck</h3><p>One cart cuts the trips between the car and the room.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Folding hand truck with bungee cords</b><button type="button" class="shop" id="shop-g1">Shop this pick</button></div></div></li><li><div><h3>Packing tape and labels</h3><p>Chowan asks students to mark their belongings permanently with their name, and to keep serial numbers somewhere safe.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Packing tape and adhesive labels</b><button type="button" class="shop" id="shop-g2">Shop this pick</button></div></div></li><li><div><h3>Small tool kit</h3><p>For furniture and bed adjustments on move-in day.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact household tool kit</b><button type="button" class="shop" id="shop-g3">Shop this pick</button></div></div></li></ul>
+  </section>
+
+  <section aria-labelledby="skip-h">
+    <h2 id="skip-h">What not to bring to Chowan</h2>
+    <ul class="plain"><li><b>Candles and incense.</b> <span>On the do-not-bring list.</span></li><li><b>A propane grill.</b> <span>Not allowed. An indoor electric one is.</span></li><li><b>A deep fryer or electric frying pan.</b> <span>On the do-not-bring list.</span></li><li><b>A space heater.</b> <span>On the do-not-bring list.</span></li><li><b>Halogen bulbs.</b> <span>Not allowed in lamps.</span></li></ul>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Chowan checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Chowan move-in questions</h2>
+    <div><details id="faq-0"><summary>What size sheets do we need?</summary><p>Twin XL, for both the sheets and the comforter.</p></details><details id="faq-1"><summary>What size fridge and microwave?</summary><p>A compact refrigerator of 4.0 cubic feet or less, and a microwave of 1 cubic foot or less.</p></details><details id="faq-2"><summary>Does my student have to live on campus?</summary><p>According to the 2025-2026 student handbook, full-time students live on campus unless they are married, live locally with immediate family, are over 23, or are a U.S. military veteran.</p></details><details id="faq-3"><summary>Are pets allowed?</summary><p>Only non-carnivorous fish.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Chowan dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <div><details id="qa-0"><summary>Can you bring an indoor electric grill to Chowan?</summary><p>Yes. On the bring list, as long as it is electrically heated.</p></details><details id="qa-1"><summary>Can you bring a propane grill to Chowan?</summary><p>No. Not allowed. Only indoor, electrically heated grills are.</p></details><details id="qa-2"><summary>Can you bring a microwave to Chowan?</summary><p>Yes, with limits. Allowed at 1 cubic foot or less.</p></details><details id="qa-3"><summary>Can you bring a refrigerator to Chowan?</summary><p>Yes, with limits. A compact one, 4.0 cubic feet or less.</p></details><details id="qa-4"><summary>Can you bring candles and incense to Chowan?</summary><p>No. On the do-not-bring list.</p></details><details id="qa-5"><summary>Can you bring electric frying pans and deep fryers to Chowan?</summary><p>No. On the do-not-bring list.</p></details><details id="qa-6"><summary>Can you bring appliances with glowing elements to Chowan?</summary><p>No. On the do-not-bring list. Ask Residence Life about a specific model.</p></details><details id="qa-7"><summary>Can you bring a space heater to Chowan?</summary><p>No. On the do-not-bring list.</p></details><details id="qa-8"><summary>Can you bring a lamp to Chowan?</summary><p>Yes, with limits. Extra lamps are on the bring list, but no halogen bulbs.</p></details><details id="qa-9"><summary>Can you bring a surge protector to Chowan?</summary><p>Yes. On the bring list.</p></details><details id="qa-10"><summary>Can you use mounting tape or putty at Chowan?</summary><p>Yes. Both are on the bring list for posters and pictures.</p></details><details id="qa-11"><summary>Can you hang curtains at Chowan?</summary><p>Yes. Closet door curtains and a tension rod are on the bring list.</p></details><details id="qa-12"><summary>Can you bring a throw rug to Chowan?</summary><p>Yes. On the bring list.</p></details><details id="qa-13"><summary>Can you bring a TV to Chowan?</summary><p>Yes. On the bring list.</p></details><details id="qa-14"><summary>Can you bring an iron to Chowan?</summary><p>Yes. On the bring list.</p></details><details id="qa-15"><summary>Can you bring a fan to Chowan?</summary><p>Yes. On the bring list.</p></details><details id="qa-16"><summary>Can you keep fish at Chowan?</summary><p>Yes, with limits. Non-carnivorous fish are the only pets allowed.</p></details><details id="qa-17"><summary>Are pets allowed at Chowan?</summary><p>No. Not allowed, except non-carnivorous fish.</p></details></div>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other lists in the pilot. On the live site each one links to its own page.</p>
+    <ul class="next"><li>Appalachian State</li><li>UNC Charlotte</li><li>NC State</li><li>UNC Chapel Hill</li><li>East Carolina</li><li>UNC Wilmington</li><li>UNC Greensboro</li><li>Western Carolina</li><li>UNC Pembroke</li><li>NC A&amp;T</li><li>NC Central</li><li>Winston-Salem State</li><li>Elizabeth City State</li></ul>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 26, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <p class="note">Every rule here comes from Chowan University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    <p class="flag"><b>Worth knowing</b>The packing list carries no date, and it does not say what furniture the room includes.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Chowan University. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.chowan.edu/wp-content/uploads/2024/05/Chowan_PackingList.pdf">Chowan University: packing list (PDF)</a></li><li><a href="https://www.chowan.edu/wp-content/uploads/2024/08/2025-2026-Student-Handbook.pdf">Chowan University: 2025-2026 student handbook (PDF)</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-chowan-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function render() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + boxes.length + " packed";
+    fill.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + "%";
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["electric grill", "indoor grill", "george foreman"], "yes", "Indoor electric grill", "On the bring list, as long as it is electrically heated."], [["propane", "grill"], "no", "Propane grill", "Not allowed. Only indoor, electrically heated grills are."], [["microwave"], "limits", "Microwave", "Allowed at 1 cubic foot or less."], [["fridge", "refrigerator"], "limits", "Refrigerator", "A compact one, 4.0 cubic feet or less."], [["candle", "incense"], "no", "Candles and incense", "On the do-not-bring list."], [["frying pan", "skillet", "fryer"], "no", "Electric frying pans and deep fryers", "On the do-not-bring list."], [["glowing", "hot plate", "toaster"], "no", "Appliances with glowing elements", "On the do-not-bring list. Ask Residence Life about a specific model."], [["heater"], "no", "Space heater", "On the do-not-bring list."], [["lamp", "halogen"], "limits", "Lamp", "Extra lamps are on the bring list, but no halogen bulbs."], [["surge", "power strip"], "yes", "Surge protector", "On the bring list."], [["tape", "putty"], "yes", "Mounting tape or sticky putty", "Both are on the bring list for posters and pictures."], [["curtain"], "yes", "Curtains", "Closet door curtains and a tension rod are on the bring list."], [["rug"], "yes", "Throw rug", "On the bring list."], [["tv", "television"], "yes", "TV", "On the bring list."], [["iron"], "yes", "Iron", "On the bring list."], [["fan"], "yes", "Fan", "On the bring list."], [["fish", "aquarium"], "limits", "Fish", "Non-carnivorous fish are the only pets allowed."], [["pet", "dog", "cat"], "no", "Pets", "Not allowed, except non-carnivorous fish."]];
+  var SHORT = "Chowan", FIRST = "electric grill";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[hit[1]] + '">' + WORD[hit[1]] + '</strong><p>' + esc(hit[3]) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  check(FIRST, true);
+  render();
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size sheets do we need?", "acceptedAnswer": {"@type": "Answer", "text": "Twin XL, for both the sheets and the comforter."}}, {"@type": "Question", "name": "What size fridge and microwave?", "acceptedAnswer": {"@type": "Answer", "text": "A compact refrigerator of 4.0 cubic feet or less, and a microwave of 1 cubic foot or less."}}, {"@type": "Question", "name": "Does my student have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "According to the 2025-2026 student handbook, full-time students live on campus unless they are married, live locally with immediate family, are over 23, or are a U.S. military veteran."}}, {"@type": "Question", "name": "Are pets allowed?", "acceptedAnswer": {"@type": "Answer", "text": "Only non-carnivorous fish."}}, {"@type": "Question", "name": "Can you bring an indoor electric grill to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the bring list, as long as it is electrically heated."}}, {"@type": "Question", "name": "Can you bring a propane grill to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "No. Not allowed. Only indoor, electrically heated grills are."}}, {"@type": "Question", "name": "Can you bring a microwave to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed at 1 cubic foot or less."}}, {"@type": "Question", "name": "Can you bring a refrigerator to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A compact one, 4.0 cubic feet or less."}}, {"@type": "Question", "name": "Can you bring candles and incense to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the do-not-bring list."}}, {"@type": "Question", "name": "Can you bring electric frying pans and deep fryers to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the do-not-bring list."}}, {"@type": "Question", "name": "Can you bring appliances with glowing elements to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the do-not-bring list. Ask Residence Life about a specific model."}}, {"@type": "Question", "name": "Can you bring a space heater to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the do-not-bring list."}}, {"@type": "Question", "name": "Can you bring a lamp to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Extra lamps are on the bring list, but no halogen bulbs."}}, {"@type": "Question", "name": "Can you bring a surge protector to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the bring list."}}, {"@type": "Question", "name": "Can you use mounting tape or putty at Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both are on the bring list for posters and pictures."}}, {"@type": "Question", "name": "Can you hang curtains at Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Closet door curtains and a tension rod are on the bring list."}}, {"@type": "Question", "name": "Can you bring a throw rug to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the bring list."}}, {"@type": "Question", "name": "Can you bring a TV to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the bring list."}}, {"@type": "Question", "name": "Can you bring an iron to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the bring list."}}, {"@type": "Question", "name": "Can you bring a fan to Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the bring list."}}, {"@type": "Question", "name": "Can you keep fish at Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Non-carnivorous fish are the only pets allowed."}}, {"@type": "Question", "name": "Are pets allowed at Chowan?", "acceptedAnswer": {"@type": "Answer", "text": "No. Not allowed, except non-carnivorous fish."}}]}</script>

@@ -1,0 +1,246 @@
+<title>Pack4College North Carolina Sample</title>
+<meta name="description" content="North Carolina college packing lists, compared. See which NC colleges allow microwaves, air fryers, mini-fridges and Command strips in the dorms, school by school.">
+<meta property="og:title" content="North Carolina College Packing Lists: Dorm Rules Compared">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+.crumb { font-size: 0.82rem; color: var(--band-muted); margin-top: 1.25rem; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.topics button { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.topics button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.tally { font-size: 0.9rem; color: var(--muted); }
+.cmp { list-style: none; margin: 0; padding: 0; }
+.cmp li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.cmp a { font-weight: 600; }
+.cmp .pill { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; }
+.cmp .y { color: var(--ok); } .cmp .n { color: var(--no); } .cmp .l { color: var(--warn); } .cmp .u { color: var(--muted); }
+.cmp p { grid-column: 1 / -1; font-size: 0.93rem; color: var(--muted); }
+.all { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 24px; }
+.all li { border-bottom: 1px solid var(--rule); padding: 10px 0; display: flex; flex-direction: column; }
+.all a { font-weight: 600; }
+.all .where { font-size: 0.85rem; color: var(--muted); }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
+    <p class="crumb"><a href="https://claude.ai/artifact/CYXJ1dUWknL13t4LPhRnh8">Home</a> / North Carolina</p>
+    <h1>North Carolina <em>college packing lists</em></h1>
+    <p class="lede">Dorm rules at 14 North Carolina colleges, side by side. The same microwave, air fryer or pack of Command strips gets a different answer on each campus.</p>
+    <p class="checked">Facts checked against each school's own housing pages on November 26, 2026.</p>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <section aria-labelledby="cmp-h">
+    <h2 id="cmp-h">Compare the dorm rules</h2>
+    <div class="topics" id="topics" role="group" aria-label="Choose a rule to compare">
+      <button type="button" id="t-fryer" data-t="fryer">Air fryer</button>
+      <button type="button" id="t-micro" data-t="micro">Microwave</button>
+      <button type="button" id="t-fridge" data-t="fridge">Mini-fridge</button>
+      <button type="button" id="t-raise" data-t="raise">Raising the bed</button>
+      <button type="button" id="t-walls" data-t="walls">Hanging things</button>
+      <button type="button" id="t-bed" data-t="bed">Bed size</button>
+    </div>
+    <h3 id="cmp-q" style="font-size:1.1rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)"></h3>
+    <p class="tally" id="tally" role="status" aria-live="polite"></p>
+    <ul class="cmp" id="cmp"></ul>
+    <p class="note">"Unclear" means the school's published pages do not say, or contradict each other. It does not mean the item is allowed.</p>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="all-h">
+    <h2 id="all-h">Every North Carolina packing list</h2>
+    <ul class="all"><li><a href="https://claude.ai/artifact/QuJ7DiwDvadrcRGHJoYVhi">Appalachian State</a><span class="where">Boone</span></li><li><a href="https://claude.ai/artifact/ArYNZg1Lt8vZ37UPdok2cA">Chowan University</a><span class="where">Murfreesboro</span></li><li><a href="https://claude.ai/artifact/7441846wgS5rHWnoqFugKz">East Carolina</a><span class="where">Greenville</span></li><li><a href="https://claude.ai/artifact/6anDL8xV97kWkzhigLRRGn">Elizabeth City State</a><span class="where">Elizabeth City</span></li><li><a href="https://claude.ai/artifact/UaHtrFEk9TrnMB5B9ZPUfm">NC A&amp;T</a><span class="where">Greensboro</span></li><li><a href="https://claude.ai/artifact/UwghgjBA1jFq1RQA8cSrCg">NC Central</a><span class="where">Durham</span></li><li><a href="https://claude.ai/artifact/WDnsJz7a9XnkfdjGyg7bB2">NC State</a><span class="where">Raleigh</span></li><li><a href="https://claude.ai/artifact/BZMHeQEbatXodQnTakME5x">UNC Chapel Hill</a><span class="where">Chapel Hill</span></li><li><a href="https://claude.ai/artifact/2snAeVNFT6PUXniGnPByu7">UNC Charlotte</a><span class="where">Charlotte</span></li><li><a href="https://claude.ai/artifact/VZnkuKsejYsHvup1wkKfoN">UNC Greensboro</a><span class="where">Greensboro</span></li><li><a href="https://claude.ai/artifact/QLMa5CTA21nw4MCjJJDnXW">UNC Pembroke</a><span class="where">Pembroke</span></li><li><a href="https://claude.ai/artifact/1gj7fs9AJQEtxcc2ExMb3i">UNC Wilmington</a><span class="where">Wilmington</span></li><li><a href="https://claude.ai/artifact/Rr4bdL1fTgBARtWtkyrcT6">Western Carolina</a><span class="where">Cullowhee</span></li><li><a href="https://claude.ai/artifact/E4zzoF5SvzEFMCkeX7QD5y">Winston-Salem State</a><span class="where">Winston-Salem</span></li></ul>
+    <p class="note">Still to come: UNC Asheville, Fayetteville State, UNC School of the Arts, and more of North Carolina's private colleges.</p>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 26, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <p class="note">Each answer comes from that school's own housing pages, which are linked from its packing list. Where a school does not say, or its pages disagree, the answer is marked unclear.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by any school listed here. Rules change, so confirm with the school's housing office before you buy.</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var DATA = [{"n": "Appalachian State", "c": "Boone", "u": "https://claude.ai/artifact/QuJ7DiwDvadrcRGHJoYVhi", "a": {"bed": ["l", "Varies by room. Wait for your assignment before buying sheets."], "micro": ["l", "One per room, 1200 watts max. None extra in MicroFridge rooms."], "fridge": ["l", "One small one per room. None extra in MicroFridge rooms."], "fryer": ["u", "Not on the school's lists. Appliances over 1200 watts and open-coil appliances are banned."], "raise": ["l", "Bed risers in six halls only. Lofts only if the University provides them."], "walls": ["l", "Poster putty or painter's tape. Command strips are banned."]}}, {"n": "Chowan University", "c": "Murfreesboro", "u": "https://claude.ai/artifact/ArYNZg1Lt8vZ37UPdok2cA", "a": {"bed": ["y", "Twin XL."], "micro": ["l", "1 cubic foot or less."], "fridge": ["l", "4.0 cubic feet or less."], "fryer": ["u", "Not on the school's list. Deep fryers and appliances with glowing elements are not allowed."], "raise": ["u", "Not stated."], "walls": ["y", "Mounting tape or sticky putty."]}}, {"n": "East Carolina", "c": "Greenville", "u": "https://claude.ai/artifact/7441846wgS5rHWnoqFugKz", "a": {"bed": ["y", "80 inch mattress, which is the Twin XL length."], "micro": ["n", "Do not bring one. A microwave is supplied in the room."], "fridge": ["n", "Do not bring one. A refrigerator is supplied in the room."], "fryer": ["n", "Prohibited."], "raise": ["l", "UL-listed bed lifts only. Other lofts are prohibited."], "walls": ["l", "Command strips on concrete or block walls. Poster tape or small tacks on drywall."]}}, {"n": "Elizabeth City State", "c": "Elizabeth City", "u": "https://claude.ai/artifact/6anDL8xV97kWkzhigLRRGn", "a": {"bed": ["u", "Not stated on the school's moving-in page."], "micro": ["l", "1000 watts or less."], "fridge": ["l", "Up to 5 cubic feet."], "fryer": ["u", "Not on the school's list."], "raise": ["u", "Not stated."], "walls": ["l", "Removable wall tape. No hammers or nails."]}}, {"n": "NC A&T", "c": "Greensboro", "u": "https://claude.ai/artifact/UaHtrFEk9TrnMB5B9ZPUfm", "a": {"bed": ["y", "Twin XL, 36 x 80 inches."], "micro": ["n", "Do not bring one. A MicroFridge is provided."], "fridge": ["n", "Do not bring one. A MicroFridge is provided."], "fryer": ["n", "Prohibited."], "raise": ["n", "Lofts are prohibited."], "walls": ["u", "Nails, thumbtacks and Command strips are all banned, and no approved method is named."]}}, {"n": "NC Central", "c": "Durham", "u": "https://claude.ai/artifact/UwghgjBA1jFq1RQA8cSrCg", "a": {"bed": ["y", "Extra-long twin."], "micro": ["l", "800 watts or less."], "fridge": ["l", "Under 3.5 cubic feet."], "fryer": ["l", "Only in the Eagle Landing and Alston Avenue kitchens."], "raise": ["u", "Not stated."], "walls": ["u", "Not stated."]}}, {"n": "NC State", "c": "Raleigh", "u": "https://claude.ai/artifact/WDnsJz7a9XnkfdjGyg7bB2", "a": {"bed": ["y", "Twin XL. Full-size in Wolf Village and Wolf Ridge."], "micro": ["l", "Allowed if third-party certified."], "fridge": ["u", "No clear size rule. Ask University Housing."], "fryer": ["u", "The school's own pages disagree. Ask University Housing."], "raise": ["u", "Not stated."], "walls": ["l", "Removable strips or painter's tape, on no more than 75 percent of a wall."]}}, {"n": "UNC Chapel Hill", "c": "Chapel Hill", "u": "https://claude.ai/artifact/BZMHeQEbatXodQnTakME5x", "a": {"bed": ["y", "Twin XL in every furnished hall and apartment."], "micro": ["l", "Allowed under 1000 watts, plugged straight into the wall."], "fridge": ["l", "One per student, 4.5 cubic feet."], "fryer": ["y", "Approved, under 1000 watts."], "raise": ["y", "Beds are loftable and come with a safety rail."], "walls": ["u", "Not stated."]}}, {"n": "UNC Charlotte", "c": "Charlotte", "u": "https://claude.ai/artifact/2snAeVNFT6PUXniGnPByu7", "a": {"bed": ["u", "Not stated on the school's packing list."], "micro": ["y", "Allowed."], "fridge": ["l", "Up to 4.5 cubic feet."], "fryer": ["l", "Apartment kitchens only."], "raise": ["l", "Bed risers yes. Loft beds no."], "walls": ["l", "Small tacks or push pins. The school warns about Command strips."]}}, {"n": "UNC Greensboro", "c": "Greensboro", "u": "https://claude.ai/artifact/VZnkuKsejYsHvup1wkKfoN", "a": {"bed": ["l", "Twin XL or full XL, depending on the hall."], "micro": ["l", "Under 800 watts."], "fridge": ["l", "3.5 cubic feet or smaller."], "fryer": ["n", "Prohibited."], "raise": ["n", "Lofts are prohibited."], "walls": ["l", "Command strips and blue tape in traditional halls. Thumb tacks in suites and apartments."]}}, {"n": "UNC Pembroke", "c": "Pembroke", "u": "https://claude.ai/artifact/QLMa5CTA21nw4MCjJJDnXW", "a": {"bed": ["y", "Twin XL, 80 x 36 inches."], "micro": ["l", "One per room, 1200 watts max."], "fridge": ["l", "One per resident, 4.5 cubic feet."], "fryer": ["n", "Prohibited."], "raise": ["u", "Not stated."], "walls": ["y", "Poster putty or Command strips."]}}, {"n": "UNC Wilmington", "c": "Wilmington", "u": "https://claude.ai/artifact/1gj7fs9AJQEtxcc2ExMb3i", "a": {"bed": ["l", "Full or Twin XL, depending on the hall."], "micro": ["u", "Not stated."], "fridge": ["u", "Not stated."], "fryer": ["u", "Not on the school's list."], "raise": ["n", "Third-party loft beds are prohibited."], "walls": ["l", "Command strips or thumbtacks, depending on the hall."]}}, {"n": "Western Carolina", "c": "Cullowhee", "u": "https://claude.ai/artifact/Rr4bdL1fTgBARtWtkyrcT6", "a": {"bed": ["y", "Extra-long, all beds."], "micro": ["l", "800 watts or less."], "fridge": ["l", "About 4.5 cubic feet, 5 amps or less."], "fryer": ["n", "Prohibited."], "raise": ["y", "Beds can be lofted or bunked."], "walls": ["l", "Poster mounting gum. No wall installations."]}}, {"n": "Winston-Salem State", "c": "Winston-Salem", "u": "https://claude.ai/artifact/E4zzoF5SvzEFMCkeX7QD5y", "a": {"bed": ["y", "Twin XL. Full-size in Rams Commons."], "micro": ["l", "900 watts max. Not allowed in five halls."], "fridge": ["l", "4 cubic feet max. Not allowed in Covington."], "fryer": ["n", "Prohibited."], "raise": ["n", "Bed risers are prohibited."], "walls": ["l", "Double-sided tape only."]}}];
+  var Q = { fryer: "Which North Carolina colleges allow air fryers?", micro: "Which North Carolina colleges allow a microwave in the dorm?",
+            fridge: "What size mini-fridge do North Carolina colleges allow?", raise: "Which North Carolina colleges let you loft or raise the bed?",
+            walls: "What can you hang things with in North Carolina dorms?", bed: "What size are dorm beds at North Carolina colleges?" };
+  var WORD = { y: "Yes", n: "No", l: "With limits", u: "Unclear" };
+  var BED = { y: "Stated", l: "Varies", u: "Unclear" };
+  var list = document.getElementById("cmp"), tally = document.getElementById("tally"), q = document.getElementById("cmp-q");
+  var btns = Array.prototype.slice.call(document.querySelectorAll("#topics button"));
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function show(t) {
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    q.textContent = Q[t];
+    var words = t === "bed" ? BED : WORD, c = {}, h = "";
+    DATA.forEach(function (s) {
+      var a = s.a[t]; c[a[0]] = (c[a[0]] || 0) + 1;
+      h += '<li><a href="' + s.u + '">' + esc(s.n) + '</a><span class="pill ' + a[0] + '">' + words[a[0]] + '</span><p>' + esc(a[1]) + '</p></li>';
+    });
+    list.innerHTML = h;
+    tally.textContent = ["y", "l", "n", "u"].filter(function (k) { return c[k]; }).map(function (k) { return words[k] + ": " + c[k]; }).join("  ·  ") + "  ·  " + DATA.length + " schools";
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-t")); }); });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  show("fryer");
+})();
+</script>
