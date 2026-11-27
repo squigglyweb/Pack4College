@@ -121,7 +121,8 @@ WEATHER = {
 def rnd(x): return int(x + 0.5)
 def weather(slug):
     if slug not in WEATHER: return ''
-    town, station, jh, jl, sh, rain, snow, url, wiki = WEATHER[slug]
+    town, station, jh, jl, sh, rain, snow, url, wiki = WEATHER[slug][:9]
+    custom = WEATHER[slug][9] if len(WEATHER[slug]) > 9 else None
     tips = []
     if snow is not None and snow >= 10: tips.append('This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.')
     elif jl <= 34: tips.append('Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.')
@@ -141,9 +142,9 @@ def weather(slug):
     <h2 id="wx-h">Weather in %s: what to pack for</h2>
     <dl class="facts">%s</dl>
     <ul class="plain wx">%s</ul>
-    <p class="src">Numbers: %s. The packing advice is ours. Checked November 26, 2026.</p>
+    <p class="src">Numbers: %s. The packing advice is ours. Checked November 2026.</p>
   </section>
-""" % (e(town), facts, ''.join('<li>%s</li>' % e(t) for t in tips), src)
+""" % (e(town), facts, ''.join('<li>%s</li>' % e(t) for t in tips), custom or src)
 
 from urllib.parse import quote_plus
 ROOM = {

@@ -75,7 +75,7 @@ def tpage(s):
              srcs=srcs, slug=s['slug'], why=why, know=know, prices=prices, pricenote=e(s['pricenote']), chslead=e(s['chslead']),
              versus=e(s['versus']), applyurl=e(s['applyurl']), phone=e(s['phone']), listnote=e(s['listnote']),
              src_school=srcline(*s['sources'][0]), src_partner=srcline(*s['sources'][1]), src_list=srcline(*s['sources'][2]),
-             qahtml=qahtml, qan=str(len(qa)), topbtn=TOPBTN, go=go(s['name'] + ', North Carolina'), weather=weather(s['slug']), ld=faq_ld(list(s['faq']) + qa), ad=AD, flag=flag,
+             qahtml=qahtml, qan=str(len(qa)), topbtn=TOPBTN, go=go(s['name'] + ', ' + s.get('state', 'North Carolina')), weather=weather(s['slug']), ld=faq_ld(list(s['faq']) + qa), ad=AD, flag=flag,
              rules=json.dumps([r[:4] for r in s['rules']]), shortjs=json.dumps(short), firstjs=json.dumps(first))
     out = PAGE
     for k, val in v.items():
@@ -419,7 +419,51 @@ s = dict(slug='uti-mooresville', short='UTI Mooresville', name='UTI Mooresville'
            ('UTI: Mooresville campus', 'https://www.uti.edu/locations/north-carolina/mooresville')],
   others=['UTI Avondale', 'UTI Sacramento', 'Tulsa Welding School', 'Northwest Lineman College', 'Escoffier', 'LIFT Academy', 'Skyborne Airline Academy'])
 
-out = D + '/uti-mooresville-packing-list.html'
-open(out, 'w').write(tpage(s))
-open(D + '/chk-uti.js', 'w').write(re.search(r'<script>(.*?)</script>', open(out).read(), re.S).group(1))
-print(out, len(open(out).read()))
+import copy
+def swap(x, a, b):
+    if isinstance(x, str): return x.replace(a, b)
+    if isinstance(x, list): return [swap(v, a, b) for v in x]
+    if isinstance(x, tuple): return tuple(swap(v, a, b) for v in x)
+    if isinstance(x, dict): return {k: swap(v, a, b) for k, v in x.items()}
+    return x
+def campus(city, state, slug, uti, chs, prices, pricetext, carknow, carfaq, others, checked='November 27, 2026'):
+    d = swap(copy.deepcopy(s), 'Mooresville', city)
+    d.update(slug=slug, state=state, applyurl=chs, prices=prices, others=others)
+    d['lede'] = 'Trade school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where UTI %s students live.' % city
+    d['facts'] = [f for f in d['facts'] if f[0] not in ('Tools', 'Next class starts')]
+    d['pricenote'] = d['pricenote'].replace('November 26, 2026', checked)
+    d['know'] = [carknow if 'public transportation' in k else k for k in d['know']]
+    d['list'] = [(gname, [it for it in items if 'multimeter' not in it[0]]) for gname, items in d['list']]
+    d['skip'] = [x for x in d['skip'] if 'tool chest' not in x[0]]
+    faq = []
+    for q, a in d['faq']:
+        if 'tools' in q: continue
+        if q.startswith('How much is housing'): a = 'On %s, CHS listed %s. That covers rent, furniture and a utility allowance. There is also a $50 application fee and a $180 program service fee.' % (checked, pricetext)
+        if q.startswith('Do you need a car'): a = carfaq
+        faq.append((q, a))
+    d['faq'] = faq
+    d['sources'] = [('UTI: %s student housing assistance' % city, uti), ('Collegiate Housing Services: UTI %s housing' % city, chs)] + [x for x in d['sources'] if 'suggested items' in x[0] or x[0].endswith('FAQ')]
+    return d
+W = 'https://en.wikipedia.org/wiki/'
+WEATHER['uti-houston'] = ('Houston', 'Houston Intercontinental Airport', 63.8, 43.7, 94.5, 51.84, 0.1, W + 'Houston', True)
+WEATHER['uti-exton'] = ('Exton', 'West Chester', 39.0, 22.2, 85.4, 46.7, 27.7, W + 'West_Chester,_Pennsylvania', True,
+    'Weatherbase averages for West Chester, about 10 miles away, as listed in <a href="%sWest_Chester,_Pennsylvania">Wikipedia\'s climate table</a>. These are not NOAA normals' % W)
+ALL = [s,
+  campus('Houston', 'Texas', 'uti-houston', 'https://www.uti.edu/support-services/housing-assistance/houston-student-housing', 'https://www.housingservices.com/uti/houston-tx/',
+         [('Budget', '$769', 'Not listed'), ('Basic', '$799', 'Not listed'), ('Moderate', '$859', '$1,119'), ('Premium', '$899', '$1,299')],
+         'a shared bedroom at $769 to $899 a month and a private bedroom at $1,119 to $1,299 a month, depending on the category',
+         'UTI does not say whether you need a car in Houston. Ask the campus about the commute from your apartment before you move.',
+         'UTI does not say. Its housing page says there are many ways to get around Houston and links to route information. Ask the campus about the commute from your apartment.',
+         ['UTI Mooresville', 'UTI Exton', 'UTI Avondale', 'Tulsa Welding School', 'Northwest Lineman College']),
+  campus('Exton', 'Pennsylvania', 'uti-exton', 'https://www.uti.edu/support-services/housing-assistance/exton-student-housing', 'https://www.housingservices.com/uti/exton-pa/',
+         [('Budget', '$859', 'Not listed'), ('Basic', '$919', 'Not listed'), ('Moderate', '$999', 'Not listed'), ('Premium', '$1,059', 'Not listed')],
+         'a shared bedroom at $859 to $1,059 a month, depending on the category. No private bedroom price was listed',
+         'UTI calls public transportation limited at this campus. SEPTA Regional Rail stations are nearby, and the school keeps a carpool list.',
+         'It helps. UTI calls public transportation limited at this campus. The school keeps a carpool list, and a shuttle runs between campus and Center City Philadelphia. Ask the campus for the details.',
+         ['UTI Mooresville', 'UTI Houston', 'UTI Avondale', 'Tulsa Welding School', 'Northwest Lineman College'])]
+s['others'] = ['UTI Houston', 'UTI Exton', 'UTI Avondale', 'Tulsa Welding School', 'Northwest Lineman College']
+for d in ALL:
+    out = D + '/%s-packing-list.html' % d['slug']
+    open(out, 'w').write(tpage(d))
+    open(D + '/chk-%s.js' % d['slug'], 'w').write(re.search(r'<script>(.*?)</script>', open(out).read(), re.S).group(1))
+    print(out, len(open(out).read()))
