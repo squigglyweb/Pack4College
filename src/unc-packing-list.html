@@ -182,7 +182,14 @@ h2 { scroll-margin-top: 16px; }
 .sponsor p { font-size: 0.95rem; }
 .sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
-.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
 .group > summary h3 { font-size: 0.95rem; color: var(--ink); }
 .gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .group[open] > summary { border-bottom: 1px solid var(--rule); }
@@ -254,6 +261,7 @@ h2 { scroll-margin-top: 16px; }
       <div class="bar" aria-hidden="true"><i id="fill"></i></div>
       <button type="button" id="reset">Clear</button>
     </div>
+    <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
 <details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets (36 x 80 in)</b><span>The standard mattress in every furnished hall and apartment.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNC rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>

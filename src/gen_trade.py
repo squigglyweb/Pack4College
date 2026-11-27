@@ -171,6 +171,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
       <div class="bar" aria-hidden="true"><i id="fill"></i></div>
       <button type="button" id="reset">Clear</button>
     </div>
+    <p class="note taphint">Tap a section to open it.</p>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
 [[groups]]
     </div>
