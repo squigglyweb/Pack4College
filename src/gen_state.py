@@ -160,7 +160,7 @@ page = '''<title>Pack4College North Carolina Sample</title>
 })();
 </script>
 ''' % dict(css=CSS, extra=EXTRA, home=HOME, links=links, data=json.dumps(data))
-open(D + '/nc-packing-lists.html', 'w').write(page)
+open(D + '/nc-packing-lists.html', 'w').write(page + open(D + '/topbtn.html').read())
 open(D + '/chk-nc.js', 'w').write(re.search(r'<script>(.*?)</script>', page, re.S).group(1))
 from collections import Counter
 for i, t in enumerate(T):

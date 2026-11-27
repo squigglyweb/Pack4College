@@ -144,6 +144,7 @@ def weather(slug):
   </section>
 """ % (e(town), facts, ''.join('<li>%s</li>' % e(t) for t in tips), src)
 
+TOPBTN = open(D + '/topbtn.html').read()
 ART = 'https://claude.ai/artifact/'
 SCHOOL_URLS = {'James Madison': 'V8H2ZJbSSJuGVxpcPnJTZc', 'Clemson': 'P6jhN8eaQTAJMmrMm9E5UG', 'Appalachian State': 'QuJ7DiwDvadrcRGHJoYVhi', 'UNC Charlotte': '2snAeVNFT6PUXniGnPByu7', 'Texas A&M': 'FuS1u3o2kTJUyEiQ3bvFde', 'NC State': 'WDnsJz7a9XnkfdjGyg7bB2', 'UNC Chapel Hill': 'BZMHeQEbatXodQnTakME5x', 'East Carolina': '7441846wgS5rHWnoqFugKz', 'UNC Wilmington': '1gj7fs9AJQEtxcc2ExMb3i', 'UNC Greensboro': 'VZnkuKsejYsHvup1wkKfoN', 'Western Carolina': 'Rr4bdL1fTgBARtWtkyrcT6', 'UNC Pembroke': 'QLMa5CTA21nw4MCjJJDnXW', 'NC A&T': 'UaHtrFEk9TrnMB5B9ZPUfm', 'NC Central': 'UwghgjBA1jFq1RQA8cSrCg', 'Winston-Salem State': 'E4zzoF5SvzEFMCkeX7QD5y', 'Elizabeth City State': '6anDL8xV97kWkzhigLRRGn', 'Chowan': 'ArYNZg1Lt8vZ37UPdok2cA', 'UTI Mooresville': 'TbYrqtHjvysqvWu4B6Zfba'}
 AD = '''<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>'''
@@ -397,12 +398,13 @@ def page(s):
   } else { check(FIRST, true); render(); }
 })();
 </script>
+%(topbtn)s
 %(ld)s
 ''' % dict(short=e(short), name=e(s['name']), css=CSS + ROOMCSS, srcname=e(s['srcname']), facts=facts, factnote=e(s['factnote']),
            first=e(first), chips=chips, bannedtitle=e(s['bannedtitle']), banned=banned, exc=exc, bannednote=e(s['bannednote']),
            groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others, srcs=srcs, slug=s['slug'],
            rules=json.dumps([r + [R['rules'][r[2]]] if r[2] in R.get('rules', {}) else r for r in s['rules']]), switch=roomswitch(R),
-           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), weather=weather(s['slug']), wxlink='<a href="#wx-h">Weather</a>' if s['slug'] in WEATHER else '', tape=e(s['tape_note']), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
+           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), topbtn=TOPBTN, weather=weather(s['slug']), wxlink='<a href="#wx-h">Weather</a>' if s['slug'] in WEATHER else '', tape=e(s['tape_note']), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
 
 NO2027 = ('Move-in', '2027 dates not posted', 'Check back in spring.')
 S = []

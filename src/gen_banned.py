@@ -184,5 +184,5 @@ document.getElementById("fix-btn").addEventListener("click", function () { this.
 ''' % dict(n=N, css=CSS + XCSS, rows=rows, schools=schools, faq=faqhtml, ld=ld,
            home=A + 'CYXJ1dUWknL13t4LPhRnh8', nc=A + '9zpAh8bDwkHcr1w2F1Nr4M')
 out = D + '/most-banned.html'
-open(out, 'w').write(PAGE)
+open(out, 'w').write(PAGE + open(D + '/topbtn.html').read())
 for name, ban, other, _ in ITEMS: print('%2d  %s' % (len(ban), name))

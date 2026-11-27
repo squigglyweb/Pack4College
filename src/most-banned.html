@@ -182,11 +182,26 @@ h2 { scroll-margin-top: 16px; }
 .sponsor p { font-size: 0.95rem; }
 .sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
-.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
 .group > summary h3 { font-size: 0.95rem; color: var(--ink); }
 .gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .group[open] > summary { border-bottom: 1px solid var(--rule); }
-.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
 .fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -357,3 +372,20 @@ h2 { scroll-margin-top: 16px; }
 document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do colleges ban most often in dorms?", "acceptedAnswer": {"@type": "Answer", "text": "At the 17 schools Pack4College has checked, candles and space heaters are each banned at 16, pets other than fish at 14, and halogen lamps at 14."}}, {"@type": "Question", "name": "Are air fryers allowed in college dorms?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the school. Of 17 schools checked, 9 ban air fryers in standard dorm rooms, one allows them under 1000 watts, one has pages that disagree, and 6 do not mention them."}}, {"@type": "Question", "name": "Are Command strips allowed in dorms?", "acceptedAnswer": {"@type": "Answer", "text": "Not everywhere. Three of 17 schools checked ban them outright, and five more limit them to certain halls or wall types."}}, {"@type": "Question", "name": "Can you bring a microwave to college?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, with a wattage limit. Four of 17 schools checked do not let students bring their own because the room has one or the school rents one."}}]}</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>

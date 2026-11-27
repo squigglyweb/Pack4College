@@ -63,5 +63,5 @@ Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
 });
 </script>
 ''' % dict(css=CSS, gear=gear, home=A + 'CYXJ1dUWknL13t4LPhRnh8', ban=A + '6xz3Jo9vCa8CEjVURNwAPJ')
-open(D + '/packing-gear.html', 'w').write(PAGE)
+open(D + '/packing-gear.html', 'w').write(PAGE + TOPBTN)
 print('ok')
