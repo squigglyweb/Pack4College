@@ -2184,6 +2184,55 @@ ROOMSRC['life'] = [('Life University housing for future students', 'https://www.
 TRUSTNOTE['life'] = "The Community Living Standards say 2026-2027 on the cover but 2024-2025 in the page footers, and the Housing FAQ cites the 2024-2025 version. The What To Bring list is undated, says no microwave, coffee maker or bed risers, and also lists candles and space heaters in its main checklist even though the standards ban both. The standards allow plastic risers up to 12 inches. Both versions are shown above."
 WEATHER['life'] = ('Marietta', "Atlanta's Hartsfield-Jackson Airport, the nearest major station, about 20 miles south", 54.0, 35.6, 90.1, 50.43, 2.2, 'https://en.wikipedia.org/wiki/Atlanta', True)
 
+# ---- lincoln-tech-east-point ----
+S.append(dict(slug='lincoln-tech-east-point', short='Lincoln Tech East Point', name='Lincoln College of Technology, East Point campus', srcname="Lincoln Tech's campus housing page, its East Point campus page, its housing article and its East Point security report",
+  facts=[('Housing', 'Through EduRent', 'Lincoln Tech partners with EduRent, a housing provider, and lists East Point, GA among the 8 campuses it serves.'),
+         ('Furniture', 'Beds, dressers and a couch', 'Lincoln Tech says EduRent units come fully furnished. This is a general description, not one for East Point alone.'),
+         ('Utilities', 'Electricity and water', 'Lincoln Tech says these are included in EduRent rent.'),
+         ('Leases', 'Individual', 'You are not responsible for empty beds or for roommates who fall behind.'),
+         ('Room types', 'Private rooms up to 3 bedrooms', 'Sizes and options vary by EduRent location.'),
+         NO2027],
+  factnote="Lincoln Tech does not run dorms at East Point. Its security report calls the campus essentially a non residential school, and its housing pages point students to EduRent. Some EduRent properties have a pool, laundry facilities and a fitness center. Lincoln Tech's pages do not list the East Point properties or prices.",
+  bannedtitle='Not allowed on the Lincoln Tech East Point campus',
+  banned=['Drugs that are not medical', 'Alcohol'],
+  bannednote="The East Point security report says students who use illegal substances or alcohol on campus face school discipline. Apartment rules come with the EduRent lease, and Lincoln Tech's pages do not list them.",
+  chips=['Couch', 'Utilities', 'Laundry', 'Alcohol', 'Car'],
+  rules=[[['couch', 'sofa', 'furniture', 'bed', 'dresser'], 'yes', 'Furniture', 'Lincoln Tech says EduRent units come fully furnished with beds, dressers and a couch in the living room.'],
+         [['utilities', 'electric', 'water', 'power bill'], 'yes', 'Utilities', 'Lincoln Tech says electricity and water are included in EduRent rent.'],
+         [['lease', 'roommate'], 'yes', 'Individual leases', 'Each student has an individual lease and is not responsible for vacant beds or late roommates.'],
+         [['private room', 'single room'], 'some', 'Private room', 'EduRent offers options from private rooms to 3 bedroom apartments. Options vary by location.'],
+         [['pool', 'gym', 'fitness'], 'some', 'Pool and fitness center', 'Some EduRent properties have them. Check the property you choose.'],
+         [['laundry', 'washer', 'detergent'], 'some', 'Laundry', 'Some EduRent properties have laundry facilities. Check the property you choose.'],
+         [['dorm', 'residence hall', 'on campus'], 'no', 'On campus housing', 'The security report describes East Point as essentially a non residential school.'],
+         [['car', 'parking', 'vehicle'], 'limits', 'Cars', 'The security report mentions parking regulations on campus and says to keep your vehicle locked with valuables out of sight. It does not give parking costs.'],
+         [['alcohol', 'beer'], 'no', 'Alcohol', 'Students must not have or use any alcoholic products on campus.'],
+         [['drug', 'marijuana', 'weed'], 'no', 'Drugs', 'Students must not have, use or share non medical drugs in any form.']],
+  list=[('Sleep', [('Sheets, a blanket and a pillow', "Beds come with the unit, but Lincoln Tech's pages do not give the bed size. Ask EduRent before buying sheets.")]),
+        ('Bath and laundry', [('Towels and bath supplies', 'Not listed as included in the furnished unit.'),
+                              ('Laundry detergent and a basket', 'Some EduRent properties have laundry facilities.')]),
+        ('Room', [('Swimsuit and gym clothes (optional)', 'Some EduRent properties have a pool and a fitness center.')])],
+  tape_note="To arrange housing, Lincoln Tech says to contact the administration at the campus you plan to attend.",
+  skip=[('A couch, bed or dresser.', 'Lincoln Tech says EduRent units come with them.'),
+        ('Plans to set up electric or water service.', 'Lincoln Tech says both are included in EduRent rent.'),
+        ('Alcohol.', 'Students must not have or use it on campus.'),
+        ('Drugs that are not medical.', 'Not allowed on campus.')],
+  links={'Sheets, a blanket and a pillow': ("See Lincoln Tech's campus housing page", 'https://www.lincolntech.edu/campus-housing')},
+  faq=[('Who provides housing for Lincoln Tech East Point?', "EduRent, a housing provider Lincoln Tech partners with. Lincoln Tech's housing page lists East Point, GA among the campuses EduRent serves, and the campus page lists housing opportunities through EduRent."),
+       ('Does the campus have dorms?', 'No dorms are described. The security report calls East Point essentially a non residential school.'),
+       ('What comes with the apartment?', 'Lincoln Tech says EduRent units are fully furnished with beds, dressers and a couch, with electricity and water included in rent. Amenities vary by property.'),
+       ('Are leases shared?', 'No. Lincoln Tech says the leases are individual, so a student is not responsible for empty beds or roommates who fall behind.')],
+  sources=[('Lincoln Tech: Campus Housing', 'https://www.lincolntech.edu/campus-housing'),
+           ('Lincoln Tech: East Point, GA campus', 'https://www.lincolntech.edu/campus/east-point-ga'),
+           ('Lincoln Tech: Relocating to Attend School at Lincoln Tech (July 2024)', 'https://www.lincolntech.edu/news/featured/relocating-to-attend-school'),
+           ('Lincoln Tech: East Point Student Consumer Information', 'https://www.lincolntech.edu/campus/east-point-ga/consumer-info'),
+           ('Lincoln Tech: East Point Annual Security Report (PDF)', 'https://www.lincolntech.edu/sites/default/files/download/consumer/East-Point_HS_ASR.pdf')]))
+WEATHER['lincoln-tech-east-point'] = ('East Point', 'Atlanta Hartsfield-Jackson Airport, a few miles south', 54.0, 35.6, 90.1, 50.43, 2.2, 'https://en.wikipedia.org/wiki/Atlanta', True)
+ROOM['lincoln-tech-east-point'] = [('Campus', '1200 Centre Parkway, East Point', 'The address on the East Point campus page and security report.'),
+                                   ('Housing contact', 'The campus administration', 'Lincoln Tech says to contact the campus you plan to attend for housing information.')]
+ROOMSRC['lincoln-tech-east-point'] = [('Lincoln Tech East Point campus', 'https://www.lincolntech.edu/campus/east-point-ga'),
+                                      ('Lincoln Tech campus housing', 'https://www.lincolntech.edu/campus-housing')]
+TRUSTNOTE['lincoln-tech-east-point'] = "Lincoln Tech's own pages describe EduRent units in general, in a July 2024 article, not East Point apartments in particular. They give no property list, prices, bed size, parking costs or apartment rules. The East Point school catalog could not be read for this page. Confirm the details with admissions and EduRent."
+
 # ---- mercer ----
 S.append(dict(slug='mercer', short='Mercer', name='Mercer University', srcname='the Mercer Housing and Residence Life resources page and fire safety policies',
   facts=[('Bed size', 'Twin XL', 'From a Mercer admissions blog post. The housing pages fetched do not state a size.'),
@@ -3625,6 +3674,57 @@ ROOMSRC['ung'] = [('UNG residence halls', 'https://ung.edu/residence-life/halls/
                   ('UNG hall styles', 'https://ung.edu/residence-life/halls/patriot-hall.php')]
 TRUSTNOTE['ung'] = "UNG's housing pages carry no date. Cadets have a separate housing process through Military College Admissions, which was not checked, so cadet families should also read those pages. Microwave rules are given only for the traditional halls and The Commons."
 WEATHER['ung'] = ('Dahlonega', 'Gainesville, the nearest town with a climate table, about 25 miles southeast of the Dahlonega campus', 51.1, 31.1, 87.8, 55.56, 1.6, 'https://en.wikipedia.org/wiki/Gainesville,_Georgia', True)
+
+# ---- uti-atlanta ----
+S.append(dict(slug='uti-atlanta', short='UTI Atlanta', name='Universal Technical Institute, Atlanta campus', srcname="UTI's Atlanta student housing page, its Atlanta campus page and its 2026 annual security report",
+  facts=[('Housing', 'Through EDURent', 'UTI Atlanta partners with EDURent for shared housing or referral housing. UTI does not run dorms.'),
+         ('Shared apartments', 'Up to 4 students', 'Most have two bedrooms, with shared or private rooms. EDURent places students through Rent.Live.'),
+         ('Furniture', 'Shared housing only', 'Shared apartments come fully furnished. Referral housing does not include furniture.'),
+         ('Utilities', 'Shared housing only', 'Included in shared housing. Not included in referral housing.'),
+         ('Bed size', 'Not stated', "UTI's housing page does not give the bed size."),
+         NO2027],
+  factnote="UTI Atlanta has no dorms of its own. Its housing page offers two EDURent options: fully furnished shared apartments with utilities and monthly cleaning included, or referral housing such as studios and one bedrooms, where you bring your own furniture and set up your own utilities.",
+  bannedtitle='Not allowed on UTI property',
+  banned=['Illicit drugs', 'Alcohol'],
+  bannednote="UTI's security report says students agree to random and for cause drug testing while they attend. Apartment rules come with the EDURent lease, and UTI's pages do not list them.",
+  chips=['Pets', 'Utilities', 'Furniture', 'Parking', 'Alcohol'],
+  rules=[[['furniture', 'couch', 'bed', 'dresser', 'desk'], 'some', 'Furniture', 'Shared apartments are fully furnished. Referral housing does not include furniture.'],
+         [['utilities', 'electric', 'water', 'power bill'], 'some', 'Utilities', 'Included in shared housing, with no separate bills. Not included in referral housing.'],
+         [['lease', 'contract'], 'yes', 'Leases', 'In shared housing each student signs an individual lease for their own space. Referral housing uses a standard lease, usually a joint lease with roommates.'],
+         [['roommate'], 'yes', 'Roommate matching', 'In shared housing, students are paired with other UTI students through an online profile.'],
+         [['private room', 'single room', 'studio'], 'some', 'Private room', 'Shared apartments offer shared or private rooms. Referral housing includes studios and one bedroom units.'],
+         [['clean', 'cleaning supplies', 'vacuum'], 'some', 'Cleaning', 'Shared housing includes monthly cleaning of the shared spaces.'],
+         [['pet', 'dog', 'cat'], 'some', 'Pets', "UTI points students bringing pets to referral housing, and EDURent asks whether you are bringing pets. UTI's page does not give a pet policy."],
+         [['cancel', 'break lease', 'move out early'], 'limits', 'Leaving early', 'Shared housing can be cancelled early with 7 days notice and a fee equal to two months rent. Referral leases usually need 30 to 90 days notice and may cost up to two months rent.'],
+         [['dorm', 'residence hall', 'on campus'], 'no', 'On campus housing', 'UTI does not maintain any on campus residences.'],
+         [['car', 'parking', 'vehicle'], 'limits', 'Parking', 'UTI says parking is for student vehicles during assigned class periods.'],
+         [['alcohol', 'beer'], 'no', 'Alcohol', 'UTI will not allow the possession, use or distribution of alcohol by students on its property.'],
+         [['drug', 'marijuana', 'weed'], 'no', 'Drugs', 'Illicit drugs are not allowed on UTI property, and students agree to random and for cause drug testing.']],
+  list=[('Sleep', [('Sheets, a blanket and a pillow', "Shared apartments are furnished, but UTI's page does not give the bed size. Ask EDURent before buying sheets.")]),
+        ('Bath and laundry', [('Towels and bath supplies', 'Not listed as included in the furnished apartment.')]),
+        ('Room', [('Furniture for referral housing', 'Only if you choose referral housing, which does not include furniture.', 'twin bed frame', False)])],
+  tape_note="To start, UTI says to register at EDURent's site to be matched with a housing consultant, and to have your move in costs and first month's rent planned.",
+  skip=[('Furniture, if you choose shared housing.', 'UTI says shared apartments are fully furnished.'),
+        ('Plans to set up utilities, if you choose shared housing.', 'UTI says utilities are included.'),
+        ('Alcohol.', 'Not allowed on UTI property.'),
+        ('Illicit drugs.', 'Not allowed, and students agree to random drug testing.')],
+  links={'Sheets, a blanket and a pillow': ("See UTI's Atlanta student housing page", 'https://www.uti.edu/support-services/housing-assistance/atlanta-student-housing')},
+  faq=[('Does UTI Atlanta have dorms?', 'No. UTI says it does not maintain any on campus residences. Its Atlanta housing page points students to EDURent.'),
+       ('What is the difference between shared and referral housing?', 'Shared housing is a furnished apartment with utilities and monthly cleaning included, an individual lease and roommate matching. Referral housing is a standard apartment, studio or larger unit where furniture and utilities are not included.'),
+       ('Can my student bring a pet?', "UTI suggests referral housing for students relocating with pets. Its page does not give a pet policy, so ask EDURent."),
+       ('Can students park on campus?', 'UTI says parking is for student vehicles during assigned class periods.'),
+       ('What if my student needs to leave the lease early?', 'For shared housing, UTI says early cancellation takes 7 days notice plus a fee equal to two months rent.')],
+  sources=[('UTI: Atlanta Student Housing', 'https://www.uti.edu/support-services/housing-assistance/atlanta-student-housing'),
+           ('UTI: Atlanta campus', 'https://www.uti.edu/locations/georgia/atlanta'),
+           ('UTI: Campus Safety', 'https://www.uti.edu/campus-safety'),
+           ('UTI: 2026 Annual Security Report (PDF)', 'https://res.cloudinary.com/docunary/image/upload/v1790348918/2026_Universal_Technical_Institute_UTI_Annual_Security_Report_ASR__Final.pdf')]))
+WEATHER['uti-atlanta'] = ('Smyrna', 'Atlanta Hartsfield-Jackson Airport, about 20 miles south', 54.0, 35.6, 90.1, 50.43, 2.2, 'https://en.wikipedia.org/wiki/Atlanta', True)
+ROOM['uti-atlanta'] = [('Campus', '7100 Highlands Parkway SE, Smyrna', 'The address on UTI Atlanta pages.'),
+                       ('Cars', 'During class periods', 'UTI says parking is for student vehicles during assigned class periods.'),
+                       ('Housing contact', 'EDURent', 'UTI lists an EDURent phone line and email for Atlanta students on its housing page.')]
+ROOMSRC['uti-atlanta'] = [('UTI Atlanta student housing', 'https://www.uti.edu/support-services/housing-assistance/atlanta-student-housing'),
+                          ('UTI 2026 Annual Security Report', 'https://res.cloudinary.com/docunary/image/upload/v1790348918/2026_Universal_Technical_Institute_UTI_Annual_Security_Report_ASR__Final.pdf')]
+TRUSTNOTE['uti-atlanta'] = "UTI's pages say little about packing or apartment rules. They give no prices, bed size, internet details or list of properties, and UTI's security report covers all UTI campuses, not Atlanta alone. Apartment rules come with the EDURent lease. Confirm the details with EDURent and admissions."
 
 # ---- valdosta-state ----
 S.append(dict(slug='valdosta-state', short='Valdosta State', name='Valdosta State University', srcname='the Valdosta State Housing and Residence Life bring it or leave it page',
