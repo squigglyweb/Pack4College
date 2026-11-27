@@ -160,19 +160,77 @@ ROOM = {
  'ecsu': [('Air conditioning', 'Yes', 'Personal units stay home.'), ('Breaks', 'Halls empty for every break', 'Students must leave for Thanksgiving, winter and spring breaks by the posted deadlines.')],
  'chowan': [('Laundry', '$45 a semester included', 'Loaded on the HawksCard. Machines also take HawksBucks or quarters.'), ('Mail', 'Campus box only', 'Items cannot be sent straight to a residence hall.')],
 }
+OLDROOM = set(ROOM)
+ROOM2 = {
+ 'clemson': [('Cars', 'Not for first-years', 'Starting fall 2026, first-year students living on campus cannot park a car on campus. Exceptions need approval first.')],
+ 'appstate': [('Cars', 'One lot for first-years', 'Students with under 30 credit hours can buy a State Farm lot permit for $420.'),
+              ('Breaks', 'Halls close for winter break', 'The page we found still shows 2022 dates.'),
+              ('Mail', 'Pick up at the University Post Office', 'Students pick up everything shipped to campus.')],
+ 'charlotte': [('Cars', 'Allowed', 'All enrolled students may buy a parking permit.'),
+               ('Breaks', 'Halls stay open', 'All residential areas stayed open for Thanksgiving, winter and spring break in 2025-26.'),
+               ('Mail', 'Pick up at lower Prospector', 'Smart lockers or the pick-up window. Packages must be under 70 pounds.')],
+ 'tamu': [('Cars', 'Residents can request a permit', 'Requests from on-campus residents are filled first, but space is limited.'),
+          ('Breaks', 'Halls close for winter break', 'Fall 2026 dates are announced during the fall semester.'),
+          ('Mail', 'Rent a mailbox', 'Mailboxes are not provided for residence hall residents.')],
+ 'ncstate': [('Cars', 'By lottery', 'First-year residents can only get a Resident Storage permit, sold by lottery at $240 a semester.'),
+             ('Breaks', 'Leave for winter break', 'Residents going home leave within 24 hours of their last exam, and by December 10, 2026.'),
+             ('Mail', 'Do not ship ahead', 'Send packages after move-in. Service desks are not open before then.')],
+ 'unc': [('Cars', 'Not for first-years', 'The parking ordinance bars first-year undergraduates from parking on campus. Hardship exemptions exist.'),
+         ('Breaks', 'Halls close for Thanksgiving and winter', 'Ram Village residents may stay. The page still shows 2023 dates.'),
+         ('Mail', 'Do not ship ahead', 'UNC says not to send mail or packages before you move in. Pickup is at a Package Center.')],
+ 'ecu': [('Cars', 'Allowed', 'First-year residents can buy a D lot permit for $314 a year. It is off-site, with a bus to campus.'),
+         ('Breaks', 'Halls close for winter break', 'At 10 a.m. on December 10, 2026.'),
+         ('Mail', 'Pick up at your neighborhood office', 'West End Dining for West and Central, Ballard East for College Hill.')],
+ 'uncw': [('Cars', 'Limited', 'Permits are limited and not guaranteed. First-year students register in mid-July.'),
+          ('Mail', 'Pick up at Fisher University Union', 'Seahawk Mail does not deliver to residence halls.')],
+ 'uncg': [('Cars', 'Allowed', 'Freshmen can buy a resident parking permit.'),
+          ('Mail', 'Pick up at your postal location', 'Bring the pickup code and a photo ID.')],
+ 'wcu': [('Cars', 'Allowed', 'The Freshman Resident permit is $428 for the academic year.'),
+         ('Breaks', 'Halls empty in December', 'All residence halls must be vacated for the December break.'),
+         ('Mail', 'Pick up at the Student Mail Center', 'In A.K. Hinds University Center, weekdays 10:30 to 5.')],
+ 'uncp': [('Cars', 'Allowed for residents', 'A residential permit is $133 a year. The page has no separate first-year rule.')],
+ 'ncat': [('Cars', 'Not for first-years', 'First-year students cannot buy a permit or park on campus. Hardship exceptions go through the Dean of Students.')],
+ 'nccu': [('Cars', 'Permits are limited', 'Sold first come, first served. The policy has no separate first-year rule.'),
+          ('Breaks', 'Halls close for winter break', 'Residents leave within 24 hours of their last exam. Halls reopen January 8, 2027.')],
+ 'wssu': [('Cars', 'Not for freshmen', 'Freshmen are not permitted to have vehicles on campus. There is a hardship form.')],
+ 'ecsu': [('Cars', 'Allowed', 'A permit is $100 a year. The page has no separate first-year rule.')],
+ 'chowan': [('Cars', 'Registration included', 'Every student vehicle must be registered, and the decal is included in fees. The handbook has no separate freshman rule.')],
+}
+for _k, _v in ROOM2.items(): ROOM.setdefault(_k, []).extend(_v)
+ROOMSRC = {
+ 'clemson': [('Clemson first-year parking policy', 'https://www.clemson.edu/campus-life/parking/parking-permits/first-year-policy.html')],
+ 'appstate': [('App State student parking', 'https://parking.appstate.edu/parking-permits/student-parking-boone-campus'), ('App State closing information', 'https://studentaffairs.appstate.edu/pagesmith/206'), ('App State Post Office', 'https://postoffice.appstate.edu/student-services')],
+ 'charlotte': [('Charlotte parking FAQs', 'https://pats.charlotte.edu/faqs'), ('Charlotte housing calendars', 'https://housing.charlotte.edu/apply/calendars-and-dates'), ('Charlotte mail for students', 'https://aux.charlotte.edu/mail-package-students/')],
+ 'tamu': [('Texas A&M resident parking', 'https://transport.tamu.edu/Parking/faqpermit/res.aspx'), ('Texas A&M move out and breaks', 'https://reslife.tamu.edu/moveout/'), ('Texas A&M mail services', 'https://reslife.tamu.edu/mail-shipping-services/')],
+ 'ncstate': [('NC State student parking', 'https://transportation.ncsu.edu/studentparking/'), ('NC State break housing', 'https://housing.dasa.ncsu.edu/assignments/break-and-transition-housing/'), ('NC State mail and packages', 'https://housing.dasa.ncsu.edu/resident-resources/mail-packages/')],
+ 'unc': [('UNC first-year parking', 'https://dos.unc.edu/student-support/first-year-parking'), ('UNC break housing', 'https://housing.unc.edu/live/resident-resources/break-housing'), ('UNC mail FAQs', 'https://housing.unc.edu/live/resident-resources/mail-packages/mail-faqs')],
+ 'ecu': [('ECU student permits', 'https://parking.ecu.edu/ecu-parking/student-permits/'), ('ECU winter break closing', 'https://housing.ecu.edu/?p=25937'), ('ECU student mail', 'https://mailservices.ecu.edu/student-mail-and-packages/')],
+ 'uncw': [('UNCW parking FAQs', 'https://uncw.edu/seahawk-life/services/parking-transportation/parking/faqs'), ('UNCW student mail', 'https://www.uncw.edu/seahawk-life/services/mail/student')],
+ 'uncg': [('UNCG parking permits', 'https://parking.uncg.edu/?p=75'), ('UNCG mail and delivery', 'https://hrl.uncg.edu/residents/mail-and-delivery-addresses/')],
+ 'wcu': [('WCU parking permits and fees', 'https://www.wcu.edu/discover/campus-services-and-operations/parking-and-transportation/registration-permits-and-fees/index.aspx'), ('WCU residential living guidelines', 'https://www.wcu.edu/experience/life-on-campus/residential-living/resources/ResidentialLivingGuidelines2025_2026.pdf')],
+ 'uncp': [('UNCP parking and transportation', 'https://uncp.edu/campus-life/campus-safety/parking-and-transportation')],
+ 'ncat': [('NC A&T freshman parking', 'https://ncat.edu/campus-life/student-affairs/departments/dean-of-students/freshmen-parking-permits.php')],
+ 'nccu': [('NCCU parking policy', 'https://www.nccu.edu/policies/retrieve/191'), ('NCCU winter break closing', 'https://www.nccu.edu/dsa/services/residential-life/winter-break-closing')],
+ 'wssu': [('WSSU parking', 'https://wssu.edu/about/offices-and-departments/business-and-auxiliary-services/parking-transportation/index.html')],
+ 'ecsu': [('ECSU parking', 'https://ecsu.edu/police/parking.php')],
+}
 LOCAL = {'appstate': 'The Blue Ridge Parkway is minutes away. Pack hiking shoes.', 'uncw': 'Wrightsville Beach is a short drive. Pack a swimsuit and a beach towel.',
          'clemson': 'Campus sits on Lake Hartwell. Pack a swimsuit.', 'wcu': 'The Smokies are close. Pack hiking shoes.',
          'uti-mooresville': 'Lake Norman is next door. Pack a swimsuit.'}
-def room(slug, short, srcl):
+def room(slug, short, base):
     if slug not in ROOM: return ''
     facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in ROOM[slug])
+    srcs = ([base] if slug in OLDROOM else []) + ROOMSRC.get(slug, [])
+    links = ', '.join('<a href="%s">%s</a>' % (e(u), e(t)) for t, u in srcs)
     return """<section aria-labelledby="room-facts-h">
-    <h2 id="room-facts-h">%s rooms and halls</h2>
+    <h2 id="room-facts-h">%s rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
     <dl class="facts">%s</dl>
-    <p class="note">This is what the school's pages say so far. We are still checking furniture, cars, shipping and break closures where they are not listed here.</p>
-    %s
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: %s. Checked November 26 and 27, 2026.</p>
+    </details>
   </section>
-""" % (e(short), facts, srcl)
+""" % (e(short), facts, links)
 def split(facts):
     rows, seen = [], set()
     for key, word in (('fridge', 'The fridge'), ('microwave', 'The microwave')):
@@ -461,7 +519,7 @@ def page(s):
            first=e(first), chips=chips, bannedtitle=e(s['bannedtitle']), banned=banned, exc=exc, bannednote=e(s['bannednote']),
            groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others, srcs=srcs, slug=s['slug'],
            rules=json.dumps([r + [R['rules'][r[2]]] if r[2] in R.get('rules', {}) else r for r in s['rules']]), switch=roomswitch(R),
-           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), topbtn=TOPBTN, room=room(s['slug'], short, srcline(*s['sources'][0 if s['slug'] == 'appstate' else -1])), split=split(s['facts']), go=go(s['name']), weather=weather(s['slug']), wxlink='<a href="#wx-h">Weather</a>' if s['slug'] in WEATHER else '', tape=e(s['tape_note']), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
+           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), topbtn=TOPBTN, room=room(s['slug'], short, s['sources'][0 if s['slug'] == 'appstate' else -1]), split=split(s['facts']), go=go(s['name']), weather=weather(s['slug']), wxlink='<a href="#wx-h">Weather</a>' if s['slug'] in WEATHER else '', tape=e(s['tape_note']), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
 
 NO2027 = ('Move-in', '2027 dates not posted', 'Check back in spring.')
 S = []
