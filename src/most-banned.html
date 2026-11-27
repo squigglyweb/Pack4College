@@ -158,7 +158,7 @@ h2 { scroll-margin-top: 16px; }
   .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
   .gear li { justify-content: space-between; }
   .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
   .signup { padding: 30px 32px; }
 }
 @media (min-width: 1040px) {
@@ -176,6 +176,22 @@ h2 { scroll-margin-top: 16px; }
   .wrap.mid { max-width: 920px; }
   .wrap.mid h1 { font-size: 5rem; }
 }
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 
 .chart { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); }

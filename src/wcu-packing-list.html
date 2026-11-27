@@ -158,7 +158,7 @@ h2 { scroll-margin-top: 16px; }
   .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
   .gear li { justify-content: space-between; }
   .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
   .signup { padding: 30px 32px; }
 }
 @media (min-width: 1040px) {
@@ -176,16 +176,23 @@ h2 { scroll-margin-top: 16px; }
   .wrap.mid { max-width: 920px; }
   .wrap.mid h1 { font-size: 5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 
 .sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
 .sponsor p { font-size: 0.95rem; }
 .sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
 .switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>
 
 <header class="hero">
@@ -198,7 +205,7 @@ h2 { scroll-margin-top: 16px; }
 </header>
 
 <div class="wrap wide">
-<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against WCU housing rules first.</p>
@@ -229,9 +236,10 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Not allowed</h2>
-    <ul class="banned"><li>Coffee makers and crockpots</li><li>Air fryers, toasters and toaster ovens</li><li>Hot plates, indoor grills and induction cooktops</li><li>Pressure cookers and Instant Pots</li><li>Electric blankets</li><li>Extension cords</li><li>Halogen and incandescent lights</li><li>Television mounts and other wall installations</li><li>Contact paper, wallpaper and stickers, including glow-in-the-dark stars</li><li>Space heaters and air conditioners</li><li>Ceiling fans</li><li>Candles, incense and hookahs</li><li>Wireless routers</li><li>Drones</li><li>Amplifiers</li><li>Weights and weightlifting equipment</li><li>Portable laundry equipment</li><li>Icemakers that need a water line</li><li>Hoverboards and electric scooters</li><li>Darts and dartboards</li><li>Power tools</li><li>Knives, toy guns and other weapons</li><li>Pets, except freshwater fish</li></ul>
+    <ul class="banned"><li>Coffee makers and crockpots</li><li>Air fryers, toasters and toaster ovens</li><li>Hot plates, indoor grills and induction cooktops</li><li>Pressure cookers and Instant Pots</li><li>Electric blankets</li><li>Extension cords</li><li>Halogen and incandescent lights</li><li>Television mounts and other wall installations</li></ul><details class="fold"><summary>Show all 23</summary><ul class="banned"><li>Contact paper, wallpaper and stickers, including glow-in-the-dark stars</li><li>Space heaters and air conditioners</li><li>Ceiling fans</li><li>Candles, incense and hookahs</li><li>Wireless routers</li><li>Drones</li><li>Amplifiers</li><li>Weights and weightlifting equipment</li><li>Portable laundry equipment</li><li>Icemakers that need a water line</li><li>Hoverboards and electric scooters</li><li>Darts and dartboards</li><li>Power tools</li><li>Knives, toy guns and other weapons</li><li>Pets, except freshwater fish</li></ul></details><ul hidden></ul>
     
     <p class="note">WCU says this list is not all-inclusive and takes questions at its housing office.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A coffee maker.</b> <span>Prohibited.</span></li><li><b>A crockpot.</b> <span>Prohibited.</span></li><li><b>An electric blanket.</b> <span>Prohibited.</span></li><li><b>A desk lamp.</b> <span>Desk lights are provided.</span></li><li><b>A TV mount.</b> <span>Wall installations are prohibited.</span></li><li><b>Quarters for laundry.</b> <span>Laundry is free.</span></li><li><b>A drone.</b> <span>Prohibited.</span></li></ul></details>
     <p class="src">Source: <a href="https://www.wcu.edu/experience/life-on-campus/housing-residence-life/about/faq.aspx">WCU Housing and Residence Life: frequently asked questions</a>. Checked November 26, 2026.</p>
   </section>
 
@@ -243,48 +251,38 @@ h2 { scroll-margin-top: 16px; }
       <button type="button" id="reset">Clear</button>
     </div>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<div class="group"><h3>Sleep</h3><ul class="items">
+<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Extra-long twin sheets</b><span>All WCU beds are extra-long.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WCU rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Mattress pad, pillow and pillowcases</b><span>On the WCU bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WCU rules</span><b>Twin XL mattress pad</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-3"><div><b>Blanket and bedspread</b><span>Electric blankets are prohibited, so pack warm regular ones.</span></div></label></li>
-</ul></div>
-<div class="group"><h3>Power and tech</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-4"><div><b>Surge protector</b><span>On the bring list. Extension cords are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WCU rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-5"><div><b>Computer</b><span>Rooms have two Ethernet ports and the halls have wireless. WCU says Chromebooks do not meet its laptop requirement. <a href="https://www.wcu.edu/learn/academic-services/it/computer-guidelines/index.aspx">See WCU&#x27;s computer buying guide</a></span></div></label></li>
 <li><label><input type="checkbox" id="i-6"><div><b>Flashlight</b><span>On the WCU bring list.</span></div></label></li>
-</ul></div>
+</ul></details>
 <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
-<div class="group"><h3>Small appliances</h3><ul class="items">
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-7"><div><b>Microwave, 800 watts or less</b><span>The wattage cap is low, so check the label.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WCU rules</span><b>Compact microwave, 800 watts or less</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-8"><div><b>Mini-fridge, about 4.5 cubic feet and 5 amps or less</b><span>One per room is recommended, so talk to your roommate.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WCU rules</span><b>Compact refrigerator, 4.5 cubic feet or less</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-9"><div><b>Iron and ironing board</b><span>On the WCU bring list.</span></div></label></li>
-</ul></div>
-<div class="group"><h3>Bath and laundry</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-10"><div><b>Towels, washcloths and bathrobe</b><span>On the WCU bring list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-11"><div><b>Shower bucket and toiletries</b><span>On the WCU bring list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-12"><div><b>Laundry basket and HE detergent</b><span>Laundry is free. HE detergent only.</span></div></label></li>
-</ul></div>
-<div class="group"><h3>Room</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-13"><div><b>Poster mounting gum</b><span>What the school lists for posters. Wall installations are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WCU rules</span><b>Poster mounting putty</b><button type="button" class="shop" id="shop-l13">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-14"><div><b>Fan</b><span>On the bring list. Air conditioners are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WCU rules</span><b>Portable fan</b><button type="button" class="shop" id="shop-l14">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-15"><div><b>Carpet or rug</b><span>On the WCU bring list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-16"><div><b>Wastebasket and small recycling bin</b><span>On the WCU bring list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-17"><div><b>Hangers and an umbrella</b><span>On the WCU bring list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-18"><div><b>Free-standing bookshelf (optional)</b><span>Free-standing only.</span></div></label></li>
-</ul></div>
+</ul></details>
 
     </div>
-  </section>
-
-  <section aria-labelledby="gear-h">
-    <h2 id="gear-h">Getting it to campus</h2>
-    <p class="note">What you pack with matters as much as what you pack. These make move-in day shorter.</p>
-    <ul class="gear"><li><div><h3>Zip moving totes</h3><p>Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Heavy-duty zip moving totes, set of 4</b><button type="button" class="shop" id="shop-g0">Shop this pick</button></div></div></li><li><div><h3>Folding hand truck</h3><p>One cart cuts the trips between the car and the room.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Folding hand truck with bungee cords</b><button type="button" class="shop" id="shop-g1">Shop this pick</button></div></div></li><li><div><h3>Packing tape and labels</h3><p>Label every bag with name, hall and room number.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Packing tape and adhesive labels</b><button type="button" class="shop" id="shop-g2">Shop this pick</button></div></div></li><li><div><h3>Small tool kit</h3><p>For furniture and bed adjustments on move-in day.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact household tool kit</b><button type="button" class="shop" id="shop-g3">Shop this pick</button></div></div></li></ul>
-  </section>
-
-  <section aria-labelledby="skip-h">
-    <h2 id="skip-h">What not to bring to WCU</h2>
-    <ul class="plain"><li><b>A coffee maker.</b> <span>Prohibited.</span></li><li><b>A crockpot.</b> <span>Prohibited.</span></li><li><b>An electric blanket.</b> <span>Prohibited.</span></li><li><b>A desk lamp.</b> <span>Desk lights are provided.</span></li><li><b>A TV mount.</b> <span>Wall installations are prohibited.</span></li><li><b>Quarters for laundry.</b> <span>Laundry is free.</span></li><li><b>A drone.</b> <span>Prohibited.</span></li></ul>
+    <p class="note"><b>Moving tip.</b> Label every bag with name, hall and room number. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
   </section>
 
   <section class="signup" aria-labelledby="signup-h">
@@ -308,7 +306,7 @@ h2 { scroll-margin-top: 16px; }
   <section aria-labelledby="qa-h">
     <h2 id="qa-h">WCU dorm rules, item by item</h2>
     <p class="note">One direct answer per item, taken from the school's published lists.</p>
-    <div><details id="qa-0"><summary>Can you bring a coffee maker to WCU?</summary><p>No. Prohibited. WCU lists coffee makers with exposed heating element appliances.</p></details><details id="qa-1"><summary>Can you bring a crockpot to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-2"><summary>Can you bring an electric blanket to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-3"><summary>Can you bring a microwave to WCU?</summary><p>Yes, with limits. Allowed at 800 watts or less.</p></details><details id="qa-4"><summary>Can you bring a refrigerator to WCU?</summary><p>Yes, with limits. About 4.5 cubic feet and no more than 5 amps.</p></details><details id="qa-5"><summary>Can you bring a drone to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-6"><summary>Can you bring cooking appliances to WCU?</summary><p>No. Air fryers, toasters, toaster ovens, hot plates, indoor grills, induction cooktops and Instant Pots are prohibited.</p></details><details id="qa-7"><summary>Can you bring an extension cord to WCU?</summary><p>No. Prohibited. A surge protector is on the bring list.</p></details><details id="qa-8"><summary>Can you bring a TV mount to WCU?</summary><p>No. Television mounts and other wall installations are prohibited.</p></details><details id="qa-9"><summary>Can you use contact paper or stickers at WCU?</summary><p>No. Prohibited, including glow-in-the-dark stars.</p></details><details id="qa-10"><summary>Can you bring weights to WCU?</summary><p>No. Weightlifting equipment is prohibited.</p></details><details id="qa-11"><summary>Can you bring an amplifier to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-12"><summary>Can you bring halogen and incandescent lights to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-13"><summary>Can you bring a wireless router to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-14"><summary>Can you bring a space heater or air conditioner to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-15"><summary>Can you bring candles and incense to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-16"><summary>Can you loft or bunk the beds at WCU?</summary><p>Yes. Beds are loftable or bunkable.</p></details><details id="qa-17"><summary>Can you bring a TV to WCU?</summary><p>Yes. On the bring list. It cannot be wall mounted.</p></details><details id="qa-18"><summary>Can you bring a fan to WCU?</summary><p>Yes. On the bring list. Ceiling fans are prohibited.</p></details><details id="qa-19"><summary>Can you bring a carpet or rug to WCU?</summary><p>Yes. On the bring list.</p></details><details id="qa-20"><summary>Can you keep fish at WCU?</summary><p>Yes, with limits. Freshwater fish only, in an aquarium of 10 gallons or less.</p></details><details id="qa-21"><summary>Are pets allowed at WCU?</summary><p>No. Prohibited, except freshwater fish.</p></details></div>
+    <details class="fold"><summary>Show all 22 answers</summary><div><details id="qa-0"><summary>Can you bring a coffee maker to WCU?</summary><p>No. Prohibited. WCU lists coffee makers with exposed heating element appliances.</p></details><details id="qa-1"><summary>Can you bring a crockpot to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-2"><summary>Can you bring an electric blanket to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-3"><summary>Can you bring a microwave to WCU?</summary><p>Yes, with limits. Allowed at 800 watts or less.</p></details><details id="qa-4"><summary>Can you bring a refrigerator to WCU?</summary><p>Yes, with limits. About 4.5 cubic feet and no more than 5 amps.</p></details><details id="qa-5"><summary>Can you bring a drone to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-6"><summary>Can you bring cooking appliances to WCU?</summary><p>No. Air fryers, toasters, toaster ovens, hot plates, indoor grills, induction cooktops and Instant Pots are prohibited.</p></details><details id="qa-7"><summary>Can you bring an extension cord to WCU?</summary><p>No. Prohibited. A surge protector is on the bring list.</p></details><details id="qa-8"><summary>Can you bring a TV mount to WCU?</summary><p>No. Television mounts and other wall installations are prohibited.</p></details><details id="qa-9"><summary>Can you use contact paper or stickers at WCU?</summary><p>No. Prohibited, including glow-in-the-dark stars.</p></details><details id="qa-10"><summary>Can you bring weights to WCU?</summary><p>No. Weightlifting equipment is prohibited.</p></details><details id="qa-11"><summary>Can you bring an amplifier to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-12"><summary>Can you bring halogen and incandescent lights to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-13"><summary>Can you bring a wireless router to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-14"><summary>Can you bring a space heater or air conditioner to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-15"><summary>Can you bring candles and incense to WCU?</summary><p>No. Prohibited.</p></details><details id="qa-16"><summary>Can you loft or bunk the beds at WCU?</summary><p>Yes. Beds are loftable or bunkable.</p></details><details id="qa-17"><summary>Can you bring a TV to WCU?</summary><p>Yes. On the bring list. It cannot be wall mounted.</p></details><details id="qa-18"><summary>Can you bring a fan to WCU?</summary><p>Yes. On the bring list. Ceiling fans are prohibited.</p></details><details id="qa-19"><summary>Can you bring a carpet or rug to WCU?</summary><p>Yes. On the bring list.</p></details><details id="qa-20"><summary>Can you keep fish at WCU?</summary><p>Yes, with limits. Freshwater fish only, in an aquarium of 10 gallons or less.</p></details><details id="qa-21"><summary>Are pets allowed at WCU?</summary><p>No. Prohibited, except freshwater fish.</p></details></div></details>
   </section>
 
   <section aria-labelledby="next-h">
@@ -351,6 +349,10 @@ h2 { scroll-margin-top: 16px; }
     count.textContent = n + " of " + live.length + " packed";
     if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
     fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -394,6 +396,9 @@ h2 { scroll-margin-top: 16px; }
   });
   document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
   function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
   function setType(t) {
     TYPE = t;

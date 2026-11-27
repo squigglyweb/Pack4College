@@ -176,7 +176,6 @@ h2 { scroll-margin-top: 16px; }
   .wrap.mid { max-width: 920px; }
   .wrap.mid h1 { font-size: 5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 
 .sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
@@ -193,6 +192,7 @@ h2 { scroll-margin-top: 16px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
 .switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>
 
 <header class="hero">
@@ -205,7 +205,7 @@ h2 { scroll-margin-top: 16px; }
 </header>
 
 <div class="wrap wide">
-<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Texas A&amp;M housing rules first.</p>
@@ -239,6 +239,7 @@ h2 { scroll-margin-top: 16px; }
     <ul class="banned"><li>Toasters and toaster ovens</li><li>Hot plates, electric skillets, griddles and grills</li><li>Pressure cookers and induction cookers</li><li>Sandwich makers</li><li>Hot oil popcorn poppers</li><li>Camping stoves</li><li>Candles</li><li>Halogen lamps</li></ul><details class="fold"><summary>Show all 16</summary><ul class="banned"><li>Space heaters</li><li>Extension cords and power strips without circuit breakers</li><li>Wireless routers not issued by the university</li><li>Nails for wall hangings</li><li>Power tools</li><li>Road signs</li><li>Fireworks and explosives</li><li>Weapons, apart from what Texas law permits</li></ul></details><ul hidden></ul>
     <div class="except"><h3>Corps of Cadets halls are stricter</h3><p>No microwaves, refrigerators, coffee makers, floor rugs, mattress pads, posters or gaming consoles. Cadets bring two sets of white twin sheets.</p></div>
     <p class="note">Pets are covered by a separate university policy. Apartments have their own list, which also bans air conditioning units.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A toaster.</b> <span>Prohibited in residence halls.</span></li><li><b>A microwave over 700 watts.</b> <span>Check the label. Many are over the limit.</span></li><li><b>An Instant Pot or other pressure cooker.</b> <span>Prohibited.</span></li><li><b>A Wi-Fi router.</b> <span>Only university-issued routers are allowed.</span></li><li><b>A full-size coffee maker.</b> <span>The limit is 2 to 4 cups.</span></li><li><b>Nails.</b> <span>Not allowed for wall hangings.</span></li></ul></details>
     <p class="src">Source: <a href="https://reslife.tamu.edu/movein">Texas A&amp;M Residence Life: move-in</a>. Checked November 26, 2026.</p>
   </section>
 
@@ -277,17 +278,7 @@ h2 { scroll-margin-top: 16px; }
 </ul></details>
 
     </div>
-  </section>
-
-  <section aria-labelledby="gear-h">
-    <h2 id="gear-h">Getting it to campus</h2>
-    <p class="note">What you pack with matters as much as what you pack. These make move-in day shorter.</p>
-    <details class="fold"><summary>Show the 4 things we pack with</summary><ul class="gear"><li><div><h3>Zip moving totes</h3><p>Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Heavy-duty zip moving totes, set of 4</b><button type="button" class="shop" id="shop-g0">Shop this pick</button></div></div></li><li><div><h3>Folding hand truck</h3><p>One cart cuts the trips between the car and the room.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Folding hand truck with bungee cords</b><button type="button" class="shop" id="shop-g1">Shop this pick</button></div></div></li><li><div><h3>Packing tape and labels</h3><p>Label every bag with name, hall and room number.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Packing tape and adhesive labels</b><button type="button" class="shop" id="shop-g2">Shop this pick</button></div></div></li><li><div><h3>Small tool kit</h3><p>For furniture and bed adjustments on move-in day.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact household tool kit</b><button type="button" class="shop" id="shop-g3">Shop this pick</button></div></div></li></ul></details>
-  </section>
-
-  <section aria-labelledby="skip-h">
-    <h2 id="skip-h">What not to bring to Texas A&amp;M</h2>
-    <ul class="plain"><li><b>A toaster.</b> <span>Prohibited in residence halls.</span></li><li><b>A microwave over 700 watts.</b> <span>Check the label. Many are over the limit.</span></li><li><b>An Instant Pot or other pressure cooker.</b> <span>Prohibited.</span></li><li><b>A Wi-Fi router.</b> <span>Only university-issued routers are allowed.</span></li><li><b>A full-size coffee maker.</b> <span>The limit is 2 to 4 cups.</span></li><li><b>Nails.</b> <span>Not allowed for wall hangings.</span></li></ul>
+    <p class="note"><b>Moving tip.</b> Label every bag with name, hall and room number. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
   </section>
 
   <section class="signup" aria-labelledby="signup-h">

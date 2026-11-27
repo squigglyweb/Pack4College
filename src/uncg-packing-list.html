@@ -158,7 +158,7 @@ h2 { scroll-margin-top: 16px; }
   .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
   .gear li { justify-content: space-between; }
   .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
   .signup { padding: 30px 32px; }
 }
 @media (min-width: 1040px) {
@@ -176,16 +176,23 @@ h2 { scroll-margin-top: 16px; }
   .wrap.mid { max-width: 920px; }
   .wrap.mid h1 { font-size: 5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 
 .sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
 .sponsor p { font-size: 0.95rem; }
 .sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
 .switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>
 
 <header class="hero">
@@ -198,7 +205,7 @@ h2 { scroll-margin-top: 16px; }
 </header>
 
 <div class="wrap wide">
-<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against UNCG housing rules first.</p>
@@ -229,9 +236,10 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Not allowed</h2>
-    <ul class="banned"><li>Air fryers</li><li>Electric blankets</li><li>Essential oil diffusers</li><li>Coffee mug warmers and wall plug-ins</li><li>LED light strips and hanging lights</li><li>Extension cords of any type</li><li>Lofts</li><li>Hot plates, hotpots and deep fryers</li><li>Electric skillets, woks and griddles</li><li>Grills of any type</li><li>Candles, incense and other open-flame items</li><li>Halogen lamps and oil lamps</li><li>Space heaters and air conditioners</li><li>Ceiling fans and track lights</li><li>Refrigerators over 3.5 cubic feet, and freezers</li><li>Cleaners with bleach, and abrasive bathroom cleaners</li><li>Baby wipes and flushable wipes</li><li>Contact paper, wallpaper and glow-in-the-dark stickers</li><li>Wireless routers and access points</li><li>Surveillance devices</li><li>Hoverboards and electric bikes, scooters and skateboards</li><li>Cinder blocks</li><li>Dartboards</li><li>Power tools</li><li>Pets, except fish</li></ul>
+    <ul class="banned"><li>Air fryers</li><li>Electric blankets</li><li>Essential oil diffusers</li><li>Coffee mug warmers and wall plug-ins</li><li>LED light strips and hanging lights</li><li>Extension cords of any type</li><li>Lofts</li><li>Hot plates, hotpots and deep fryers</li></ul><details class="fold"><summary>Show all 25</summary><ul class="banned"><li>Electric skillets, woks and griddles</li><li>Grills of any type</li><li>Candles, incense and other open-flame items</li><li>Halogen lamps and oil lamps</li><li>Space heaters and air conditioners</li><li>Ceiling fans and track lights</li><li>Refrigerators over 3.5 cubic feet, and freezers</li><li>Cleaners with bleach, and abrasive bathroom cleaners</li><li>Baby wipes and flushable wipes</li><li>Contact paper, wallpaper and glow-in-the-dark stickers</li><li>Wireless routers and access points</li><li>Surveillance devices</li><li>Hoverboards and electric bikes, scooters and skateboards</li><li>Cinder blocks</li><li>Dartboards</li><li>Power tools</li><li>Pets, except fish</li></ul></details><ul hidden></ul>
     <div class="except"><h3>Apartments with kitchens only</h3><p>Coffee makers, which must be a commercial type with automatic shut-off, and rice cookers with no exposed coil.</p></div>
     <p class="note">Curtains and extra furniture are allowed only if UL listed with flame-retardant material.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>An air fryer.</b> <span>Prohibited.</span></li><li><b>An essential oil diffuser.</b> <span>Prohibited.</span></li><li><b>An electric blanket.</b> <span>Prohibited.</span></li><li><b>Plug-in air fresheners.</b> <span>Wall plug-ins are prohibited.</span></li><li><b>LED strip or hanging lights.</b> <span>Prohibited.</span></li><li><b>Cleaners with bleach.</b> <span>Prohibited.</span></li><li><b>A coffee maker, unless you have an apartment kitchen.</b> <span>Listed for apartments with kitchens only.</span></li></ul></details>
     <p class="src">Source: <a href="https://hrl.uncg.edu/residents/move-in/what-to-pack/">UNCG Housing and Residence Life: what to pack</a>. Checked November 26, 2026.</p>
   </section>
 
@@ -243,40 +251,30 @@ h2 { scroll-margin-top: 16px; }
       <button type="button" id="reset">Clear</button>
     </div>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<div class="group"><h3>Sleep</h3><ul class="items">
+<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Sheets, after checking your hall</b><span>Halls have either Twin XL or full XL beds.</span></div></label></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Pillows and blankets</b><span>Electric blankets are prohibited.</span></div></label></li>
-</ul></div>
-<div class="group"><h3>Power and tech</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-3"><div><b>Surge protector with an integrated circuit breaker</b><span>Required. Extension cords of any type are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNCG rules</span><b>Surge protector with integrated circuit breaker</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-4"><div><b>Non-halogen desk lamp</b><span>Halogen lamps are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNCG rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
-</ul></div>
+</ul></details>
 <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
-<div class="group"><h3>Small appliances</h3><ul class="items">
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-5"><div><b>Microwave under 800 watts, or a MicroFridge</b><span>The wattage cap is low, so check the label. <a href="https://hrl.uncg.edu/resources/order-a-microfridge/">Order a MicroFridge through UNCG</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNCG rules</span><b>Compact microwave under 800 watts</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-6"><div><b>Mini-fridge, 3.5 cubic feet or smaller</b><span>Larger refrigerators are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNCG rules</span><b>Compact refrigerator, 3.5 cubic feet or smaller</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-7"><div><b>Iron or curling iron with automatic shut-off</b><span>Only with auto shut-off.</span></div></label></li>
-</ul></div>
-<div class="group"><h3>Room</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-8"><div><b>Command strips and blue tape, for traditional halls</b><span>Suites and apartments use thumb tacks.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNCG rules</span><b>Removable adhesive strips and painter&#x27;s tape</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-9"><div><b>Thumb tacks, for suites and apartments</b><span>Traditional halls use Command strips and blue tape.</span></div></label></li>
 <li><label><input type="checkbox" id="i-10"><div><b>Bleach-free, non-abrasive cleaners (suites and apartments)</b><span>Bleach and abrasive bathroom cleaners are prohibited.</span></div></label></li>
 <li><label><input type="checkbox" id="i-11"><div><b>Towels, toiletries and shower shoes</b><span>The basics for any hall.</span></div></label></li>
 <li><label><input type="checkbox" id="i-12"><div><b>Laundry basket and detergent</b><span>The basics for any hall.</span></div></label></li>
-</ul></div>
+</ul></details>
 
     </div>
-  </section>
-
-  <section aria-labelledby="gear-h">
-    <h2 id="gear-h">Getting it to campus</h2>
-    <p class="note">What you pack with matters as much as what you pack. These make move-in day shorter.</p>
-    <ul class="gear"><li><div><h3>Zip moving totes</h3><p>Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Heavy-duty zip moving totes, set of 4</b><button type="button" class="shop" id="shop-g0">Shop this pick</button></div></div></li><li><div><h3>Folding hand truck</h3><p>One cart cuts the trips between the car and the room.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Folding hand truck with bungee cords</b><button type="button" class="shop" id="shop-g1">Shop this pick</button></div></div></li><li><div><h3>Packing tape and labels</h3><p>Label every bag with name, hall and room number.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Packing tape and adhesive labels</b><button type="button" class="shop" id="shop-g2">Shop this pick</button></div></div></li><li><div><h3>Small tool kit</h3><p>For furniture and bed adjustments on move-in day.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact household tool kit</b><button type="button" class="shop" id="shop-g3">Shop this pick</button></div></div></li></ul>
-  </section>
-
-  <section aria-labelledby="skip-h">
-    <h2 id="skip-h">What not to bring to UNCG</h2>
-    <ul class="plain"><li><b>An air fryer.</b> <span>Prohibited.</span></li><li><b>An essential oil diffuser.</b> <span>Prohibited.</span></li><li><b>An electric blanket.</b> <span>Prohibited.</span></li><li><b>Plug-in air fresheners.</b> <span>Wall plug-ins are prohibited.</span></li><li><b>LED strip or hanging lights.</b> <span>Prohibited.</span></li><li><b>Cleaners with bleach.</b> <span>Prohibited.</span></li><li><b>A coffee maker, unless you have an apartment kitchen.</b> <span>Listed for apartments with kitchens only.</span></li></ul>
+    <p class="note"><b>Moving tip.</b> Label every bag with name, hall and room number. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
   </section>
 
   <section class="signup" aria-labelledby="signup-h">
@@ -300,7 +298,7 @@ h2 { scroll-margin-top: 16px; }
   <section aria-labelledby="qa-h">
     <h2 id="qa-h">UNCG dorm rules, item by item</h2>
     <p class="note">One direct answer per item, taken from the school's published lists.</p>
-    <div><details id="qa-0"><summary>Can you bring an air fryer to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-1"><summary>Can you bring an essential oil diffuser to UNCG?</summary><p>No. Prohibited, including heated oil diffusers.</p></details><details id="qa-2"><summary>Can you bring a coffee mug warmer to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-3"><summary>Can you bring a coffee maker to UNCG?</summary><p>Only in some housing. Apartments with kitchens only. It must be a commercial type with automatic shut-off.</p></details><details id="qa-4"><summary>Can you bring a rice cooker to UNCG?</summary><p>Only in some housing. Apartments with kitchens only, with no exposed coil.</p></details><details id="qa-5"><summary>Can you bring an electric blanket to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-6"><summary>Can you bring a microwave to UNCG?</summary><p>Yes, with limits. Allowed in all halls if under 800 watts. A MicroFridge is preferred.</p></details><details id="qa-7"><summary>Can you bring a refrigerator to UNCG?</summary><p>Yes, with limits. 3.5 cubic feet or smaller. Freezers are prohibited.</p></details><details id="qa-8"><summary>Can you use Command strips at UNCG?</summary><p>Yes, with limits. For traditional-style halls. Suites and apartments use thumb tacks.</p></details><details id="qa-9"><summary>Can you use thumbtacks at UNCG?</summary><p>Yes, with limits. For suite and apartment-style halls. Traditional halls use Command strips and blue tape.</p></details><details id="qa-10"><summary>Can you put up LED strips or hanging lights at UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-11"><summary>Can you use plug-in air fresheners at UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-12"><summary>Can you bring an extension cord to UNCG?</summary><p>No. Prohibited, any type.</p></details><details id="qa-13"><summary>Can you bring a plug strip to UNCG?</summary><p>Yes, with limits. Must be a surge protector with an integrated circuit breaker.</p></details><details id="qa-14"><summary>Can you bring a loft bed to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-15"><summary>Can you use bleach cleaners at UNCG?</summary><p>No. Prohibited, along with abrasive bathroom cleaners.</p></details><details id="qa-16"><summary>Can you use flushable wipes at UNCG?</summary><p>No. On the prohibited list.</p></details><details id="qa-17"><summary>Can you hang curtains at UNCG?</summary><p>Yes, with limits. Only if UL listed with flame-retardant material.</p></details><details id="qa-18"><summary>Can you bring an iron or curling iron to UNCG?</summary><p>Yes, with limits. Allowed with automatic shut-off.</p></details><details id="qa-19"><summary>Can you bring a wireless router to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-20"><summary>Can you bring candles and incense to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-21"><summary>Can you bring a space heater to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-22"><summary>Can you keep fish at UNCG?</summary><p>Yes, with limits. The only pet allowed, in a tank of 10 gallons or less.</p></details><details id="qa-23"><summary>Are pets allowed at UNCG?</summary><p>No. Prohibited, except fish.</p></details></div>
+    <details class="fold"><summary>Show all 24 answers</summary><div><details id="qa-0"><summary>Can you bring an air fryer to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-1"><summary>Can you bring an essential oil diffuser to UNCG?</summary><p>No. Prohibited, including heated oil diffusers.</p></details><details id="qa-2"><summary>Can you bring a coffee mug warmer to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-3"><summary>Can you bring a coffee maker to UNCG?</summary><p>Only in some housing. Apartments with kitchens only. It must be a commercial type with automatic shut-off.</p></details><details id="qa-4"><summary>Can you bring a rice cooker to UNCG?</summary><p>Only in some housing. Apartments with kitchens only, with no exposed coil.</p></details><details id="qa-5"><summary>Can you bring an electric blanket to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-6"><summary>Can you bring a microwave to UNCG?</summary><p>Yes, with limits. Allowed in all halls if under 800 watts. A MicroFridge is preferred.</p></details><details id="qa-7"><summary>Can you bring a refrigerator to UNCG?</summary><p>Yes, with limits. 3.5 cubic feet or smaller. Freezers are prohibited.</p></details><details id="qa-8"><summary>Can you use Command strips at UNCG?</summary><p>Yes, with limits. For traditional-style halls. Suites and apartments use thumb tacks.</p></details><details id="qa-9"><summary>Can you use thumbtacks at UNCG?</summary><p>Yes, with limits. For suite and apartment-style halls. Traditional halls use Command strips and blue tape.</p></details><details id="qa-10"><summary>Can you put up LED strips or hanging lights at UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-11"><summary>Can you use plug-in air fresheners at UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-12"><summary>Can you bring an extension cord to UNCG?</summary><p>No. Prohibited, any type.</p></details><details id="qa-13"><summary>Can you bring a plug strip to UNCG?</summary><p>Yes, with limits. Must be a surge protector with an integrated circuit breaker.</p></details><details id="qa-14"><summary>Can you bring a loft bed to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-15"><summary>Can you use bleach cleaners at UNCG?</summary><p>No. Prohibited, along with abrasive bathroom cleaners.</p></details><details id="qa-16"><summary>Can you use flushable wipes at UNCG?</summary><p>No. On the prohibited list.</p></details><details id="qa-17"><summary>Can you hang curtains at UNCG?</summary><p>Yes, with limits. Only if UL listed with flame-retardant material.</p></details><details id="qa-18"><summary>Can you bring an iron or curling iron to UNCG?</summary><p>Yes, with limits. Allowed with automatic shut-off.</p></details><details id="qa-19"><summary>Can you bring a wireless router to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-20"><summary>Can you bring candles and incense to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-21"><summary>Can you bring a space heater to UNCG?</summary><p>No. Prohibited.</p></details><details id="qa-22"><summary>Can you keep fish at UNCG?</summary><p>Yes, with limits. The only pet allowed, in a tank of 10 gallons or less.</p></details><details id="qa-23"><summary>Are pets allowed at UNCG?</summary><p>No. Prohibited, except fish.</p></details></div></details>
   </section>
 
   <section aria-labelledby="next-h">
@@ -343,6 +341,10 @@ h2 { scroll-margin-top: 16px; }
     count.textContent = n + " of " + live.length + " packed";
     if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
     fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -386,6 +388,9 @@ h2 { scroll-margin-top: 16px; }
   });
   document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
   function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
   function setType(t) {
     TYPE = t;

@@ -158,7 +158,7 @@ h2 { scroll-margin-top: 16px; }
   .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
   .gear li { justify-content: space-between; }
   .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
   .signup { padding: 30px 32px; }
 }
 @media (min-width: 1040px) {
@@ -176,6 +176,22 @@ h2 { scroll-margin-top: 16px; }
   .wrap.mid { max-width: 920px; }
   .wrap.mid h1 { font-size: 5rem; }
 }
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 
 .track { display: inline-block; margin-top: 1.5rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--tape); border: 1px solid var(--tape); padding: 3px 8px; }
@@ -271,8 +287,9 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">What not to bring to CHS housing</h2>
-    <ul class="banned"><li>Candles and incense</li><li>Animals and pets</li><li>Extension cords</li><li>Pocket knives and Swiss Army knives</li><li>Portable heaters</li><li>Charcoal, electric, gas and George Foreman grills</li><li>Electric fry pans</li><li>Appliances with an exposed heating coil</li><li>Lamps with halogen bulbs</li><li>Fireworks</li><li>Compressed gas containers</li><li>Firearms and ammunition</li><li>Paintball and pellet guns</li><li>Hunting knives and swords</li><li>Martial arts equipment</li></ul>
+    <ul class="banned"><li>Candles and incense</li><li>Animals and pets</li><li>Extension cords</li><li>Pocket knives and Swiss Army knives</li><li>Portable heaters</li><li>Charcoal, electric, gas and George Foreman grills</li><li>Electric fry pans</li><li>Appliances with an exposed heating coil</li></ul><details class="fold"><summary>Show all 15</summary><ul class="banned"><li>Lamps with halogen bulbs</li><li>Fireworks</li><li>Compressed gas containers</li><li>Firearms and ammunition</li><li>Paintball and pellet guns</li><li>Hunting knives and swords</li><li>Martial arts equipment</li></ul></details><ul hidden></ul>
     <p class="note">Toaster ovens appear on both the suggested list and the do-not-bring list, so ask CHS before you pack one. Smoking and vaping are not allowed inside any apartment.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Furniture.</b> <span>The apartment comes with living room, dining room and bedroom furniture.</span></li><li><b>Twin XL sheets.</b> <span>The beds are standard twin.</span></li><li><b>A pet.</b> <span>Not allowed in shared housing.</span></li><li><b>Candles.</b> <span>Bring a candle warmer if you want one.</span></li><li><b>Extension cords.</b> <span>Bring a power strip.</span></li><li><b>A grill.</b> <span>Charcoal, gas, electric and George Foreman grills are all on the do-not-bring list.</span></li><li><b>A pocket knife.</b> <span>On the do-not-bring list, along with hunting knives.</span></li><li><b>A full tool chest.</b> <span>UTI provides most of the tools and equipment for training.</span></li></ul></details>
     <p class="src">Source: <a href="https://www.housingservices.com/suggested-items/">Collegiate Housing Services: suggested items to bring</a>. Checked November 26, 2026.</p>
   </section>
 
@@ -285,57 +302,47 @@ h2 { scroll-margin-top: 16px; }
       <button type="button" id="reset">Clear</button>
     </div>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<div class="group"><h3>Bedroom</h3><ul class="items">
+<details class="group" open><summary><h3>Bedroom</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Standard twin sheets</b><span>The beds are twin. Twin XL dorm sheets will be too long.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Twin sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Pillow and pillowcases</b><span>On the CHS list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-3"><div><b>Blankets and a comforter</b><span>On the CHS list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-4"><div><b>Bed bug mattress cover</b><span>CHS lists one by name.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Zippered twin mattress cover</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
-</ul></div>
-<div class="group"><h3>Bathroom</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Bathroom</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-5"><div><b>Towels</b><span>On the CHS list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-6"><div><b>Shower liner and a bathroom rug</b><span>The apartment bathroom is yours and your roommates&#x27; to set up.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Shower curtain liner</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-7"><div><b>Plunger and toilet paper</b><span>Both are on the CHS list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-8"><div><b>Toiletries and a hair dryer</b><span>On the CHS list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-9"><div><b>First aid kit and medications</b><span>On the CHS list.</span></div></label></li>
-</ul></div>
+</ul></details>
 <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
-<div class="group"><h3>Kitchen</h3><ul class="items">
+<details class="group"><summary><h3>Kitchen</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-10"><div><b>Pots and pans</b><span>Cookware is not provided.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Starter pots and pans set</b><button type="button" class="shop" id="shop-l10">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-11"><div><b>Dishes and silverware</b><span>Not provided.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Dishes and silverware set for one</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-12"><div><b>Can opener, dish rags and paper towels</b><span>On the CHS list, along with zip bags.</span></div></label></li>
 <li><label><input type="checkbox" id="i-13"><div><b>Coffee maker (optional)</b><span>On the CHS list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-14"><div><b>Crock-Pot or air fryer (optional)</b><span>Both are on the CHS list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Small slow cooker</b><button type="button" class="shop" id="shop-l14">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-15"><div><b>Food for the first few days</b><span>Food is not provided, and you may not have found the grocery store yet.</span></div></label></li>
-</ul></div>
-<div class="group"><h3>Cleaning and laundry</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Cleaning and laundry</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-16"><div><b>Laundry basket, detergent and dryer sheets</b><span>Laundry is typically on site at the community.</span></div></label></li>
 <li><label><input type="checkbox" id="i-17"><div><b>Hangers</b><span>On the CHS list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-18"><div><b>Broom and dustpan</b><span>On the CHS list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-19"><div><b>Disinfecting wipes and a waste basket</b><span>Cleaning supplies are not provided.</span></div></label></li>
 <li><label><input type="checkbox" id="i-20"><div><b>Vacuum (check with roommates)</b><span>A shared item. One per apartment is enough.</span></div></label></li>
-</ul></div>
-<div class="group"><h3>Power, school and shop</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Power, school and shop</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-21"><div><b>Power strip</b><span>Extension cords are not allowed, so this is how you add outlets.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Surge-protected power strip</b><button type="button" class="shop" id="shop-l21">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-22"><div><b>Desk lamp, no halogen bulb</b><span>On the CHS list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>LED desk lamp</b><button type="button" class="shop" id="shop-l22">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-23"><div><b>Fan and a flashlight</b><span>Both are on the CHS list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-24"><div><b>Computer and school supplies</b><span>On the CHS list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-25"><div><b>Digital multimeter, if your program needs one</b><span>UTI provides most tools and equipment. Ask your program before you buy.</span></div></label></li>
 <li><label><input type="checkbox" id="i-26"><div><b>TV (check with roommates)</b><span>On the CHS list as a shared item.</span></div></label></li>
-</ul></div>
+</ul></details>
 
     </div>
+    <p class="note"><b>Moving tip.</b> Most trade school students drive in with everything in one vehicle, so pack it to carry in two or three trips. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
     <p class="src">Source: <a href="https://www.housingservices.com/suggested-items/">Collegiate Housing Services: suggested items to bring</a>. Checked November 26, 2026.</p>
-  </section>
-
-  <section aria-labelledby="gear-h">
-    <h2 id="gear-h">Getting it there</h2>
-    <p class="note">Most trade school students drive in from out of town with everything in one vehicle. Pack so it carries in two or three trips.</p>
-    <ul class="gear"><li><div><h3>Zip moving totes</h3><p>Soft bags fold flat once they are empty, which matters in a shared apartment.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Heavy-duty zip moving totes, set of 4</b><button type="button" class="shop" id="shop-g0">Shop this pick</button></div></div></li><li><div><h3>Folding hand truck</h3><p>Apartments can be a long walk from the parking lot, and some are upstairs.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Folding hand truck with bungee cords</b><button type="button" class="shop" id="shop-g1">Shop this pick</button></div></div></li><li><div><h3>Packing tape and labels</h3><p>Put your name on every bag. Up to five roommates are moving in around the same time.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Packing tape and adhesive labels</b><button type="button" class="shop" id="shop-g2">Shop this pick</button></div></div></li></ul>
-  </section>
-
-  <section aria-labelledby="skip-h">
-    <h2 id="skip-h">What to leave at home</h2>
-    <ul class="plain"><li><b>Furniture.</b> <span>The apartment comes with living room, dining room and bedroom furniture.</span></li><li><b>Twin XL sheets.</b> <span>The beds are standard twin.</span></li><li><b>A pet.</b> <span>Not allowed in shared housing.</span></li><li><b>Candles.</b> <span>Bring a candle warmer if you want one.</span></li><li><b>Extension cords.</b> <span>Bring a power strip.</span></li><li><b>A grill.</b> <span>Charcoal, gas, electric and George Foreman grills are all on the do-not-bring list.</span></li><li><b>A pocket knife.</b> <span>On the do-not-bring list, along with hunting knives.</span></li><li><b>A full tool chest.</b> <span>UTI provides most of the tools and equipment for training.</span></li></ul>
   </section>
 
   <section class="signup" aria-labelledby="signup-h">
@@ -358,7 +365,7 @@ h2 { scroll-margin-top: 16px; }
   <section aria-labelledby="qa-h">
     <h2 id="qa-h">CHS housing rules, item by item</h2>
     <p class="note">One direct answer per item, taken from CHS's published lists.</p>
-    <div><details id="qa-0"><summary>Can you bring an air fryer to CHS housing?</summary><p>Yes. On the CHS suggested items list.</p></details><details id="qa-1"><summary>Can you bring a toaster oven to CHS housing?</summary><p>The list says both. It is on the suggested list and on the do-not-bring list. Ask CHS before you pack one.</p></details><details id="qa-2"><summary>Can you use a candle warmer in CHS housing?</summary><p>Yes. On the suggested list. Candles themselves are not allowed.</p></details><details id="qa-3"><summary>Can you burn candles in CHS housing?</summary><p>No. On the do-not-bring list. A candle warmer is fine.</p></details><details id="qa-4"><summary>Are pets allowed in CHS housing?</summary><p>No. Animals are on the do-not-bring list for shared housing. UTI points students with pets to independent housing.</p></details><details id="qa-5"><summary>Can you use an extension cord in CHS housing?</summary><p>No. On the do-not-bring list. A power strip is on the suggested list.</p></details><details id="qa-6"><summary>Can you bring a power strip to CHS housing?</summary><p>Yes. On the suggested items list.</p></details><details id="qa-7"><summary>Can you have a pocket knife in CHS housing?</summary><p>No. Pocket knives, Swiss Army knives and hunting knives are all on the do-not-bring list.</p></details><details id="qa-8"><summary>Are guns or other weapons allowed in CHS housing?</summary><p>No. Any weapon is on the do-not-bring list, including firearms, ammunition, paintball and pellet guns, swords and martial arts equipment.</p></details><details id="qa-9"><summary>Can you bring a grill to CHS housing?</summary><p>No. Charcoal, electric, gas and George Foreman grills are on the do-not-bring list.</p></details><details id="qa-10"><summary>Can you bring an electric frying pan to CHS housing?</summary><p>No. On the do-not-bring list.</p></details><details id="qa-11"><summary>Can you bring a space heater to CHS housing?</summary><p>No. On the do-not-bring list. Heat is included with the apartment.</p></details><details id="qa-12"><summary>Can you bring a halogen lamp to CHS housing?</summary><p>No. Any lamp with a halogen bulb is on the do-not-bring list.</p></details><details id="qa-13"><summary>Can you bring a desk lamp to CHS housing?</summary><p>Yes, with limits. On the suggested list, as long as it does not use a halogen bulb.</p></details><details id="qa-14"><summary>Can you bring a coffee maker to CHS housing?</summary><p>Yes. On the suggested items list.</p></details><details id="qa-15"><summary>Can you bring a Crock-Pot to CHS housing?</summary><p>Yes. On the suggested items list.</p></details><details id="qa-16"><summary>Can you bring a hot plate to CHS housing?</summary><p>No. On the do-not-bring list. Ask CHS about a specific appliance.</p></details><details id="qa-17"><summary>Can you keep fireworks or compressed gas in CHS housing?</summary><p>No. Both are on the do-not-bring list.</p></details><details id="qa-18"><summary>Can you bring a TV to CHS housing?</summary><p>Yes. On the suggested list. See what your roommates bring first.</p></details><details id="qa-19"><summary>Can you bring a fan to CHS housing?</summary><p>Yes. On the suggested items list.</p></details><details id="qa-20"><summary>Should you bring a vacuum to CHS housing?</summary><p>Yes. On the suggested list. CHS says shared items like this are worth bringing if you want them.</p></details><details id="qa-21"><summary>Can you smoke or vape in CHS housing?</summary><p>No. Not allowed inside any CHS apartment. Some communities ban it outdoors as well.</p></details></div>
+    <details class="fold"><summary>Show all 22 answers</summary><div><details id="qa-0"><summary>Can you bring an air fryer to CHS housing?</summary><p>Yes. On the CHS suggested items list.</p></details><details id="qa-1"><summary>Can you bring a toaster oven to CHS housing?</summary><p>The list says both. It is on the suggested list and on the do-not-bring list. Ask CHS before you pack one.</p></details><details id="qa-2"><summary>Can you use a candle warmer in CHS housing?</summary><p>Yes. On the suggested list. Candles themselves are not allowed.</p></details><details id="qa-3"><summary>Can you burn candles in CHS housing?</summary><p>No. On the do-not-bring list. A candle warmer is fine.</p></details><details id="qa-4"><summary>Are pets allowed in CHS housing?</summary><p>No. Animals are on the do-not-bring list for shared housing. UTI points students with pets to independent housing.</p></details><details id="qa-5"><summary>Can you use an extension cord in CHS housing?</summary><p>No. On the do-not-bring list. A power strip is on the suggested list.</p></details><details id="qa-6"><summary>Can you bring a power strip to CHS housing?</summary><p>Yes. On the suggested items list.</p></details><details id="qa-7"><summary>Can you have a pocket knife in CHS housing?</summary><p>No. Pocket knives, Swiss Army knives and hunting knives are all on the do-not-bring list.</p></details><details id="qa-8"><summary>Are guns or other weapons allowed in CHS housing?</summary><p>No. Any weapon is on the do-not-bring list, including firearms, ammunition, paintball and pellet guns, swords and martial arts equipment.</p></details><details id="qa-9"><summary>Can you bring a grill to CHS housing?</summary><p>No. Charcoal, electric, gas and George Foreman grills are on the do-not-bring list.</p></details><details id="qa-10"><summary>Can you bring an electric frying pan to CHS housing?</summary><p>No. On the do-not-bring list.</p></details><details id="qa-11"><summary>Can you bring a space heater to CHS housing?</summary><p>No. On the do-not-bring list. Heat is included with the apartment.</p></details><details id="qa-12"><summary>Can you bring a halogen lamp to CHS housing?</summary><p>No. Any lamp with a halogen bulb is on the do-not-bring list.</p></details><details id="qa-13"><summary>Can you bring a desk lamp to CHS housing?</summary><p>Yes, with limits. On the suggested list, as long as it does not use a halogen bulb.</p></details><details id="qa-14"><summary>Can you bring a coffee maker to CHS housing?</summary><p>Yes. On the suggested items list.</p></details><details id="qa-15"><summary>Can you bring a Crock-Pot to CHS housing?</summary><p>Yes. On the suggested items list.</p></details><details id="qa-16"><summary>Can you bring a hot plate to CHS housing?</summary><p>No. On the do-not-bring list. Ask CHS about a specific appliance.</p></details><details id="qa-17"><summary>Can you keep fireworks or compressed gas in CHS housing?</summary><p>No. Both are on the do-not-bring list.</p></details><details id="qa-18"><summary>Can you bring a TV to CHS housing?</summary><p>Yes. On the suggested list. See what your roommates bring first.</p></details><details id="qa-19"><summary>Can you bring a fan to CHS housing?</summary><p>Yes. On the suggested items list.</p></details><details id="qa-20"><summary>Should you bring a vacuum to CHS housing?</summary><p>Yes. On the suggested list. CHS says shared items like this are worth bringing if you want them.</p></details><details id="qa-21"><summary>Can you smoke or vape in CHS housing?</summary><p>No. Not allowed inside any CHS apartment. Some communities ban it outdoors as well.</p></details></div></details>
   </section>
 
   <section aria-labelledby="next-h">
@@ -400,6 +407,10 @@ h2 { scroll-margin-top: 16px; }
     count.textContent = n + " of " + boxes.length + " packed";
     if (boxes.length && n === boxes.length) count.textContent = "High four! All " + n + " packed";
     fill.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.slice.call(gp.querySelectorAll("input"));
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -438,6 +449,9 @@ h2 { scroll-margin-top: 16px; }
     b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
   });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
   check(FIRST, true);
   render();
 })();

@@ -82,23 +82,7 @@ def trust(name, note):
 def srcline(title, url):
     return '<p class="src">Source: <a href="%s">%s</a>. Checked November 26, 2026.</p>' % (e(url), e(title))
 
-ROOMCSS = """
-.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
-.sponsor p { font-size: 0.95rem; }
-.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
-.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
-.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
-.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
-.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.group[open] > summary { border-bottom: 1px solid var(--rule); }
-.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.fold { border-bottom: 0; }
-.fold .banned, .fold .gear { margin-top: 4px; }
-.switch { display: flex; flex-wrap: wrap; gap: 8px; }
-.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
-.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-"""
+ROOMCSS = ""
 def roomswitch(R):
     if not R: return ''
     btns = ''.join('<button type="button" id="room-%s" data-t="%s" aria-pressed="false">%s</button>' % (k, k, e(l)) for k, l in R['types'])
@@ -174,7 +158,7 @@ def page(s):
 </header>
 
 <div class="wrap wide">
-<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against %(short)s housing rules first.</p>
@@ -208,6 +192,7 @@ def page(s):
     <ul class="banned">%(banned)s</ul>
     %(exc)s
     <p class="note">%(bannednote)s</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain">%(skip)s</ul></details>
     %(srcl)s
   </section>
 
@@ -221,17 +206,7 @@ def page(s):
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
 %(groups)s
     </div>
-  </section>
-
-  <section aria-labelledby="gear-h">
-    <h2 id="gear-h">Getting it to campus</h2>
-    <p class="note">What you pack with matters as much as what you pack. These make move-in day shorter.</p>
-    <details class="fold"><summary>Show the 4 things we pack with</summary><ul class="gear">%(gear)s</ul></details>
-  </section>
-
-  <section aria-labelledby="skip-h">
-    <h2 id="skip-h">What not to bring to %(short)s</h2>
-    <ul class="plain">%(skip)s</ul>
+    <p class="note"><b>Moving tip.</b> %(tape)s <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
   </section>
 
   <section class="signup" aria-labelledby="signup-h">
@@ -362,7 +337,7 @@ def page(s):
            first=e(first), chips=chips, bannedtitle=e(s['bannedtitle']), banned=banned, exc=exc, bannednote=e(s['bannednote']),
            groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others, srcs=srcs, slug=s['slug'],
            rules=json.dumps([r + [R['rules'][r[2]]] if r[2] in R.get('rules', {}) else r for r in s['rules']]), switch=roomswitch(R),
-           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
+           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), tape=e(s['tape_note']), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
 
 NO2027 = ('Move-in', '2027 dates not posted', 'Check back in spring.')
 S = []

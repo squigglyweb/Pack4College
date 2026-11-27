@@ -45,11 +45,13 @@ def tpage(s):
             p = pick('l%d' % n, it[2], False, short) if len(it) > 2 else ''
             lis += ('<li><label><input type="checkbox" id="i-%d"><div><b>%s</b><span>%s</span></div></label>%s</li>\n'
                     % (n, e(it[0]), e(it[1]), p))
-        groups += '<div class="group"><h3>%s</h3><ul class="items">\n%s</ul></div>\n' % (e(gname), lis)
+        groups += ('<details class="group"%s><summary><h3>%s</h3><span class="gc"></span></summary><ul class="items">\n%s</ul></details>\n'
+                   % (' open' if gi == 0 else '', e(gname), lis))
         if gi == 1:
             groups += AD + '\n'
     facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in s['facts'])
-    banned = ''.join('<li>%s</li>' % e(b) for b in s['banned'])
+    bl = ['<li>%s</li>' % e(b) for b in s['banned']]
+    banned = ''.join(bl[:8]) + '</ul><details class="fold"><summary>Show all %d</summary><ul class="banned">%s</ul></details><ul hidden>' % (len(bl), ''.join(bl[8:]))
     chips = ''.join('<button type="button" id="chip-%d" data-q="%s">%s</button>' % (i, e(c.lower()), e(c)) for i, c in enumerate(s['chips']))
     skip = ''.join('<li><b>%s</b> <span>%s</span></li>' % (e(a), e(b)) for a, b in s['skip'])
     faq = ''.join('<details id="faq-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(s['faq']))
@@ -73,7 +75,7 @@ def tpage(s):
              srcs=srcs, slug=s['slug'], why=why, know=know, prices=prices, pricenote=e(s['pricenote']), chslead=e(s['chslead']),
              versus=e(s['versus']), applyurl=e(s['applyurl']), phone=e(s['phone']), listnote=e(s['listnote']),
              src_school=srcline(*s['sources'][0]), src_partner=srcline(*s['sources'][1]), src_list=srcline(*s['sources'][2]),
-             qahtml=qahtml, ld=faq_ld(list(s['faq']) + qa), ad=AD, flag=flag,
+             qahtml=qahtml, qan=str(len(qa)), ld=faq_ld(list(s['faq']) + qa), ad=AD, flag=flag,
              rules=json.dumps([r[:4] for r in s['rules']]), shortjs=json.dumps(short), firstjs=json.dumps(first))
     out = PAGE
     for k, val in v.items():
@@ -157,6 +159,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
     <h2 id="banned-h">What not to bring to [[pshort]] housing</h2>
     <ul class="banned">[[banned]]</ul>
     <p class="note">[[bannednote]]</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain">[[skip]]</ul></details>
     [[src_list]]
   </section>
 
@@ -171,18 +174,8 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
 [[groups]]
     </div>
+    <p class="note"><b>Moving tip.</b> Most trade school students drive in with everything in one vehicle, so pack it to carry in two or three trips. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
     [[src_list]]
-  </section>
-
-  <section aria-labelledby="gear-h">
-    <h2 id="gear-h">Getting it there</h2>
-    <p class="note">Most trade school students drive in from out of town with everything in one vehicle. Pack so it carries in two or three trips.</p>
-    <ul class="gear">[[gear]]</ul>
-  </section>
-
-  <section aria-labelledby="skip-h">
-    <h2 id="skip-h">What to leave at home</h2>
-    <ul class="plain">[[skip]]</ul>
   </section>
 
   <section class="signup" aria-labelledby="signup-h">
@@ -205,7 +198,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
   <section aria-labelledby="qa-h">
     <h2 id="qa-h">[[pshort]] housing rules, item by item</h2>
     <p class="note">One direct answer per item, taken from [[pshort]]'s published lists.</p>
-    <div>[[qahtml]]</div>
+    <details class="fold"><summary>Show all [[qan]] answers</summary><div>[[qahtml]]</div></details>
   </section>
 
   <section aria-labelledby="next-h">
@@ -247,6 +240,10 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
     count.textContent = n + " of " + boxes.length + " packed";
     if (boxes.length && n === boxes.length) count.textContent = "High four! All " + n + " packed";
     fill.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.slice.call(gp.querySelectorAll("input"));
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -285,6 +282,9 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
     b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
   });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
   check(FIRST, true);
   render();
 })();

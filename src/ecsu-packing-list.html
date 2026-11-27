@@ -158,7 +158,7 @@ h2 { scroll-margin-top: 16px; }
   .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
   .gear li { justify-content: space-between; }
   .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
   .signup { padding: 30px 32px; }
 }
 @media (min-width: 1040px) {
@@ -176,16 +176,23 @@ h2 { scroll-margin-top: 16px; }
   .wrap.mid { max-width: 920px; }
   .wrap.mid h1 { font-size: 5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 
 .sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
 .sponsor p { font-size: 0.95rem; }
 .sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
 .switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>
 
 <header class="hero">
@@ -198,7 +205,7 @@ h2 { scroll-margin-top: 16px; }
 </header>
 
 <div class="wrap wide">
-<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against ECSU housing rules first.</p>
@@ -229,9 +236,10 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Things to leave at home</h2>
-    <ul class="banned"><li>Pets</li><li>Air conditioners and space heaters</li><li>Hot plates and frying skillets</li><li>Indoor and outdoor grills</li><li>Torch-style halogen lamps</li><li>Oil lamps</li><li>Candles, torches and flammables</li><li>Weights</li><li>Cinder blocks and bricks</li><li>Dartboards</li><li>Contact paper and wallpaper</li><li>Hammers and nails</li><li>Dimmer switches</li><li>Firearms</li></ul>
+    <ul class="banned"><li>Pets</li><li>Air conditioners and space heaters</li><li>Hot plates and frying skillets</li><li>Indoor and outdoor grills</li><li>Torch-style halogen lamps</li><li>Oil lamps</li><li>Candles, torches and flammables</li><li>Weights</li></ul><details class="fold"><summary>Show all 14</summary><ul class="banned"><li>Cinder blocks and bricks</li><li>Dartboards</li><li>Contact paper and wallpaper</li><li>Hammers and nails</li><li>Dimmer switches</li><li>Firearms</li></ul></details><ul hidden></ul>
     
     <p class="note">The halls are air conditioned, which is why window units are on the leave-at-home list.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A window air conditioner.</b> <span>The halls are air conditioned, and units are on the leave-at-home list.</span></li><li><b>A space heater.</b> <span>On the leave-at-home list.</span></li><li><b>Weights.</b> <span>On the leave-at-home list.</span></li><li><b>A hot plate or skillet.</b> <span>On the leave-at-home list.</span></li><li><b>Hammer and nails.</b> <span>On the leave-at-home list.</span></li></ul></details>
     <p class="src">Source: <a href="https://ecsu.edu/student-life/housing/moving-in/">ECSU Housing: moving in</a>. Checked November 26, 2026.</p>
   </section>
 
@@ -243,38 +251,28 @@ h2 { scroll-margin-top: 16px; }
       <button type="button" id="reset">Clear</button>
     </div>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<div class="group"><h3>Sleep</h3><ul class="items">
+<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Sheets, after confirming the bed size</b><span>The moving-in page does not state a mattress size.</span></div></label></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Pillows and blankets</b><span>The basics for any hall.</span></div></label></li>
-</ul></div>
-<div class="group"><h3>Power and tech</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-3"><div><b>Safety-fused power strip</b><span>The kind the school lists.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits ECSU rules</span><b>Fused surge protector power strip</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-4"><div><b>TV with a Chromecast, or one that runs Spectrum U (optional)</b><span>A plain cable-only set will not work with the school&#x27;s streaming.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Streaming stick for a dorm TV</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
-</ul></div>
+</ul></details>
 <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
-<div class="group"><h3>Small appliances</h3><ul class="items">
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-5"><div><b>Microwave, 1000 watts or less</b><span>Check the label.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits ECSU rules</span><b>Microwave, 1000 watts or less</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-6"><div><b>Mini-fridge, 5 cubic feet or less</b><span>A generous limit.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits ECSU rules</span><b>Compact refrigerator, 5 cubic feet or less</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
-</ul></div>
-<div class="group"><h3>Room</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-7"><div><b>Removable wall tape</b><span>Listed as an option. Hammers and nails are not allowed.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits ECSU rules</span><b>Removable wall mounting tape</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-8"><div><b>Towels, toiletries and shower shoes</b><span>The basics for any hall.</span></div></label></li>
 <li><label><input type="checkbox" id="i-9"><div><b>Laundry basket and detergent</b><span>The halls have laundry facilities.</span></div></label></li>
 <li><label><input type="checkbox" id="i-10"><div><b>Hangers and a trash can</b><span>The basics for any hall.</span></div></label></li>
-</ul></div>
+</ul></details>
 
     </div>
-  </section>
-
-  <section aria-labelledby="gear-h">
-    <h2 id="gear-h">Getting it to campus</h2>
-    <p class="note">What you pack with matters as much as what you pack. These make move-in day shorter.</p>
-    <ul class="gear"><li><div><h3>Zip moving totes</h3><p>Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Heavy-duty zip moving totes, set of 4</b><button type="button" class="shop" id="shop-g0">Shop this pick</button></div></div></li><li><div><h3>Folding hand truck</h3><p>One cart cuts the trips between the car and the room.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Folding hand truck with bungee cords</b><button type="button" class="shop" id="shop-g1">Shop this pick</button></div></div></li><li><div><h3>Packing tape and labels</h3><p>Label every bag with name, hall and room number.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Packing tape and adhesive labels</b><button type="button" class="shop" id="shop-g2">Shop this pick</button></div></div></li><li><div><h3>Small tool kit</h3><p>For furniture and bed adjustments on move-in day.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact household tool kit</b><button type="button" class="shop" id="shop-g3">Shop this pick</button></div></div></li></ul>
-  </section>
-
-  <section aria-labelledby="skip-h">
-    <h2 id="skip-h">What not to bring to ECSU</h2>
-    <ul class="plain"><li><b>A window air conditioner.</b> <span>The halls are air conditioned, and units are on the leave-at-home list.</span></li><li><b>A space heater.</b> <span>On the leave-at-home list.</span></li><li><b>Weights.</b> <span>On the leave-at-home list.</span></li><li><b>A hot plate or skillet.</b> <span>On the leave-at-home list.</span></li><li><b>Hammer and nails.</b> <span>On the leave-at-home list.</span></li></ul>
+    <p class="note"><b>Moving tip.</b> Label every bag with name, hall and room number. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
   </section>
 
   <section class="signup" aria-labelledby="signup-h">
@@ -298,7 +296,7 @@ h2 { scroll-margin-top: 16px; }
   <section aria-labelledby="qa-h">
     <h2 id="qa-h">ECSU dorm rules, item by item</h2>
     <p class="note">One direct answer per item, taken from the school's published lists.</p>
-    <div><details id="qa-0"><summary>Can you bring a microwave to ECSU?</summary><p>Yes, with limits. Allowed at 1000 watts or less.</p></details><details id="qa-1"><summary>Can you bring a refrigerator to ECSU?</summary><p>Yes, with limits. Allowed up to 5 cubic feet.</p></details><details id="qa-2"><summary>Can you bring a TV to ECSU?</summary><p>Yes, with limits. It must work with Spectrum U streaming or a Chromecast device.</p></details><details id="qa-3"><summary>Can you bring weights to ECSU?</summary><p>No. On the leave-at-home list.</p></details><details id="qa-4"><summary>Can you put nails in the walls at ECSU?</summary><p>No. Hammers and nails are on the leave-at-home list. Removable wall tape is listed as an option.</p></details><details id="qa-5"><summary>Can you bring a power strip to ECSU?</summary><p>Yes, with limits. Must be safety-fused.</p></details><details id="qa-6"><summary>Can you bring hot plates, skillets and grills to ECSU?</summary><p>No. On the leave-at-home list.</p></details><details id="qa-7"><summary>Can you bring a space heater or air conditioner to ECSU?</summary><p>No. On the leave-at-home list. The halls are air conditioned.</p></details><details id="qa-8"><summary>Can you bring halogen and oil lamps to ECSU?</summary><p>No. Torch-style halogen lamps and oil lamps are on the leave-at-home list.</p></details><details id="qa-9"><summary>Can you bring candles to ECSU?</summary><p>No. On the leave-at-home list.</p></details><details id="qa-10"><summary>Can you use contact paper or wallpaper at ECSU?</summary><p>No. On the leave-at-home list.</p></details><details id="qa-11"><summary>Can you bring a dartboard to ECSU?</summary><p>No. On the leave-at-home list.</p></details><details id="qa-12"><summary>Can you bring cinder blocks and bricks to ECSU?</summary><p>No. On the leave-at-home list.</p></details><details id="qa-13"><summary>Are pets allowed at ECSU?</summary><p>No. Animals are on the leave-at-home list. The page states no exceptions.</p></details></div>
+    <details class="fold"><summary>Show all 14 answers</summary><div><details id="qa-0"><summary>Can you bring a microwave to ECSU?</summary><p>Yes, with limits. Allowed at 1000 watts or less.</p></details><details id="qa-1"><summary>Can you bring a refrigerator to ECSU?</summary><p>Yes, with limits. Allowed up to 5 cubic feet.</p></details><details id="qa-2"><summary>Can you bring a TV to ECSU?</summary><p>Yes, with limits. It must work with Spectrum U streaming or a Chromecast device.</p></details><details id="qa-3"><summary>Can you bring weights to ECSU?</summary><p>No. On the leave-at-home list.</p></details><details id="qa-4"><summary>Can you put nails in the walls at ECSU?</summary><p>No. Hammers and nails are on the leave-at-home list. Removable wall tape is listed as an option.</p></details><details id="qa-5"><summary>Can you bring a power strip to ECSU?</summary><p>Yes, with limits. Must be safety-fused.</p></details><details id="qa-6"><summary>Can you bring hot plates, skillets and grills to ECSU?</summary><p>No. On the leave-at-home list.</p></details><details id="qa-7"><summary>Can you bring a space heater or air conditioner to ECSU?</summary><p>No. On the leave-at-home list. The halls are air conditioned.</p></details><details id="qa-8"><summary>Can you bring halogen and oil lamps to ECSU?</summary><p>No. Torch-style halogen lamps and oil lamps are on the leave-at-home list.</p></details><details id="qa-9"><summary>Can you bring candles to ECSU?</summary><p>No. On the leave-at-home list.</p></details><details id="qa-10"><summary>Can you use contact paper or wallpaper at ECSU?</summary><p>No. On the leave-at-home list.</p></details><details id="qa-11"><summary>Can you bring a dartboard to ECSU?</summary><p>No. On the leave-at-home list.</p></details><details id="qa-12"><summary>Can you bring cinder blocks and bricks to ECSU?</summary><p>No. On the leave-at-home list.</p></details><details id="qa-13"><summary>Are pets allowed at ECSU?</summary><p>No. Animals are on the leave-at-home list. The page states no exceptions.</p></details></div></details>
   </section>
 
   <section aria-labelledby="next-h">
@@ -341,6 +339,10 @@ h2 { scroll-margin-top: 16px; }
     count.textContent = n + " of " + live.length + " packed";
     if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
     fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -384,6 +386,9 @@ h2 { scroll-margin-top: 16px; }
   });
   document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
   function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
   function setType(t) {
     TYPE = t;

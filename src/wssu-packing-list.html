@@ -158,7 +158,7 @@ h2 { scroll-margin-top: 16px; }
   .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
   .gear li { justify-content: space-between; }
   .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
   .signup { padding: 30px 32px; }
 }
 @media (min-width: 1040px) {
@@ -176,16 +176,23 @@ h2 { scroll-margin-top: 16px; }
   .wrap.mid { max-width: 920px; }
   .wrap.mid h1 { font-size: 5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 
 .sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
 .sponsor p { font-size: 0.95rem; }
 .sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
 .switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>
 
 <header class="hero">
@@ -198,7 +205,7 @@ h2 { scroll-margin-top: 16px; }
 </header>
 
 <div class="wrap wide">
-<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against WSSU housing rules first.</p>
@@ -229,9 +236,10 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Not allowed</h2>
-    <ul class="banned"><li>Command strips, wall putty, pushpins, nails and most tapes</li><li>Bed risers</li><li>Air fryers, crockpots, Instant Pots and rice cookers</li><li>Toasters, toaster ovens and waffle irons</li><li>Hot plates, deep fryers and electric griddles</li><li>Electric blankets</li><li>Plug-in air fresheners</li><li>LED strip, rope and adhesive lights</li><li>Incandescent bulbs, lava lamps and neon signs</li><li>Halogen torchiere lamps</li><li>Subwoofers</li><li>Candles with or without a wick, and candle warmers</li><li>Curtains that are not fire retardant</li><li>Christmas trees and wreaths</li><li>Futons, recliners, ottomans and your own mattress</li><li>Wireless routers, hubs and switches</li><li>Space heaters</li><li>Extra door locks</li><li>Hoverboards, scooters and skateboards</li><li>Pets</li></ul>
+    <ul class="banned"><li>Command strips, wall putty, pushpins, nails and most tapes</li><li>Bed risers</li><li>Air fryers, crockpots, Instant Pots and rice cookers</li><li>Toasters, toaster ovens and waffle irons</li><li>Hot plates, deep fryers and electric griddles</li><li>Electric blankets</li><li>Plug-in air fresheners</li><li>LED strip, rope and adhesive lights</li></ul><details class="fold"><summary>Show all 20</summary><ul class="banned"><li>Incandescent bulbs, lava lamps and neon signs</li><li>Halogen torchiere lamps</li><li>Subwoofers</li><li>Candles with or without a wick, and candle warmers</li><li>Curtains that are not fire retardant</li><li>Christmas trees and wreaths</li><li>Futons, recliners, ottomans and your own mattress</li><li>Wireless routers, hubs and switches</li><li>Space heaters</li><li>Extra door locks</li><li>Hoverboards, scooters and skateboards</li><li>Pets</li></ul></details><ul hidden></ul>
     <div class="except"><h3>What is allowed</h3><p>Double-sided tape for the walls, a standard pocketknife, and fire-retardant curtains.</p></div>
     <p class="note">Door decorations are limited to the name tag staff provide. Emotional support and service animals need Disability Services approval before arrival.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Command strips and poster putty.</b> <span>Both are prohibited.</span></li><li><b>Bed risers.</b> <span>Prohibited.</span></li><li><b>A crockpot, air fryer or toaster.</b> <span>Prohibited.</span></li><li><b>A futon or recliner.</b> <span>Extra furniture is prohibited.</span></li><li><b>LED strip lights.</b> <span>Prohibited.</span></li><li><b>Plug-in air fresheners.</b> <span>Prohibited.</span></li><li><b>A subwoofer.</b> <span>Prohibited.</span></li></ul></details>
     <p class="src">Source: <a href="https://ramadmissions.wssu.edu/student-life/housing-and-residence-life/move-in/what-to-bring-and-what-not-to-bring.html">WSSU Housing and Residence Life: what to bring and what not to bring</a>. Checked November 26, 2026.</p>
   </section>
 
@@ -243,20 +251,20 @@ h2 { scroll-margin-top: 16px; }
       <button type="button" id="reset">Clear</button>
     </div>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<div class="group"><h3>Sleep</h3><ul class="items">
+<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets (80 inch mattress)</b><span>Full-size if you are in Rams Commons.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WSSU rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Pillows and blankets</b><span>Electric blankets are prohibited.</span></div></label></li>
-</ul></div>
-<div class="group"><h3>Power and tech</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-3"><div><b>UL-listed power strip with surge protection</b><span>Required. Daisy-chained and spider-type cords are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WSSU rules</span><b>UL-listed surge protector power strip</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-4"><div><b>Laptop (recommended)</b><span>WSSU encourages students to have a personal laptop. Some programs need more than the basic specs. <a href="https://wssu.edu/about/offices-and-departments/the-office-of-information-technology/departments/technology-support-services/computer-specifications.html">See WSSU&#x27;s computer specs</a></span></div></label></li>
-</ul></div>
+</ul></details>
 <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
-<div class="group"><h3>Small appliances</h3><ul class="items">
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-5"><div><b>Microwave, 900 watts or less, if your hall allows one</b><span>Five halls do not allow microwaves at all.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WSSU rules</span><b>Compact microwave, 900 watts or less</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-6"><div><b>Mini-fridge, 4 cubic feet or less</b><span>Not allowed in Covington.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WSSU rules</span><b>Compact refrigerator, 4 cubic feet or less</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
-</ul></div>
-<div class="group"><h3>Room</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-7"><div><b>Double-sided tape</b><span>The only adhesive WSSU allows on walls.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WSSU rules</span><b>Double-sided mounting tape</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-8"><div><b>Fire-retardant curtains (optional)</b><span>Other curtains are prohibited.</span></div></label></li>
 <li><label><input type="checkbox" id="i-9"><div><b>Fan</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits WSSU rules</span><b>Portable fan</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
@@ -264,20 +272,10 @@ h2 { scroll-margin-top: 16px; }
 <li><label><input type="checkbox" id="i-11"><div><b>Laundry and cleaning supplies</b><span>On the bring list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-12"><div><b>Umbrella and rain gear</b><span>On the bring list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-13"><div><b>Dishes, snacks and drinks</b><span>Almost all small kitchen appliances are prohibited.</span></div></label></li>
-</ul></div>
+</ul></details>
 
     </div>
-  </section>
-
-  <section aria-labelledby="gear-h">
-    <h2 id="gear-h">Getting it to campus</h2>
-    <p class="note">What you pack with matters as much as what you pack. These make move-in day shorter.</p>
-    <ul class="gear"><li><div><h3>Zip moving totes</h3><p>Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Heavy-duty zip moving totes, set of 4</b><button type="button" class="shop" id="shop-g0">Shop this pick</button></div></div></li><li><div><h3>Folding hand truck</h3><p>One cart cuts the trips between the car and the room.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Folding hand truck with bungee cords</b><button type="button" class="shop" id="shop-g1">Shop this pick</button></div></div></li><li><div><h3>Packing tape and labels</h3><p>Keep packing tape for the boxes. On the walls, only double-sided tape is allowed.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Packing tape and adhesive labels</b><button type="button" class="shop" id="shop-g2">Shop this pick</button></div></div></li><li><div><h3>Small tool kit</h3><p>For furniture and bed adjustments on move-in day.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact household tool kit</b><button type="button" class="shop" id="shop-g3">Shop this pick</button></div></div></li></ul>
-  </section>
-
-  <section aria-labelledby="skip-h">
-    <h2 id="skip-h">What not to bring to WSSU</h2>
-    <ul class="plain"><li><b>Command strips and poster putty.</b> <span>Both are prohibited.</span></li><li><b>Bed risers.</b> <span>Prohibited.</span></li><li><b>A crockpot, air fryer or toaster.</b> <span>Prohibited.</span></li><li><b>A futon or recliner.</b> <span>Extra furniture is prohibited.</span></li><li><b>LED strip lights.</b> <span>Prohibited.</span></li><li><b>Plug-in air fresheners.</b> <span>Prohibited.</span></li><li><b>A subwoofer.</b> <span>Prohibited.</span></li></ul>
+    <p class="note"><b>Moving tip.</b> Keep packing tape for the boxes. On the walls, only double-sided tape is allowed. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
   </section>
 
   <section class="signup" aria-labelledby="signup-h">
@@ -301,7 +299,7 @@ h2 { scroll-margin-top: 16px; }
   <section aria-labelledby="qa-h">
     <h2 id="qa-h">WSSU dorm rules, item by item</h2>
     <p class="note">One direct answer per item, taken from the school's published lists.</p>
-    <div><details id="qa-0"><summary>Can you use Command strips at WSSU?</summary><p>No. Prohibited, along with wall putty, pushpins, nails and adhesive dots. Double-sided tape is the only adhesive allowed.</p></details><details id="qa-1"><summary>Can you use double-sided tape at WSSU?</summary><p>Yes, with limits. The only adhesive WSSU allows. Duct tape, shipping tape and transparent tape are prohibited.</p></details><details id="qa-2"><summary>Can you bring bed risers to WSSU?</summary><p>No. Prohibited, including plastic risers and cinder blocks.</p></details><details id="qa-3"><summary>Can you bring a microwave to WSSU?</summary><p>Yes, with limits. 900 watts max. Not allowed in Atkins, Brown, MSX, Moore or Wilson.</p></details><details id="qa-4"><summary>Can you bring a refrigerator to WSSU?</summary><p>Yes, with limits. Up to 4 cubic feet and 1.3 amps. Not allowed in Covington.</p></details><details id="qa-5"><summary>Can you bring small kitchen appliances to WSSU?</summary><p>No. Air fryers, crockpots, Instant Pots, rice cookers, toasters, toaster ovens and waffle irons are all prohibited.</p></details><details id="qa-6"><summary>Can you bring futons and extra furniture to WSSU?</summary><p>No. Futons, recliners, ottomans, bed frames and mattresses are prohibited.</p></details><details id="qa-7"><summary>Can you bring an electric blanket to WSSU?</summary><p>No. Prohibited.</p></details><details id="qa-8"><summary>Can you use plug-in air fresheners at WSSU?</summary><p>No. Prohibited.</p></details><details id="qa-9"><summary>Can you put up LED strip lights at WSSU?</summary><p>No. LED strip, rope and adhesive lights are prohibited, along with neon signs.</p></details><details id="qa-10"><summary>Can you bring a subwoofer to WSSU?</summary><p>No. Prohibited.</p></details><details id="qa-11"><summary>Can you hang curtains at WSSU?</summary><p>Yes, with limits. Only if labeled or treated as fire retardant.</p></details><details id="qa-12"><summary>How much of the wall can you decorate at WSSU?</summary><p>Yes, with limits. No more than 10 percent of any wall, hung with double-sided tape.</p></details><details id="qa-13"><summary>Can you bring Christmas trees and wreaths to WSSU?</summary><p>No. Prohibited.</p></details><details id="qa-14"><summary>Can you bring candles and incense to WSSU?</summary><p>No. Prohibited, with or without a wick, along with candle warmers.</p></details><details id="qa-15"><summary>Can you bring wireless routers and hubs to WSSU?</summary><p>No. Prohibited.</p></details><details id="qa-16"><summary>Can you bring a space heater to WSSU?</summary><p>No. Prohibited.</p></details><details id="qa-17"><summary>Can you bring an extension cord to WSSU?</summary><p>Yes, with limits. No daisy-chained or spider-type cords. Power strips must be UL listed with surge protection.</p></details><details id="qa-18"><summary>Can you have a knife at WSSU?</summary><p>Yes, with limits. A standard pocketknife is allowed. Other knives are prohibited.</p></details><details id="qa-19"><summary>Are pets allowed at WSSU?</summary><p>No. Prohibited. Emotional support and service animals must be approved by Disability Services before arrival.</p></details><details id="qa-20"><summary>Can you bring a TV to WSSU?</summary><p>Yes. On the bring list.</p></details><details id="qa-21"><summary>Can you bring a fan to WSSU?</summary><p>Yes. On the bring list.</p></details></div>
+    <details class="fold"><summary>Show all 22 answers</summary><div><details id="qa-0"><summary>Can you use Command strips at WSSU?</summary><p>No. Prohibited, along with wall putty, pushpins, nails and adhesive dots. Double-sided tape is the only adhesive allowed.</p></details><details id="qa-1"><summary>Can you use double-sided tape at WSSU?</summary><p>Yes, with limits. The only adhesive WSSU allows. Duct tape, shipping tape and transparent tape are prohibited.</p></details><details id="qa-2"><summary>Can you bring bed risers to WSSU?</summary><p>No. Prohibited, including plastic risers and cinder blocks.</p></details><details id="qa-3"><summary>Can you bring a microwave to WSSU?</summary><p>Yes, with limits. 900 watts max. Not allowed in Atkins, Brown, MSX, Moore or Wilson.</p></details><details id="qa-4"><summary>Can you bring a refrigerator to WSSU?</summary><p>Yes, with limits. Up to 4 cubic feet and 1.3 amps. Not allowed in Covington.</p></details><details id="qa-5"><summary>Can you bring small kitchen appliances to WSSU?</summary><p>No. Air fryers, crockpots, Instant Pots, rice cookers, toasters, toaster ovens and waffle irons are all prohibited.</p></details><details id="qa-6"><summary>Can you bring futons and extra furniture to WSSU?</summary><p>No. Futons, recliners, ottomans, bed frames and mattresses are prohibited.</p></details><details id="qa-7"><summary>Can you bring an electric blanket to WSSU?</summary><p>No. Prohibited.</p></details><details id="qa-8"><summary>Can you use plug-in air fresheners at WSSU?</summary><p>No. Prohibited.</p></details><details id="qa-9"><summary>Can you put up LED strip lights at WSSU?</summary><p>No. LED strip, rope and adhesive lights are prohibited, along with neon signs.</p></details><details id="qa-10"><summary>Can you bring a subwoofer to WSSU?</summary><p>No. Prohibited.</p></details><details id="qa-11"><summary>Can you hang curtains at WSSU?</summary><p>Yes, with limits. Only if labeled or treated as fire retardant.</p></details><details id="qa-12"><summary>How much of the wall can you decorate at WSSU?</summary><p>Yes, with limits. No more than 10 percent of any wall, hung with double-sided tape.</p></details><details id="qa-13"><summary>Can you bring Christmas trees and wreaths to WSSU?</summary><p>No. Prohibited.</p></details><details id="qa-14"><summary>Can you bring candles and incense to WSSU?</summary><p>No. Prohibited, with or without a wick, along with candle warmers.</p></details><details id="qa-15"><summary>Can you bring wireless routers and hubs to WSSU?</summary><p>No. Prohibited.</p></details><details id="qa-16"><summary>Can you bring a space heater to WSSU?</summary><p>No. Prohibited.</p></details><details id="qa-17"><summary>Can you bring an extension cord to WSSU?</summary><p>Yes, with limits. No daisy-chained or spider-type cords. Power strips must be UL listed with surge protection.</p></details><details id="qa-18"><summary>Can you have a knife at WSSU?</summary><p>Yes, with limits. A standard pocketknife is allowed. Other knives are prohibited.</p></details><details id="qa-19"><summary>Are pets allowed at WSSU?</summary><p>No. Prohibited. Emotional support and service animals must be approved by Disability Services before arrival.</p></details><details id="qa-20"><summary>Can you bring a TV to WSSU?</summary><p>Yes. On the bring list.</p></details><details id="qa-21"><summary>Can you bring a fan to WSSU?</summary><p>Yes. On the bring list.</p></details></div></details>
   </section>
 
   <section aria-labelledby="next-h">
@@ -344,6 +342,10 @@ h2 { scroll-margin-top: 16px; }
     count.textContent = n + " of " + live.length + " packed";
     if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
     fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -387,6 +389,9 @@ h2 { scroll-margin-top: 16px; }
   });
   document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
   function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
   function setType(t) {
     TYPE = t;

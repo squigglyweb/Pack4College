@@ -158,7 +158,7 @@ h2 { scroll-margin-top: 16px; }
   .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
   .gear li { justify-content: space-between; }
   .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
   .signup { padding: 30px 32px; }
 }
 @media (min-width: 1040px) {
@@ -176,16 +176,23 @@ h2 { scroll-margin-top: 16px; }
   .wrap.mid { max-width: 920px; }
   .wrap.mid h1 { font-size: 5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 
 .sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
 .sponsor p { font-size: 0.95rem; }
 .sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
 .switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 </style>
 
 <header class="hero">
@@ -198,7 +205,7 @@ h2 { scroll-margin-top: 16px; }
 </header>
 
 <div class="wrap wide">
-<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against UNCW housing rules first.</p>
@@ -229,9 +236,10 @@ h2 { scroll-margin-top: 16px; }
 
   <section aria-labelledby="banned-h">
     <h2 id="banned-h">Not allowed</h2>
-    <ul class="banned"><li>LED light strips</li><li>Extension cords</li><li>Toaster ovens and George Foreman grills</li><li>Deep fryers, electric skillets and oil popcorn poppers</li><li>Candles, incense and hookahs</li><li>Halogen lamps, lava lamps and oil lamps</li><li>Incandescent bulbs</li><li>Space heaters and ceiling fans</li><li>Double-sided sticky tape</li><li>Wall-mounted bookshelves, mirrors or frames</li><li>Curtains that are not flame retardant</li><li>Wireless routers</li><li>Third-party loft beds</li><li>Hoverboards, scooters and electronic skateboards</li><li>Water, Nerf and other toy guns</li><li>Road signs and safety cones</li><li>Waterbeds and personal mattresses</li><li>Pets, except fish</li><li>Weapons of any kind</li></ul>
+    <ul class="banned"><li>LED light strips</li><li>Extension cords</li><li>Toaster ovens and George Foreman grills</li><li>Deep fryers, electric skillets and oil popcorn poppers</li><li>Candles, incense and hookahs</li><li>Halogen lamps, lava lamps and oil lamps</li><li>Incandescent bulbs</li><li>Space heaters and ceiling fans</li></ul><details class="fold"><summary>Show all 19</summary><ul class="banned"><li>Double-sided sticky tape</li><li>Wall-mounted bookshelves, mirrors or frames</li><li>Curtains that are not flame retardant</li><li>Wireless routers</li><li>Third-party loft beds</li><li>Hoverboards, scooters and electronic skateboards</li><li>Water, Nerf and other toy guns</li><li>Road signs and safety cones</li><li>Waterbeds and personal mattresses</li><li>Pets, except fish</li><li>Weapons of any kind</li></ul></details><ul hidden></ul>
     
     <p class="note">The document also advises leaving expensive jewelry at home.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>LED strip lights.</b> <span>Prohibited.</span></li><li><b>A loft bed.</b> <span>Third-party lofts are prohibited.</span></li><li><b>Wall-mounted shelves or mirrors.</b> <span>Prohibited.</span></li><li><b>A Wi-Fi router.</b> <span>Prohibited.</span></li><li><b>A toaster oven or George Foreman grill.</b> <span>Prohibited.</span></li><li><b>Expensive jewelry.</b> <span>The school advises leaving it at home.</span></li></ul></details>
     <p class="src">Source: <a href="https://testsite.uncw.edu/seahawk-life/dining-housing/housing/media/pdf/what-to-pack-for-the-residence-halls.pdf">UNCW Housing: what to pack for the residence halls (PDF)</a>. Checked November 26, 2026.</p>
   </section>
 
@@ -243,36 +251,26 @@ h2 { scroll-margin-top: 16px; }
       <button type="button" id="reset">Clear</button>
     </div>
     <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
-<div class="group"><h3>Sleep</h3><ul class="items">
+<details class="group" open><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-1"><div><b>Sheets, after checking your hall</b><span>Halls have either full or Twin XL beds.</span></div></label></li>
 <li><label><input type="checkbox" id="i-2"><div><b>Pillows, blankets and a mattress pad</b><span>Match the pad to your hall&#x27;s bed size.</span></div></label></li>
-</ul></div>
-<div class="group"><h3>Power and tech</h3><ul class="items">
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-3"><div><b>Plug strip with an integrated circuit breaker</b><span>Required. Extension cords are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNCW rules</span><b>Power strip with integrated circuit breaker</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-4"><div><b>Non-halogen LED desk lamp</b><span>Halogen lamps and incandescent bulbs are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNCW rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
-</ul></div>
+</ul></details>
 <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
-<div class="group"><h3>Room</h3><ul class="items">
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-5"><div><b>Command strips or thumbtacks, whichever your hall uses</b><span>The rule changes by hall. Double-sided tape is never allowed.</span></div></label></li>
 <li><label><input type="checkbox" id="i-6"><div><b>Over-the-door or free-standing mirror</b><span>Wall-mounted mirrors are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNCW rules</span><b>Over-the-door mirror</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-7"><div><b>Flame-retardant curtains (optional)</b><span>Other curtains are prohibited.</span></div></label></li>
 <li><label><input type="checkbox" id="i-8"><div><b>Shower curtain, in halls that use one as a closet cover</b><span>The document lists this for certain halls.</span></div></label></li>
 <li><label><input type="checkbox" id="i-9"><div><b>Towels, toiletries and shower shoes</b><span>The basics for any hall.</span></div></label></li>
 <li><label><input type="checkbox" id="i-10"><div><b>Laundry basket and detergent</b><span>The basics for any hall.</span></div></label></li>
-</ul></div>
+</ul></details>
 
     </div>
-  </section>
-
-  <section aria-labelledby="gear-h">
-    <h2 id="gear-h">Getting it to campus</h2>
-    <p class="note">What you pack with matters as much as what you pack. These make move-in day shorter.</p>
-    <ul class="gear"><li><div><h3>Zip moving totes</h3><p>Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Heavy-duty zip moving totes, set of 4</b><button type="button" class="shop" id="shop-g0">Shop this pick</button></div></div></li><li><div><h3>Folding hand truck</h3><p>One cart cuts the trips between the car and the room.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Folding hand truck with bungee cords</b><button type="button" class="shop" id="shop-g1">Shop this pick</button></div></div></li><li><div><h3>Packing tape and labels</h3><p>Label every bag with name, hall and room number.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Packing tape and adhesive labels</b><button type="button" class="shop" id="shop-g2">Shop this pick</button></div></div></li><li><div><h3>Small tool kit</h3><p>For furniture and bed adjustments on move-in day.</p></div><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact household tool kit</b><button type="button" class="shop" id="shop-g3">Shop this pick</button></div></div></li></ul>
-  </section>
-
-  <section aria-labelledby="skip-h">
-    <h2 id="skip-h">What not to bring to UNCW</h2>
-    <ul class="plain"><li><b>LED strip lights.</b> <span>Prohibited.</span></li><li><b>A loft bed.</b> <span>Third-party lofts are prohibited.</span></li><li><b>Wall-mounted shelves or mirrors.</b> <span>Prohibited.</span></li><li><b>A Wi-Fi router.</b> <span>Prohibited.</span></li><li><b>A toaster oven or George Foreman grill.</b> <span>Prohibited.</span></li><li><b>Expensive jewelry.</b> <span>The school advises leaving it at home.</span></li></ul>
+    <p class="note"><b>Moving tip.</b> Label every bag with name, hall and room number. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
   </section>
 
   <section class="signup" aria-labelledby="signup-h">
@@ -296,7 +294,7 @@ h2 { scroll-margin-top: 16px; }
   <section aria-labelledby="qa-h">
     <h2 id="qa-h">UNCW dorm rules, item by item</h2>
     <p class="note">One direct answer per item, taken from the school's published lists.</p>
-    <div><details id="qa-0"><summary>Can you put up LED strip lights at UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-1"><summary>Can you use Command strips at UNCW?</summary><p>Yes, with limits. Listed for some halls only. Others call for thumbtacks. Check your hall.</p></details><details id="qa-2"><summary>Can you use thumbtacks at UNCW?</summary><p>Yes, with limits. Listed for some halls only. Others call for Command strips. Check your hall.</p></details><details id="qa-3"><summary>Can you bring a third-party loft bed to UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-4"><summary>Can you hang curtains at UNCW?</summary><p>Yes, with limits. Only if flame retardant.</p></details><details id="qa-5"><summary>Can you keep fish at UNCW?</summary><p>Yes, with limits. The only pet allowed, in a tank of 20 gallons or less.</p></details><details id="qa-6"><summary>Are pets allowed at UNCW?</summary><p>No. Prohibited, except fish.</p></details><details id="qa-7"><summary>Can you bring an extension cord to UNCW?</summary><p>No. Prohibited. Use a plug strip with an integrated circuit breaker.</p></details><details id="qa-8"><summary>Can you bring a plug strip to UNCW?</summary><p>Yes, with limits. Must have an integrated circuit breaker.</p></details><details id="qa-9"><summary>Can you bring toaster ovens, grills and fryers to UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-10"><summary>Can you use tape on the walls at UNCW?</summary><p>Yes, with limits. Double-sided sticky tape is prohibited.</p></details><details id="qa-11"><summary>Can you hang a mirror or shelf at UNCW?</summary><p>Yes, with limits. Nothing wall-mounted. An over-the-door or free-standing mirror is fine.</p></details><details id="qa-12"><summary>Can you bring a wireless router to UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-13"><summary>Can you bring candles and incense to UNCW?</summary><p>No. Prohibited, including decorative ones.</p></details><details id="qa-14"><summary>Can you bring a lamp to UNCW?</summary><p>Yes, with limits. Non-halogen lamps only. Incandescent bulbs, lava lamps and oil lamps are prohibited.</p></details><details id="qa-15"><summary>Can you bring a space heater to UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-16"><summary>Can you keep a hoverboard or e-scooter at UNCW?</summary><p>No. Prohibited.</p></details></div>
+    <details class="fold"><summary>Show all 17 answers</summary><div><details id="qa-0"><summary>Can you put up LED strip lights at UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-1"><summary>Can you use Command strips at UNCW?</summary><p>Yes, with limits. Listed for some halls only. Others call for thumbtacks. Check your hall.</p></details><details id="qa-2"><summary>Can you use thumbtacks at UNCW?</summary><p>Yes, with limits. Listed for some halls only. Others call for Command strips. Check your hall.</p></details><details id="qa-3"><summary>Can you bring a third-party loft bed to UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-4"><summary>Can you hang curtains at UNCW?</summary><p>Yes, with limits. Only if flame retardant.</p></details><details id="qa-5"><summary>Can you keep fish at UNCW?</summary><p>Yes, with limits. The only pet allowed, in a tank of 20 gallons or less.</p></details><details id="qa-6"><summary>Are pets allowed at UNCW?</summary><p>No. Prohibited, except fish.</p></details><details id="qa-7"><summary>Can you bring an extension cord to UNCW?</summary><p>No. Prohibited. Use a plug strip with an integrated circuit breaker.</p></details><details id="qa-8"><summary>Can you bring a plug strip to UNCW?</summary><p>Yes, with limits. Must have an integrated circuit breaker.</p></details><details id="qa-9"><summary>Can you bring toaster ovens, grills and fryers to UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-10"><summary>Can you use tape on the walls at UNCW?</summary><p>Yes, with limits. Double-sided sticky tape is prohibited.</p></details><details id="qa-11"><summary>Can you hang a mirror or shelf at UNCW?</summary><p>Yes, with limits. Nothing wall-mounted. An over-the-door or free-standing mirror is fine.</p></details><details id="qa-12"><summary>Can you bring a wireless router to UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-13"><summary>Can you bring candles and incense to UNCW?</summary><p>No. Prohibited, including decorative ones.</p></details><details id="qa-14"><summary>Can you bring a lamp to UNCW?</summary><p>Yes, with limits. Non-halogen lamps only. Incandescent bulbs, lava lamps and oil lamps are prohibited.</p></details><details id="qa-15"><summary>Can you bring a space heater to UNCW?</summary><p>No. Prohibited.</p></details><details id="qa-16"><summary>Can you keep a hoverboard or e-scooter at UNCW?</summary><p>No. Prohibited.</p></details></div></details>
   </section>
 
   <section aria-labelledby="next-h">
@@ -339,6 +337,10 @@ h2 { scroll-margin-top: 16px; }
     count.textContent = n + " of " + live.length + " packed";
     if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
     fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -382,6 +384,9 @@ h2 { scroll-margin-top: 16px; }
   });
   document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
   function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
   function setType(t) {
     TYPE = t;
