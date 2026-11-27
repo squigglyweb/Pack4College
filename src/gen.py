@@ -83,6 +83,11 @@ def srcline(title, url):
     return '<p class="src">Source: <a href="%s">%s</a>. Checked November 26, 2026.</p>' % (e(url), e(title))
 
 ROOMCSS = """
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
 .switch { display: flex; flex-wrap: wrap; gap: 8px; }
 .switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
@@ -173,7 +178,11 @@ def page(s):
     %(srcl)s
   </section>
 
-  %(ad)s
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">%(short)s page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for %(short)s.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
 
   <section aria-labelledby="check-h">
     <h2 id="check-h">Can I bring it to %(short)s?</h2>
@@ -219,6 +228,7 @@ def page(s):
   <section class="signup" aria-labelledby="signup-h">
     <h2 id="signup-h">Get the printable %(short)s checklist</h2>
     <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every %(short)s checklist.</p>
     <form id="signup-form" novalidate>
       <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
       <button type="submit" id="signup-btn">Send it</button>
@@ -309,6 +319,7 @@ def page(s):
   Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
     b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
   });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
   function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
   function setType(t) {
