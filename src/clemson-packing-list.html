@@ -200,6 +200,9 @@ h2 { scroll-margin-top: 16px; }
 .fold[open] > summary { margin-bottom: 8px; }
 .next li.on { border-style: solid; background: var(--surface); }
 .next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -245,8 +248,15 @@ h2 { scroll-margin-top: 16px; }
   <section aria-labelledby="wx-h">
     <h2 id="wx-h">Weather in Clemson: what to pack for</h2>
     <dl class="facts"><div><dt>January</dt><dd>53° high, 33° low<small>Average for the month.</small></dd></div><div><dt>July</dt><dd>91° high<small>Average for the month.</small></dd></div><div><dt>Snow</dt><dd>2.2 inches a year<small>Average annual snowfall.</small></dd></div><div><dt>Rain</dt><dd>52 inches a year<small>Average annual precipitation.</small></dd></div></dl>
-    <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>It rains a lot here, about 52 inches a year. Pack a rain jacket and shoes that can get wet.</li></ul>
+    <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>It rains a lot here, about 52 inches a year. Pack a rain jacket and shoes that can get wet.</li><li>Campus sits on Lake Hartwell. Pack a swimsuit.</li></ul>
     <p class="src">Numbers: NOAA 1991 to 2020 climate normals for the Clemson University station, as listed in <a href="https://en.wikipedia.org/wiki/Clemson,_South_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 26, 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Clemson rooms and halls</h2>
+    <dl class="facts"><div><dt>Air conditioning</dt><dd>In every building<small>Window and portable units are not allowed.</small></dd></div><div><dt>Laundry</dt><dd>Included<small>No change needed. Bring detergent.</small></dd></div><div><dt>Hall kitchen</dt><dd>Yes<small>Hall kitchens have a microwave.</small></dd></div><div><dt>Mail</dt><dd>Not delivered to rooms<small>Packages do not come to rooms or area desks.</small></dd></div><div><dt>Breaks</dt><dd>Halls close for winter break<small>They stay open for fall break, Thanksgiving and spring break.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say so far. We are still checking furniture, cars, shipping and break closures where they are not listed here.</p>
+    <p class="src">Source: <a href="https://www.clemson.edu/housing-dining/residential-resources/policies-1.html">Clemson Home: housing policies</a>. Checked November 26, 2026.</p>
   </section>
 
   <aside class="sponsor" aria-label="Page sponsor">
@@ -319,6 +329,16 @@ h2 { scroll-margin-top: 16px; }
 
     </div>
     <p class="note"><b>Moving tip.</b> Label every bag with name, hall and room number. Clemson asks families to use as few boxes as possible. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Up to 3.6 cubic feet. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Not in residence halls, so leave it off both lists.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Clemson+University">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Clemson+University">Find Target and Walmart nearby</a>
+    </div>
   </section>
 
   <section class="signup" aria-labelledby="signup-h">

@@ -200,6 +200,9 @@ h2 { scroll-margin-top: 16px; }
 .fold[open] > summary { margin-bottom: 8px; }
 .next li.on { border-style: solid; background: var(--surface); }
 .next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
 .plain.wx { display: block; }
 .plain.wx li { padding: 9px 0; }
 .fold { border-bottom: 0; }
@@ -244,6 +247,13 @@ h2 { scroll-margin-top: 16px; }
   </section>
 
   <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">JMU rooms and halls</h2>
+    <dl class="facts"><div><dt>Air conditioning</dt><dd>Not in most bedrooms<small>Eagle Hall, Shorts Hall and The Village have it in suites and common areas. Window units are prohibited.</small></dd></div><div><dt>Hall kitchen</dt><dd>In every hall<small>Each community kitchen has at least one microwave.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say so far. We are still checking furniture, laundry, cars, shipping and break closures.</p>
+    <p class="src">Source: <a href="https://www.jmu.edu/residence-life/move-in/movein-tips-tricks.shtml">JMU Residence Life: hall specifics and move-in information</a>. Checked November 26, 2026.</p>
+  </section>
 
   <section aria-labelledby="check-h">
     <h2 id="check-h">Can I bring it to JMU?</h2>
@@ -335,6 +345,16 @@ h2 { scroll-margin-top: 16px; }
       </details>
     </div>
     <p class="note"><b>Moving tip.</b> Label every bag with a name, the hall and the room number. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>One per resident, and no more than two in a room. Decide who brings one.</span></li><li><b>The MicroFridge rental.</b> <span>It is the only way to have a microwave in most halls. One per room.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+James+Madison+University">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+James+Madison+University">Find Target and Walmart nearby</a>
+    </div>
   </section>
 
   <section class="signup" aria-labelledby="signup-h">

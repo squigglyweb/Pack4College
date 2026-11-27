@@ -130,6 +130,7 @@ def weather(slug):
     else: tips.append('Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.')
     if rain >= 50: tips.append('It rains a lot here, about %d inches a year. Pack a rain jacket and shoes that can get wet.' % rnd(rain))
     else: tips.append('Pack an umbrella. Rain is spread through the year.')
+    if slug in LOCAL: tips.append(LOCAL[slug])
     cells = [('January', '%d° high, %d° low' % (rnd(jh), rnd(jl)), 'Average for the month.'), ('July', '%d° high' % rnd(sh), 'Average for the month.'),
              ('Snow', ('%s inches a year' % ('%g' % snow)) if snow is not None else 'Not in the record', 'Average annual snowfall.' if snow is not None else 'The source table has no snowfall figure.'),
              ('Rain', '%d inches a year' % rnd(rain), 'Average annual precipitation.')]
@@ -143,6 +144,59 @@ def weather(slug):
     <p class="src">Numbers: %s. The packing advice is ours. Checked November 26, 2026.</p>
   </section>
 """ % (e(town), facts, ''.join('<li>%s</li>' % e(t) for t in tips), src)
+
+from urllib.parse import quote_plus
+ROOM = {
+ 'clemson': [('Air conditioning', 'In every building', 'Window and portable units are not allowed.'), ('Laundry', 'Included', 'No change needed. Bring detergent.'),
+             ('Hall kitchen', 'Yes', 'Hall kitchens have a microwave.'), ('Mail', 'Not delivered to rooms', 'Packages do not come to rooms or area desks.'),
+             ('Breaks', 'Halls close for winter break', 'They stay open for fall break, Thanksgiving and spring break.')],
+ 'appstate': [('Floors', 'Carpeted in nine halls', 'APH, App Heights, Mountaineer, Doughton, Gardner, LLC, Lovill, Newland and White.')],
+ 'unc': [('Furniture', 'Bed, desk, chair and dresser', 'Plus a closet or wardrobe and window blinds. The bed lofts.')],
+ 'ecu': [('Supplied', 'Mattress, fridge and microwave', 'So leave your own fridge and microwave at home.')],
+ 'wcu': [('Furniture', 'Beds, desks, chairs and drawers', 'Two of each, plus closets. Beds loft or bunk.'), ('Laundry', 'Free', 'Machines are in the halls.')],
+ 'uncp': [('Furniture', 'Bed, dresser, desk and chair', 'Plus a wardrobe or closet for each resident.'), ('Laundry', 'Free', 'Machines may be used at no cost.')],
+ 'ncat': [('Furniture', 'Bed, desk and chair', 'Plus a closet, wardrobe or cubby. Dressers vary by hall.')],
+ 'nccu': [('Kitchens', 'In two halls', 'Eagle Landing and Alston Avenue.')],
+ 'ecsu': [('Air conditioning', 'Yes', 'Personal units stay home.'), ('Breaks', 'Halls empty for every break', 'Students must leave for Thanksgiving, winter and spring breaks by the posted deadlines.')],
+ 'chowan': [('Laundry', '$45 a semester included', 'Loaded on the HawksCard. Machines also take HawksBucks or quarters.'), ('Mail', 'Campus box only', 'Items cannot be sent straight to a residence hall.')],
+}
+LOCAL = {'appstate': 'The Blue Ridge Parkway is minutes away. Pack hiking shoes.', 'uncw': 'Wrightsville Beach is a short drive. Pack a swimsuit and a beach towel.',
+         'clemson': 'Campus sits on Lake Hartwell. Pack a swimsuit.', 'wcu': 'The Smokies are close. Pack hiking shoes.',
+         'uti-mooresville': 'Lake Norman is next door. Pack a swimsuit.'}
+def room(slug, short, srcl):
+    if slug not in ROOM: return ''
+    facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in ROOM[slug])
+    return """<section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">%s rooms and halls</h2>
+    <dl class="facts">%s</dl>
+    <p class="note">This is what the school's pages say so far. We are still checking furniture, cars, shipping and break closures where they are not listed here.</p>
+    %s
+  </section>
+""" % (e(short), facts, srcl)
+def split(facts):
+    rows, seen = [], set()
+    for key, word in (('fridge', 'The fridge'), ('microwave', 'The microwave')):
+        hit = [f for f in facts if key in f[0].lower()]
+        if not hit or hit[0] in seen: continue
+        seen.add(hit[0]); val = hit[0][1]
+        if 'fridge' in hit[0][0].lower() and 'microwave' in hit[0][0].lower(): word = 'The fridge and microwave'
+        if val.lower().startswith('already'): tail = 'Already in the room, so nobody needs to bring one.'
+        elif val.lower().startswith('not '): tail = '%s, so leave it off both lists.' % val
+        else: tail = '%s. Decide who brings it.' % val
+        rows.append('<li><b>%s.</b> <span>%s</span></li>' % (word, e(tail)))
+    rows.append('<li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li>')
+    rows.append('<li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li>')
+    return '<details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain">%s</ul></details>' % ''.join(rows)
+def go(name):
+    return """<section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=%s">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/%s">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+""" % (quote_plus('hotels near ' + name), quote_plus('Target or Walmart near ' + name))
 
 TOPBTN = open(D + '/topbtn.html').read()
 ART = 'https://claude.ai/artifact/'
@@ -223,6 +277,7 @@ def page(s):
   </section>
 
   %(weather)s
+  %(room)s
   <aside class="sponsor" aria-label="Page sponsor">
     <span class="tagline">%(short)s page sponsor</span>
     <p><b>This spot is open.</b> One local business per school page, shown to families packing for %(short)s.</p>
@@ -260,8 +315,10 @@ def page(s):
 %(groups)s
     </div>
     <p class="note"><b>Moving tip.</b> %(tape)s <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    %(split)s
   </section>
 
+  %(go)s
   <section class="signup" aria-labelledby="signup-h">
     <h2 id="signup-h">Get the printable %(short)s checklist</h2>
     <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
@@ -404,7 +461,7 @@ def page(s):
            first=e(first), chips=chips, bannedtitle=e(s['bannedtitle']), banned=banned, exc=exc, bannednote=e(s['bannednote']),
            groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others, srcs=srcs, slug=s['slug'],
            rules=json.dumps([r + [R['rules'][r[2]]] if r[2] in R.get('rules', {}) else r for r in s['rules']]), switch=roomswitch(R),
-           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), topbtn=TOPBTN, weather=weather(s['slug']), wxlink='<a href="#wx-h">Weather</a>' if s['slug'] in WEATHER else '', tape=e(s['tape_note']), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
+           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), topbtn=TOPBTN, room=room(s['slug'], short, srcline(*s['sources'][0 if s['slug'] == 'appstate' else -1])), split=split(s['facts']), go=go(s['name']), weather=weather(s['slug']), wxlink='<a href="#wx-h">Weather</a>' if s['slug'] in WEATHER else '', tape=e(s['tape_note']), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
 
 NO2027 = ('Move-in', '2027 dates not posted', 'Check back in spring.')
 S = []

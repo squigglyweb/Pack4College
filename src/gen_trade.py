@@ -75,7 +75,7 @@ def tpage(s):
              srcs=srcs, slug=s['slug'], why=why, know=know, prices=prices, pricenote=e(s['pricenote']), chslead=e(s['chslead']),
              versus=e(s['versus']), applyurl=e(s['applyurl']), phone=e(s['phone']), listnote=e(s['listnote']),
              src_school=srcline(*s['sources'][0]), src_partner=srcline(*s['sources'][1]), src_list=srcline(*s['sources'][2]),
-             qahtml=qahtml, qan=str(len(qa)), topbtn=TOPBTN, weather=weather(s['slug']), ld=faq_ld(list(s['faq']) + qa), ad=AD, flag=flag,
+             qahtml=qahtml, qan=str(len(qa)), topbtn=TOPBTN, go=go(s['name'] + ', North Carolina'), weather=weather(s['slug']), ld=faq_ld(list(s['faq']) + qa), ad=AD, flag=flag,
              rules=json.dumps([r[:4] for r in s['rules']]), shortjs=json.dumps(short), firstjs=json.dumps(first))
     out = PAGE
     for k, val in v.items():
@@ -180,6 +180,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
     [[src_list]]
   </section>
 
+  [[go]]
   <section class="signup" aria-labelledby="signup-h">
     <h2 id="signup-h">Get the printable [[short]] checklist</h2>
     <p>One page for the truck dashboard. On the live site this form adds you to the email list.</p>
