@@ -1,0 +1,507 @@
+<title>Pack4College Presbyterian Sample</title>
+<meta name="description" content="The Presbyterian dorm packing list: bed size, what to bring and what is banned in Presbyterian College residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Presbyterian College: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>Presbyterian College</em></h1>
+    <p class="lede">The Presbyterian dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against the PC Residence Life what-to-bring page and the 2026-2027 Garnet Book on November 27, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Presbyterian housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Presbyterian dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL in most halls<small>The housing page lists standard twin beds in Barron and Grotnes.</small></dd></div><div><dt>Mini-fridge</dt><dd>5 cubic feet or less<small>Both the bring list and the Garnet Book give this limit.</small></dd></div><div><dt>Microwave</dt><dd>On the bring list<small>No size or wattage limit is stated.</small></dd></div><div><dt>Hanging things</dt><dd>No nails or tape<small>PC does not endorse adhesive hanging strips either.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>None<small>A $250 fine for a first offense. Emotional support animals go through Accessible Education.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Each room comes with a bed and mattress, a desk and desk chair, and a dresser. One trash can is provided. First-year halls are Mary Irwin Belk for women, Clinton for men, and Georgia, which is co-ed.</p>
+    <p class="src">Source: <a href="https://www.presby.edu/campus-life/residence-life/housing-forms-services/what-to-bring-on-move-in/">Presbyterian College Residence Life: what to bring on move-in</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Clinton: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>53° high, 32° low</dd></div><div><dt>July</dt><dd>90° high</dd></div><div><dt>Snow</dt><dd>Not in the record</dd></div><div><dt>Rain</dt><dd>42 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Greenwood County Airport, the nearest station with 1991 to 2020 normals, about 25 miles southwest, as listed in <a href="https://en.wikipedia.org/wiki/Greenwood,_South_Carolina">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Presbyterian rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Permits are free<small>Incoming freshmen get their permit at move-in. Register the car and display the permit on the rear windshield.</small></dd></div><div><dt>Breaks</dt><dd>Halls close for winter break<small>They also close between academic terms. Staying needs written permission.</small></dd></div><div><dt>Mail</dt><dd>PC Mail Center in Laurens Hall<small>Students get an email and show their PC ID. Packages go back after 15 days.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.presby.edu/student-life/living-on-campus/safety/parking-at-pc/">PC parking</a>, <a href="https://www.presby.edu/doc/GarnetBook.pdf">PC Garnet Book 2026-2027 (PDF)</a>, <a href="https://www.presby.edu/current-students/pc-mail-center/">PC Mail Center</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Presbyterian page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Presbyterian.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Presbyterian?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like air fryer" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="air fryer">Air fryer</button><button type="button" id="chip-1" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-2" data-q="coffee maker">Coffee maker</button><button type="button" id="chip-3" data-q="string lights">String lights</button><button type="button" id="chip-4" data-q="command strips">Command strips</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Presbyterian's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Prohibited items</h2>
+    <ul class="banned"><li>Extension cords</li><li>Toasters, toaster ovens and air fryers</li><li>Hot plates, griddles, grills and hibachis</li><li>Any appliance with an exposed heating element</li><li>Personal air conditioners</li><li>Halogen lamps and lava lamps</li></ul><details class="fold"><summary>Show all 12</summary><ul class="banned"><li>Candles, candle warmers, incense and oil lamps</li><li>Lighter fluid, motor oil, fireworks, propane and gasoline</li><li>Wireless internet routers</li><li>Lofted beds</li><li>Glass bottles and containers, except in apartments with kitchens</li><li>Pets</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Bed risers are allowed</h3><p>Lofts are not, but bed risers up to two feet tall are allowed with Residence Life and Campus Services approval.</p></div>
+    <p class="note">Every electrical item must be UL listed and in good working order. Micro-fridges and hair dryers must plug straight into the wall.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>An air fryer, toaster or toaster oven.</b> <span>All prohibited in the Garnet Book.</span></li><li><b>Extension cords.</b> <span>Use a power strip instead.</span></li><li><b>Candles or a candle warmer.</b> <span>Prohibited.</span></li><li><b>A wireless router.</b> <span>Prohibited in the halls.</span></li><li><b>A loft kit.</b> <span>Lofted beds are not allowed.</span></li><li><b>Command strips or tape for the walls.</b> <span>PC does not endorse adhesive strips, and tape on walls is not allowed.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.presby.edu/campus-life/residence-life/housing-forms-services/what-to-bring-on-move-in/">Presbyterian College Residence Life: what to bring on move-in</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Presbyterian</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets</b><span>On the PC bring list. Barron and Grotnes have standard twin beds, so check the assignment.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Bedspread or comforter, mattress pad and pillow</b><span>All on the PC bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Presbyterian rules</span><b>Twin XL mattress pad</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-3"><div><b>Power strip with a flush 90 degree plug</b><span>Extension cords are not allowed. PC recommends this plug style.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Presbyterian rules</span><b>Power strip flat plug surge protector</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Lamp, no halogen</b><span>On the bring list. Halogen and lava lamps are not allowed.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Presbyterian rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Ethernet cord (optional)</b><span>For students who do not want to use wireless internet.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Presbyterian rules</span><b>Ethernet cable</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-6"><div><b>TV and alarm clock</b><span>Both are on the bring list.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-7"><div><b>Mini-fridge, 5 cubic feet or less</b><span>The stated limit.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Presbyterian rules</span><b>Compact refrigerator under 5 cubic feet</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Microwave</b><span>On the bring list. No size limit is stated.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Presbyterian rules</span><b>Compact microwave</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Coffee pot without a warmer</b><span>The bring list is specific about the warmer.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Presbyterian rules</span><b>Single serve coffee maker no warming plate</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-10"><div><b>Towels, a shower curtain and a bath mat</b><span>All on the PC bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Laundry basket or bag and detergent</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Presbyterian rules</span><b>Collapsible laundry basket</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Iron and ironing board</b><span>On the bring list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-13"><div><b>Fire resistant curtains and tension rods</b><span>Curtains must be fire resistant.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Presbyterian rules</span><b>Flame retardant curtains</b><button type="button" class="shop" id="shop-l13">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Rug</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Coat hangers</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Broom and dustpan</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-17"><div><b>Trash can</b><span>Only one is provided per room.</span></div></label></li>
+<li><label><input type="checkbox" id="i-18"><div><b>Clothes for every season and event</b><span>The bring list suggests planning for both.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> New students get their parking permit at move-in. Decals are not mailed. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>5 cubic feet or less. Decide who brings it.</span></li><li><b>The microwave.</b> <span>On the bring list. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Presbyterian+College">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Presbyterian+College">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Presbyterian checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Presbyterian checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Presbyterian move-in questions</h2>
+    <div><details id="faq-0"><summary>What size fridge can we bring?</summary><p>No more than 5 cubic feet. Plug it straight into the wall.</p></details><details id="faq-1"><summary>Can we bring an air fryer?</summary><p>No. The 2026-2027 Garnet Book lists air fryers with toasters, toaster ovens and hot plates as prohibited.</p></details><details id="faq-2"><summary>How do we hang things on the walls?</summary><p>PC does not allow nails, screws, tape or stickers on walls, and it does not endorse adhesive hanging strips. Ask Residence Life what works.</p></details><details id="faq-3"><summary>Does my student have to live on campus?</summary><p>All full-time students live on campus unless they meet an exemption, such as living with a parent within 40 miles driving distance of campus.</p></details><details id="faq-4"><summary>Can a first-year bring a car?</summary><p>The parking page says incoming freshmen get their permits at move-in, and there is no charge for parking permits.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Presbyterian dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 19 answers</summary><div><details id="qa-0"><summary>Can you bring an air fryer to Presbyterian?</summary><p>No. Listed as prohibited in the Garnet Book.</p></details><details id="qa-1"><summary>Can you bring a toaster or toaster oven to Presbyterian?</summary><p>No. Prohibited.</p></details><details id="qa-2"><summary>Can you bring a hot plate, griddle or grill to Presbyterian?</summary><p>No. Prohibited, including indoor and outdoor grills and hibachis.</p></details><details id="qa-3"><summary>Can you bring a coffee maker to Presbyterian?</summary><p>Yes, with limits. On the bring list, as long as it has no warmer plate.</p></details><details id="qa-4"><summary>Can you bring a microwave to Presbyterian?</summary><p>Yes. On the bring list. No size limit is stated.</p></details><details id="qa-5"><summary>Can you bring a mini-fridge to Presbyterian?</summary><p>Yes, with limits. Allowed at 5 cubic feet or less. Plug it straight into the wall.</p></details><details id="qa-6"><summary>Can you bring an extension cord to Presbyterian?</summary><p>No. Not allowed. Use a power strip for more outlets.</p></details><details id="qa-7"><summary>Can you bring a power strip to Presbyterian?</summary><p>Yes. On the bring list. PC recommends one with a flush 90 degree plug.</p></details><details id="qa-8"><summary>Can you hang string lights at Presbyterian?</summary><p>Yes, with limits. Allowed with care. Not through ceiling tiles, windows or doors, and off and unplugged when no one is in the room.</p></details><details id="qa-9"><summary>Can you bring a lamp to Presbyterian?</summary><p>Yes, with limits. A lamp is on the bring list. Halogen lamps and lava lamps are prohibited.</p></details><details id="qa-10"><summary>Can you bring candles and candle warmers to Presbyterian?</summary><p>No. Prohibited, along with incense and oil lamps.</p></details><details id="qa-11"><summary>Can you bring Command strips, tape and nails to Presbyterian?</summary><p>No. No nails, screws, tape or stickers on walls, and PC does not endorse adhesive hanging strips.</p></details><details id="qa-12"><summary>Can you hang curtains at Presbyterian?</summary><p>Yes, with limits. On the bring list with tension rods, but they must be fire resistant.</p></details><details id="qa-13"><summary>Can you bring an internet to Presbyterian?</summary><p>Yes, with limits. Wireless routers are prohibited. An Ethernet cord is on the bring list if your student prefers a wired connection.</p></details><details id="qa-14"><summary>Can you bring a personal air conditioner to Presbyterian?</summary><p>No. Prohibited.</p></details><details id="qa-15"><summary>Can you bring lofts and bed risers to Presbyterian?</summary><p>Yes, with limits. No lofted beds. Bed risers up to two feet tall need Residence Life and Campus Services approval.</p></details><details id="qa-16"><summary>Can you bring glass bottles and containers to Presbyterian?</summary><p>Only in some housing. Prohibited, except in apartments with kitchen units.</p></details><details id="qa-17"><summary>Can you bring iron and ironing board to Presbyterian?</summary><p>Yes. On the bring list.</p></details><details id="qa-18"><summary>Are pets allowed at Presbyterian?</summary><p>No. Not allowed in any residential facility. The fine is $250 for a first offense.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 27, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Presbyterian College's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>PC&#x27;s what-to-bring page says Twin XL sheets, but its housing page lists standard twin beds in Barron and Grotnes halls. The what-to-bring page shows move-in dates with no year.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li class="on"><a href="https://claude.ai/artifact/P6jhN8eaQTAJMmrMm9E5UG">Clemson</a></li><li>The Citadel</li><li>Columbia International</li><li>Coastal Carolina</li><li>College of Charleston</li><li>Coker</li><li>Columbia College</li><li>Erskine</li><li>Furman</li><li>Newberry</li><li>Spartanburg Methodist</li><li>Southern Wesleyan</li><li>USC</li><li>Winthrop</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Presbyterian College. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.presby.edu/campus-life/residence-life/housing-forms-services/what-to-bring-on-move-in/">Presbyterian College Residence Life: what to bring on move-in</a></li><li><a href="https://www.presby.edu/doc/GarnetBook.pdf">Presbyterian College: Garnet Book 2026-2027, residence life policies (PDF)</a></li><li><a href="https://www.presby.edu/student-life/living-on-campus/housing/">Presbyterian College: housing info</a></li><li><a href="https://www.presby.edu/campus-life/residence-life/residency-requirements/">Presbyterian College Residence Life: residency requirements</a></li><li><a href="https://www.presby.edu/student-life/living-on-campus/safety/parking-at-pc/">Presbyterian College: parking at PC</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-presbyterian-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["air fryer"], "no", "Air fryer", "Listed as prohibited in the Garnet Book."], [["toaster", "toaster oven"], "no", "Toaster or toaster oven", "Prohibited."], [["hot plate", "griddle", "grill", "hibachi", "george foreman"], "no", "Hot plate, griddle or grill", "Prohibited, including indoor and outdoor grills and hibachis."], [["coffee", "keurig"], "limits", "Coffee maker", "On the bring list, as long as it has no warmer plate."], [["microwave"], "yes", "Microwave", "On the bring list. No size limit is stated."], [["fridge", "refrigerator", "microfridge"], "limits", "Mini-fridge", "Allowed at 5 cubic feet or less. Plug it straight into the wall."], [["extension cord"], "no", "Extension cord", "Not allowed. Use a power strip for more outlets."], [["power strip", "surge"], "yes", "Power strip", "On the bring list. PC recommends one with a flush 90 degree plug."], [["string light", "fairy light", "holiday light", "led strip"], "limits", "String lights", "Allowed with care. Not through ceiling tiles, windows or doors, and off and unplugged when no one is in the room."], [["halogen", "lava lamp", "lamp"], "limits", "Lamp", "A lamp is on the bring list. Halogen lamps and lava lamps are prohibited."], [["candle", "incense", "wax warmer", "oil lamp"], "no", "Candles and candle warmers", "Prohibited, along with incense and oil lamps."], [["command", "hook", "strip", "tape", "nail", "sticker"], "no", "Command strips, tape and nails", "No nails, screws, tape or stickers on walls, and PC does not endorse adhesive hanging strips."], [["curtain"], "limits", "Curtains", "On the bring list with tension rods, but they must be fire resistant."], [["router", "wifi", "ethernet"], "limits", "Internet", "Wireless routers are prohibited. An Ethernet cord is on the bring list if your student prefers a wired connection."], [["air condition", "window unit"], "no", "Personal air conditioner", "Prohibited."], [["loft", "riser"], "limits", "Lofts and bed risers", "No lofted beds. Bed risers up to two feet tall need Residence Life and Campus Services approval."], [["glass"], "some", "Glass bottles and containers", "Prohibited, except in apartments with kitchen units."], [["iron"], "yes", "Iron and ironing board", "On the bring list."], [["pet", "fish", "dog", "cat"], "no", "Pets", "Not allowed in any residential facility. The fine is $250 for a first offense."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Presbyterian", FIRST = "air fryer";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size fridge can we bring?", "acceptedAnswer": {"@type": "Answer", "text": "No more than 5 cubic feet. Plug it straight into the wall."}}, {"@type": "Question", "name": "Can we bring an air fryer?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 2026-2027 Garnet Book lists air fryers with toasters, toaster ovens and hot plates as prohibited."}}, {"@type": "Question", "name": "How do we hang things on the walls?", "acceptedAnswer": {"@type": "Answer", "text": "PC does not allow nails, screws, tape or stickers on walls, and it does not endorse adhesive hanging strips. Ask Residence Life what works."}}, {"@type": "Question", "name": "Does my student have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "All full-time students live on campus unless they meet an exemption, such as living with a parent within 40 miles driving distance of campus."}}, {"@type": "Question", "name": "Can a first-year bring a car?", "acceptedAnswer": {"@type": "Answer", "text": "The parking page says incoming freshmen get their permits at move-in, and there is no charge for parking permits."}}, {"@type": "Question", "name": "Can you bring an air fryer to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "No. Listed as prohibited in the Garnet Book."}}, {"@type": "Question", "name": "Can you bring a toaster or toaster oven to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring a hot plate, griddle or grill to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited, including indoor and outdoor grills and hibachis."}}, {"@type": "Question", "name": "Can you bring a coffee maker to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. On the bring list, as long as it has no warmer plate."}}, {"@type": "Question", "name": "Can you bring a microwave to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the bring list. No size limit is stated."}}, {"@type": "Question", "name": "Can you bring a mini-fridge to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed at 5 cubic feet or less. Plug it straight into the wall."}}, {"@type": "Question", "name": "Can you bring an extension cord to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "No. Not allowed. Use a power strip for more outlets."}}, {"@type": "Question", "name": "Can you bring a power strip to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the bring list. PC recommends one with a flush 90 degree plug."}}, {"@type": "Question", "name": "Can you hang string lights at Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed with care. Not through ceiling tiles, windows or doors, and off and unplugged when no one is in the room."}}, {"@type": "Question", "name": "Can you bring a lamp to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A lamp is on the bring list. Halogen lamps and lava lamps are prohibited."}}, {"@type": "Question", "name": "Can you bring candles and candle warmers to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited, along with incense and oil lamps."}}, {"@type": "Question", "name": "Can you bring Command strips, tape and nails to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "No. No nails, screws, tape or stickers on walls, and PC does not endorse adhesive hanging strips."}}, {"@type": "Question", "name": "Can you hang curtains at Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. On the bring list with tension rods, but they must be fire resistant."}}, {"@type": "Question", "name": "Can you bring an internet to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Wireless routers are prohibited. An Ethernet cord is on the bring list if your student prefers a wired connection."}}, {"@type": "Question", "name": "Can you bring a personal air conditioner to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring lofts and bed risers to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. No lofted beds. Bed risers up to two feet tall need Residence Life and Campus Services approval."}}, {"@type": "Question", "name": "Can you bring glass bottles and containers to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Prohibited, except in apartments with kitchen units."}}, {"@type": "Question", "name": "Can you bring iron and ironing board to Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the bring list."}}, {"@type": "Question", "name": "Are pets allowed at Presbyterian?", "acceptedAnswer": {"@type": "Answer", "text": "No. Not allowed in any residential facility. The fine is $250 for a first offense."}}]}</script>
