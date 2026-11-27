@@ -262,6 +262,11 @@ def go(name):
 TOPBTN = open(D + '/topbtn.html').read()
 ART = 'https://claude.ai/artifact/'
 SCHOOL_URLS = {'James Madison': 'V8H2ZJbSSJuGVxpcPnJTZc', 'Clemson': 'P6jhN8eaQTAJMmrMm9E5UG', 'Appalachian State': 'QuJ7DiwDvadrcRGHJoYVhi', 'UNC Charlotte': '2snAeVNFT6PUXniGnPByu7', 'Texas A&M': 'FuS1u3o2kTJUyEiQ3bvFde', 'NC State': 'WDnsJz7a9XnkfdjGyg7bB2', 'UNC Chapel Hill': 'BZMHeQEbatXodQnTakME5x', 'East Carolina': '7441846wgS5rHWnoqFugKz', 'UNC Wilmington': '1gj7fs9AJQEtxcc2ExMb3i', 'UNC Greensboro': 'VZnkuKsejYsHvup1wkKfoN', 'Western Carolina': 'Rr4bdL1fTgBARtWtkyrcT6', 'UNC Pembroke': 'QLMa5CTA21nw4MCjJJDnXW', 'NC A&T': 'UaHtrFEk9TrnMB5B9ZPUfm', 'NC Central': 'UwghgjBA1jFq1RQA8cSrCg', 'Winston-Salem State': 'E4zzoF5SvzEFMCkeX7QD5y', 'Elizabeth City State': '6anDL8xV97kWkzhigLRRGn', 'Chowan': 'ArYNZg1Lt8vZ37UPdok2cA', 'UTI Mooresville': 'TbYrqtHjvysqvWu4B6Zfba'}
+STATES = {'clemson': 'sc', 'tamu': 'tx'}
+def outfile(slug, state=None):
+    st = state or STATES.get(slug, 'nc')
+    os.makedirs(D + '/' + st, exist_ok=True)
+    return D + '/%s/%s-packing-list.html' % (st, slug)
 AD = '''<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>'''
 
 def page(s):
@@ -832,7 +837,7 @@ S.append(dict(slug='tamu', short='Texas A&M', name='Texas A&M University', srcna
   others=['James Madison', 'Clemson', 'Appalachian State', 'UNC Charlotte']))
 
 for s in S:
-    out = D + '/%s-packing-list.html' % s['slug']
+    out = outfile(s['slug'])
     open(out, 'w').write(page(s))
     js = re.search(r'<script>(.*?)</script>', open(out).read(), re.S).group(1)
     open(D + '/chk-%s.js' % s['slug'], 'w').write(js)

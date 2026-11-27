@@ -435,7 +435,7 @@ S.append(dict(slug='uncp', short='UNCP', name='UNC Pembroke', srcname='the UNCP 
   others=others('UNC Pembroke')))
 
 for s in S:
-    out = D + '/%s-packing-list.html' % s['slug']
+    out = outfile(s['slug'])
     open(out, 'w').write(page(s))
     js = re.search(r'<script>(.*?)</script>', open(out).read(), re.S).group(1)
     open(D + '/chk-%s.js' % s['slug'], 'w').write(js)

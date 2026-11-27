@@ -75,7 +75,7 @@ s = dict(slug='chowan', short='Chowan', name='Chowan University', srcname='the C
   sources=[('Chowan University: packing list (PDF)', 'https://www.chowan.edu/wp-content/uploads/2024/05/Chowan_PackingList.pdf'),
            ('Chowan University: 2025-2026 student handbook (PDF)', 'https://www.chowan.edu/wp-content/uploads/2024/08/2025-2026-Student-Handbook.pdf')],
   others=NC)
-out = D + '/chowan-packing-list.html'
+out = outfile('chowan')
 open(out, 'w').write(page(s))
 open(D + '/chk-chowan.js', 'w').write(re.search(r'<script>(.*?)</script>', open(out).read(), re.S).group(1))
 print([q for q, _ in qa_pairs('Chowan', s['rules'])])
