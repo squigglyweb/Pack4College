@@ -48,7 +48,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
 .note { color: var(--muted); font-size: 0.92rem; max-width: 40rem; }
 
-.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); padding-bottom: 2.25rem; }
+.hero { overflow-x: clip; background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); padding-bottom: 2.25rem; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .logo { display: flex; align-items: center; gap: 8px; }
 .logo svg { width: 30px; height: 38px; flex: none; }
@@ -71,7 +71,15 @@ main { display: flex; flex-direction: column; gap: 3rem; padding-block: 2rem 3re
 section { display: flex; flex-direction: column; gap: 1rem; scroll-margin-top: 1rem; }
 section > h2 { font-size: 2.1rem; }
 
-.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 620px) { .stages { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) {
+  .wrap { max-width: 1160px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .stages { grid-template-columns: repeat(4, 1fr); }
+  .hero h1 { font-size: 5.5rem; }
+  .hand { width: 210px; }
+  .find { max-width: 720px; }
+}
 .stages > li { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--foam); padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .stage-head { display: flex; align-items: baseline; gap: 10px; }
 .stage-head .n { font-family: var(--display); font-size: 3rem; line-height: 0.85; color: var(--foam); -webkit-text-stroke: 1px var(--ink); }

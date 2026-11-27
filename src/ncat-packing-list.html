@@ -143,11 +143,48 @@ details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
 
 footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
 footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 </style>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap wide">
     <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
     <h1>What to pack for <em>North Carolina A&amp;T State University</em></h1>
     <p class="lede">The NC A&amp;T dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
@@ -155,11 +192,13 @@ footer ul { margin: 0; padding-left: 18px; }
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against NC A&amp;T housing rules first.</p>
 
+  
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">NC A&amp;T dorm quick facts</h2>
     <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>36 x 80 inch mattress.</small></dd></div><div><dt>Microwave and fridge</dt><dd>Already in the room<small>A MicroFridge is provided. Bringing your own is not allowed.</small></dd></div><div><dt>Hanging things</dt><dd>Ask before you buy<small>Nails, thumbtacks and Command strips are all on the prohibited list.</small></dd></div><div><dt>Lights</dt><dd>No LED lights<small>They are on the prohibited list.</small></dd></div><div><dt>Pets</dt><dd>Fish only<small>Tank no larger than 20 gallons.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
@@ -201,7 +240,7 @@ footer ul { margin: 0; padding-left: 18px; }
 </ul></div>
 <div class="group"><h3>Power and tech</h3><ul class="items">
 <li><label><input type="checkbox" id="i-3"><div><b>Surge protectors</b><span>On the bring list. Extension cords are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits NC A&amp;T rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
-<li><label><input type="checkbox" id="i-4"><div><b>Computer and Ethernet cord</b><span>On the NC A&amp;T bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Computer and Ethernet cord</b><span>On the NC A&amp;T bring list. <a href="https://hub.ncat.edu/administration/its/computer-recommendations.php">See NC A&amp;T&#x27;s recommended specs</a></span></div></label></li>
 <li><label><input type="checkbox" id="i-5"><div><b>Lightbulbs and a flashlight</b><span>On the NC A&amp;T bring list.</span></div></label></li>
 </ul></div>
 <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
@@ -290,9 +329,11 @@ footer ul { margin: 0; padding-left: 18px; }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function render() {
-    var n = boxes.filter(function (b) { return b.checked; }).length;
-    count.textContent = n + " of " + boxes.length + " packed";
-    fill.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + "%";
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -305,6 +346,7 @@ footer ul { margin: 0; padding-left: 18px; }
     b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
   });
   var RULES = [[["microwave"], "no", "Microwave", "Do not bring one. A MicroFridge is provided in the room."], [["fridge", "refrigerator"], "no", "Mini-fridge", "Do not bring one. A MicroFridge is provided in the room."], [["command"], "no", "Removable Command strips", "On the prohibited list, along with nails and thumbtacks."], [["tack", "nail"], "no", "Nails and thumbtacks", "On the prohibited list."], [["led"], "no", "LED lights", "On the prohibited list."], [["humidifier", "dehumidifier", "air condition"], "limits", "Humidifier or air conditioner", "Only with a doctor's statement."], [["air fryer", "george foreman", "skillet", "toaster", "hot plate"], "no", "Air fryer, toaster or hot plate", "Prohibited, along with George Foreman grills and skillets."], [["plug-in", "plugin", "air freshener"], "no", "Plug-in air fresheners", "Prohibited, including electric air fresheners."], [["extension cord"], "no", "Extension cord", "Prohibited. Surge protectors are on the bring list."], [["loft"], "no", "Loft", "Prohibited."], [["heater"], "no", "Space heater", "Prohibited."], [["candle", "incense"], "no", "Candles and incense", "Prohibited."], [["hoverboard"], "no", "Hoverboard", "Prohibited."], [["iron"], "limits", "Iron", "On the bring list. Appliances without automatic shutoff are prohibited."], [["fan"], "yes", "Fan", "On the bring list. Ceiling fans are prohibited."], [["fish", "aquarium"], "limits", "Fish", "The only pet allowed, in a tank no larger than 20 gallons."], [["pet", "dog", "cat"], "no", "Pets", "Prohibited, except fish."]];
+  var ROOMS = null, TYPE = null;
   var SHORT = "NC A&T", FIRST = "microwave";
   var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
   var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
@@ -314,6 +356,7 @@ footer ul { margin: 0; padding-left: 18px; }
     q = (q || "").toLowerCase().trim();
     if (!q) return;
     var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
     for (var i = 0; i < RULES.length && !hit; i++) {
       for (var j = 0; j < RULES[i][0].length; j++) {
         var k = RULES[i][0][j];
@@ -321,7 +364,9 @@ footer ul { margin: 0; padding-left: 18px; }
       }
     }
     if (hit) {
-      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[hit[1]] + '">' + WORD[hit[1]] + '</strong><p>' + esc(hit[3]) + '</p>';
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
     } else {
       cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
     }
@@ -331,8 +376,24 @@ footer ul { margin: 0; padding-left: 18px; }
     b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
   });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
-  check(FIRST, true);
-  render();
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do we need to buy a fridge and microwave?", "acceptedAnswer": {"@type": "Answer", "text": "No. A MicroFridge is provided, one per traditional double room or two per suite area, and bringing your own is not allowed."}}, {"@type": "Question", "name": "How do we hang posters?", "acceptedAnswer": {"@type": "Answer", "text": "The school's page prohibits nails, thumbtacks and removable Command strips and does not name an approved method. Ask Housing and Residence Life before buying anything."}}, {"@type": "Question", "name": "What comes in the room?", "acceptedAnswer": {"@type": "Answer", "text": "A bed, two 2-drawer dressers or one 3-drawer dresser, a desk and chair, a closet, wardrobe or cubby, a MicroFridge, cable and Wi-Fi."}}, {"@type": "Question", "name": "Can my student have a pet?", "acceptedAnswer": {"@type": "Answer", "text": "Fish only, in a tank no larger than 20 gallons."}}, {"@type": "Question", "name": "Can you bring a microwave to NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Do not bring one. A MicroFridge is provided in the room."}}, {"@type": "Question", "name": "Can you bring a mini-fridge to NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Do not bring one. A MicroFridge is provided in the room."}}, {"@type": "Question", "name": "Can you use Command strips at NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the prohibited list, along with nails and thumbtacks."}}, {"@type": "Question", "name": "Can you use nails or thumbtacks at NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the prohibited list."}}, {"@type": "Question", "name": "Can you put up LED lights at NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the prohibited list."}}, {"@type": "Question", "name": "Can you bring a humidifier or air conditioner to NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only with a doctor's statement."}}, {"@type": "Question", "name": "Can you bring an air fryer, toaster or hot plate to NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited, along with George Foreman grills and skillets."}}, {"@type": "Question", "name": "Can you use plug-in air fresheners at NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited, including electric air fresheners."}}, {"@type": "Question", "name": "Can you bring an extension cord to NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited. Surge protectors are on the bring list."}}, {"@type": "Question", "name": "Can you bring a loft bed to NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring a space heater to NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring candles and incense to NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring a hoverboard to NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring an iron to NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. On the bring list. Appliances without automatic shutoff are prohibited."}}, {"@type": "Question", "name": "Can you bring a fan to NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the bring list. Ceiling fans are prohibited."}}, {"@type": "Question", "name": "Can you keep fish at NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The only pet allowed, in a tank no larger than 20 gallons."}}, {"@type": "Question", "name": "Are pets allowed at NC A&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited, except fish."}}]}</script>

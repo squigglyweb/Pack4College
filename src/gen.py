@@ -107,7 +107,11 @@ def page(s):
     R = s.get('rooms', {})
     n = 0
     groups = ''
-    for gname, items in s['list']:
+    lst = [(g, list(items)) for g, items in s['list']]
+    for g, it in s.get('extra', []):
+        tgt = [x for x in lst if x[0] == g] or [x for x in lst if 'tech' in x[0].lower()] or [lst[-1]]
+        tgt[0][1].append(it)
+    for gname, items in lst:
         lis = ''
         for it in items:
             n += 1
@@ -147,7 +151,7 @@ def page(s):
 <style>%(css)s</style>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap wide">
     <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
     <h1>What to pack for <em>%(name)s</em></h1>
     <p class="lede">The %(short)s dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
@@ -155,7 +159,8 @@ def page(s):
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against %(short)s housing rules first.</p>
@@ -261,6 +266,7 @@ def page(s):
     var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
     var n = live.filter(function (b) { return b.checked; }).length;
     count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
     fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%%";
   }
   var saved = load();
@@ -564,6 +570,7 @@ S.append(dict(slug='charlotte', short='UNC Charlotte', name='UNC Charlotte', src
         ('A Ring camera or video doorbell.', 'Recording devices are prohibited.'),
         ('A hoverboard or e-scooter.', 'Lithium-ion ride-ons cannot be kept in a room.'),
         ('A Wi-Fi router.', 'Personal routers are prohibited.')],
+  links={'Bicycle and lock (optional)': ('See bike racks and lockers on campus', 'https://pats.charlotte.edu/?p=805')},
   faq=[('Can my student raise the bed?', 'With bed risers, yes. They are on the school\'s bring list. Loft beds are prohibited.'),
        ('Is an air fryer allowed?', 'Only in apartment kitchens. In other residential areas, air fryers, deep fryers and rice cookers are prohibited.'),
        ('Are pets allowed?', 'Fish in a tank of 10 gallons or less. Other pets only in pet-friendly housing, or as an approved emotional support or service animal.'),
@@ -626,6 +633,7 @@ S.append(dict(slug='tamu', short='Texas A&M', name='Texas A&M University', srcna
         ('A Wi-Fi router.', 'Only university-issued routers are allowed.'),
         ('A full-size coffee maker.', 'The limit is 2 to 4 cups.'),
         ('Nails.', 'Not allowed for wall hangings.')],
+  links={'Mini-fridge, 4.4 cubic feet or less': ("See Texas A&M's fridge and microwave rules", 'https://reslife.tamu.edu/rules/micro-fridge/')},
   faq=[('What sheets fit the bed?', 'Residence hall mattresses are 36 x 77 inches. That is between a standard twin and a Twin XL, so check the fitted sheet\'s dimensions. Apartment mattresses are 54 x 75 inches.'),
        ('Is this list right for the Corps of Cadets?', 'No. Corps halls prohibit microwaves, refrigerators, coffee makers, rugs, mattress pads, posters and gaming consoles, and cadets bring two sets of white twin sheets. Use the Corps checklist from Residence Life.'),
        ('When is move-in?', 'Fall 2027 dates are not posted yet. The most recent fall move-in on the school\'s page ran Tuesday, August 18 through Sunday, August 23.'),

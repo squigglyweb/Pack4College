@@ -143,11 +143,48 @@ details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
 
 footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
 footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 </style>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap wide">
     <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
     <h1>What to pack for <em>North Carolina Central University</em></h1>
     <p class="lede">The NCCU dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
@@ -155,11 +192,13 @@ footer ul { margin: 0; padding-left: 18px; }
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against NCCU housing rules first.</p>
 
+  
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">NCCU dorm quick facts</h2>
     <dl class="facts"><div><dt>Sheets</dt><dd>Extra-long twin<small>The size on the school&#x27;s list.</small></dd></div><div><dt>Microwave</dt><dd>800 watts or less<small>Check the label before you buy.</small></dd></div><div><dt>Mini-fridge</dt><dd>Under 3.5 cubic feet<small>Smaller than many schools allow.</small></dd></div><div><dt>Auto shut-off</dt><dd>Required<small>For coffee makers, irons and curling irons.</small></dd></div><div><dt>Pets</dt><dd>Not allowed<small>Approved emotional support animals are the exception.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
@@ -288,9 +327,11 @@ footer ul { margin: 0; padding-left: 18px; }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function render() {
-    var n = boxes.filter(function (b) { return b.checked; }).length;
-    count.textContent = n + " of " + boxes.length + " packed";
-    fill.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + "%";
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -303,6 +344,7 @@ footer ul { margin: 0; padding-left: 18px; }
     b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
   });
   var RULES = [[["crock", "slow cooker"], "no", "Crockpot", "Prohibited."], [["air fryer"], "some", "Air fryer", "Allowed only in the Eagle Landing and Alston Avenue kitchens."], [["microwave"], "limits", "Microwave", "Allowed at 800 watts or less."], [["fridge", "refrigerator"], "limits", "Refrigerator", "Allowed under 3.5 cubic feet."], [["coffee"], "limits", "Coffee maker", "Allowed with automatic shut-off."], [["iron", "curling"], "limits", "Iron or curling iron", "Allowed with automatic shut-off."], [["led", "strip light", "hanging light", "string light"], "no", "LED strips and hanging lights", "Prohibited."], [["toaster"], "no", "Toaster oven", "Prohibited."], [["extension cord"], "no", "Extension cord", "Prohibited, any type. Bring a surge protector."], [["surge", "power strip"], "yes", "Surge protector", "On the bring list. NCCU recommends one rated 125 volts and 15 amps with at least 330 joules of protection."], [["halogen"], "no", "Halogen lamp", "Prohibited, any style."], [["candle", "incense"], "no", "Candles and incense", "Prohibited."], [["heater"], "no", "Space heater", "Prohibited."], [["wipe"], "no", "Baby wipes and flushable wipes", "On the prohibited list."], [["sticker", "wallpaper", "contact paper"], "no", "Contact paper, wallpaper and stickers", "Contact wallpaper and glow-in-the-dark stickers are prohibited."], [["dart"], "no", "Dartboard", "Prohibited."], [["plant"], "yes", "Plants", "Listed as an allowed personal item."], [["pet", "dog", "cat", "fish"], "no", "Pets", "Prohibited. Emotional support animals need approval through Student Accessibility Services."]];
+  var ROOMS = null, TYPE = null;
   var SHORT = "NCCU", FIRST = "crockpot";
   var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
   var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
@@ -312,6 +354,7 @@ footer ul { margin: 0; padding-left: 18px; }
     q = (q || "").toLowerCase().trim();
     if (!q) return;
     var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
     for (var i = 0; i < RULES.length && !hit; i++) {
       for (var j = 0; j < RULES[i][0].length; j++) {
         var k = RULES[i][0][j];
@@ -319,7 +362,9 @@ footer ul { margin: 0; padding-left: 18px; }
       }
     }
     if (hit) {
-      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[hit[1]] + '">' + WORD[hit[1]] + '</strong><p>' + esc(hit[3]) + '</p>';
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
     } else {
       cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
     }
@@ -329,8 +374,24 @@ footer ul { margin: 0; padding-left: 18px; }
     b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
   });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
-  check(FIRST, true);
-  render();
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size microwave and fridge?", "acceptedAnswer": {"@type": "Answer", "text": "A microwave of 800 watts or less and a refrigerator under 3.5 cubic feet."}}, {"@type": "Question", "name": "Can my student bring an air fryer?", "acceptedAnswer": {"@type": "Answer", "text": "Only if they live where they can use the Eagle Landing or Alston Avenue kitchens. Elsewhere, air fryers are prohibited."}}, {"@type": "Question", "name": "Are pets allowed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Emotional support animals must be approved through Student Accessibility Services."}}, {"@type": "Question", "name": "What kind of surge protector?", "acceptedAnswer": {"@type": "Answer", "text": "NCCU recommends one rated 125 volts and 15 amps, with at least 330 joules of surge protection and a noise filter."}}, {"@type": "Question", "name": "Can you bring a crockpot to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring an air fryer to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Allowed only in the Eagle Landing and Alston Avenue kitchens."}}, {"@type": "Question", "name": "Can you bring a microwave to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed at 800 watts or less."}}, {"@type": "Question", "name": "Can you bring a refrigerator to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed under 3.5 cubic feet."}}, {"@type": "Question", "name": "Can you bring a coffee maker to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed with automatic shut-off."}}, {"@type": "Question", "name": "Can you bring an iron or curling iron to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed with automatic shut-off."}}, {"@type": "Question", "name": "Can you put up LED strips or hanging lights at NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring a toaster oven to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring an extension cord to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited, any type. Bring a surge protector."}}, {"@type": "Question", "name": "Can you bring a surge protector to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the bring list. NCCU recommends one rated 125 volts and 15 amps with at least 330 joules of protection."}}, {"@type": "Question", "name": "Can you bring a halogen lamp to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited, any style."}}, {"@type": "Question", "name": "Can you bring candles and incense to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring a space heater to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you use flushable wipes at NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the prohibited list."}}, {"@type": "Question", "name": "Can you use contact paper or stickers at NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Contact wallpaper and glow-in-the-dark stickers are prohibited."}}, {"@type": "Question", "name": "Can you bring a dartboard to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring plants to NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Listed as an allowed personal item."}}, {"@type": "Question", "name": "Are pets allowed at NCCU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited. Emotional support animals need approval through Student Accessibility Services."}}]}</script>

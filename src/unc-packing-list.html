@@ -143,11 +143,48 @@ details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
 
 footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
 footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 </style>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap wide">
     <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
     <h1>What to pack for <em>UNC Chapel Hill</em></h1>
     <p class="lede">The UNC dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
@@ -155,11 +192,13 @@ footer ul { margin: 0; padding-left: 18px; }
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against UNC housing rules first.</p>
 
+  
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">UNC dorm quick facts</h2>
     <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>36 x 80 inch mattress in all furnished halls and apartments. Beds can be lofted.</small></dd></div><div><dt>Mini-fridge</dt><dd>One per student, 4.5 cubic feet<small>Approved MicroFridge units are also allowed.</small></dd></div><div><dt>Appliance power</dt><dd>1000 watts per item<small>And no more than 1800 watts running in a room at once.</small></dd></div><div><dt>Air fryer</dt><dd>Approved<small>Unusual. Most schools ban them.</small></dd></div><div><dt>Lights</dt><dd>No string or strip lights<small>String lights, fairy lights and flexible LED strips are all prohibited.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
@@ -204,19 +243,20 @@ footer ul { margin: 0; padding-left: 18px; }
 <li><label><input type="checkbox" id="i-4"><div><b>Three-prong extension cord, if needed</b><span>Two-prong cords are prohibited.</span></div></label></li>
 <li><label><input type="checkbox" id="i-5"><div><b>Single-bulb LED desk lamp</b><span>Non-halogen, single bulb only.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNC rules</span><b>Single-bulb LED desk lamp</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-6"><div><b>Ethernet cable (optional)</b><span>Rooms have wired and wireless internet.</span></div></label></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Laptop</b><span>UNC runs a laptop program called the Carolina Computing Initiative. Students who qualify for financial aid may be eligible for a laptop grant. <a href="https://cci.unc.edu/">See UNC&#x27;s laptop program</a></span></div></label></li>
 </ul></div>
 <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
 <div class="group"><h3>Small appliances</h3><ul class="items">
-<li><label><input type="checkbox" id="i-7"><div><b>Mini-fridge, 4.5 cubic feet</b><span>One per student.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNC rules</span><b>Compact refrigerator, 4.5 cubic feet</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
-<li><label><input type="checkbox" id="i-8"><div><b>Microwave under 1000 watts</b><span>It must plug straight into the wall.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNC rules</span><b>Compact microwave under 1000 watts</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
-<li><label><input type="checkbox" id="i-9"><div><b>Air fryer under 1000 watts (optional)</b><span>Approved at UNC, which is rare.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNC rules</span><b>Compact air fryer under 1000 watts</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
-<li><label><input type="checkbox" id="i-10"><div><b>Coffee maker</b><span>On the approved list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Mini-fridge, 4.5 cubic feet</b><span>One per student.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNC rules</span><b>Compact refrigerator, 4.5 cubic feet</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Microwave under 1000 watts</b><span>It must plug straight into the wall.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNC rules</span><b>Compact microwave under 1000 watts</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Air fryer under 1000 watts (optional)</b><span>Approved at UNC, which is rare.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNC rules</span><b>Compact air fryer under 1000 watts</b><button type="button" class="shop" id="shop-l10">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Coffee maker</b><span>On the approved list.</span></div></label></li>
 </ul></div>
 <div class="group"><h3>Room</h3><ul class="items">
-<li><label><input type="checkbox" id="i-11"><div><b>Floor or window fan</b><span>Personal air conditioners are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNC rules</span><b>Floor fan</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
-<li><label><input type="checkbox" id="i-12"><div><b>Hair dryer, flat iron and iron</b><span>All on the approved list.</span></div></label></li>
-<li><label><input type="checkbox" id="i-13"><div><b>Can opener and a blender (optional)</b><span>On the approved list.</span></div></label></li>
-<li><label><input type="checkbox" id="i-14"><div><b>Trash can</b><span>A small recycling bin is provided, but not a trash can.</span></div></label></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Floor or window fan</b><span>Personal air conditioners are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNC rules</span><b>Floor fan</b><button type="button" class="shop" id="shop-l12">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Hair dryer, flat iron and iron</b><span>All on the approved list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Can opener and a blender (optional)</b><span>On the approved list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Trash can</b><span>A small recycling bin is provided, but not a trash can.</span></div></label></li>
 </ul></div>
 
     </div>
@@ -291,9 +331,11 @@ footer ul { margin: 0; padding-left: 18px; }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function render() {
-    var n = boxes.filter(function (b) { return b.checked; }).length;
-    count.textContent = n + " of " + boxes.length + " packed";
-    fill.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + "%";
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -306,6 +348,7 @@ footer ul { margin: 0; padding-left: 18px; }
     b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
   });
   var RULES = [[["air fryer", "airfryer"], "yes", "Air fryer", "On Carolina Housing's approved list. It must stay under 1000 watts."], [["string light", "fairy", "christmas light"], "no", "String lights", "Prohibited, including Christmas and fairy lights."], [["led", "strip light"], "no", "Flexible LED strip lights", "Prohibited."], [["crock", "slow cooker", "instant pot", "rice cooker"], "some", "Crock pot, Instant Pot or rice cooker", "Only in Baity Hill and Ram Village apartment kitchens."], [["toaster"], "some", "Toaster or toaster oven", "Only in Baity Hill and Ram Village apartment kitchens."], [["fridge", "refrigerator"], "limits", "Refrigerator", "One small refrigerator per student, 4.5 cubic feet."], [["microwave"], "limits", "Microwave", "Allowed. It must plug directly into a wall outlet and stay under 1000 watts."], [["extension cord"], "limits", "Extension cord", "Three-prong only. Two-prong household cords are prohibited."], [["power strip", "surge"], "limits", "Power strip", "Must have surge protection."], [["coffee"], "yes", "Coffee maker", "On the approved list."], [["blender", "mixer", "food processor"], "yes", "Blender, mixer or food processor", "On the approved list."], [["lamp"], "limits", "Lamp", "Non-halogen, single bulb only."], [["fan"], "limits", "Fan", "Floor or window fans are approved. Ceiling fans are prohibited."], [["router"], "no", "Personal Wi-Fi router", "Prohibited."], [["candle"], "no", "Candles", "Prohibited."], [["hoverboard", "scooter", "e-bike", "electric bicycle"], "no", "Electric scooters, e-bikes and hoverboards", "Prohibited."], [["hot plate", "fryer", "griddle", "wok"], "no", "Hot plates and fryers", "Prohibited in residence hall rooms."], [["loft"], "yes", "Lofting the bed", "Beds are loftable and come with a safety rail."]];
+  var ROOMS = null, TYPE = null;
   var SHORT = "UNC", FIRST = "air fryer";
   var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
   var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
@@ -315,6 +358,7 @@ footer ul { margin: 0; padding-left: 18px; }
     q = (q || "").toLowerCase().trim();
     if (!q) return;
     var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
     for (var i = 0; i < RULES.length && !hit; i++) {
       for (var j = 0; j < RULES[i][0].length; j++) {
         var k = RULES[i][0][j];
@@ -322,7 +366,9 @@ footer ul { margin: 0; padding-left: 18px; }
       }
     }
     if (hit) {
-      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[hit[1]] + '">' + WORD[hit[1]] + '</strong><p>' + esc(hit[3]) + '</p>';
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
     } else {
       cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
     }
@@ -332,8 +378,24 @@ footer ul { margin: 0; padding-left: 18px; }
     b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
   });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
-  check(FIRST, true);
-  render();
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the bed be lofted?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Beds are loftable, with up to 55 inches of clearance underneath, and every bed has a safety rail."}}, {"@type": "Question", "name": "How much power can a room use?", "acceptedAnswer": {"@type": "Answer", "text": "No single item over 1000 watts, and no more than 1800 watts running at once in the room."}}, {"@type": "Question", "name": "Is an air fryer really allowed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is on Carolina Housing's approved list. Crock pots, rice cookers and toaster ovens are not."}}, {"@type": "Question", "name": "What comes in the room?", "acceptedAnswer": {"@type": "Answer", "text": "A loftable twin bed with an XL mattress, a dresser, a desk and chair, a closet or wardrobe, window blinds and a small recycling bin."}}, {"@type": "Question", "name": "Can you bring an air fryer to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On Carolina Housing's approved list. It must stay under 1000 watts."}}, {"@type": "Question", "name": "Can you hang string lights at UNC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited, including Christmas and fairy lights."}}, {"@type": "Question", "name": "Can you put up LED strip lights at UNC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring a crock pot, Instant Pot or rice cooker to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Only in Baity Hill and Ram Village apartment kitchens."}}, {"@type": "Question", "name": "Can you bring a toaster or toaster oven to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Only in Baity Hill and Ram Village apartment kitchens."}}, {"@type": "Question", "name": "Can you bring a refrigerator to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. One small refrigerator per student, 4.5 cubic feet."}}, {"@type": "Question", "name": "Can you bring a microwave to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed. It must plug directly into a wall outlet and stay under 1000 watts."}}, {"@type": "Question", "name": "Can you bring an extension cord to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Three-prong only. Two-prong household cords are prohibited."}}, {"@type": "Question", "name": "Can you bring a power strip to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Must have surge protection."}}, {"@type": "Question", "name": "Can you bring a coffee maker to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the approved list."}}, {"@type": "Question", "name": "Can you bring a blender, mixer or food processor to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the approved list."}}, {"@type": "Question", "name": "Can you bring a lamp to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Non-halogen, single bulb only."}}, {"@type": "Question", "name": "Can you bring a fan to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Floor or window fans are approved. Ceiling fans are prohibited."}}, {"@type": "Question", "name": "Can you bring a personal Wi-Fi router to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring candles to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring electric scooters, e-bikes and hoverboards to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring hot plates and fryers to UNC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited in residence hall rooms."}}, {"@type": "Question", "name": "Can you loft your bed at UNC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Beds are loftable and come with a safety rail."}}]}</script>

@@ -143,11 +143,48 @@ details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
 
 footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
 footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 </style>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap wide">
     <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
     <h1>What to pack for <em>Elizabeth City State University</em></h1>
     <p class="lede">The ECSU dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
@@ -155,11 +192,13 @@ footer ul { margin: 0; padding-left: 18px; }
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against ECSU housing rules first.</p>
 
+  
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">ECSU dorm quick facts</h2>
     <dl class="facts"><div><dt>Bed size</dt><dd>Not stated<small>The moving-in page does not give one, so ask housing before buying sheets.</small></dd></div><div><dt>Microwave</dt><dd>1000 watts or less<small>On the bring list with that limit.</small></dd></div><div><dt>Mini-fridge</dt><dd>Up to 5 cubic feet<small>Larger than most schools allow.</small></dd></div><div><dt>Power strip</dt><dd>Safety-fused<small>The only kind on the bring list.</small></dd></div><div><dt>TV</dt><dd>Needs streaming<small>It must work with Spectrum U streaming or a Chromecast.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>The page lists August 13 for new students and August 14 to 15 for returning students, with no year.</small></dd></div></dl>
@@ -287,9 +326,11 @@ footer ul { margin: 0; padding-left: 18px; }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function render() {
-    var n = boxes.filter(function (b) { return b.checked; }).length;
-    count.textContent = n + " of " + boxes.length + " packed";
-    fill.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + "%";
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -302,6 +343,7 @@ footer ul { margin: 0; padding-left: 18px; }
     b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
   });
   var RULES = [[["microwave"], "limits", "Microwave", "Allowed at 1000 watts or less."], [["fridge", "refrigerator"], "limits", "Refrigerator", "Allowed up to 5 cubic feet."], [["tv", "television"], "limits", "TV", "It must work with Spectrum U streaming or a Chromecast device."], [["weight"], "no", "Weights", "On the leave-at-home list."], [["nail", "hammer"], "no", "Nails", "Hammers and nails are on the leave-at-home list. Removable wall tape is listed as an option."], [["power strip", "surge"], "limits", "Power strip", "Must be safety-fused."], [["hot plate", "skillet", "grill"], "no", "Hot plates, skillets and grills", "On the leave-at-home list."], [["heater", "air condition"], "no", "Space heater or air conditioner", "On the leave-at-home list. The halls are air conditioned."], [["halogen", "oil lamp"], "no", "Halogen and oil lamps", "Torch-style halogen lamps and oil lamps are on the leave-at-home list."], [["candle"], "no", "Candles", "On the leave-at-home list."], [["contact paper", "wallpaper"], "no", "Contact paper and wallpaper", "On the leave-at-home list."], [["dart"], "no", "Dartboard", "On the leave-at-home list."], [["cinder", "brick"], "no", "Cinder blocks and bricks", "On the leave-at-home list."], [["pet", "dog", "cat", "fish"], "no", "Pets", "Animals are on the leave-at-home list. The page states no exceptions."]];
+  var ROOMS = null, TYPE = null;
   var SHORT = "ECSU", FIRST = "microwave";
   var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
   var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
@@ -311,6 +353,7 @@ footer ul { margin: 0; padding-left: 18px; }
     q = (q || "").toLowerCase().trim();
     if (!q) return;
     var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
     for (var i = 0; i < RULES.length && !hit; i++) {
       for (var j = 0; j < RULES[i][0].length; j++) {
         var k = RULES[i][0][j];
@@ -318,7 +361,9 @@ footer ul { margin: 0; padding-left: 18px; }
       }
     }
     if (hit) {
-      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[hit[1]] + '">' + WORD[hit[1]] + '</strong><p>' + esc(hit[3]) + '</p>';
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
     } else {
       cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
     }
@@ -328,8 +373,24 @@ footer ul { margin: 0; padding-left: 18px; }
     b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
   });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
-  check(FIRST, true);
-  render();
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size sheets do we need?", "acceptedAnswer": {"@type": "Answer", "text": "The moving-in page does not say. Ask ECSU Housing before buying."}}, {"@type": "Question", "name": "What size microwave and fridge?", "acceptedAnswer": {"@type": "Answer", "text": "A microwave of 1000 watts or less and a refrigerator of up to 5 cubic feet."}}, {"@type": "Question", "name": "Will our TV work?", "acceptedAnswer": {"@type": "Answer", "text": "Only if it runs Spectrum U streaming or has a Chromecast."}}, {"@type": "Question", "name": "When is move-in?", "acceptedAnswer": {"@type": "Answer", "text": "Fall 2027 dates are not posted. The page currently lists August 13 for new students and August 14 to 15 for returning students, without a year."}}, {"@type": "Question", "name": "Can you bring a microwave to ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed at 1000 watts or less."}}, {"@type": "Question", "name": "Can you bring a refrigerator to ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed up to 5 cubic feet."}}, {"@type": "Question", "name": "Can you bring a TV to ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. It must work with Spectrum U streaming or a Chromecast device."}}, {"@type": "Question", "name": "Can you bring weights to ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the leave-at-home list."}}, {"@type": "Question", "name": "Can you put nails in the walls at ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hammers and nails are on the leave-at-home list. Removable wall tape is listed as an option."}}, {"@type": "Question", "name": "Can you bring a power strip to ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Must be safety-fused."}}, {"@type": "Question", "name": "Can you bring hot plates, skillets and grills to ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the leave-at-home list."}}, {"@type": "Question", "name": "Can you bring a space heater or air conditioner to ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the leave-at-home list. The halls are air conditioned."}}, {"@type": "Question", "name": "Can you bring halogen and oil lamps to ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Torch-style halogen lamps and oil lamps are on the leave-at-home list."}}, {"@type": "Question", "name": "Can you bring candles to ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the leave-at-home list."}}, {"@type": "Question", "name": "Can you use contact paper or wallpaper at ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the leave-at-home list."}}, {"@type": "Question", "name": "Can you bring a dartboard to ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the leave-at-home list."}}, {"@type": "Question", "name": "Can you bring cinder blocks and bricks to ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the leave-at-home list."}}, {"@type": "Question", "name": "Are pets allowed at ECSU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Animals are on the leave-at-home list. The page states no exceptions."}}]}</script>

@@ -143,11 +143,48 @@ details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
 
 footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
 footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 </style>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap wide">
     <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
     <h1>What to pack for <em>East Carolina University</em></h1>
     <p class="lede">The ECU dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
@@ -155,11 +192,13 @@ footer ul { margin: 0; padding-left: 18px; }
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#skip-h">Leave at home</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against ECU housing rules first.</p>
 
+  
   <section aria-labelledby="facts-h">
     <h2 id="facts-h">ECU dorm quick facts</h2>
     <dl class="facts"><div><dt>Mattress</dt><dd>80 inches long<small>Buy linens to fit an 80 inch mattress.</small></dd></div><div><dt>Microwave</dt><dd>Already in the room<small>Bringing your own is not allowed.</small></dd></div><div><dt>Refrigerator</dt><dd>Already in the room<small>Bringing your own is not allowed.</small></dd></div><div><dt>Hanging things</dt><dd>Depends on the wall<small>Command strips on concrete or cinder block only. Poster tape or small tacks on drywall only.</small></dd></div><div><dt>Power strip</dt><dd>Fused or surge protected<small>Extension cords are prohibited.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl>
@@ -203,15 +242,16 @@ footer ul { margin: 0; padding-left: 18px; }
 <div class="group"><h3>Power and tech</h3><ul class="items">
 <li><label><input type="checkbox" id="i-4"><div><b>Fused power strip or surge protector</b><span>Extension cords are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits ECU rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-5"><div><b>LED bulbs for any lamp</b><span>Incandescent bulbs are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits ECU rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Laptop, if your program requires one</b><span>ECU requires a computer only for certain programs. For everyone else it is optional. <a href="https://itcs.ecu.edu/pirate-techs/student-computer-requirements/">See ECU&#x27;s computer requirements</a></span></div></label></li>
 </ul></div>
 <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
 <div class="group"><h3>Room</h3><ul class="items">
-<li><label><input type="checkbox" id="i-6"><div><b>Command strips, for cinder block or concrete walls</b><span>Not allowed on drywall.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits ECU rules</span><b>Removable adhesive strips</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
-<li><label><input type="checkbox" id="i-7"><div><b>Removable poster tape or small tacks, for drywall</b><span>Not allowed on cinder block or concrete.</span></div></label></li>
-<li><label><input type="checkbox" id="i-8"><div><b>Crock pot (optional)</b><span>Allowed. Instant Pots are not.</span></div></label></li>
-<li><label><input type="checkbox" id="i-9"><div><b>Drawer liner that is not contact paper</b><span>Contact paper is prohibited.</span></div></label></li>
-<li><label><input type="checkbox" id="i-10"><div><b>Towels, toiletries and a shower caddy</b><span>The basics for any hall.</span></div></label></li>
-<li><label><input type="checkbox" id="i-11"><div><b>Laundry basket and detergent</b><span>The basics for any hall.</span></div></label></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Command strips, for cinder block or concrete walls</b><span>Not allowed on drywall.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits ECU rules</span><b>Removable adhesive strips</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Removable poster tape or small tacks, for drywall</b><span>Not allowed on cinder block or concrete.</span></div></label></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Crock pot (optional)</b><span>Allowed. Instant Pots are not.</span></div></label></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Drawer liner that is not contact paper</b><span>Contact paper is prohibited.</span></div></label></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Towels, toiletries and a shower caddy</b><span>The basics for any hall.</span></div></label></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Laundry basket and detergent</b><span>The basics for any hall.</span></div></label></li>
 </ul></div>
 
     </div>
@@ -286,9 +326,11 @@ footer ul { margin: 0; padding-left: 18px; }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function render() {
-    var n = boxes.filter(function (b) { return b.checked; }).length;
-    count.textContent = n + " of " + boxes.length + " packed";
-    fill.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + "%";
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
   }
   var saved = load();
   boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); }); });
@@ -301,6 +343,7 @@ footer ul { margin: 0; padding-left: 18px; }
     b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
   });
   var RULES = [[["microwave"], "no", "Microwave", "Do not bring one. A microwave is supplied in the room."], [["fridge", "refrigerator"], "no", "Refrigerator", "Do not bring one. A refrigerator is supplied in the room."], [["crock", "slow cooker"], "yes", "Crock pot", "Allowed."], [["instant pot", "instapot", "pressure cooker"], "no", "Instant Pot", "Prohibited, along with other pressure cookers."], [["command"], "limits", "Command strips", "Only on concrete or cinder block walls. Use poster tape or small tacks on drywall."], [["tack", "poster tape"], "limits", "Poster tape or small tacks", "Only on drywall walls."], [["ring", "blink", "camera"], "no", "Blink or Ring camera", "Prohibited."], [["riser", "bed lift", "loft"], "limits", "Bed lifts and lofts", "UL-listed bed lifts are allowed. Non-approved bed lofts are prohibited."], [["air fryer", "toaster"], "no", "Air fryer, toaster or toaster oven", "Prohibited."], [["extension cord"], "no", "Extension cord", "Prohibited. Power strips must be safety-fused or surge protectors."], [["led", "strip light"], "no", "Self-adhesive LED strip lights", "Prohibited."], [["incandescent", "bulb"], "no", "Incandescent bulbs", "Prohibited. Bring LED bulbs."], [["candle", "wax"], "no", "Candles and wax warmers", "Prohibited."], [["tv mount", "wall mount"], "no", "TV wall mount", "Prohibited."], [["weight"], "no", "Weight sets", "Prohibited."], [["nerf", "water gun"], "no", "Nerf and water guns", "Prohibited."], [["contact paper", "wallpaper", "sticker"], "no", "Contact paper, wallpaper and stickers", "Prohibited. Drawer liner that is not contact paper is allowed."], [["mattress"], "no", "Your own mattress", "Prohibited. One is supplied."], [["fish", "aquarium"], "limits", "Fish", "Freshwater fish only, in a tank of 10 gallons or less."], [["pet", "dog", "cat"], "no", "Pets", "Prohibited, except freshwater fish."]];
+  var ROOMS = null, TYPE = null;
   var SHORT = "ECU", FIRST = "microwave";
   var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
   var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
@@ -310,6 +353,7 @@ footer ul { margin: 0; padding-left: 18px; }
     q = (q || "").toLowerCase().trim();
     if (!q) return;
     var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
     for (var i = 0; i < RULES.length && !hit; i++) {
       for (var j = 0; j < RULES[i][0].length; j++) {
         var k = RULES[i][0][j];
@@ -317,7 +361,9 @@ footer ul { margin: 0; padding-left: 18px; }
       }
     }
     if (hit) {
-      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[hit[1]] + '">' + WORD[hit[1]] + '</strong><p>' + esc(hit[3]) + '</p>';
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
     } else {
       cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
     }
@@ -327,8 +373,24 @@ footer ul { margin: 0; padding-left: 18px; }
     b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
   });
   document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
-  check(FIRST, true);
-  render();
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
 })();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do we need to buy a fridge and microwave?", "acceptedAnswer": {"@type": "Answer", "text": "No. ECU supplies both in the room and does not allow you to bring your own."}}, {"@type": "Question", "name": "What can we use on the walls?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the wall. Command strips only on concrete or cinder block. Removable poster tape or small tacks only on drywall."}}, {"@type": "Question", "name": "Can the bed be raised?", "acceptedAnswer": {"@type": "Answer", "text": "With UL-listed bed lifts, yes. Non-approved bed lofts are prohibited."}}, {"@type": "Question", "name": "Are pets allowed?", "acceptedAnswer": {"@type": "Answer", "text": "Freshwater fish only, in a tank of 10 gallons or less."}}, {"@type": "Question", "name": "Can you bring a microwave to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Do not bring one. A microwave is supplied in the room."}}, {"@type": "Question", "name": "Can you bring a refrigerator to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Do not bring one. A refrigerator is supplied in the room."}}, {"@type": "Question", "name": "Can you bring a crock pot to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Allowed."}}, {"@type": "Question", "name": "Can you bring an Instant Pot to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited, along with other pressure cookers."}}, {"@type": "Question", "name": "Can you use Command strips at ECU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only on concrete or cinder block walls. Use poster tape or small tacks on drywall."}}, {"@type": "Question", "name": "Can you use poster tape or tacks at ECU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only on drywall walls."}}, {"@type": "Question", "name": "Can you bring a Blink or Ring camera to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you raise or loft your bed at ECU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. UL-listed bed lifts are allowed. Non-approved bed lofts are prohibited."}}, {"@type": "Question", "name": "Can you bring an air fryer, toaster or toaster oven to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring an extension cord to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited. Power strips must be safety-fused or surge protectors."}}, {"@type": "Question", "name": "Can you put up LED strip lights at ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring incandescent bulbs to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited. Bring LED bulbs."}}, {"@type": "Question", "name": "Can you bring candles and wax warmers to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring a TV wall mount to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring weight sets to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you bring Nerf and water guns to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited."}}, {"@type": "Question", "name": "Can you use contact paper or stickers at ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited. Drawer liner that is not contact paper is allowed."}}, {"@type": "Question", "name": "Can you bring your own mattress to ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited. One is supplied."}}, {"@type": "Question", "name": "Can you keep fish at ECU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Freshwater fish only, in a tank of 10 gallons or less."}}, {"@type": "Question", "name": "Are pets allowed at ECU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited, except freshwater fish."}}]}</script>

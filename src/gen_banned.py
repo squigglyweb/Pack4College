@@ -112,7 +112,7 @@ PAGE = '''<title>Most-Banned Dorm Items</title>
 <style>%(css)s</style>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap mid">
     <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
     <p class="crumb"><a href="%(home)s">Home</a> / Guides / Plan</p>
     <h1>What colleges <em>ban most often</em></h1>
@@ -121,7 +121,7 @@ PAGE = '''<title>Most-Banned Dorm Items</title>
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap mid">
 <main>
 
   <section aria-labelledby="chart-h">

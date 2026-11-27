@@ -89,7 +89,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
 <style>[[css]]</style>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap wide">
     <div class="brand"><b>PACK<span>4</span>COLLEGE</b><span class="sample">Sample page</span></div>
     <span class="track">Trade school</span>
     <h1>What to pack for <em>[[name]]</em></h1>
@@ -99,7 +99,8 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#chs-h">Housing</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
 <main>
 
   <p class="disclosure">Pack4College was founded by Bryan Somers, who works in student housing at [[partner]]. This page recommends [[pshort]] housing, so you should know that up front. Some product links are affiliate links, and Pack4College may earn a commission at no extra cost to you.</p>
@@ -244,6 +245,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
   function render() {
     var n = boxes.filter(function (b) { return b.checked; }).length;
     count.textContent = n + " of " + boxes.length + " packed";
+    if (boxes.length && n === boxes.length) count.textContent = "High four! All " + n + " packed";
     fill.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + "%";
   }
   var saved = load();
