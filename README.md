@@ -10,14 +10,14 @@ Everything here is a **sample**. Nothing is live on pack4college.com yet.
 |---|---|
 | `gen.py` | The college page template, plus Clemson, App State, UNC Charlotte and Texas A&M |
 | `gen_nc.py`, `gen_nc2.py`, `gen_nc3.py`, `gen_chowan.py` | North Carolina schools and Chowan |
-| `gen_sc.py`, `gen_va.py`, `gen_tn.py`, `gen_ga.py`, `gen_al.py`, `gen_ky.py`, `gen_wv.py`, `gen_ms.py`, `gen_fl.py`, `gen_la.py`, `gen_ar.py`, `gen_ok.py`, `gen_mo.py`, `gen_tx.py`, `gen_nm.py`, `gen_ks.py`, `gen_co.py` | One script per state, each writing that state's college pages into its folder |
+| `gen_sc.py`, `gen_va.py`, `gen_tn.py`, `gen_ga.py`, `gen_al.py`, `gen_ky.py`, `gen_wv.py`, `gen_ms.py`, `gen_fl.py`, `gen_la.py`, `gen_ar.py`, `gen_ok.py`, `gen_mo.py`, `gen_tx.py`, `gen_nm.py`, `gen_ks.py`, `gen_co.py`, `gen_ne.py` | One script per state, each writing that state's college pages into its folder |
 | `gen_state.py` | The North Carolina comparison page |
 | `gen_trade.py` | The trade school template, plus UTI Mooresville, Houston, Dallas, San Antonio, Exton, Avondale, Orlando and Miramar, Tulsa Welding School Atlanta, Jacksonville, Tulsa, Houston and Dallas, and Escoffier Austin and Boulder |
 | `gen_banned.py` | The "what colleges ban most often" guide and chart |
 | `collect.py` | Tallies rules across every school for the chart |
 | `jmu-packing-list.html` | The hand-built JMU page. Every other page takes its styles from this file |
 | `p4c-homepage.html` | The homepage, hand-built |
-| `nc/`, `sc/`, `va/`, `tn/`, `ga/`, `al/`, `ky/`, `wv/`, `ms/`, `fl/`, `la/`, `ar/`, `ok/`, `mo/`, `tx/`, `nm/`, `ks/`, `co/`, `pa/`, `az/` | College and trade school pages produced by the scripts above, one folder per state |
+| `nc/`, `sc/`, `va/`, `tn/`, `ga/`, `al/`, `ky/`, `wv/`, `ms/`, `fl/`, `la/`, `ar/`, `ok/`, `mo/`, `tx/`, `nm/`, `ks/`, `co/`, `ne/`, `pa/`, `az/` | College and trade school pages produced by the scripts above, one folder per state |
 | other `.html` files | Guides and trade school pages produced by the scripts above |
 
 ## Rebuilding pages
