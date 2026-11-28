@@ -2080,7 +2080,7 @@ S.append(dict(slug='uk', short='UK', name='University of Kentucky', srcname="UK 
          NO2027],
   factnote='UK rooms come with a bed frame, mattress, desk and chair, dresser, a wardrobe or closet, and a mini fridge and microwave. Shower liners are provided.',
   bannedtitle='What not to bring',
-  banned=['Air fryers, deep fryers, rice cookers, Instant Pots and popcorn machines',
+  banned=['Air fryers, deep fryers, rice cookers and popcorn machines',
           'Toaster ovens, ovens, stoves, camping stoves and grills',
           'Electric skillets, hot plates and immersion coils', 'Slow cookers and pressure cookers',
           'An extra refrigerator or microwave without prior approval', 'Ice machines',
