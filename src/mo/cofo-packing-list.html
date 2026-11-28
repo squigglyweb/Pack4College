@@ -1,0 +1,493 @@
+<title>Pack4College College of the Ozarks Sample</title>
+<meta name="description" content="The College of the Ozarks dorm packing list: bed size, what to bring and what is banned in College of the Ozarks residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for College of the Ozarks: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>College of the Ozarks</em></h1>
+    <p class="lede">The College of the Ozarks dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against College of the Ozarks&#x27; Residence and Student Life FAQ, with a few points from an older Student Handbook on November 27, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against College of the Ozarks housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">College of the Ozarks dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>The hall specifications list two twin XL (extra long) beds per room.</small></dd></div><div><dt>Fridge</dt><dd>In the hall kitchens<small>Each hall&#x27;s listing includes a refrigerator. The FAQ does not say whether students may bring their own.</small></dd></div><div><dt>Microwave</dt><dd>In the hall kitchens<small>Each hall&#x27;s listing includes a microwave and a stove. The FAQ does not say whether students may bring their own.</small></dd></div><div><dt>Candles</dt><dd>No flames, warmers are fine<small>Open flame candles are not permitted, but electric candle warmers are.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Window coverings</dt><dd>Bring your own, neutral only<small>The College does not provide them. Any you bring must be beige, ivory, taupe, black, gray or white.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Each room has two twin XL beds, two desk spaces with drawers and shelving, carpet and at least one window.</p>
+    <p class="src">Source: <a href="https://www.cofo.edu/About/FAQS/FAQs-Details/residence-student-life">College of the Ozarks: Residence and Student Life FAQ</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Point Lookout: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>44° high, 24° low</dd></div><div><dt>July</dt><dd>90° high</dd></div><div><dt>Snow</dt><dd>13.7 inches a year</dd></div><div><dt>Rain</dt><dd>45 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Springfield Branson National Airport, about 40 miles north, the nearest climate table used here, as listed in <a href="https://en.wikipedia.org/wiki/Springfield,_Missouri">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">College of the Ozarks rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Mail</dt><dd>Free campus PO Box<small>Students may use PO Box 1380 in Mail Operations at no charge. UPS and FedEx packages go to the Warehouse at 1 Industrial Place.</small></dd></div><div><dt>Curfew</dt><dd>1 a.m.<small>Public lounges close at curfew, and students not in their own hall may be ticketed or fined.</small></dd></div><div><dt>Laundry</dt><dd>In the halls<small>Ashcroft lists basement washers and dryers at 75 cents each.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.cofo.edu/About/FAQS/FAQs-Details/residence-student-life">College of the Ozarks: Residence and Student Life FAQ</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">College of the Ozarks page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for College of the Ozarks.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to College of the Ozarks?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like candles" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="candles">Candles</button><button type="button" id="chip-1" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-2" data-q="dehumidifier">Dehumidifier</button><button type="button" id="chip-3" data-q="curtains">Curtains</button><button type="button" id="chip-4" data-q="guests">Guests</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from College of the Ozarks's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Not allowed in the residence halls</h2>
+    <ul class="banned"><li>Candles and anything with an open flame</li><li>Opposite sex guests in the living areas (public lounges only)</li><li>Window coverings that are not a neutral color</li><li>Posters or clothing with content that goes against the handbook</li><li>Moving in early</li><li>Being out of your own hall after the 1 a.m. curfew</li></ul>
+    <div class="except"><h3>Electric candle warmers and dehumidifiers</h3><p>Electric candle warmers are allowed in place of candles, and students with seasonal allergies may bring a dehumidifier.</p></div>
+    <p class="note">College of the Ozarks says less is best when packing. Every floor has an RA who does room checks, so rooms need to stay clean, with floors swept, dusting done and beds made.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Candles.</b> <span>Open flames are not permitted. An electric warmer is fine.</span></li><li><b>Brightly colored curtains.</b> <span>Window coverings must be a neutral color.</span></li><li><b>Questionable posters or clothing.</b> <span>Content must follow the handbook.</span></li><li><b>Too much stuff.</b> <span>The College says less is best, especially with a roommate you may not know.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.cofo.edu/About/FAQS/FAQs-Details/residence-student-life">College of the Ozarks: Residence and Student Life FAQ</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to College of the Ozarks</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets and bedding</b><span>Beds are twin XL (extra long).</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits College of the Ozarks rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-2"><div><b>Neutral color curtains</b><span>The College does not provide window coverings. They must be beige, ivory, taupe, black, gray or white.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Blackout curtains neutral</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Cleaning supplies</b><span>RA room checks look for swept floors, dusting and made beds.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>Electric candle warmer</b><span>Allowed in place of open flame candles.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits College of the Ozarks rules</span><b>Electric candle warmer</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Dehumidifier</b><span>Welcome for students with seasonal allergies.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Small dehumidifier</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-6"><div><b>Laundry quarters</b><span>Ashcroft lists washers and dryers at 75 cents a load.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Less is best. Students learn their room assignments ahead of time and may not move in early. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>In the hall kitchens. Decide who brings it.</span></li><li><b>The microwave.</b> <span>In the hall kitchens. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+College+of+the+Ozarks">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+College+of+the+Ozarks">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable College of the Ozarks checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every College of the Ozarks checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">College of the Ozarks move-in questions</h2>
+    <div><details id="faq-0"><summary>What are the residence halls?</summary><p>Women live in Ashcroft, Lively, Mann and Mabee. Men live in Foster, Barrett, Kelce and Youngman. Each hall has a kitchen with a stove, refrigerator and microwave.</p></details><details id="faq-1"><summary>Can my student pick a roommate?</summary><p>Yes, if the request is made on the housing portion of the application. Requests cannot be changed once submitted, and room transfers are generally offered between semesters.</p></details><details id="faq-2"><summary>Can my student move in early?</summary><p>No. Students are not allowed to move in early. College of the Ozarks has not posted 2027 dates.</p></details><details id="faq-3"><summary>How do I send mail?</summary><p>Students may use the free campus PO Box 1380 in Mail Operations, with the Point Lookout, MO 65726 address. UPS and FedEx packages go to the College of the Ozarks Warehouse at 1 Industrial Place.</p></details><details id="faq-4"><summary>Is there a curfew?</summary><p>Yes. Curfew is 1 a.m., when the public lounges close, and students not in their own hall by then may be ticketed or fined.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">College of the Ozarks dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 14 answers</summary><div><details id="qa-0"><summary>Can you bring candles to College of the Ozarks?</summary><p>Yes, with limits. Open flame candles are not permitted. Electric candle warmers are allowed.</p></details><details id="qa-1"><summary>Can you bring fridge and microwave to College of the Ozarks?</summary><p>Yes, with limits. Each hall&#x27;s kitchen has a refrigerator, microwave and stove. The FAQ does not say whether personal ones are allowed, so ask Residence Life first.</p></details><details id="qa-2"><summary>Can you bring a dehumidifier to College of the Ozarks?</summary><p>Yes. Students with seasonal allergies are welcome to bring one.</p></details><details id="qa-3"><summary>Can you bring window coverings to College of the Ozarks?</summary><p>Yes, with limits. Optional and not provided. They must be a neutral color such as beige, ivory, taupe, black, gray or white.</p></details><details id="qa-4"><summary>Can you bring guests to College of the Ozarks?</summary><p>Yes, with limits. Opposite sex guests are not permitted in the halls unless an RA or residence director is with them, and may visit only in the public lounges.</p></details><details id="qa-5"><summary>Can you bring a curfew to College of the Ozarks?</summary><p>Yes, with limits. Curfew is 1 a.m. Students not in their own hall by then may be ticketed or fined.</p></details><details id="qa-6"><summary>Can you bring quiet hours to College of the Ozarks?</summary><p>Yes, with limits. Quiet hours in all residence halls run from 9 p.m. to 9 a.m.</p></details><details id="qa-7"><summary>Can you bring posters and decor to College of the Ozarks?</summary><p>Yes, with limits. Content must be appropriate and follow the handbook. If it is questionable, do not bring it.</p></details><details id="qa-8"><summary>Can you bring lofting to College of the Ozarks?</summary><p>Only in some housing. Mabee Hall lists lofting kits as included. The FAQ does not say for the other halls.</p></details><details id="qa-9"><summary>Can you bring room checks to College of the Ozarks?</summary><p>Yes, with limits. RAs do room checks. Hall lists include a swept or vacuumed floor, dusting, a made bed and no dirty dishes.</p></details><details id="qa-10"><summary>Can you bring an early move-in to College of the Ozarks?</summary><p>No. Students are not allowed to move in early.</p></details><details id="qa-11"><summary>Can you bring roommates to College of the Ozarks?</summary><p>Yes, with limits. Students may request a roommate when they fill out the housing portion, and the request cannot be changed later.</p></details><details id="qa-12"><summary>Can you bring a laundry to College of the Ozarks?</summary><p>Yes, with limits. Ashcroft lists basement washers and dryers at 75 cents each. Other halls list their own laundry rooms.</p></details><details id="qa-13"><summary>Are pets allowed at College of the Ozarks?</summary><p>Yes, with limits. The current FAQ does not cover pets. The 2013 to 2015 handbook, the newest we could read, allows only fish in tanks of ten gallons or less.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 27, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from College of the Ozarks's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>College of the Ozarks has no packing list or prohibited items list on its residence FAQ, which says only that less is best. The current Student Handbook page and the online catalog&#x27;s residence hall policy would not load for us, so the only handbook we could read is the 2013 to 2015 edition, used here only for the pet rule. It also requires full time students to live on campus, but check the current policy. The FAQ does not say whether personal fridges or microwaves are allowed, or cover cars, hanging things or breaks. College of the Ozarks has not posted 2027 move-in dates.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Avila</li><li>Cottey</li><li>Culver-Stockton</li><li>Drury</li><li>Evangel</li><li>Harris-Stowe</li><li>Jefferson College</li><li>William Jewell</li><li>Lincoln</li><li>Lindenwood</li><li>Maryville</li><li>Missouri State</li><li>Missouri Western</li><li>Mizzou</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by College of the Ozarks. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.cofo.edu/About/FAQS/FAQs-Details/residence-student-life">College of the Ozarks: Residence and Student Life FAQ</a></li><li><a href="https://images.cofo.edu/cofo/handbook.pdf">College of the Ozarks: Student Handbook 2013 to 2015 (PDF)</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-cofo-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["candle", "wax", "warmer", "incense"], "limits", "Candles", "Open flame candles are not permitted. Electric candle warmers are allowed."], [["fridge", "refrigerator", "mini fridge", "microwave", "stove"], "limits", "Fridge and microwave", "Each hall's kitchen has a refrigerator, microwave and stove. The FAQ does not say whether personal ones are allowed, so ask Residence Life first."], [["dehumidifier"], "yes", "Dehumidifier", "Students with seasonal allergies are welcome to bring one."], [["curtain", "window", "blind"], "limits", "Window coverings", "Optional and not provided. They must be a neutral color such as beige, ivory, taupe, black, gray or white."], [["guest", "visitor", "opposite"], "limits", "Guests", "Opposite sex guests are not permitted in the halls unless an RA or residence director is with them, and may visit only in the public lounges."], [["curfew", "late"], "limits", "Curfew", "Curfew is 1 a.m. Students not in their own hall by then may be ticketed or fined."], [["quiet", "noise"], "limits", "Quiet hours", "Quiet hours in all residence halls run from 9 p.m. to 9 a.m."], [["poster", "decor", "flag"], "limits", "Posters and decor", "Content must be appropriate and follow the handbook. If it is questionable, do not bring it."], [["loft", "bunk", "bed"], "some", "Lofting", "Mabee Hall lists lofting kits as included. The FAQ does not say for the other halls."], [["room check", "clean", "vacuum", "inspection"], "limits", "Room checks", "RAs do room checks. Hall lists include a swept or vacuumed floor, dusting, a made bed and no dirty dishes."], [["move in early", "early", "move-in"], "no", "Early move-in", "Students are not allowed to move in early."], [["roommate"], "limits", "Roommates", "Students may request a roommate when they fill out the housing portion, and the request cannot be changed later."], [["laundry", "washer", "dryer"], "limits", "Laundry", "Ashcroft lists basement washers and dryers at 75 cents each. Other halls list their own laundry rooms."], [["pet", "fish", "dog", "cat"], "limits", "Pets", "The current FAQ does not cover pets. The 2013 to 2015 handbook, the newest we could read, allows only fish in tanks of ten gallons or less."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "College of the Ozarks", FIRST = "candles";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the residence halls?", "acceptedAnswer": {"@type": "Answer", "text": "Women live in Ashcroft, Lively, Mann and Mabee. Men live in Foster, Barrett, Kelce and Youngman. Each hall has a kitchen with a stove, refrigerator and microwave."}}, {"@type": "Question", "name": "Can my student pick a roommate?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the request is made on the housing portion of the application. Requests cannot be changed once submitted, and room transfers are generally offered between semesters."}}, {"@type": "Question", "name": "Can my student move in early?", "acceptedAnswer": {"@type": "Answer", "text": "No. Students are not allowed to move in early. College of the Ozarks has not posted 2027 dates."}}, {"@type": "Question", "name": "How do I send mail?", "acceptedAnswer": {"@type": "Answer", "text": "Students may use the free campus PO Box 1380 in Mail Operations, with the Point Lookout, MO 65726 address. UPS and FedEx packages go to the College of the Ozarks Warehouse at 1 Industrial Place."}}, {"@type": "Question", "name": "Is there a curfew?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Curfew is 1 a.m., when the public lounges close, and students not in their own hall by then may be ticketed or fined."}}, {"@type": "Question", "name": "Can you bring candles to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Open flame candles are not permitted. Electric candle warmers are allowed."}}, {"@type": "Question", "name": "Can you bring fridge and microwave to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Each hall's kitchen has a refrigerator, microwave and stove. The FAQ does not say whether personal ones are allowed, so ask Residence Life first."}}, {"@type": "Question", "name": "Can you bring a dehumidifier to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Students with seasonal allergies are welcome to bring one."}}, {"@type": "Question", "name": "Can you bring window coverings to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Optional and not provided. They must be a neutral color such as beige, ivory, taupe, black, gray or white."}}, {"@type": "Question", "name": "Can you bring guests to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Opposite sex guests are not permitted in the halls unless an RA or residence director is with them, and may visit only in the public lounges."}}, {"@type": "Question", "name": "Can you bring a curfew to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Curfew is 1 a.m. Students not in their own hall by then may be ticketed or fined."}}, {"@type": "Question", "name": "Can you bring quiet hours to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Quiet hours in all residence halls run from 9 p.m. to 9 a.m."}}, {"@type": "Question", "name": "Can you bring posters and decor to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Content must be appropriate and follow the handbook. If it is questionable, do not bring it."}}, {"@type": "Question", "name": "Can you bring lofting to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Mabee Hall lists lofting kits as included. The FAQ does not say for the other halls."}}, {"@type": "Question", "name": "Can you bring room checks to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. RAs do room checks. Hall lists include a swept or vacuumed floor, dusting, a made bed and no dirty dishes."}}, {"@type": "Question", "name": "Can you bring an early move-in to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "No. Students are not allowed to move in early."}}, {"@type": "Question", "name": "Can you bring roommates to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Students may request a roommate when they fill out the housing portion, and the request cannot be changed later."}}, {"@type": "Question", "name": "Can you bring a laundry to College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Ashcroft lists basement washers and dryers at 75 cents each. Other halls list their own laundry rooms."}}, {"@type": "Question", "name": "Are pets allowed at College of the Ozarks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The current FAQ does not cover pets. The 2013 to 2015 handbook, the newest we could read, allows only fish in tanks of ten gallons or less."}}]}</script>
