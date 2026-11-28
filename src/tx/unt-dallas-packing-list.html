@@ -1,0 +1,500 @@
+<title>Pack4College UNT Dallas Sample</title>
+<meta name="description" content="The UNT Dallas dorm packing list: bed size, what to bring and what is banned in University of North Texas at Dallas residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for University of North Texas at Dallas: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>University of North Texas at Dallas</em></h1>
+    <p class="lede">The UNT Dallas dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against UNT Dallas Housing&#x27;s Wisdom Hall page, move information page and Housing Handbook on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against UNT Dallas housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">UNT Dallas dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>Each Wisdom Hall room includes a Twin XL bed and mattress, dresser, desk and desk chair.</small></dd></div><div><dt>Fridge and microwave</dt><dd>Small, Energy Star<small>The handbook approves a small Energy Star rated refrigerator and microwave. No size is given. Appliances may be no more than 1000 watts, with 2400 watts per room.</small></dd></div><div><dt>Coffee maker</dt><dd>Kitchen only<small>The handbook lists coffee pots as not allowed in rooms but fine to use in the community kitchen.</small></dd></div><div><dt>Hanging things</dt><dd>Push pins, Command strips, blue tape<small>The handbook encourages push pins, 3M Command strips and blue tape. Screws, large nails and double stick tape are not recommended.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>Fish in a tank of up to 10 gallons, plus approved service and emotional support animals.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Wisdom Hall has single suites and double suites. The shared community kitchen has a refrigerator, range, microwave, dishwasher, ice machine, air fryer and toaster, and laundry is free.</p>
+    <p class="src">Source: <a href="https://www.untdallas.edu/housing/wisdom-hall/index.php">UNT Dallas Housing: Wisdom Hall</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Dallas: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>58° high, 38° low</dd></div><div><dt>July</dt><dd>97° high</dd></div><div><dt>Snow</dt><dd>1.7 inches a year</dd></div><div><dt>Rain</dt><dd>39 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>Winters are mild. A medium jacket covers most days.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Dallas Love Field, north of the city center and the nearest climate table used here, as listed in <a href="https://en.wikipedia.org/wiki/Dallas">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">UNT Dallas rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Resident permit<small>Residents buy a resident parking permit through the Parking Office.</small></dd></div><div><dt>Laundry</dt><dd>Free, 24 hours<small>Residents use the laundry room any time with their student ID at no extra charge.</small></dd></div><div><dt>Breaks</dt><dd>Set open and close times<small>The hall opens and closes at times Housing announces. Aquariums must be unplugged during semester breaks.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.untdallas.edu/housing/move-information.php">UNT Dallas Housing: Move Information</a>, <a href="https://www.untdallas.edu/housing/files/rlhandbook.pdf">UNT Dallas Housing and Residence Life: Housing Handbook (PDF)</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">UNT Dallas page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for UNT Dallas.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to UNT Dallas?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="air fryer">Air fryer</button><button type="button" id="chip-3" data-q="coffee maker">Coffee maker</button><button type="button" id="chip-4" data-q="space heater">Space heater</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from UNT Dallas's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Not allowed in Wisdom Hall</h2>
+    <ul class="banned"><li>Extension cords and multiple plug adapters</li><li>Extra furniture</li><li>Toasters, toaster ovens, air fryers, rice cookers, Instant Pots and slow cookers in your room (the kitchen has an air fryer and toaster)</li><li>Coffee pots in your room (use them in the community kitchen)</li><li>Hot plates and warmers of any kind</li><li>Any appliance over 1000 watts</li></ul><details class="fold"><summary>Show all 15</summary><ul class="banned"><li>Sunlamps and halogen lamps</li><li>Strip lights on furniture or the building</li><li>Candles, incense, wax warmers, wall plug in scents and flammable liquids</li><li>Amplified instruments and drum sets</li><li>Water beds</li><li>Painting your room</li><li>Cooking knives, firearms, fireworks, explosives and other weapons</li><li>Illegal drugs</li><li>Pets other than fish (service and emotional support animals aside)</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Community kitchen</h3><p>Air fryers, toasters and coffee pots are banned in rooms, but the community kitchen already has an air fryer and toaster, and coffee pots may be used there.</p></div>
+    <p class="note">The handbook says appliances that create safety risks are not allowed, and rooms have a 2400 watt total. Residents must show proof of renter&#x27;s insurance at move-in.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>An air fryer or toaster for your room.</b> <span>Banned in rooms. The community kitchen has both.</span></li><li><b>Candles and plug in air fresheners.</b> <span>All scent producers are prohibited.</span></li><li><b>Extension cords.</b> <span>Not allowed. Bring a surge protector.</span></li><li><b>Extra furniture.</b> <span>On the prohibited list.</span></li><li><b>Kitchen knives.</b> <span>Cooking knives are on the prohibited list.</span></li><li><b>A drum set or amp.</b> <span>Amplified instruments are not allowed.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.untdallas.edu/housing/wisdom-hall/index.php">UNT Dallas Housing: Wisdom Hall</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to UNT Dallas</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets</b><span>Each room has a Twin XL bed and mattress.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNT Dallas rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-2"><div><b>Surge protector</b><span>On the bring list. Extension cords and plug adapters are not allowed.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNT Dallas rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Flashlight and batteries</b><span>On the bring list for emergencies.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>Small Energy Star mini fridge</b><span>Approved by the handbook. Coordinate with your suitemate.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNT Dallas rules</span><b>Energy Star compact refrigerator</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Fan</b><span>On the bring list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-6"><div><b>Cleaning and laundry supplies</b><span>On the bring list. Laundry is free with your student ID.</span></div></label></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Shower caddy</b><span>Single suites share a bathroom with the next suite.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Shower caddy tote</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-8"><div><b>Command strips and blue painter&#x27;s tape</b><span>The handbook encourages Command strips and blue tape.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNT Dallas rules</span><b>Command strips variety pack</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>First aid kit and thermometer</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Water and nonperishable food</b><span>UNT Dallas suggests water, food and a three day supply of medicine for emergencies.</span></div></label></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Heavy duty bike lock</b><span>On the bring list if you bring a bike.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UNT Dallas rules</span><b>U lock bike lock</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Have proof of renter&#x27;s insurance ready to show at move-in, and watch your UNT Dallas email for instructions. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge and microwave.</b> <span>Small, Energy Star. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+University+of+North+Texas+at+Dallas">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+University+of+North+Texas+at+Dallas">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable UNT Dallas checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every UNT Dallas checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">UNT Dallas move-in questions</h2>
+    <div><details id="faq-0"><summary>Is renter&#x27;s insurance required?</summary><p>Yes. Residents must buy renter&#x27;s insurance and show proof at move-in.</p></details><details id="faq-1"><summary>Can my student bring a car?</summary><p>Yes. Residents buy a resident permit through the Parking Office.</p></details><details id="faq-2"><summary>Can friends stay over?</summary><p>Yes, within limits. One overnight guest per room per night, up to three nights in a row and six nights in 30 days, and the guest must stay with the host.</p></details><details id="faq-3"><summary>Is there a kitchen?</summary><p>Yes. Wisdom Hall has a community kitchen with a refrigerator, range, microwave, dishwasher, ice machine, air fryer and toaster.</p></details><details id="faq-4"><summary>When is move-in?</summary><p>Fall 2026 move-in was Friday, August 21, 8 a.m. to 4 p.m. Spring 2027 move-in starts Friday, January 8. UNT Dallas has not posted fall 2027 dates.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">UNT Dallas dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 18 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to UNT Dallas?</summary><p>Yes, with limits. A small Energy Star rated refrigerator is approved. The handbook gives no size, but appliances may not top 1000 watts.</p></details><details id="qa-1"><summary>Can you bring a microwave to UNT Dallas?</summary><p>Yes, with limits. A small Energy Star rated microwave is approved, within the 1000 watt limit. The community kitchen also has one.</p></details><details id="qa-2"><summary>Can you bring a coffee maker to UNT Dallas?</summary><p>Yes, with limits. Coffee pots are not allowed in rooms but can be used in the community kitchen.</p></details><details id="qa-3"><summary>Can you bring air fryers and cooking appliances to UNT Dallas?</summary><p>No. Not allowed in rooms. The community kitchen has an air fryer and a toaster to share.</p></details><details id="qa-4"><summary>Can you bring hot plates to UNT Dallas?</summary><p>No. Hot plates and warmers of any kind are prohibited.</p></details><details id="qa-5"><summary>Can you bring space heaters to UNT Dallas?</summary><p>Yes, with limits. The handbook approves an electric space heater with auto shut off and tip over safety, up to 1000 watts. The move information page lists space heaters as prohibited. Ask Housing first.</p></details><details id="qa-6"><summary>Can you bring power strips to UNT Dallas?</summary><p>Yes, with limits. A surge protector is on the bring list. Extension cords and multiple plug adapters are not allowed, and power strips may not plug into each other.</p></details><details id="qa-7"><summary>Can you bring candles and scents to UNT Dallas?</summary><p>No. Candles, incense, wax warmers and plug in scent makers of any kind are prohibited.</p></details><details id="qa-8"><summary>Can you bring lights to UNT Dallas?</summary><p>Yes, with limits. The handbook says no strip lights on furniture or the building. Sunlamps and halogen lamps are not allowed.</p></details><details id="qa-9"><summary>Can you bring hanging things to UNT Dallas?</summary><p>Yes, with limits. Push pins, 3M Command strips and blue tape are encouraged. Screws, large nails and double stick tape are not recommended, and you may not paint.</p></details><details id="qa-10"><summary>Can you bring a furniture to UNT Dallas?</summary><p>Yes, with limits. University furniture must stay in the room, and extra furniture and water beds are not allowed. The handbook does not mention lofting.</p></details><details id="qa-11"><summary>Can you bring bikes to UNT Dallas?</summary><p>Yes, with limits. Bikes may be kept in your room or on an outside rack, not in hallways. Bring a heavy duty lock.</p></details><details id="qa-12"><summary>Can you bring overnight guests to UNT Dallas?</summary><p>Yes, with limits. One overnight guest per room per night, checked in by midnight Sunday to Wednesday or 3 a.m. Thursday to Saturday. Guests may stay up to three nights in a row and six nights in 30 days.</p></details><details id="qa-13"><summary>Are pets allowed at UNT Dallas?</summary><p>Yes, with limits. Only fish in a tank of up to 10 gallons, unplugged during breaks, plus approved service and emotional support animals.</p></details><details id="qa-14"><summary>Can you bring an alcohol to UNT Dallas?</summary><p>Yes, with limits. Alcohol is not allowed at residence hall events, and staff may take alcohol held against the alcohol policy. Check the university policy for details.</p></details><details id="qa-15"><summary>Can you bring smoking and vaping to UNT Dallas?</summary><p>No. Smoking, vaping and other tobacco products are prohibited in university facilities at all times.</p></details><details id="qa-16"><summary>Can you bring amplified instruments to UNT Dallas?</summary><p>No. Amplified instruments and drum sets are on the prohibited list.</p></details><details id="qa-17"><summary>Can you bring weapons and cooking knives to UNT Dallas?</summary><p>No. Cooking knives, firearms, fireworks, explosives and other weapons are on the prohibited list.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from University of North Texas at Dallas's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>UNT Dallas has one residence hall, Wisdom Hall. The handbook has no year, and its appliance table did not read cleanly, so we kept only items it listed clearly. The handbook approves a space heater with auto shut off, but the move information page lists space heaters as prohibited, so ask Housing before you bring one. We did not open the Residence Life packing checklist PDF or the Wisdom Hall FAQ, and we found nothing on mail, a live on requirement or weapons beyond the prohibited list.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Angelo State</li><li>East Texas A&amp;M</li><li>Lamar</li><li>MSU Texas</li><li>PVAMU</li><li>SFA</li><li>Sam Houston</li><li>Sul Ross</li><li>TAMIU</li><li>TAMUCC</li><li>A&amp;M Galveston</li><li>TAMUK</li><li>A&amp;M-San Antonio</li><li>A&amp;M-Texarkana</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by University of North Texas at Dallas. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.untdallas.edu/housing/wisdom-hall/index.php">UNT Dallas Housing: Wisdom Hall</a></li><li><a href="https://www.untdallas.edu/housing/move-information.php">UNT Dallas Housing: Move Information</a></li><li><a href="https://www.untdallas.edu/housing/files/rlhandbook.pdf">UNT Dallas Housing and Residence Life: Housing Handbook (PDF)</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-unt-dallas-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "limits", "Mini fridge", "A small Energy Star rated refrigerator is approved. The handbook gives no size, but appliances may not top 1000 watts."], [["microwave"], "limits", "Microwave", "A small Energy Star rated microwave is approved, within the 1000 watt limit. The community kitchen also has one."], [["coffee", "keurig"], "limits", "Coffee maker", "Coffee pots are not allowed in rooms but can be used in the community kitchen."], [["air fryer", "toaster", "rice cooker", "instant pot", "insta pot", "slow cooker", "crock pot"], "no", "Air fryers and cooking appliances", "Not allowed in rooms. The community kitchen has an air fryer and a toaster to share."], [["hot plate", "warmer"], "no", "Hot plates", "Hot plates and warmers of any kind are prohibited."], [["heater", "space heater"], "limits", "Space heaters", "The handbook approves an electric space heater with auto shut off and tip over safety, up to 1000 watts. The move information page lists space heaters as prohibited. Ask Housing first."], [["extension", "power strip", "surge", "outlet", "adapter"], "limits", "Power strips", "A surge protector is on the bring list. Extension cords and multiple plug adapters are not allowed, and power strips may not plug into each other."], [["candle", "incense", "wax", "warmer", "plug in", "air freshener"], "no", "Candles and scents", "Candles, incense, wax warmers and plug in scent makers of any kind are prohibited."], [["string light", "strip light", "led", "fairy light"], "limits", "Lights", "The handbook says no strip lights on furniture or the building. Sunlamps and halogen lamps are not allowed."], [["command", "tape", "nail", "push pin", "poster", "hang"], "limits", "Hanging things", "Push pins, 3M Command strips and blue tape are encouraged. Screws, large nails and double stick tape are not recommended, and you may not paint."], [["furniture", "water bed", "loft"], "limits", "Furniture", "University furniture must stay in the room, and extra furniture and water beds are not allowed. The handbook does not mention lofting."], [["bike", "bicycle"], "limits", "Bikes", "Bikes may be kept in your room or on an outside rack, not in hallways. Bring a heavy duty lock."], [["guest", "overnight", "visitor"], "limits", "Overnight guests", "One overnight guest per room per night, checked in by midnight Sunday to Wednesday or 3 a.m. Thursday to Saturday. Guests may stay up to three nights in a row and six nights in 30 days."], [["pet", "fish", "dog", "cat"], "limits", "Pets", "Only fish in a tank of up to 10 gallons, unplugged during breaks, plus approved service and emotional support animals."], [["alcohol", "beer"], "limits", "Alcohol", "Alcohol is not allowed at residence hall events, and staff may take alcohol held against the alcohol policy. Check the university policy for details."], [["vape", "smok", "cigarette", "tobacco"], "no", "Smoking and vaping", "Smoking, vaping and other tobacco products are prohibited in university facilities at all times."], [["instrument", "drum", "amp"], "no", "Amplified instruments", "Amplified instruments and drum sets are on the prohibited list."], [["weapon", "gun", "knife", "firearm"], "no", "Weapons and cooking knives", "Cooking knives, firearms, fireworks, explosives and other weapons are on the prohibited list."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "UNT Dallas", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is renter's insurance required?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Residents must buy renter's insurance and show proof at move-in."}}, {"@type": "Question", "name": "Can my student bring a car?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Residents buy a resident permit through the Parking Office."}}, {"@type": "Question", "name": "Can friends stay over?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, within limits. One overnight guest per room per night, up to three nights in a row and six nights in 30 days, and the guest must stay with the host."}}, {"@type": "Question", "name": "Is there a kitchen?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Wisdom Hall has a community kitchen with a refrigerator, range, microwave, dishwasher, ice machine, air fryer and toaster."}}, {"@type": "Question", "name": "When is move-in?", "acceptedAnswer": {"@type": "Answer", "text": "Fall 2026 move-in was Friday, August 21, 8 a.m. to 4 p.m. Spring 2027 move-in starts Friday, January 8. UNT Dallas has not posted fall 2027 dates."}}, {"@type": "Question", "name": "Can you bring a mini fridge to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A small Energy Star rated refrigerator is approved. The handbook gives no size, but appliances may not top 1000 watts."}}, {"@type": "Question", "name": "Can you bring a microwave to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A small Energy Star rated microwave is approved, within the 1000 watt limit. The community kitchen also has one."}}, {"@type": "Question", "name": "Can you bring a coffee maker to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Coffee pots are not allowed in rooms but can be used in the community kitchen."}}, {"@type": "Question", "name": "Can you bring air fryers and cooking appliances to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Not allowed in rooms. The community kitchen has an air fryer and a toaster to share."}}, {"@type": "Question", "name": "Can you bring hot plates to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hot plates and warmers of any kind are prohibited."}}, {"@type": "Question", "name": "Can you bring space heaters to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The handbook approves an electric space heater with auto shut off and tip over safety, up to 1000 watts. The move information page lists space heaters as prohibited. Ask Housing first."}}, {"@type": "Question", "name": "Can you bring power strips to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A surge protector is on the bring list. Extension cords and multiple plug adapters are not allowed, and power strips may not plug into each other."}}, {"@type": "Question", "name": "Can you bring candles and scents to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Candles, incense, wax warmers and plug in scent makers of any kind are prohibited."}}, {"@type": "Question", "name": "Can you bring lights to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The handbook says no strip lights on furniture or the building. Sunlamps and halogen lamps are not allowed."}}, {"@type": "Question", "name": "Can you bring hanging things to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Push pins, 3M Command strips and blue tape are encouraged. Screws, large nails and double stick tape are not recommended, and you may not paint."}}, {"@type": "Question", "name": "Can you bring a furniture to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. University furniture must stay in the room, and extra furniture and water beds are not allowed. The handbook does not mention lofting."}}, {"@type": "Question", "name": "Can you bring bikes to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Bikes may be kept in your room or on an outside rack, not in hallways. Bring a heavy duty lock."}}, {"@type": "Question", "name": "Can you bring overnight guests to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. One overnight guest per room per night, checked in by midnight Sunday to Wednesday or 3 a.m. Thursday to Saturday. Guests may stay up to three nights in a row and six nights in 30 days."}}, {"@type": "Question", "name": "Are pets allowed at UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only fish in a tank of up to 10 gallons, unplugged during breaks, plus approved service and emotional support animals."}}, {"@type": "Question", "name": "Can you bring an alcohol to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Alcohol is not allowed at residence hall events, and staff may take alcohol held against the alcohol policy. Check the university policy for details."}}, {"@type": "Question", "name": "Can you bring smoking and vaping to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Smoking, vaping and other tobacco products are prohibited in university facilities at all times."}}, {"@type": "Question", "name": "Can you bring amplified instruments to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Amplified instruments and drum sets are on the prohibited list."}}, {"@type": "Question", "name": "Can you bring weapons and cooking knives to UNT Dallas?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cooking knives, firearms, fireworks, explosives and other weapons are on the prohibited list."}}]}</script>
