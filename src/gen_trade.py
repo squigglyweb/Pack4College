@@ -697,7 +697,43 @@ tj['sources'] = [('Tulsa Welding School: student housing assistance', TWSH), ('C
                  ('Tulsa Welding School: Jacksonville campus', TWSJ)]
 for x in (uo, um, tj): x['checked'] = 'November 27, 2026'
 ALL.append(tj)
-TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl'}
+
+# Oklahoma CHS campus. Facts checked November 27, 2026 against TWS's housing and Tulsa campus pages and CHS's Tulsa page.
+TWST = 'https://www.tws.edu/campus/tulsa/'
+CHSU = 'https://www.housingservices.com/tws/tws-tul/'
+WEATHER['tws-tulsa'] = ('Tulsa', 'Tulsa International Airport', 48.9, 28.0, 93.6, 40.96, 8.7, W + 'Tulsa,_Oklahoma', True,
+    'Normals for Tulsa International Airport from <a href="%sTulsa,_Oklahoma">Wikipedia\'s climate table</a>' % W)
+tt = copy.deepcopy(tw)
+tt = swap(tt, 'TWS Atlanta', 'TWS Tulsa')
+tt = swap(tt, 'Tulsa Welding School Atlanta Metro campus in Decatur', 'Tulsa Welding School Tulsa campus')
+tt = swap(tt, 'Tulsa Welding School Atlanta', 'Tulsa Welding School Tulsa campus')
+tt = swap(tt, 'Atlanta Metro campus', 'Tulsa campus')
+tt = swap(tt, 'near Decatur', 'in Tulsa')
+tt = swap(tt, 'to Decatur', 'to Tulsa')
+tt = swap(tt, 'Decatur', 'Tulsa')
+tt = swap(tt, 'Atlanta', 'Tulsa')
+tt.update(slug='tws-tulsa', state='Oklahoma', applyurl=CHSU, short='TWS Tulsa', name='Tulsa Welding School Tulsa campus',
+          others=['TWS Atlanta', 'TWS Jacksonville', 'UTI Houston', 'UTI Avondale', 'UTI Orlando', 'UTI Mooresville'])
+tt['metadesc'] = 'The Tulsa Welding School Tulsa campus packing list: what a CHS student apartment near campus includes, what to bring, what is not allowed, and what student housing costs each month.'
+tt['lede'] = 'Trade school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where students at the Tulsa Welding School Tulsa campus live.'
+tt['prices'] = [('Basic', '$599', '$1,109'), ('Moderate', '$659', '$1,329'), ('Premium', '$799', '$1,469'), ('Premium Plus', 'Not listed', 'Not listed')]
+TP = 'a shared bedroom at $599 to $799 a month and a private bedroom at $1,109 to $1,469 a month, depending on the category'
+tt['pricenote'] = tw['pricenote'].replace('Atlanta', 'Tulsa')
+tt['facts'] = [f if f[0] != 'Programs' else ('Programs', 'Welding, refrigeration, electrical', 'Plus electro-mechanical. Next starts listed: Dec 1, 2026 and Jan 11, 2027.') for f in tt['facts']]
+tt['know'] = [k if 'parking' not in k else 'Neither TWS nor CHS says anything about parking or public transit for Tulsa. The campus is at 2545 East 11th Street, on old Route 66.' for k in tt['know']]
+faq = []
+for q, a in tt['faq']:
+    if q.startswith('How much is housing'): a = 'On November 27, 2026, CHS listed %s. That covers rent, furniture and a utility allowance. There is also a $50 application fee and a $200 program service fee.' % TP
+    if q.startswith('Do you need a car'): a = 'Neither TWS nor CHS says. TWS says apartments are typically within 10 miles of campus, which sits at 2545 East 11th Street in Tulsa. Ask about the commute from your apartment before you sign.'
+    faq.append((q, a))
+tt['faq'] = faq
+tt['trustnote'] = "TWS's Tulsa campus page names EDUrent as its housing partner. TWS's student housing page and CHS's Tulsa page both name CHS, which is the housing shown here. Ask TWS which applies before you sign. CHS's Tulsa page says both that you can pick up to five price categories and that you must pick your top three. The CHS suggested items page lists toaster ovens under both what to bring and what not to bring."
+tt['sources'] = [('Tulsa Welding School: student housing assistance', TWSH), ('Collegiate Housing Services: Tulsa Welding School Tulsa housing', CHSU),
+                 ('Collegiate Housing Services: suggested items to bring', CHSL), ('Collegiate Housing Services: FAQ', 'https://www.housingservices.com/faq/'),
+                 ('Tulsa Welding School: Tulsa campus', TWST)]
+tt['checked'] = 'November 27, 2026'
+ALL.append(tt)
+TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)
