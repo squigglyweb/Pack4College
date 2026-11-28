@@ -733,7 +733,36 @@ tt['sources'] = [('Tulsa Welding School: student housing assistance', TWSH), ('C
                  ('Tulsa Welding School: Tulsa campus', TWST)]
 tt['checked'] = 'November 27, 2026'
 ALL.append(tt)
-TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok'}
+TXO = ['UTI Houston', 'TWS Tulsa', 'UTI Avondale', 'UTI Orlando', 'UTI Mooresville']
+WEATHER['uti-dallas'] = ('Irving', 'Dallas Love Field', 57.7, 37.9, 96.9, 39.33, 1.7, W + 'Dallas', True,
+    'Normals for Dallas Love Field, about 10 miles from campus, from <a href="%sDallas">Wikipedia\'s climate table</a>' % W)
+ud = campus('Irving', 'Texas', 'uti-dallas', 'https://www.uti.edu/support-services/housing-assistance/dallas-student-housing', 'https://www.housingservices.com/uti/dallas-tx/',
+     [('Budget', '$799', 'Not listed'), ('Basic', '$879', '$1,309'), ('Moderate', 'Not listed', '$1,339'), ('Premium', '$959', '$1,489'), ('Premium Plus', 'Not listed', 'Not listed')],
+     'a shared bedroom at $799 to $959 a month and a private bedroom at $1,309 to $1,489 a month, depending on the category',
+     'Dallas Area Rapid Transit (DART) runs buses and rail across much of Dallas County, and UTI Student Services has applications for a discounted student bus pass.',
+     'It helps, but DART buses and rail cover much of Dallas County, and UTI Student Services has applications for a discounted student bus pass. Ask about the commute from your apartment before you sign.',
+     ['UTI San Antonio'] + TXO, checked='November 28, 2026')
+ud = swap(ud, 'UTI Irving', 'UTI Dallas')
+ud['facts'] += [('Programs', 'Auto, diesel, HVAC, welding, aviation and more', 'Also electrical, industrial maintenance, robotics and wind turbine.'),
+                ('Next class starts', 'Jan 4, Jan 25, Feb 15', 'The 2027 dates UTI lists for this campus. It does not say which programs start when.')]
+ud['trustnote'] += ' CHS does not label its Dallas prices as monthly; its FAQ talks about monthly housing costs, so confirm the billing period when you apply. The campus is in Irving, and UTI calls it Dallas/Fort Worth.'
+ud['sources'] = ud['sources'] + [('UTI: Dallas/Fort Worth campus', 'https://www.uti.edu/locations/texas/dallas-fort-worth/uti-dallas-fort-worth-campus')]
+ALL.append(ud)
+
+WEATHER['uti-san-antonio'] = ('San Antonio', 'San Antonio International Airport', 63.3, 41.0, 94.9, 32.38, 0.2, W + 'San_Antonio', True,
+    'Normals for San Antonio International Airport from <a href="%sSan_Antonio">Wikipedia\'s climate table</a>' % W)
+us = campus('San Antonio', 'Texas', 'uti-san-antonio', 'https://www.uti.edu/support-services/housing-assistance/san-antonio-student-housing', 'https://www.housingservices.com/uti/san-antonio/',
+     [('Budget', '$649', 'Not listed'), ('Basic', 'Not listed', '$1,049'), ('Moderate', 'Not listed', 'Not listed'), ('Premium', '$919', '$1,169'), ('Premium Plus', 'Not listed', 'Not listed')],
+     'a shared bedroom at $649 to $919 a month and a private bedroom at $1,049 to $1,169 a month, depending on the category',
+     'UTI does not say whether you need a car in San Antonio. Ask the campus about the commute from your apartment before you move.',
+     'UTI does not say. Neither its housing page nor CHS mentions transit or parking for San Antonio. Ask the campus about the commute from your apartment before you sign.',
+     ['UTI Dallas'] + TXO, checked='November 28, 2026')
+us['facts'] += [('Programs', 'HVAC, welding, aviation, electrical and more', 'Also industrial maintenance, robotics and wind turbine. No auto or diesel listed.'),
+                ('Next class starts', 'Jan 4, Jan 25, Feb 15', 'The 2027 dates UTI lists for this campus. It does not say which programs start when.')]
+us['trustnote'] += ' CHS does not label its San Antonio prices as monthly; UTI describes one monthly payment, so confirm the billing period when you apply.'
+us['sources'] = us['sources'] + [('UTI: San Antonio campus', 'https://www.uti.edu/locations/texas/san-antonio')]
+ALL.append(us)
+TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)
