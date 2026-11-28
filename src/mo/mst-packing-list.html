@@ -1,0 +1,502 @@
+<title>Pack4College Missouri S&amp;T Sample</title>
+<meta name="description" content="The Missouri S&amp;T dorm packing list: bed size, what to bring and what is banned in Missouri University of Science and Technology residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Missouri University of Science and Technology: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>Missouri University of Science and Technology</em></h1>
+    <p class="lede">The Missouri S&amp;T dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against Missouri S&amp;T Residential Life&#x27;s Miner Move-In page and 2025 to 2026 Residence Hall Guide on November 27, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Missouri S&amp;T housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Missouri S&amp;T dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>The Miner Move-In bring list says Twin Sheets (Extra Long).</small></dd></div><div><dt>Fridge</dt><dd>Up to 3 cubic feet<small>A fridge may be no larger than three cubic feet, and a room or suite may not have more fridges than beds.</small></dd></div><div><dt>Microwave</dt><dd>Small only<small>The Residence Hall Guide says 700 watts or less. The move-in page lists microwaves over 0.8 cubic feet as items that may be taken.</small></dd></div><div><dt>Hanging things</dt><dd>Push pins only<small>Only push pins, monkey hooks or push pin hangers. Command strips and tape are not allowed.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>Fish in a tank of 10 gallons or less. An approved emotional support animal stays in the student&#x27;s own room.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">All university furniture must stay in the room, and rooms must be returned to their original condition before you check out.</p>
+    <p class="src">Source: <a href="https://reslife.mst.edu/minermove-in/">Missouri S&amp;T Residential Life: Miner Move-In</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Rolla: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>41° high, 22° low</dd></div><div><dt>July</dt><dd>89° high</dd></div><div><dt>Snow</dt><dd>17.3 inches a year</dd></div><div><dt>Rain</dt><dd>47 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for the Missouri S&amp;T station in Rolla, as listed in <a href="https://en.wikipedia.org/wiki/Rolla,_Missouri">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Missouri S&amp;T rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Sticker required<small>Campus parking stickers come from the university police station. At move-in, park in H lot across from the Innovation Lab. We did not find a price.</small></dd></div><div><dt>Mail</dt><dd>Bring your ID<small>Take your student ID to the front desk to sign for a package.</small></dd></div><div><dt>Laundry</dt><dd>Free<small>There is no cost to do laundry in your own building. Liquid detergent only.</small></dd></div><div><dt>Breaks</dt><dd>Rooms inspected<small>Rooms are routinely inspected during holiday breaks after students leave. The guide we read does not give closing dates.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://reslife.mst.edu/media/studentsupport/reslife/documents/currentdocuments/ResHallGuide%202025-2026.pdf">Missouri S&amp;T Residential Life: Residence Hall Guide 2025 to 2026 (PDF)</a>, <a href="https://reslife.mst.edu/minermove-in/">Missouri S&amp;T Residential Life: Miner Move-In</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Missouri S&amp;T page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Missouri S&amp;T.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Missouri S&amp;T?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="air fryer">Air fryer</button><button type="button" id="chip-3" data-q="command strips">Command strips</button><button type="button" id="chip-4" data-q="candle warmer">Candle warmer</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Missouri S&amp;T's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Items that may be confiscated</h2>
+    <ul class="banned"><li>Candles and incense (candle warmers are allowed)</li><li>Halogen lamps over 300 watts, and lamps with several poseable arms or plastic covers</li><li>Open coil space heaters</li><li>Fridges over 3 cubic feet and microwaves over 0.8 cubic feet</li><li>George Foreman grills, toasters, toaster ovens, air fryer ovens and air fryers over 6 quarts</li><li>Grills and camp stoves</li></ul><details class="fold"><summary>Show all 15</summary><ul class="banned"><li>Command strips, scotch, duct or electrical tape and gum type adhesives</li><li>Laundry pods, powders and tablets</li><li>Lofts or bunking kits not provided by the university</li><li>Fireworks, explosives, hazardous chemicals and flammable materials</li><li>Firearms, tasers and stun devices, sling shots, bows and arrows</li><li>Toy guns and outdoor sports equipment used inside</li><li>Alcohol and illegal drugs</li><li>Tobacco, e-cigarettes and vapes</li><li>Pets other than fish</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Candle warmers</h3><p>Candles and incense are banned, but the move-in page says candle warmers are permitted.</p></div>
+    <p class="note">The Residence Hall Guide we read is for 2025 to 2026. Laundry is free, but the machines take liquid detergent only.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Command strips or tape.</b> <span>Only push pins and monkey hooks are approved.</span></li><li><b>Laundry pods.</b> <span>The machines take liquid detergent only.</span></li><li><b>Your own loft kit.</b> <span>Lofts not provided by the university are not allowed.</span></li><li><b>Candles or incense.</b> <span>Bring a candle warmer instead.</span></li><li><b>A toaster oven or George Foreman grill.</b> <span>Both are banned.</span></li><li><b>A big fridge.</b> <span>Three cubic feet is the limit.</span></li></ul></details>
+    <p class="src">Source: <a href="https://reslife.mst.edu/minermove-in/">Missouri S&amp;T Residential Life: Miner Move-In</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Missouri S&amp;T</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets</b><span>The bring list says Twin Sheets (Extra Long). <a href="https://reslife.mst.edu/minermove-in/">See Missouri S&amp;T&#x27;s Miner Move-In page</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Missouri S&amp;T rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Bedding and pillows</b><span>Linens are on the bring list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-3"><div><b>Surge protector</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Missouri S&amp;T rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Computer, phone charger and flash drive</b><span>All on the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Small fan</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Missouri S&amp;T rules</span><b>Small desk fan</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-6"><div><b>Mini fridge, 3 cubic feet or less</b><span>No bigger than three cubic feet.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact refrigerator 3 cubic feet</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Coffee pot with an enclosed element</b><span>Allowed if the element is enclosed.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Single serve coffee maker</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-8"><div><b>Liquid laundry detergent</b><span>The machines take liquid only, with no pods or powders.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Missouri S&amp;T rules</span><b>Liquid laundry detergent</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Laundry bag and towels</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Toiletries and a first aid kit</b><span>On the bring list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-11"><div><b>Push pins or monkey hooks</b><span>The only approved way to hang things.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Missouri S&amp;T rules</span><b>Monkey hooks for drywall</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Cleaning supplies, broom and dust pan</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Candle warmer</b><span>Allowed, unlike candles.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Candle warmer lamp</b><button type="button" class="shop" id="shop-l13">Shop this pick</button></div></div></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Bring a government issued ID to pick up your Miner Student ID at check in, plus your Social Security card. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Up to 3 cubic feet. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Small only. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Missouri+University+of+Science+and+Technology">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Missouri+University+of+Science+and+Technology">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Missouri S&amp;T checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Missouri S&amp;T checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Missouri S&amp;T move-in questions</h2>
+    <div><details id="faq-0"><summary>Do freshmen have to live on campus?</summary><p>Yes. Students with fewer than 60 credit hours after high school, or under 21, must live in university approved housing: the residence halls, fraternity and sorority houses, or Campus Christian House.</p></details><details id="faq-1"><summary>When is move-in?</summary><p>For Fall 2026, first year students moved in August 16 at the Innovation Lab, and returning students moved in August 22. S&amp;T has not posted 2027 dates.</p></details><details id="faq-2"><summary>Can friends stay over?</summary><p>Yes. Overnight guests must be registered, may stay no more than three nights in a row, and a resident may host nine nights a month at most.</p></details><details id="faq-3"><summary>Does laundry cost money?</summary><p>No. Laundry in your own building is free, but use liquid detergent only.</p></details><details id="faq-4"><summary>What are the residence halls?</summary><p>Thomas Jefferson Hall (traditional), Residential Commons (suites), University Commons and Miner Village (apartments) and Rolla Suites (efficiencies).</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Missouri S&amp;T dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 18 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to Missouri S&amp;T?</summary><p>Yes, with limits. Up to three cubic feet, and no more fridges than beds in a room or suite.</p></details><details id="qa-1"><summary>Can you bring a microwave to Missouri S&amp;T?</summary><p>Yes, with limits. The guide allows microwaves of 700 watts or less. The move-in page lists microwaves over 0.8 cubic feet as items that may be taken.</p></details><details id="qa-2"><summary>Can you bring an air fryer to Missouri S&amp;T?</summary><p>Yes, with limits. The guide bans air fryers over 6 quarts and air fryer ovens. Ask Residential Life before bringing a smaller one.</p></details><details id="qa-3"><summary>Can you bring toasters and grills to Missouri S&amp;T?</summary><p>No. George Foreman grills, toasters, toaster ovens, grills and camp stoves are not allowed.</p></details><details id="qa-4"><summary>Can you bring a coffee maker to Missouri S&amp;T?</summary><p>Yes, with limits. Coffee pots are fine if the heating element is enclosed.</p></details><details id="qa-5"><summary>Can you bring candles and warmers to Missouri S&amp;T?</summary><p>Yes, with limits. Candles, incense and open flames are banned. Candle warmers are permitted.</p></details><details id="qa-6"><summary>Can you bring lamps to Missouri S&amp;T?</summary><p>Yes, with limits. Halogen lamps must be 300 watts or less. Lamps with several poseable arms or plastic covers are not allowed.</p></details><details id="qa-7"><summary>Can you bring space heaters to Missouri S&amp;T?</summary><p>No. Open coil space heaters are on the confiscated list.</p></details><details id="qa-8"><summary>Can you bring hanging things to Missouri S&amp;T?</summary><p>Yes, with limits. Only push pins, monkey hooks or push pin hangers. No Command strips, tape or gum adhesives, and no holes drilled.</p></details><details id="qa-9"><summary>Can you bring lofts to Missouri S&amp;T?</summary><p>No. Lofts and bunking kits not provided by the university are not allowed.</p></details><details id="qa-10"><summary>Can you bring a laundry to Missouri S&amp;T?</summary><p>Yes, with limits. Laundry in your building is free. Use liquid detergent only, with no pods, powders or tablets.</p></details><details id="qa-11"><summary>Can you bring a surge protector to Missouri S&amp;T?</summary><p>Yes. A surge protector is on the bring list. Do not tamper with or alter outlets or wiring.</p></details><details id="qa-12"><summary>Can you bring TV and game systems to Missouri S&amp;T?</summary><p>Yes. Both are on the bring list.</p></details><details id="qa-13"><summary>Are pets allowed at Missouri S&amp;T?</summary><p>Yes, with limits. Fish only, in a tank of 10 gallons or less. Emotional support animals are limited to the student&#x27;s room.</p></details><details id="qa-14"><summary>Can you bring guests to Missouri S&amp;T?</summary><p>Yes, with limits. Visits run 8 a.m. to midnight with roommates&#x27; approval. Overnight guests must be registered, may stay no more than three nights in a row, and nine nights a month at most.</p></details><details id="qa-15"><summary>Can you bring smoking and vaping to Missouri S&amp;T?</summary><p>No. All tobacco products, e-cigarettes and vapes are banned on campus.</p></details><details id="qa-16"><summary>Can you bring an alcohol to Missouri S&amp;T?</summary><p>No. Students and guests may not have alcohol in the halls.</p></details><details id="qa-17"><summary>Can you bring weapons and fireworks to Missouri S&amp;T?</summary><p>No. Firearms, tasers, sling shots, bows and arrows, fireworks and explosives are not allowed.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 27, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Missouri University of Science and Technology's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>The Residence Hall Guide we read is for 2025 to 2026. It and the move-in page set microwave limits in different ways (700 watts, or 0.8 cubic feet), so check both. The pages we read do not list room furniture or say whether the halls close over winter break.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Drury</li><li>Evangel</li><li>Harris-Stowe</li><li>William Jewell</li><li>Lincoln</li><li>Lindenwood</li><li>Maryville</li><li>Missouri State</li><li>Missouri Western</li><li>Mizzou</li><li>Missouri Southern</li><li>Northwest</li><li>Rockhurst</li><li>SEMO</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Missouri University of Science and Technology. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://reslife.mst.edu/minermove-in/">Missouri S&amp;T Residential Life: Miner Move-In</a></li><li><a href="https://reslife.mst.edu/media/studentsupport/reslife/documents/currentdocuments/ResHallGuide%202025-2026.pdf">Missouri S&amp;T Residential Life: Residence Hall Guide 2025 to 2026 (PDF)</a></li><li><a href="https://reslife.mst.edu/livingoptions/">Missouri S&amp;T Residential Life: Living Options</a></li><li><a href="https://reslife.mst.edu/livingoptions/residencehalls/">Missouri S&amp;T Residential Life: Residence Halls</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-mst-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "limits", "Mini fridge", "Up to three cubic feet, and no more fridges than beds in a room or suite."], [["microwave"], "limits", "Microwave", "The guide allows microwaves of 700 watts or less. The move-in page lists microwaves over 0.8 cubic feet as items that may be taken."], [["air fryer"], "limits", "Air fryer", "The guide bans air fryers over 6 quarts and air fryer ovens. Ask Residential Life before bringing a smaller one."], [["toaster", "foreman", "grill", "camp stove", "hot plate"], "no", "Toasters and grills", "George Foreman grills, toasters, toaster ovens, grills and camp stoves are not allowed."], [["coffee", "keurig"], "limits", "Coffee maker", "Coffee pots are fine if the heating element is enclosed."], [["candle", "incense", "wax", "warmer"], "limits", "Candles and warmers", "Candles, incense and open flames are banned. Candle warmers are permitted."], [["lamp", "halogen", "light"], "limits", "Lamps", "Halogen lamps must be 300 watts or less. Lamps with several poseable arms or plastic covers are not allowed."], [["heater", "space heater"], "no", "Space heaters", "Open coil space heaters are on the confiscated list."], [["command", "tape", "poster", "hang", "push pin", "hook"], "limits", "Hanging things", "Only push pins, monkey hooks or push pin hangers. No Command strips, tape or gum adhesives, and no holes drilled."], [["loft", "bunk", "bed riser"], "no", "Lofts", "Lofts and bunking kits not provided by the university are not allowed."], [["laundry", "detergent", "pods"], "limits", "Laundry", "Laundry in your building is free. Use liquid detergent only, with no pods, powders or tablets."], [["surge", "power strip", "extension"], "yes", "Surge protector", "A surge protector is on the bring list. Do not tamper with or alter outlets or wiring."], [["tv", "game", "console"], "yes", "TV and game systems", "Both are on the bring list."], [["pet", "fish", "dog", "cat", "esa", "emotional support"], "limits", "Pets", "Fish only, in a tank of 10 gallons or less. Emotional support animals are limited to the student's room."], [["guest", "visitor", "overnight"], "limits", "Guests", "Visits run 8 a.m. to midnight with roommates' approval. Overnight guests must be registered, may stay no more than three nights in a row, and nine nights a month at most."], [["vape", "smok", "cigarette", "tobacco"], "no", "Smoking and vaping", "All tobacco products, e-cigarettes and vapes are banned on campus."], [["alcohol", "beer"], "no", "Alcohol", "Students and guests may not have alcohol in the halls."], [["weapon", "gun", "taser", "bow", "firework"], "no", "Weapons and fireworks", "Firearms, tasers, sling shots, bows and arrows, fireworks and explosives are not allowed."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Missouri S&T", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do freshmen have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Students with fewer than 60 credit hours after high school, or under 21, must live in university approved housing: the residence halls, fraternity and sorority houses, or Campus Christian House."}}, {"@type": "Question", "name": "When is move-in?", "acceptedAnswer": {"@type": "Answer", "text": "For Fall 2026, first year students moved in August 16 at the Innovation Lab, and returning students moved in August 22. S&T has not posted 2027 dates."}}, {"@type": "Question", "name": "Can friends stay over?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Overnight guests must be registered, may stay no more than three nights in a row, and a resident may host nine nights a month at most."}}, {"@type": "Question", "name": "Does laundry cost money?", "acceptedAnswer": {"@type": "Answer", "text": "No. Laundry in your own building is free, but use liquid detergent only."}}, {"@type": "Question", "name": "What are the residence halls?", "acceptedAnswer": {"@type": "Answer", "text": "Thomas Jefferson Hall (traditional), Residential Commons (suites), University Commons and Miner Village (apartments) and Rolla Suites (efficiencies)."}}, {"@type": "Question", "name": "Can you bring a mini fridge to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Up to three cubic feet, and no more fridges than beds in a room or suite."}}, {"@type": "Question", "name": "Can you bring a microwave to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The guide allows microwaves of 700 watts or less. The move-in page lists microwaves over 0.8 cubic feet as items that may be taken."}}, {"@type": "Question", "name": "Can you bring an air fryer to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The guide bans air fryers over 6 quarts and air fryer ovens. Ask Residential Life before bringing a smaller one."}}, {"@type": "Question", "name": "Can you bring toasters and grills to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. George Foreman grills, toasters, toaster ovens, grills and camp stoves are not allowed."}}, {"@type": "Question", "name": "Can you bring a coffee maker to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Coffee pots are fine if the heating element is enclosed."}}, {"@type": "Question", "name": "Can you bring candles and warmers to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Candles, incense and open flames are banned. Candle warmers are permitted."}}, {"@type": "Question", "name": "Can you bring lamps to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Halogen lamps must be 300 watts or less. Lamps with several poseable arms or plastic covers are not allowed."}}, {"@type": "Question", "name": "Can you bring space heaters to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Open coil space heaters are on the confiscated list."}}, {"@type": "Question", "name": "Can you bring hanging things to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only push pins, monkey hooks or push pin hangers. No Command strips, tape or gum adhesives, and no holes drilled."}}, {"@type": "Question", "name": "Can you bring lofts to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lofts and bunking kits not provided by the university are not allowed."}}, {"@type": "Question", "name": "Can you bring a laundry to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Laundry in your building is free. Use liquid detergent only, with no pods, powders or tablets."}}, {"@type": "Question", "name": "Can you bring a surge protector to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A surge protector is on the bring list. Do not tamper with or alter outlets or wiring."}}, {"@type": "Question", "name": "Can you bring TV and game systems to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both are on the bring list."}}, {"@type": "Question", "name": "Are pets allowed at Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Fish only, in a tank of 10 gallons or less. Emotional support animals are limited to the student's room."}}, {"@type": "Question", "name": "Can you bring guests to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Visits run 8 a.m. to midnight with roommates' approval. Overnight guests must be registered, may stay no more than three nights in a row, and nine nights a month at most."}}, {"@type": "Question", "name": "Can you bring smoking and vaping to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. All tobacco products, e-cigarettes and vapes are banned on campus."}}, {"@type": "Question", "name": "Can you bring an alcohol to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Students and guests may not have alcohol in the halls."}}, {"@type": "Question", "name": "Can you bring weapons and fireworks to Missouri S&T?", "acceptedAnswer": {"@type": "Answer", "text": "No. Firearms, tasers, sling shots, bows and arrows, fireworks and explosives are not allowed."}}]}</script>
