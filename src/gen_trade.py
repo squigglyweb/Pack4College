@@ -855,7 +855,41 @@ es['sources'] = [('Auguste Escoffier School of Culinary Arts: student housing', 
                  ('Auguste Escoffier School of Culinary Arts: Austin campus', ESCC), ('Escoffier: tuition', 'https://www.escoffier.edu/admissions-aid/tuition/')]
 es['checked'] = 'November 28, 2026'
 ALL.append(es)
-TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx'}
+# Escoffier Boulder. Facts checked November 28, 2026 against Escoffier's housing, Boulder campus and program pages and CHS's Boulder page.
+ESBC = 'https://www.escoffier.edu/about/campuses/boulder/'
+ESBU = 'https://www.housingservices.com/auguste-escoffier/boulder-co/'
+WEATHER['escoffier-boulder'] = ('Boulder', 'the Boulder weather station', 47.0, 21.5, 88.0, 21.23, 92.8, W + 'Boulder,_Colorado', True,
+    'Normals for the Boulder weather station from <a href="%sBoulder,_Colorado">Wikipedia\'s climate table</a>' % W)
+EBP = 'a shared bedroom at $1,039 to $1,199 a month and a private bedroom at $1,779 a month, depending on the category'
+eb = copy.deepcopy(es)
+eb = swap(eb, 'Escoffier Austin', 'Escoffier Boulder')
+eb.update(slug='escoffier-boulder', state='Colorado', applyurl=ESBU, short='Escoffier Boulder', name='Auguste Escoffier School of Culinary Arts Boulder campus',
+          others=['Escoffier Austin', 'UTI Avondale', 'TWS Tulsa', 'UTI Dallas', 'UTI Houston', 'TWS Houston'])
+eb['metadesc'] = 'The Auguste Escoffier School of Culinary Arts Boulder packing list: what a CHS student apartment near campus includes, what to bring, what is not allowed, and what student housing costs each month.'
+eb['lede'] = 'Culinary school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where students at the Auguste Escoffier School of Culinary Arts in Boulder live.'
+eb['facts'] = [('Programs', 'Culinary arts, baking and pastry', 'Diplomas and Associate of Occupational Studies degrees. Next start listed: January 4, 2027.') if f[0] == 'Programs' else f for f in eb['facts']]
+eb['chslead'] = "Escoffier's Boulder campus refers students to Collegiate Housing Services for housing. If you are moving to Boulder on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why."
+eb['versus'] = 'The other route is finding an apartment of your own in Boulder. That is the better fit if you are bringing family or a pet.'
+eb['prices'] = [('Basic', '$1,039', 'Not listed'), ('Moderate', '$1,119', '$1,779'), ('Premium', '$1,199', 'Not listed'), ('Premium Plus', 'Not listed', 'Not listed')]
+eb['pricenote'] = es['pricenote'].replace('Austin', 'Boulder')
+eb['know'] = [k if 'parking' not in k else 'Neither Escoffier nor CHS says anything about parking or public transit for Boulder. The campus is at 637 South Broadway, Suite H.' for k in eb['know']]
+faq = []
+for q, a in eb['faq']:
+    if q.startswith('Where do'): q, a = 'Where do Escoffier Boulder students live?', 'Escoffier does not have on-campus housing. It refers Boulder students to Collegiate Housing Services, which places students in furnished apartments shared with other students near campus.'
+    if q.startswith('How much is housing'): q, a = 'How much is housing at Escoffier Boulder?', 'On November 28, 2026, CHS listed %s. That covers rent, furniture and a utility allowance. There is also a $50 application fee and a $200 program service fee.' % EBP
+    if q.startswith('How many roommates'): a = 'Two students share a bedroom in shared housing. CHS says a two-bedroom holds three to four students and a three or four-bedroom holds four to six, while its FAQ says two to four and three to six, and the same Boulder page also says three bedrooms is the most.'
+    if q.startswith('Do you need a car'): q, a = 'Do you need a car in Boulder?', 'Neither Escoffier nor CHS says. CHS says its locations are close to campus, shopping and public transit. Ask about the commute from your apartment before you sign.'
+    faq.append((q, a))
+eb['faq'] = faq
+eb['trustnote'] = ("Escoffier calls its housing referral provider a third-party entity that operates independently of the school. Escoffier says tuition includes a toolkit and uniforms but does not list what the toolkit holds. "
+                   "If it includes knives, ask CHS how to keep them, since its do-not-bring list includes pocket knives. CHS's Boulder page says both that you can pick up to five price categories and that you must pick your top three, and only three categories show a price. "
+                   "CHS does not label its Boulder prices as monthly; we read them as per student per month, as on its other campus pages.")
+eb['sources'] = [('Auguste Escoffier School of Culinary Arts: student housing', ESCH), ('Collegiate Housing Services: Escoffier Boulder housing', ESBU),
+                 ('Collegiate Housing Services: suggested items to bring', CHSL), ('Collegiate Housing Services: FAQ', 'https://www.housingservices.com/faq/'),
+                 ('Auguste Escoffier School of Culinary Arts: Boulder campus', ESBC), ('Escoffier: tuition', 'https://www.escoffier.edu/admissions-aid/tuition/')]
+eb['checked'] = 'November 28, 2026'
+ALL.append(eb)
+TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)
