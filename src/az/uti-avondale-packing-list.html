@@ -2,7 +2,7 @@
 <meta name="description" content="The UTI Avondale packing list: what a CHS student apartment near Phoenix includes, what to bring for the desert heat, what is not allowed, and what student housing costs each month.">
 <meta property="og:title" content="What to Pack for UTI Avondale: Apartment Packing List and Student Housing">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&display=swap">
 <style>
 /* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
 :root {
@@ -219,6 +219,27 @@ h2 { scroll-margin-top: 16px; }
 @keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 
+/* CHS ad: wears the CHS new-look colors (deep navy, gold), not the Pack4College theme, so it reads as CHS's own ad */
+.chsad { background: #061E39; color: #fff; border-radius: 10px; padding: 22px 18px 20px; margin: 1.75rem 0; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; }
+.chsad::after { content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; border: 28px solid rgba(233,183,70,0.14); pointer-events: none; }
+.chsad .adlabel { font-size: 0.66rem; letter-spacing: 0.09em; text-transform: uppercase; color: #9FB3C8; }
+.chsad .who { display: block; margin-top: 0.7rem; font-family: Montserrat, Inter, sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: #FFD45B; }
+.chsad .big { font-family: Montserrat, Inter, sans-serif; font-weight: 700; font-size: clamp(1.5rem, 5.2vw, 2.1rem); line-height: 1.12; margin: 0.35rem 0 0.5rem; color: #fff; text-wrap: balance; letter-spacing: 0; text-transform: none; }
+.chsad .big em { font-style: normal; color: #E9B746; }
+.chsad p.say { margin: 0; color: #D7E1EC; max-width: 34rem; font-size: 0.98rem; }
+.chsad ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; padding: 0; margin: 0.9rem 0 0; }
+.chsad ul li { font-size: 0.78rem; font-weight: 600; color: #061E39; background: #FFD45B; border-radius: 999px; padding: 4px 11px; }
+.chsad .row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 1.1rem; }
+.chsad a.go { display: inline-flex; align-items: center; text-align: center; min-height: 52px; background: #E9B746; color: #061E39; font-family: Montserrat, Inter, sans-serif; font-weight: 700; text-decoration: none; padding: 14px 22px; border-radius: 7px; }
+.chsad a.go:hover, .chsad a.go:focus-visible { background: #FFD45B; }
+.chsad .tel { font-size: 0.9rem; color: #D7E1EC; }
+.chsad .tel b { color: #fff; }
+.chsad.slim { padding: 16px 16px; margin: 1rem 0; }
+.chsad.slim .big { font-size: 1.2rem; margin: 0.3rem 0 0; }
+.chsad.slim .row { margin-top: 0.8rem; }
+.chsad.slim a.go { min-height: 46px; padding: 10px 18px; }
+@media (max-width: 520px) { .chsad a.go { width: 100%; justify-content: center; } }
+@media (min-width: 760px) { .chsad { padding: 30px 32px 28px; } .chsad.slim { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 24px; } .chsad.slim .row { margin-top: 0; flex: none; } }
 .track { display: inline-block; margin-top: 1.5rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--tape); border: 1px solid var(--tape); padding: 3px 8px; }
 .tagline { margin-top: 0.9rem; font-weight: 600; color: var(--band-ink); max-width: 34rem; }
 .track + h1 { margin-top: 0.75rem; }
@@ -283,7 +304,6 @@ h2 { scroll-margin-top: 16px; }
     <p class="src">Numbers: Monthly averages from <a href="https://en.wikipedia.org/wiki/Avondale,_AZ">Wikipedia's climate table for Avondale</a>, which names no station. These are not NOAA normals. The packing advice is ours. Checked November 2026.</p>
   </section>
 
-  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
 
   <section class="chs" aria-labelledby="chs-h">
     <span class="badge">Our housing pick</span>
@@ -357,7 +377,7 @@ h2 { scroll-margin-top: 16px; }
 <li><label><input type="checkbox" id="i-8"><div><b>Windshield sunshade</b><span>If you drive, a car parked in July gets too hot to touch.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Foldable windshield sunshade</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
 <li><label><input type="checkbox" id="i-9"><div><b>Light, breathable clothes and one hoodie</b><span>Mornings from December to February average in the low 40s.</span></div></label></li>
 </ul></details>
-<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<aside class="chsad slim" aria-label="Advertisement"><div><span class="adlabel">Advertisement</span><p class="big">Still need a place near UTI Avondale? <em>CHS has you.</em></p></div><div class="row"><a class="go" rel="sponsored" href="https://www.housingservices.com/uti/avondale-az/shared/">Find your housing</a></div></aside>
 <details class="group"><summary><h3>Bathroom</h3><span class="gc"></span></summary><ul class="items">
 <li><label><input type="checkbox" id="i-10"><div><b>Towels</b><span>On the CHS list.</span></div></label></li>
 <li><label><input type="checkbox" id="i-11"><div><b>Shower liner and a bathroom rug</b><span>The apartment bathroom is yours and your roommates&#x27; to set up.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Shower curtain liner</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
@@ -418,7 +438,7 @@ h2 { scroll-margin-top: 16px; }
     <div><details id="faq-0"><summary>Where do UTI Avondale students live?</summary><p>UTI Avondale works with Collegiate Housing Services. Students moving alone usually choose CHS shared housing, a furnished apartment shared with other students, typically within 10 miles of campus. Students who want their own place can use CHS independent housing.</p></details><details id="faq-1"><summary>What size sheets do you need?</summary><p>Standard twin. CHS apartments come with twin beds, not the Twin XL beds most college dorms use.</p></details><details id="faq-2"><summary>How much is housing at UTI Avondale?</summary><p>On November 27, 2026, CHS listed a shared bedroom at $799 to $919 a month and a private bedroom at $1,229 to $1,469 a month, depending on the category. That covers rent, furniture and a utility allowance. There is also a $50 application fee and a $180 program service fee.</p></details><details id="faq-3"><summary>Is the apartment furnished?</summary><p>Yes. CHS provides living room, dining room and bedroom furniture, including twin beds. Heat and air conditioning are included in a utility allowance. You bring linens, cookware, food, clothes and cleaning supplies.</p></details><details id="faq-4"><summary>How many roommates will you have?</summary><p>UTI says the typical setup is four students in a two-bedroom, two-bathroom apartment. CHS says a two-bedroom is typically shared by three or four students and larger apartments by four to six, with two students in each shared bedroom.</p></details><details id="faq-5"><summary>How hot does it get in Avondale?</summary><p>Very. Average highs are 103 to 105 degrees in June, July and August, and they stay at or above 100 all summer. Winters are mild, with highs in the mid 60s and lows in the low 40s.</p></details><details id="faq-6"><summary>Do you need your own tools?</summary><p>UTI says it provides access to most of the industry-standard tools and equipment you need for training. Some programs may ask you to buy a digital multimeter.</p></details><details id="faq-7"><summary>Do you need a car in Avondale?</summary><p>Not always. Valley Metro runs bus service, and UTI sells monthly bus passes at the campus Accounting Office. Zoom is an in-city bus that serves Avondale and Goodyear.</p></details><details id="faq-8"><summary>Can you bring a pet?</summary><p>Not to CHS shared housing, where animals are on the do-not-bring list. Ask CHS about independent housing if you are bringing a pet.</p></details></div>
   </section>
 
-  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+  <aside class="chsad" aria-label="Advertisement"><span class="adlabel">Advertisement</span><span class="who">Collegiate Housing Services</span><p class="big">Start at UTI Avondale with <em>Confidence.</em></p><p class="say">Furnished apartments near campus, a roommate matched for you, and real people to call when you need them.</p><ul><li>Since 1988</li><li>150+ campuses</li><li>Real people</li></ul><div class="row"><a class="go" rel="sponsored" href="https://www.housingservices.com/uti/avondale-az/shared/">Find your UTI Avondale housing</a><span class="tel">Or call <b>1-800-866-8346</b></span></div></aside>
 
   <section aria-labelledby="qa-h">
     <h2 id="qa-h">CHS housing rules, item by item</h2>

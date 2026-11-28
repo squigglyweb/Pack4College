@@ -6,6 +6,27 @@ exec(open(D + '/gen.py').read().split("\nNO2027")[0])
 
 CHECKED = 'November 26, 2026'
 XCSS = '''
+/* CHS ad: wears the CHS new-look colors (deep navy, gold), not the Pack4College theme, so it reads as CHS's own ad */
+.chsad { background: #061E39; color: #fff; border-radius: 10px; padding: 22px 18px 20px; margin: 1.75rem 0; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; }
+.chsad::after { content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; border: 28px solid rgba(233,183,70,0.14); pointer-events: none; }
+.chsad .adlabel { font-size: 0.66rem; letter-spacing: 0.09em; text-transform: uppercase; color: #9FB3C8; }
+.chsad .who { display: block; margin-top: 0.7rem; font-family: Montserrat, Inter, sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: #FFD45B; }
+.chsad .big { font-family: Montserrat, Inter, sans-serif; font-weight: 700; font-size: clamp(1.5rem, 5.2vw, 2.1rem); line-height: 1.12; margin: 0.35rem 0 0.5rem; color: #fff; text-wrap: balance; letter-spacing: 0; text-transform: none; }
+.chsad .big em { font-style: normal; color: #E9B746; }
+.chsad p.say { margin: 0; color: #D7E1EC; max-width: 34rem; font-size: 0.98rem; }
+.chsad ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; padding: 0; margin: 0.9rem 0 0; }
+.chsad ul li { font-size: 0.78rem; font-weight: 600; color: #061E39; background: #FFD45B; border-radius: 999px; padding: 4px 11px; }
+.chsad .row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 1.1rem; }
+.chsad a.go { display: inline-flex; align-items: center; text-align: center; min-height: 52px; background: #E9B746; color: #061E39; font-family: Montserrat, Inter, sans-serif; font-weight: 700; text-decoration: none; padding: 14px 22px; border-radius: 7px; }
+.chsad a.go:hover, .chsad a.go:focus-visible { background: #FFD45B; }
+.chsad .tel { font-size: 0.9rem; color: #D7E1EC; }
+.chsad .tel b { color: #fff; }
+.chsad.slim { padding: 16px 16px; margin: 1rem 0; }
+.chsad.slim .big { font-size: 1.2rem; margin: 0.3rem 0 0; }
+.chsad.slim .row { margin-top: 0.8rem; }
+.chsad.slim a.go { min-height: 46px; padding: 10px 18px; }
+@media (max-width: 520px) { .chsad a.go { width: 100%; justify-content: center; } }
+@media (min-width: 760px) { .chsad { padding: 30px 32px 28px; } .chsad.slim { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 24px; } .chsad.slim .row { margin-top: 0; flex: none; } }
 .track { display: inline-block; margin-top: 1.5rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--tape); border: 1px solid var(--tape); padding: 3px 8px; }
 .tagline { margin-top: 0.9rem; font-weight: 600; color: var(--band-ink); max-width: 34rem; }
 .track + h1 { margin-top: 0.75rem; }
@@ -41,6 +62,21 @@ XCSS = '''
 
 TPL = open(D + '/trade_tpl.html').read() if os.path.exists(D + '/trade_tpl.html') else None
 
+def chsad(s, slim=False):
+    """CHS ad in the CHS new-look colors, linked to this school's CHS housing page."""
+    a = (e(s['applyurl']), e(s['short']))
+    if slim:
+        return ('<aside class="chsad slim" aria-label="Advertisement"><div><span class="adlabel">Advertisement</span>'
+                '<p class="big">Still need a place near %s? <em>CHS has you.</em></p></div>'
+                '<div class="row"><a class="go" rel="sponsored" href="%s">Find your housing</a></div></aside>') % (a[1], a[0])
+    return ('<aside class="chsad" aria-label="Advertisement"><span class="adlabel">Advertisement</span>'
+            '<span class="who">%s</span>'
+            '<p class="big">Start at %s with <em>Confidence.</em></p>'
+            '<p class="say">Furnished apartments near campus, a roommate matched for you, and real people to call when you need them.</p>'
+            '<ul><li>Since 1988</li><li>150+ campuses</li><li>Real people</li></ul>'
+            '<div class="row"><a class="go" rel="sponsored" href="%s">Find your %s housing</a>'
+            '<span class="tel">Or call <b>%s</b></span></div></aside>') % (e(s['partner']), a[1], a[0], a[1], e(s['phone']))
+
 def tpage(s):
     short = s['short']
     n = 0
@@ -55,7 +91,7 @@ def tpage(s):
         groups += ('<details class="group"%s><summary><h3>%s</h3><span class="gc"></span></summary><ul class="items">\n%s</ul></details>\n'
                    % ('', e(gname), lis))
         if gi == 1:
-            groups += AD + '\n'
+            groups += chsad(s, True) + '\n'
     facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in s['facts'])
     if len(s['facts']) > 4:
         fl = ['<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in s['facts']]
@@ -86,7 +122,7 @@ def tpage(s):
              srcs=srcs, slug=s['slug'], why=why, know=know, prices=prices, pricenote=e(s['pricenote']), chslead=e(s['chslead']),
              versus=e(s['versus']), applyurl=e(s['applyurl']), phone=e(s['phone']), listnote=e(s['listnote']),
              src_school=srcline(*s['sources'][0]), src_partner=srcline(*s['sources'][1]), src_list=srcline(*s['sources'][2]),
-             qahtml=qahtml, qan=str(len(qa)), topbtn=TOPBTN, go=go(s['name'] + ', ' + s.get('state', 'North Carolina')), weather=weather(s['slug']), ld=faq_ld(list(s['faq']) + qa), ad=AD, flag=flag,
+             qahtml=qahtml, qan=str(len(qa)), topbtn=TOPBTN, go=go(s['name'] + ', ' + s.get('state', 'North Carolina')), weather=weather(s['slug']), ld=faq_ld(list(s['faq']) + qa), ad=chsad(s), flag=flag,
              rules=json.dumps([r[:4] for r in s['rules']]), shortjs=json.dumps(short), firstjs=json.dumps(first))
     out = PAGE
     for k, val in v.items():
@@ -98,7 +134,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
 <meta name="description" content="[[metadesc]]">
 <meta property="og:title" content="What to Pack for [[name]]: Apartment Packing List and Student Housing">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&display=swap">
 <style>[[css]]</style>
 
 <header class="hero">
@@ -126,7 +162,6 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
   </section>
 
   [[weather]]
-  [[ad]]
 
   <section class="chs" aria-labelledby="chs-h">
     <span class="badge">Our housing pick</span>
