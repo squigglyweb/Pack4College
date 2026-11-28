@@ -1,0 +1,486 @@
+<title>Pack4College UWL Sample</title>
+<meta name="description" content="The UWL dorm packing list: bed size, what to bring and what is banned in University of Wisconsin-La Crosse residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for University of Wisconsin-La Crosse: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>University of Wisconsin-La Crosse</em></h1>
+    <p class="lede">The UWL dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against UWL Residence Life&#x27;s moving in guide, policies and procedures page and FAQ on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against UWL housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">UWL dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>Every room has a loftable extra long twin bed, and the FAQ gives beds as 6 feet 8 inches long. UWL says to bring extra long twin bedding.</small></dd></div><div><dt>Fridge</dt><dd>Provided<small>Each room gets a 3.5 cubic foot fridge from Residence Life, and Reuter apartments have a full size one. You may bring another fridge at no charge.</small></dd></div><div><dt>Microwave</dt><dd>Bring one, 1000 watts or less<small>A small microwave of 1000 watts or less is on the bring list. Bigger ones are not allowed.</small></dd></div><div><dt>Hanging things</dt><dd>Painter&#x27;s tape only<small>Blue or green painter&#x27;s tape is the only adhesive allowed. 3M strips, hooks, tacks and nails are not.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>Only fish are allowed. Approved emotional support animals and service animals are the exception.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Rooms come with a loftable Twin XL bed, a mini fridge, black out curtains, trash and recycling bins, a small cork strip and a box fan in every hall except Eagle and Reuter.</p>
+    <p class="src">Source: <a href="https://www.uwlax.edu/reslife/orl-resources/guide-for-moving-in-and-moving-out/">UWL Residence Life: Guide for Moving In and Moving Out</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in La Crosse: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>27° high, 11° low</dd></div><div><dt>July</dt><dd>85° high</dd></div><div><dt>Snow</dt><dd>46.3 inches a year</dd></div><div><dt>Rain</dt><dd>35 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for La Crosse Regional Airport, as listed in <a href="https://en.wikipedia.org/wiki/La_Crosse,_Wisconsin">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">UWL rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Resident permit<small>Hall residents may buy an R lot permit online, first come, first served. The parking page does not give prices or say whether first year students are limited.</small></dd></div><div><dt>Breaks</dt><dd>Halls stay open<small>Halls stay open for fall, winter and spring breaks. Staying over winter break needs a Winter Break Contract.</small></dd></div><div><dt>Mail</dt><dd>Eagle Mail Center<small>Packages go to your hall address, and all mail is picked up at the Eagle Mail Center in Eagle Hall.</small></dd></div><div><dt>Move-in</dt><dd>Carts are limited<small>UWL has a limited number of wheeled carts, and they mostly help only to the outside doors. Plan on one vehicle per student.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.uwlax.edu/parking/">UWL Parking Services</a>, <a href="https://www.uwlax.edu/reslife/orl-resources/policies--procedures/">UWL Residence Life: Policies and Procedures</a>, <a href="https://www.uwlax.edu/reslife/orl-resources/frequently-asked-questions/">UWL Residence Life: Frequently Asked Questions</a>, <a href="https://www.uwlax.edu/reslife/orl-resources/guide-for-moving-in-and-moving-out/">UWL Residence Life: Guide for Moving In and Moving Out</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">UWL page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for UWL.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to UWL?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like microwave" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="microwave">Microwave</button><button type="button" id="chip-1" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-2" data-q="candles">Candles</button><button type="button" id="chip-3" data-q="command strips">Command strips</button><button type="button" id="chip-4" data-q="string lights">String lights</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from UWL's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Prohibited in the residence halls</h2>
+    <ul class="banned"><li>Microwaves over 1000 watts</li><li>Space heaters and air conditioners (unless the university provides one for medical reasons)</li><li>Open flames, and burning incense or potpourri</li><li>Non LED lights and halogen lamps</li><li>Non fused power strips and multi plug outlets</li><li>Electronics that are not UL approved</li></ul><details class="fold"><summary>Show all 15</summary><ul class="banned"><li>Hoverboards, humidifiers and pools of any size</li><li>Live trees and wreaths</li><li>Bed lofts not provided by UWL Residence Life, including homemade lofts</li><li>Duct tape, double sided tape, 3M strips, hooks, tacks, push pins and nails</li><li>Anything stuck to the ceiling, door frames or windows</li><li>Pets other than fish</li><li>Firearms, ammunition and hunting knives</li><li>Beer bongs, funnels and beer or water pong sets</li><li>Smoking and vaping, inside and within 25 feet of the halls</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Candles without wicks</h3><p>Candles are allowed for decoration if the wicks are removed, and candle warmers are allowed too.</p></div>
+    <p class="note">The policies page does not mention toasters, coffee makers, air fryers or extension cords. Ask Residence Life before you pack one.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A pet other than fish.</b> <span>Only fish are allowed.</span></li><li><b>A homemade loft.</b> <span>UWL provides lofts free, and others are banned.</span></li><li><b>3M strips, hooks or nails.</b> <span>Only painter&#x27;s tape is allowed.</span></li><li><b>A space heater or AC unit.</b> <span>Both are prohibited.</span></li><li><b>Halogen or non LED lights.</b> <span>Only LED lights are allowed.</span></li><li><b>A trailer or big moving truck.</b> <span>UWL discourages them at move in.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.uwlax.edu/reslife/orl-resources/guide-for-moving-in-and-moving-out/">UWL Residence Life: Guide for Moving In and Moving Out</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to UWL</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets and a pillow</b><span>Beds are extra long twins. <a href="https://www.uwlax.edu/reslife/orl-resources/guide-for-moving-in-and-moving-out/">See UWL&#x27;s moving in guide</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UWL rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-2"><div><b>Fused power strip</b><span>It must have an internal surge protector.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UWL rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Social Security card and photo ID</b><span>UWL says to bring the original card if you will work on campus.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>Small microwave</b><span>It must be 1000 watts or less.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UWL rules</span><b>1000 watt compact microwave</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-5"><div><b>Shower sandals and a shower tote</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UWL rules</span><b>Shower caddy tote</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-6"><div><b>One set of towels</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Laundry basket and detergent</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Toilet paper and a plunger</b><span>Only if you live in Eagle or Reuter.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Toilet plunger</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-9"><div><b>Blue or green painter&#x27;s tape</b><span>The only adhesive allowed on walls.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UWL rules</span><b>Blue painter&#x27;s tape</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Area rug</b><span>Not needed in Eagle, Laux, O. White, Reuter, Sanford or Wentz, which are carpeted.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Area rug</b><button type="button" class="shop" id="shop-l10">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Hangers and trash bags</b><span>Both are on the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Plates and forks</b><span>One or two sets are on the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-13"><div><b>First aid kit and umbrella</b><span>Both are on the bring list.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Sign up for a move-in time when UWL emails the link in early July. It lets you park in the lot closest to your hall. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Provided. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Bring one, 1000 watts or less. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+University+of+Wisconsin-La+Crosse">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+University+of+Wisconsin-La+Crosse">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable UWL checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every UWL checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">UWL move-in questions</h2>
+    <div><details id="faq-0"><summary>Do freshmen have to live on campus?</summary><p>Yes. First year students must live on campus unless they meet an approved exemption, such as living with a parent within 25 miles. Returning and transfer students do not have to.</p></details><details id="faq-1"><summary>When is move-in?</summary><p>Move-in for 2026 was September 2 to 6, with first year students asked to come September 2 to 5. UWL has not posted 2027 dates.</p></details><details id="faq-2"><summary>What does it cost?</summary><p>For 2026 to 2027, most halls are $4,834 a year, Eagle suites are $5,801 and Reuter apartments are $7,387. Every resident must also buy a meal plan.</p></details><details id="faq-3"><summary>Do the halls close for breaks?</summary><p>No. Halls stay open for fall, winter and spring breaks, but you must sign a Winter Break Contract to stay any part of winter break.</p></details><details id="faq-4"><summary>Is there air conditioning?</summary><p>Only Eagle and Reuter have it. The other halls get a box fan.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">UWL dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 19 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to UWL?</summary><p>Yes. Each room already has a 3.5 cubic foot fridge. You may bring an extra one at no charge, but think about space first.</p></details><details id="qa-1"><summary>Can you bring a microwave to UWL?</summary><p>Yes, with limits. Bring a small one of 1000 watts or less. Microwaves over 1000 watts are prohibited.</p></details><details id="qa-2"><summary>Can you bring other cooking appliances to UWL?</summary><p>Yes, with limits. The policies page does not cover toasters, coffee makers, air fryers or hot plates. Ask Residence Life first. Reuter apartments have full kitchens.</p></details><details id="qa-3"><summary>Can you bring candles to UWL?</summary><p>Yes, with limits. Allowed for decoration only if the wicks are removed. Candle warmers are allowed. Open flames are strictly prohibited.</p></details><details id="qa-4"><summary>Can you bring an incense to UWL?</summary><p>No. Burning incense and potpourri is prohibited.</p></details><details id="qa-5"><summary>Can you bring lights to UWL?</summary><p>Yes, with limits. Lights must be LED. Non LED lights and halogen lamps are prohibited.</p></details><details id="qa-6"><summary>Can you bring power strips to UWL?</summary><p>Yes, with limits. Bring a fused power strip with an internal surge protector. Non fused and multi plug outlets are not allowed.</p></details><details id="qa-7"><summary>Can you bring hanging things to UWL?</summary><p>Yes, with limits. Use blue or green painter&#x27;s tape only. Duct tape, double sided tape, 3M strips, hooks, tacks and nails are not allowed, and nothing goes on the ceiling, door frames or windows.</p></details><details id="qa-8"><summary>Can you bring lofts to UWL?</summary><p>Yes, with limits. UWL provides bed frames and lofts free. Homemade lofts and any loft not from UWL Residence Life are not allowed.</p></details><details id="qa-9"><summary>Can you bring a futon to UWL?</summary><p>Yes, with limits. The FAQ says a futon must be no longer than 79 inches to fit under a loft.</p></details><details id="qa-10"><summary>Can you bring heaters, AC units and humidifiers to UWL?</summary><p>No. Space heaters, humidifiers and air conditioners are prohibited unless the university provides an AC unit for a medical need. Only Eagle and Reuter have air conditioning.</p></details><details id="qa-11"><summary>Can you bring a fan to UWL?</summary><p>Only in some housing. A box fan is provided in every hall except Eagle and Reuter, which have air conditioning.</p></details><details id="qa-12"><summary>Can you bring hoverboards and pools to UWL?</summary><p>No. Hoverboards and pools of any size are prohibited.</p></details><details id="qa-13"><summary>Are pets allowed at UWL?</summary><p>Yes, with limits. Only fish are allowed. An emotional support animal must be approved by the Disability Resource Center and Residence Life first.</p></details><details id="qa-14"><summary>Can you bring guests to UWL?</summary><p>Yes, with limits. Up to two overnight guests a night, and a guest may stay at most two nights in a seven day period. You must stay with your guests, no more than ten people may be in a room, and guests are not allowed on Oktoberfest weekend.</p></details><details id="qa-15"><summary>Can you bring a bike to UWL?</summary><p>Yes. A U-lock bike lock is on the bring list if you bring a bike.</p></details><details id="qa-16"><summary>Can you bring an alcohol to UWL?</summary><p>Yes, with limits. Students under 21 may not have alcohol or even empty containers. Beer bongs, funnels and beer pong sets are banned for everyone.</p></details><details id="qa-17"><summary>Can you bring smoking and vaping to UWL?</summary><p>No. All halls are smoke free, including 25 feet around the buildings, and vaping is strictly prohibited.</p></details><details id="qa-18"><summary>Are weapons allowed at UWL?</summary><p>No. Firearms, ammunition and hunting knives should never come into the halls. University Police can store most of these on request.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from University of Wisconsin-La Crosse's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>UWL&#x27;s policies page does not say whether toasters, coffee makers, air fryers or extension cords are allowed, so we left them as ask first. The parking page gives no permit prices. Move-in dates shown are for 2026.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Alverno</li><li>Beloit</li><li>Blackhawk</li><li>Carroll</li><li>Carthage</li><li>Concordia</li><li>Edgewood</li><li>Lakeland</li><li>Lawrence</li><li>LCO</li><li>Maranatha</li><li>Marian</li><li>Marquette</li><li>MIAD</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by University of Wisconsin-La Crosse. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.uwlax.edu/reslife/orl-resources/guide-for-moving-in-and-moving-out/">UWL Residence Life: Guide for Moving In and Moving Out</a></li><li><a href="https://www.uwlax.edu/reslife/orl-resources/policies--procedures/">UWL Residence Life: Policies and Procedures</a></li><li><a href="https://www.uwlax.edu/reslife/orl-resources/frequently-asked-questions/">UWL Residence Life: Frequently Asked Questions</a></li><li><a href="https://www.uwlax.edu/reslife/apply-for-housing/housing-contract/">UWL Residence Life: Housing Contract</a></li><li><a href="https://www.uwlax.edu/reslife/apply-for-housing/rates-and-costs/">UWL Residence Life: Rates and Costs</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-uw-la-crosse-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "yes", "Mini fridge", "Each room already has a 3.5 cubic foot fridge. You may bring an extra one at no charge, but think about space first."], [["microwave"], "limits", "Microwave", "Bring a small one of 1000 watts or less. Microwaves over 1000 watts are prohibited."], [["toaster", "coffee", "keurig", "air fryer", "hot plate", "rice cooker"], "limits", "Other cooking appliances", "The policies page does not cover toasters, coffee makers, air fryers or hot plates. Ask Residence Life first. Reuter apartments have full kitchens."], [["candle", "wax warmer", "candle warmer"], "limits", "Candles", "Allowed for decoration only if the wicks are removed. Candle warmers are allowed. Open flames are strictly prohibited."], [["incense", "potpourri"], "no", "Incense", "Burning incense and potpourri is prohibited."], [["string light", "fairy light", "led", "halogen", "lamp"], "limits", "Lights", "Lights must be LED. Non LED lights and halogen lamps are prohibited."], [["power strip", "surge", "extension", "outlet"], "limits", "Power strips", "Bring a fused power strip with an internal surge protector. Non fused and multi plug outlets are not allowed."], [["command", "tape", "3m", "poster", "nail", "tack", "hang"], "limits", "Hanging things", "Use blue or green painter's tape only. Duct tape, double sided tape, 3M strips, hooks, tacks and nails are not allowed, and nothing goes on the ceiling, door frames or windows."], [["loft", "bed riser", "bunk"], "limits", "Lofts", "UWL provides bed frames and lofts free. Homemade lofts and any loft not from UWL Residence Life are not allowed."], [["futon", "couch"], "limits", "Futon", "The FAQ says a futon must be no longer than 79 inches to fit under a loft."], [["heater", "space heater", "air conditioner", "ac unit", "humidifier"], "no", "Heaters, AC units and humidifiers", "Space heaters, humidifiers and air conditioners are prohibited unless the university provides an AC unit for a medical need. Only Eagle and Reuter have air conditioning."], [["fan", "box fan"], "some", "Fan", "A box fan is provided in every hall except Eagle and Reuter, which have air conditioning."], [["hoverboard", "pool"], "no", "Hoverboards and pools", "Hoverboards and pools of any size are prohibited."], [["pet", "dog", "cat", "fish", "esa", "emotional support"], "limits", "Pets", "Only fish are allowed. An emotional support animal must be approved by the Disability Resource Center and Residence Life first."], [["guest", "visitor", "overnight"], "limits", "Guests", "Up to two overnight guests a night, and a guest may stay at most two nights in a seven day period. You must stay with your guests, no more than ten people may be in a room, and guests are not allowed on Oktoberfest weekend."], [["bike", "bicycle"], "yes", "Bike", "A U-lock bike lock is on the bring list if you bring a bike."], [["alcohol", "beer", "beer pong", "funnel"], "limits", "Alcohol", "Students under 21 may not have alcohol or even empty containers. Beer bongs, funnels and beer pong sets are banned for everyone."], [["vape", "smok", "cigarette", "juul"], "no", "Smoking and vaping", "All halls are smoke free, including 25 feet around the buildings, and vaping is strictly prohibited."], [["weapon", "gun", "firearm", "knife", "ammo"], "no", "Weapons", "Firearms, ammunition and hunting knives should never come into the halls. University Police can store most of these on request."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "UWL", FIRST = "microwave";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do freshmen have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. First year students must live on campus unless they meet an approved exemption, such as living with a parent within 25 miles. Returning and transfer students do not have to."}}, {"@type": "Question", "name": "When is move-in?", "acceptedAnswer": {"@type": "Answer", "text": "Move-in for 2026 was September 2 to 6, with first year students asked to come September 2 to 5. UWL has not posted 2027 dates."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "For 2026 to 2027, most halls are $4,834 a year, Eagle suites are $5,801 and Reuter apartments are $7,387. Every resident must also buy a meal plan."}}, {"@type": "Question", "name": "Do the halls close for breaks?", "acceptedAnswer": {"@type": "Answer", "text": "No. Halls stay open for fall, winter and spring breaks, but you must sign a Winter Break Contract to stay any part of winter break."}}, {"@type": "Question", "name": "Is there air conditioning?", "acceptedAnswer": {"@type": "Answer", "text": "Only Eagle and Reuter have it. The other halls get a box fan."}}, {"@type": "Question", "name": "Can you bring a mini fridge to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each room already has a 3.5 cubic foot fridge. You may bring an extra one at no charge, but think about space first."}}, {"@type": "Question", "name": "Can you bring a microwave to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Bring a small one of 1000 watts or less. Microwaves over 1000 watts are prohibited."}}, {"@type": "Question", "name": "Can you bring other cooking appliances to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The policies page does not cover toasters, coffee makers, air fryers or hot plates. Ask Residence Life first. Reuter apartments have full kitchens."}}, {"@type": "Question", "name": "Can you bring candles to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed for decoration only if the wicks are removed. Candle warmers are allowed. Open flames are strictly prohibited."}}, {"@type": "Question", "name": "Can you bring an incense to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "No. Burning incense and potpourri is prohibited."}}, {"@type": "Question", "name": "Can you bring lights to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Lights must be LED. Non LED lights and halogen lamps are prohibited."}}, {"@type": "Question", "name": "Can you bring power strips to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Bring a fused power strip with an internal surge protector. Non fused and multi plug outlets are not allowed."}}, {"@type": "Question", "name": "Can you bring hanging things to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Use blue or green painter's tape only. Duct tape, double sided tape, 3M strips, hooks, tacks and nails are not allowed, and nothing goes on the ceiling, door frames or windows."}}, {"@type": "Question", "name": "Can you bring lofts to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. UWL provides bed frames and lofts free. Homemade lofts and any loft not from UWL Residence Life are not allowed."}}, {"@type": "Question", "name": "Can you bring a futon to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The FAQ says a futon must be no longer than 79 inches to fit under a loft."}}, {"@type": "Question", "name": "Can you bring heaters, AC units and humidifiers to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "No. Space heaters, humidifiers and air conditioners are prohibited unless the university provides an AC unit for a medical need. Only Eagle and Reuter have air conditioning."}}, {"@type": "Question", "name": "Can you bring a fan to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. A box fan is provided in every hall except Eagle and Reuter, which have air conditioning."}}, {"@type": "Question", "name": "Can you bring hoverboards and pools to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hoverboards and pools of any size are prohibited."}}, {"@type": "Question", "name": "Are pets allowed at UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only fish are allowed. An emotional support animal must be approved by the Disability Resource Center and Residence Life first."}}, {"@type": "Question", "name": "Can you bring guests to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Up to two overnight guests a night, and a guest may stay at most two nights in a seven day period. You must stay with your guests, no more than ten people may be in a room, and guests are not allowed on Oktoberfest weekend."}}, {"@type": "Question", "name": "Can you bring a bike to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A U-lock bike lock is on the bring list if you bring a bike."}}, {"@type": "Question", "name": "Can you bring an alcohol to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Students under 21 may not have alcohol or even empty containers. Beer bongs, funnels and beer pong sets are banned for everyone."}}, {"@type": "Question", "name": "Can you bring smoking and vaping to UWL?", "acceptedAnswer": {"@type": "Answer", "text": "No. All halls are smoke free, including 25 feet around the buildings, and vaping is strictly prohibited."}}, {"@type": "Question", "name": "Are weapons allowed at UWL?", "acceptedAnswer": {"@type": "Answer", "text": "No. Firearms, ammunition and hunting knives should never come into the halls. University Police can store most of these on request."}}]}</script>
