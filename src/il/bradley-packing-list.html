@@ -1,0 +1,492 @@
+<title>Pack4College Bradley Sample</title>
+<meta name="description" content="The Bradley dorm packing list: bed size, what to bring and what is banned in Bradley University residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Bradley University: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>Bradley University</em></h1>
+    <p class="lede">The Bradley dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against Bradley Housing and Dining&#x27;s moving in page, 2026 packing checklist and housing pages on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Bradley housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Bradley dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Depends on the hall<small>The moving in page says University, Heitz, Williams, Elmwood, Lovelace and Wendle have extra long twin mattresses, and most Geisert rooms have standard twin. You can ask Housing for an extra long mattress.</small></dd></div><div><dt>Fridge</dt><dd>Bring or rent, 4.2 cubic feet max<small>Refrigerators up to 4.2 cubic feet are allowed. Bradley also points to a rental service.</small></dd></div><div><dt>Microwave</dt><dd>700 watts<small>The packing checklist lists a 700 watt microwave.</small></dd></div><div><dt>Pets</dt><dd>Not allowed<small>No pets, and that includes fish.</small></dd></div></dl><details class="fold"><summary>Show all 5 quick facts</summary><dl class="facts"><div><dt>Move-in</dt><dd>August 21, 2027<small>Bradley&#x27;s moving in page lists Saturday, August 21, 2027 for residence hall move-in, with honors floors on Friday, August 20, 2027. Confirm in your assignment email.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Rooms come with beds, and the Singles Complex lists a desk, dresser, closet and bed in each room. Every residence hall has washers and dryers. Check your room measurements before you buy a chair or futon.</p>
+    <p class="src">Source: <a href="https://www.bradley.edu/campus/housing-dining/moving-in/">Bradley Housing and Dining: Moving In</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Peoria: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>34° high, 18° low</dd></div><div><dt>July</dt><dd>86° high</dd></div><div><dt>Snow</dt><dd>26.2 inches a year</dd></div><div><dt>Rain</dt><dd>38 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Peoria International Airport, as listed in <a href="https://en.wikipedia.org/wiki/Peoria,_Illinois">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Bradley rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Permit required<small>Parking permits are bought online and picked up at the Parking office in Macmillan Hall. Tickets for cars without a valid permit start on the first day of classes.</small></dd></div><div><dt>Breaks</dt><dd>Closed for Thanksgiving<small>Halls stay open for fall break. For Thanksgiving 2026 they close at 10 a.m. on November 25 and reopen at 1 p.m. on November 29.</small></dd></div><div><dt>Mail</dt><dd>Locked package closet<small>Bradley says all packages are kept in a locked office closet.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.bradley.edu/campus/housing-dining/moving-in/">Bradley Housing and Dining: Moving In</a>, <a href="https://www.bradley.edu/campus/housing-dining/">Bradley Housing and Dining</a>, <a href="https://www.bradley.edu/campuslife/reslife/faqs/">Bradley Housing and Dining: FAQs</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Bradley page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Bradley.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Bradley?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="air fryer">Air fryer</button><button type="button" id="chip-2" data-q="microwave">Microwave</button><button type="button" id="chip-3" data-q="rice cooker">Rice cooker</button><button type="button" id="chip-4" data-q="humidifier">Humidifier</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Bradley's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Items not to bring</h2>
+    <ul class="banned"><li>Pets, including fish</li><li>Weapons of all kinds, including knives, paintball, BB, airsoft and pellet guns, Super Soakers and decorative weapons</li><li>Appliances with exposed coils, like hot plates, toasters and George Foreman style grills</li><li>Air fryers</li><li>Candles</li><li>Space heaters</li></ul><details class="fold"><summary>Show all 12</summary><ul class="banned"><li>Humidifiers</li><li>Halogen lamps</li><li>3-D printers</li><li>Outside antennas</li><li>Illegal substances</li><li>Flammable decorations, gas engine vehicles and any combustible fuel</li></ul></details><ul hidden></ul>
+    
+    <p class="note">Most of these come from Bradley&#x27;s 2026 packing checklist. The rule on flammable decorations and fuel comes from the housing regulations page, which was last updated in January 2021.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>An air fryer.</b> <span>On the not to bring list.</span></li><li><b>A toaster or George Foreman grill.</b> <span>Appliances with exposed coils are not allowed.</span></li><li><b>Candles.</b> <span>On the not to bring list.</span></li><li><b>A space heater or humidifier.</b> <span>Both are on the not to bring list.</span></li><li><b>A fish tank.</b> <span>No pets, including fish.</span></li><li><b>A halogen lamp.</b> <span>Not allowed.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.bradley.edu/campus/housing-dining/moving-in/">Bradley Housing and Dining: Moving In</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Bradley</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets</b><span>Most halls have extra long twin mattresses, but most Geisert rooms are standard twin. Check your hall.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Pillows and blankets</b><span>On the packing checklist.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-3"><div><b>Non halogen lamp</b><span>Halogen lamps are not allowed.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bradley rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Fan</b><span>On the packing checklist.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bradley rules</span><b>Clip on fan</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Phone and laptop chargers</b><span>On the packing checklist.</span></div></label></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Winter gear and rain gear</b><span>Both are on the packing checklist.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-7"><div><b>Mini fridge</b><span>Up to 4.2 cubic feet, or rent one. <a href="https://www.bradley.edu/wp-content/uploads/Housing-Packing-List-UPDATED-2026.pdf">See Bradley&#x27;s packing checklist</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bradley rules</span><b>Compact refrigerator 3.2 cubic feet</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Microwave</b><span>The checklist lists 700 watts.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bradley rules</span><b>Compact microwave 700 watt</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Coffee maker</b><span>Carafe or Keurig style is fine.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bradley rules</span><b>Single serve coffee maker</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Rice cooker or hot pot</b><span>Both are on the checklist.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bradley rules</span><b>Mini rice cooker</b><button type="button" class="shop" id="shop-l10">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-11"><div><b>Shower caddy and shower shoes</b><span>On the packing checklist.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bradley rules</span><b>Shower caddy tote</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Towels and washcloths</b><span>On the packing checklist.</span></div></label></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Laundry basket and detergent</b><span>Every hall has washers and dryers.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-14"><div><b>Rug</b><span>Allowed, but do not glue or tape it down.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Command strips or hooks</b><span>On the packing checklist.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bradley rules</span><b>Command strips variety pack</b><button type="button" class="shop" id="shop-l15">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Trash can</b><span>On the packing checklist.</span></div></label></li>
+<li><label><input type="checkbox" id="i-17"><div><b>Dry erase board and markers</b><span>On the packing checklist.</span></div></label></li>
+<li><label><input type="checkbox" id="i-18"><div><b>First aid kit</b><span>On the packing checklist.</span></div></label></li>
+<li><label><input type="checkbox" id="i-19"><div><b>Disinfecting wipes and a broom</b><span>On the packing checklist.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Move-in appointment slots open in late July, when you get your assignment email. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Bring or rent, 4.2 cubic feet max. Decide whether to split the rental.</span></li><li><b>The microwave.</b> <span>700 watts. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Bradley+University">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Bradley+University">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Bradley checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Bradley checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Bradley move-in questions</h2>
+    <div><details id="faq-0"><summary>Do students have to live on campus?</summary><p>Yes. All full time first and second year students must live in the residence halls, with some exceptions.</p></details><details id="faq-1"><summary>When is move-in?</summary><p>The moving in page lists Saturday, August 21, 2027 from 8 a.m. to 4 p.m., with honors floors on Friday, August 20, 2027. Some other lines on that page still refer to 2026, so confirm in your assignment email.</p></details><details id="faq-2"><summary>Do the halls close for breaks?</summary><p>Halls do not close for fall break. In 2026 to 2027 they close at 10 a.m. on November 25 for Thanksgiving and reopen at 1 p.m. on November 29. They also closed for spring break 2026.</p></details><details id="faq-3"><summary>What size sheets do we need?</summary><p>It depends on the hall. Most halls have extra long twin mattresses, but most Geisert rooms are standard twin. You can email Housing to ask for an extra long mattress.</p></details><details id="faq-4"><summary>Can freshmen bring a car?</summary><p>The pages we read do not limit cars by class year. Buy a permit online, and expect tickets without one from the first day of classes.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Bradley dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 20 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to Bradley?</summary><p>Yes, with limits. Allowed up to 4.2 cubic feet. You can also rent one. Rental orders for move-in day were due August 1, 2026.</p></details><details id="qa-1"><summary>Can you bring a microwave to Bradley?</summary><p>Yes, with limits. The packing checklist lists a 700 watt microwave. Rentals are available.</p></details><details id="qa-2"><summary>Can you bring a coffee maker to Bradley?</summary><p>Yes. A carafe or Keurig style coffee maker is on the packing checklist.</p></details><details id="qa-3"><summary>Can you bring a rice cooker or hot pot to Bradley?</summary><p>Yes. Both are on the packing checklist.</p></details><details id="qa-4"><summary>Can you bring an air fryer to Bradley?</summary><p>No. Air fryers are on the not to bring list.</p></details><details id="qa-5"><summary>Can you bring exposed coil appliances to Bradley?</summary><p>No. Hot plates, toasters and grills like a George Foreman are not allowed.</p></details><details id="qa-6"><summary>Can you bring candles to Bradley?</summary><p>No. Candles are on the not to bring list.</p></details><details id="qa-7"><summary>Can you bring space heaters to Bradley?</summary><p>No. On the not to bring list.</p></details><details id="qa-8"><summary>Can you bring humidifiers to Bradley?</summary><p>No. Humidifiers are on the not to bring list.</p></details><details id="qa-9"><summary>Can you bring lamps to Bradley?</summary><p>Yes, with limits. Bring a lamp that is not halogen. Halogen lamps are not allowed.</p></details><details id="qa-10"><summary>Can you bring a fan to Bradley?</summary><p>Yes. A fan is on the packing checklist.</p></details><details id="qa-11"><summary>Can you bring rugs to Bradley?</summary><p>Yes, with limits. A carpet or rug is fine, but it may not be glued or taped to the floor.</p></details><details id="qa-12"><summary>Can you bring futons and chairs to Bradley?</summary><p>Yes, with limits. Not all futons fit every room, so check your room measurements first.</p></details><details id="qa-13"><summary>Lofted beds at Bradley: what are the rules?</summary><p>All beds in Heitz Hall are unlofted. Floor plans for Geisert, University and Williams list lofts at maximum height.</p></details><details id="qa-14"><summary>Can you bring 3-D printers to Bradley?</summary><p>No. On the not to bring list. A building printer is available at 5 cents a page.</p></details><details id="qa-15"><summary>Can you bring knives and weapons to Bradley?</summary><p>Yes, with limits. Weapons of all kinds are banned. Kitchen knives should be no longer than a pocket knife.</p></details><details id="qa-16"><summary>Are pets allowed at Bradley?</summary><p>No. No pets of any kind, including fish.</p></details><details id="qa-17"><summary>Guests at Bradley: what are the rules?</summary><p>Guests may stay in your room if a resident sponsors them, it is arranged with the Resident Advisor and your roommate agrees.</p></details><details id="qa-18"><summary>Laundry at Bradley: what are the rules?</summary><p>Every residence hall has washers and dryers.</p></details><details id="qa-19"><summary>Cars at Bradley: what are the rules?</summary><p>Buy a parking permit online. Tickets for cars without a valid permit start on the first day of classes.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Bradley University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>Bradley&#x27;s moving in page, updated in October 2026, lists move-in as August 20 and 21, 2027, but the same page still gives an August 1, 2026 deadline for fridge rentals and links a 2024 car form, so confirm the dates in your assignment email. The bed sizes differ between pages: an older packing list page says Harper and Wyckoff have one extra long and one standard mattress per room and that Geisert and the singles are standard, while the current moving in page says the singles (Elmwood, Lovelace and Wendle) have extra long mattresses. The housing regulations page was last updated in January 2021. We did not find a full residence hall handbook, so rules on alcohol, smoking, quiet hours and decor are not covered here.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Augustana</li><li>Aurora</li><li>Benedictine</li><li>Blackburn</li><li>Chicago State</li><li>Christian Life</li><li>Columbia</li><li>Concordia Chicago</li><li>DePaul</li><li>Dominican</li><li>Eastern</li><li>Elmhurst</li><li>Eureka</li><li>GovState</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Bradley University. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.bradley.edu/campus/housing-dining/moving-in/">Bradley Housing and Dining: Moving In</a></li><li><a href="https://www.bradley.edu/wp-content/uploads/Housing-Packing-List-UPDATED-2026.pdf">Bradley Housing: Packing Checklist 2026</a></li><li><a href="https://www.bradley.edu/campuslife/reslife/resources/packing-list/">Bradley Residential Living: Packing List</a></li><li><a href="https://www.bradley.edu/campus/housing-dining/">Bradley Housing and Dining</a></li><li><a href="https://www.bradley.edu/campuslife/reslife/faqs/">Bradley Housing and Dining: FAQs</a></li><li><a href="https://www.bradley.edu/campus/housing-dining/assignments/">Bradley Housing and Dining: Assignments</a></li><li><a href="https://www.bradley.edu/campuslife/student-conduct/policies/housing-regulations/">Bradley Student Conduct: Housing Regulations</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-bradley-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge", "microfridge"], "limits", "Mini fridge", "Allowed up to 4.2 cubic feet. You can also rent one. Rental orders for move-in day were due August 1, 2026."], [["microwave"], "limits", "Microwave", "The packing checklist lists a 700 watt microwave. Rentals are available."], [["coffee", "keurig"], "yes", "Coffee maker", "A carafe or Keurig style coffee maker is on the packing checklist."], [["rice cooker", "hot pot"], "yes", "Rice cooker or hot pot", "Both are on the packing checklist."], [["air fryer"], "no", "Air fryer", "Air fryers are on the not to bring list."], [["toaster", "hot plate", "grill", "george foreman"], "no", "Exposed coil appliances", "Hot plates, toasters and grills like a George Foreman are not allowed."], [["candle", "incense", "wax warmer"], "no", "Candles", "Candles are on the not to bring list."], [["space heater", "heater"], "no", "Space heaters", "On the not to bring list."], [["humidifier"], "no", "Humidifiers", "Humidifiers are on the not to bring list."], [["halogen", "lamp"], "limits", "Lamps", "Bring a lamp that is not halogen. Halogen lamps are not allowed."], [["fan"], "yes", "Fan", "A fan is on the packing checklist."], [["rug", "carpet"], "limits", "Rugs", "A carpet or rug is fine, but it may not be glued or taped to the floor."], [["futon", "chair", "furniture"], "limits", "Futons and chairs", "Not all futons fit every room, so check your room measurements first."], [["loft", "bunk"], "some", "Lofted beds", "All beds in Heitz Hall are unlofted. Floor plans for Geisert, University and Williams list lofts at maximum height."], [["3d printer", "3-d printer", "printer"], "no", "3-D printers", "On the not to bring list. A building printer is available at 5 cents a page."], [["knife", "knives", "weapon", "airsoft", "nerf"], "limits", "Knives and weapons", "Weapons of all kinds are banned. Kitchen knives should be no longer than a pocket knife."], [["fish", "pet", "dog", "cat", "aquarium"], "no", "Pets", "No pets of any kind, including fish."], [["guest", "visitor", "overnight"], "limits", "Guests", "Guests may stay in your room if a resident sponsors them, it is arranged with the Resident Advisor and your roommate agrees."], [["laundry", "detergent"], "yes", "Laundry", "Every residence hall has washers and dryers."], [["car", "parking"], "limits", "Cars", "Buy a parking permit online. Tickets for cars without a valid permit start on the first day of classes."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Bradley", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do students have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All full time first and second year students must live in the residence halls, with some exceptions."}}, {"@type": "Question", "name": "When is move-in?", "acceptedAnswer": {"@type": "Answer", "text": "The moving in page lists Saturday, August 21, 2027 from 8 a.m. to 4 p.m., with honors floors on Friday, August 20, 2027. Some other lines on that page still refer to 2026, so confirm in your assignment email."}}, {"@type": "Question", "name": "Do the halls close for breaks?", "acceptedAnswer": {"@type": "Answer", "text": "Halls do not close for fall break. In 2026 to 2027 they close at 10 a.m. on November 25 for Thanksgiving and reopen at 1 p.m. on November 29. They also closed for spring break 2026."}}, {"@type": "Question", "name": "What size sheets do we need?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the hall. Most halls have extra long twin mattresses, but most Geisert rooms are standard twin. You can email Housing to ask for an extra long mattress."}}, {"@type": "Question", "name": "Can freshmen bring a car?", "acceptedAnswer": {"@type": "Answer", "text": "The pages we read do not limit cars by class year. Buy a permit online, and expect tickets without one from the first day of classes."}}, {"@type": "Question", "name": "Can you bring a mini fridge to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed up to 4.2 cubic feet. You can also rent one. Rental orders for move-in day were due August 1, 2026."}}, {"@type": "Question", "name": "Can you bring a microwave to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The packing checklist lists a 700 watt microwave. Rentals are available."}}, {"@type": "Question", "name": "Can you bring a coffee maker to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A carafe or Keurig style coffee maker is on the packing checklist."}}, {"@type": "Question", "name": "Can you bring a rice cooker or hot pot to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both are on the packing checklist."}}, {"@type": "Question", "name": "Can you bring an air fryer to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "No. Air fryers are on the not to bring list."}}, {"@type": "Question", "name": "Can you bring exposed coil appliances to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hot plates, toasters and grills like a George Foreman are not allowed."}}, {"@type": "Question", "name": "Can you bring candles to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "No. Candles are on the not to bring list."}}, {"@type": "Question", "name": "Can you bring space heaters to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the not to bring list."}}, {"@type": "Question", "name": "Can you bring humidifiers to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "No. Humidifiers are on the not to bring list."}}, {"@type": "Question", "name": "Can you bring lamps to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Bring a lamp that is not halogen. Halogen lamps are not allowed."}}, {"@type": "Question", "name": "Can you bring a fan to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A fan is on the packing checklist."}}, {"@type": "Question", "name": "Can you bring rugs to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A carpet or rug is fine, but it may not be glued or taped to the floor."}}, {"@type": "Question", "name": "Can you bring futons and chairs to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Not all futons fit every room, so check your room measurements first."}}, {"@type": "Question", "name": "Lofted beds at Bradley: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "All beds in Heitz Hall are unlofted. Floor plans for Geisert, University and Williams list lofts at maximum height."}}, {"@type": "Question", "name": "Can you bring 3-D printers to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the not to bring list. A building printer is available at 5 cents a page."}}, {"@type": "Question", "name": "Can you bring knives and weapons to Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Weapons of all kinds are banned. Kitchen knives should be no longer than a pocket knife."}}, {"@type": "Question", "name": "Are pets allowed at Bradley?", "acceptedAnswer": {"@type": "Answer", "text": "No. No pets of any kind, including fish."}}, {"@type": "Question", "name": "Guests at Bradley: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Guests may stay in your room if a resident sponsors them, it is arranged with the Resident Advisor and your roommate agrees."}}, {"@type": "Question", "name": "Laundry at Bradley: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Every residence hall has washers and dryers."}}, {"@type": "Question", "name": "Cars at Bradley: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Buy a parking permit online. Tickets for cars without a valid permit start on the first day of classes."}}]}</script>
