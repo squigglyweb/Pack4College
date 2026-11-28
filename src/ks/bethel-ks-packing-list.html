@@ -1,0 +1,495 @@
+<title>Pack4College Bethel Sample</title>
+<meta name="description" content="The Bethel dorm packing list: bed size, what to bring and what is banned in Bethel College (North Newton, Kansas) residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Bethel College (North Newton, Kansas): Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>Bethel College (North Newton, Kansas)</em></h1>
+    <p class="lede">The Bethel dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against Bethel&#x27;s Housing FAQs page and its 2026 to 2027 Student Handbook on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Bethel housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Bethel dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin, or Twin XL in Voth<small>Haury Hall and Warkentin Court have standard twin beds. Voth Hall has extra long twin beds.</small></dd></div><div><dt>Fridge</dt><dd>One per Haury room, 3.2 cubic feet max<small>Mini fridges cannot be larger than 3.2 cubic feet. Full size fridges and freezers are not allowed.</small></dd></div><div><dt>Microwave</dt><dd>Not in Haury rooms<small>Haury has a kitchen with public microwaves on each floor.</small></dd></div><div><dt>Hanging things</dt><dd>Command strips or white sticky tack<small>No nails, contact paper or other adhesives.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>Fish in a tank of about 10 gallons or less, plus licensed service animals and approved emotional support animals.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Each resident gets a bed, mattress, chest of drawers, closet or wardrobe, desk and chair. Every room has Wi-Fi, and washers and dryers on each floor are free.</p>
+    <p class="src">Source: <a href="https://www.bethelks.edu/student-life/housing-and-dining/">Bethel College: Housing and Dining</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in North Newton: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>42° high, 20° low</dd></div><div><dt>July</dt><dd>92° high</dd></div><div><dt>Snow</dt><dd>8.8 inches a year</dd></div><div><dt>Rain</dt><dd>34 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Newton, next door to North Newton, as listed in <a href="https://en.wikipedia.org/wiki/Newton,_Kansas">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Bethel rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Allowed, free parking<small>Register the vehicle with the Office of Student Life and show the permit on the front windshield.</small></dd></div><div><dt>Breaks</dt><dd>Halls close for Christmas<small>Halls usually close at 6 p.m. the night before a break and reopen at 1 p.m. the day before classes. Unplug fridges when halls close.</small></dd></div><div><dt>Mail</dt><dd>Schultz Student Center<small>Mailboxes are in Schultz Student Center, and mail comes Monday to Friday. The Thresher Shop emails when a package arrives.</small></dd></div><div><dt>Laundry</dt><dd>Free<small>Washers and dryers are on each floor and free to use.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.bethelks.edu/student-life/housing-and-dining/housing-faqs/">Bethel College: Housing FAQs</a>, <a href="https://www.bethelks.edu/wp-content/uploads/2026/10/Bethel-College-Student-Handbook-2026-2027.pdf">Bethel College: Student Handbook 2026 to 2027</a>, <a href="https://www.bethelks.edu/wp-content/uploads/2026/07/2026-Student-Orientation-Booklet.pdf">Bethel College: 2026 Student Orientation Booklet</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Bethel page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Bethel.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Bethel?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="air fryer">Air fryer</button><button type="button" id="chip-3" data-q="command strips">Command strips</button><button type="button" id="chip-4" data-q="candles">Candles</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Bethel's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Please do not bring these items</h2>
+    <ul class="banned"><li>Electric blankets or sheets</li><li>Hot plates, toaster ovens, electric skillets, electric hotpots and George Foreman grills</li><li>Air fryers</li><li>Any appliance with an open or exposed heating element, including candle warmers and stoves</li><li>Candles, incense, charcoal grills, tiki torches and other open flames</li><li>Space heaters and sunlamps</li></ul><details class="fold"><summary>Show all 17</summary><ul class="banned"><li>Full size refrigerators and freezers</li><li>Multi tap adapters, cube taps and zip type extension cords</li><li>Waterbeds and water chairs</li><li>Lofting beds (only Bethel College risers may raise a bed)</li><li>Nails, contact paper and adhesives other than white sticky tack or Command strips</li><li>Painting walls or furniture</li><li>Pets other than fish</li><li>Guns, weapons, ammunition, fireworks, explosives and flammable liquids</li><li>Illegal drugs, including marijuana</li><li>Alcohol</li><li>Smoking, tobacco, vaping and e-cigarettes in college buildings</li></ul></details><ul hidden></ul>
+    
+    <p class="note">The FAQ says to check the Student Handbook for more appliance detail. Every electrical appliance must be UL listed, and fridges must be unplugged when halls close for breaks.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>An air fryer.</b> <span>The Housing FAQs ask students not to bring one.</span></li><li><b>A toaster oven, hot plate, skillet or George Foreman grill.</b> <span>All are on the do not bring list.</span></li><li><b>Candles, incense or a candle warmer.</b> <span>Open flames and open heating elements are banned.</span></li><li><b>A space heater or electric blanket.</b> <span>Both are banned.</span></li><li><b>A loft kit or your own bed risers.</b> <span>Beds cannot be lofted, and only Bethel College risers may be used.</span></li><li><b>Everything for the whole year.</b> <span>Bethel suggests packing for the first three months.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.bethelks.edu/student-life/housing-and-dining/">Bethel College: Housing and Dining</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Bethel</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin sheets, or Twin XL for Voth</b><span>Haury and Warkentin beds are standard twin. Voth beds are extra long twin.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Twin sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-2"><div><b>Grounded extension cord</b><span>Cords must be three wire and end in a single outlet. Cube taps are banned.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bethel rules</span><b>Grounded three prong extension cord</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Ethernet cable</b><span>The FAQ says an Ethernet cable or wireless card is needed. Ports can be activated on request.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bethel rules</span><b>Ethernet cable</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>Mini fridge</b><span>One per Haury room, no larger than 3.2 cubic feet.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bethel rules</span><b>Compact refrigerator 3.2 cubic feet</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-5"><div><b>Laundry detergent</b><span>Washers and dryers on each floor are free.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bethel rules</span><b>Laundry detergent</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-6"><div><b>Command strips or white sticky tack</b><span>The only adhesives allowed on walls.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Bethel rules</span><b>Command strips</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Pack for about three months, in small boxes. Fill out the room inspection form when your student moves in. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>One per Haury room, 3.2 cubic feet max. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Not in Haury rooms, so leave it off both lists.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Bethel+College+%28North+Newton%2C+Kansas%29">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Bethel+College+%28North+Newton%2C+Kansas%29">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Bethel checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Bethel checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Bethel move-in questions</h2>
+    <div><details id="faq-0"><summary>Does my student have to live on campus?</summary><p>Yes, in most cases. All full time students under 23 must live in Bethel residence halls and take the dining plan. Exceptions include living with family, being married, single parents with children at home, or permission from the vice president for student life.</p></details><details id="faq-1"><summary>When is move-in?</summary><p>Usually mid to late August. For Fall 2026, fall athletes moved in August 7 and other new and returning students August 13. Bethel has not posted 2027 dates.</p></details><details id="faq-2"><summary>Will my student have a roommate?</summary><p>Expect one for freshman year. Roommates can request each other on the Student Life Contract, and assignments are emailed starting June 15. Singles are limited and cost extra.</p></details><details id="faq-3"><summary>Can my student bring a car?</summary><p>Yes. Parking is free, but the vehicle must be registered with the Office of Student Life and the permit shown on the windshield.</p></details><details id="faq-4"><summary>Do halls stay open over breaks?</summary><p>Halls close for Christmas break. They usually close at 6 p.m. the evening before a break and reopen at 1 p.m. the day before classes. Missing a closing time costs $50 a day, up to $200.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Bethel dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 20 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to Bethel?</summary><p>Yes, with limits. One mini fridge per room in Haury, no larger than 3.2 cubic feet. Full size fridges and freezers are not allowed.</p></details><details id="qa-1"><summary>Can you bring a microwave to Bethel?</summary><p>Yes, with limits. Not allowed in Haury Hall rooms. Each Haury floor has a kitchen with public microwaves. The FAQ does not say for Voth or Warkentin.</p></details><details id="qa-2"><summary>Can you bring an air fryer to Bethel?</summary><p>No. The Housing FAQs say please do not bring air fryers.</p></details><details id="qa-3"><summary>Can you bring toaster ovens, skillets and grills to Bethel?</summary><p>No. Hot plates, toaster ovens, electric skillets, electric hotpots and George Foreman grills are not allowed.</p></details><details id="qa-4"><summary>Can you bring candles and candle warmers to Bethel?</summary><p>No. Candles, incense and other open flames are banned, and so are candle warmers.</p></details><details id="qa-5"><summary>Can you bring space heaters to Bethel?</summary><p>No. Space heaters and sunlamps are on the do not bring list.</p></details><details id="qa-6"><summary>Can you bring electric blankets to Bethel?</summary><p>No. Electric blankets and sheets are not allowed.</p></details><details id="qa-7"><summary>Can you bring extension cords to Bethel?</summary><p>Yes, with limits. Extension cords must be grounded with three wires and end in a single receptacle. Multi tap adapters, cube taps and zip type cords are banned.</p></details><details id="qa-8"><summary>Can you hang string lights at Bethel?</summary><p>Yes, with limits. Light strings may not be hung in residence hallways.</p></details><details id="qa-9"><summary>Can you bring hanging things to Bethel?</summary><p>Yes, with limits. Only white sticky tack or Command strips. No nails or contact paper. Test any adhesive first so it does not pull paint.</p></details><details id="qa-10"><summary>Can you bring lofts and risers to Bethel?</summary><p>Yes, with limits. Beds cannot be lofted. Beds may be raised only with Bethel College risers.</p></details><details id="qa-11"><summary>Are pets allowed at Bethel?</summary><p>Yes, with limits. Only fish in a small tank. The FAQ says 10 gallons or smaller, and the handbook says smaller than 10 gallons.</p></details><details id="qa-12"><summary>Can you bring waterbeds to Bethel?</summary><p>No. Waterbeds and water chairs are on the do not bring list.</p></details><details id="qa-13"><summary>Can you bring overnight guests to Bethel?</summary><p>Yes, with limits. Guests must be registered before staying overnight, stay with their host, and are limited to three nights a month. Opposite sex visits in rooms end during privacy hours, midnight to 9 a.m. Sunday through Thursday and 2 a.m. to 9 a.m. on weekends.</p></details><details id="qa-14"><summary>Can you bring quiet hours to Bethel?</summary><p>Yes, with limits. Quiet hours run 10 p.m. to 10 a.m. Sunday through Thursday and midnight to 10 a.m. on Friday and Saturday. Finals week is quiet around the clock.</p></details><details id="qa-15"><summary>Can you bring an alcohol to Bethel?</summary><p>No. Alcoholic beverages are not allowed on college property.</p></details><details id="qa-16"><summary>Can you bring smoking and vaping to Bethel?</summary><p>No. Smoking, tobacco, vaporizers and e-cigarettes are banned in all college buildings.</p></details><details id="qa-17"><summary>Can you bring weapons and fireworks to Bethel?</summary><p>No. No firearms, ammunition or weapons on campus. Fireworks and flammable liquids are banned near the halls.</p></details><details id="qa-18"><summary>Can you bring cars to Bethel?</summary><p>Yes. All students may have cars. Parking is free, but vehicles must be registered with the Office of Student Life.</p></details><details id="qa-19"><summary>Can you bring bikes to Bethel?</summary><p>Yes, with limits. No riding inside buildings. Park bikes in the campus racks.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Bethel College (North Newton, Kansas)'s own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>The Housing FAQs page shows no date. The Voth Hall page says its beds are bunkable or loftable, but the FAQs and the 2026 to 2027 handbook say beds cannot be lofted and may be raised only with Bethel risers, so ask Residence Life before bringing anything for the bed. The FAQs and the handbook word the fish tank limit slightly differently. The microwave and one fridge rules are stated for Haury Hall. Bethel has not posted 2027 move-in dates.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Allen</li><li>Baker</li><li>Barclay</li><li>Barton</li><li>Benedictine</li><li>Bethany</li><li>Butler</li><li>Central Christian</li><li>Cloud County</li><li>Coffeyville</li><li>Colby</li><li>Cowley</li><li>Dodge City</li><li>Emporia State</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Bethel College (North Newton, Kansas). Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.bethelks.edu/student-life/housing-and-dining/">Bethel College: Housing and Dining</a></li><li><a href="https://www.bethelks.edu/student-life/housing-and-dining/housing-faqs/">Bethel College: Housing FAQs</a></li><li><a href="https://www.bethelks.edu/wp-content/uploads/2026/10/Bethel-College-Student-Handbook-2026-2027.pdf">Bethel College: Student Handbook 2026 to 2027</a></li><li><a href="https://www.bethelks.edu/student-life/housing-and-dining/haury-hall/">Bethel College: Haury Hall</a></li><li><a href="https://www.bethelks.edu/student-life/housing-and-dining/voth-hall/">Bethel College: Voth Hall</a></li><li><a href="https://www.bethelks.edu/wp-content/uploads/2026/07/2026-Student-Orientation-Booklet.pdf">Bethel College: 2026 Student Orientation Booklet</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-bethel-ks-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge", "freezer"], "limits", "Mini fridge", "One mini fridge per room in Haury, no larger than 3.2 cubic feet. Full size fridges and freezers are not allowed."], [["microwave"], "limits", "Microwave", "Not allowed in Haury Hall rooms. Each Haury floor has a kitchen with public microwaves. The FAQ does not say for Voth or Warkentin."], [["air fryer", "fryer"], "no", "Air fryer", "The Housing FAQs say please do not bring air fryers."], [["toaster", "skillet", "hot plate", "hotpot", "hot pot", "george foreman", "grill"], "no", "Toaster ovens, skillets and grills", "Hot plates, toaster ovens, electric skillets, electric hotpots and George Foreman grills are not allowed."], [["candle", "incense", "wax", "warmer"], "no", "Candles and candle warmers", "Candles, incense and other open flames are banned, and so are candle warmers."], [["heater", "space heater", "sunlamp"], "no", "Space heaters", "Space heaters and sunlamps are on the do not bring list."], [["electric blanket", "heated blanket"], "no", "Electric blankets", "Electric blankets and sheets are not allowed."], [["extension cord", "power strip", "surge", "cube tap"], "limits", "Extension cords", "Extension cords must be grounded with three wires and end in a single receptacle. Multi tap adapters, cube taps and zip type cords are banned."], [["string light", "christmas light", "fairy light"], "limits", "String lights", "Light strings may not be hung in residence hallways."], [["command", "tape", "nail", "poster", "sticky tack"], "limits", "Hanging things", "Only white sticky tack or Command strips. No nails or contact paper. Test any adhesive first so it does not pull paint."], [["loft", "bunk", "riser", "bed"], "limits", "Lofts and risers", "Beds cannot be lofted. Beds may be raised only with Bethel College risers."], [["fish", "aquarium", "pet", "dog", "cat"], "limits", "Pets", "Only fish in a small tank. The FAQ says 10 gallons or smaller, and the handbook says smaller than 10 gallons."], [["waterbed", "water chair"], "no", "Waterbeds", "Waterbeds and water chairs are on the do not bring list."], [["guest", "overnight", "visitation"], "limits", "Overnight guests", "Guests must be registered before staying overnight, stay with their host, and are limited to three nights a month. Opposite sex visits in rooms end during privacy hours, midnight to 9 a.m. Sunday through Thursday and 2 a.m. to 9 a.m. on weekends."], [["quiet", "noise"], "limits", "Quiet hours", "Quiet hours run 10 p.m. to 10 a.m. Sunday through Thursday and midnight to 10 a.m. on Friday and Saturday. Finals week is quiet around the clock."], [["alcohol", "beer"], "no", "Alcohol", "Alcoholic beverages are not allowed on college property."], [["vape", "smoke", "cigarette", "tobacco"], "no", "Smoking and vaping", "Smoking, tobacco, vaporizers and e-cigarettes are banned in all college buildings."], [["weapon", "gun", "firearm", "firework"], "no", "Weapons and fireworks", "No firearms, ammunition or weapons on campus. Fireworks and flammable liquids are banned near the halls."], [["car", "parking", "vehicle"], "yes", "Cars", "All students may have cars. Parking is free, but vehicles must be registered with the Office of Student Life."], [["bike", "bicycle"], "limits", "Bikes", "No riding inside buildings. Park bikes in the campus racks."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Bethel", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my student have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in most cases. All full time students under 23 must live in Bethel residence halls and take the dining plan. Exceptions include living with family, being married, single parents with children at home, or permission from the vice president for student life."}}, {"@type": "Question", "name": "When is move-in?", "acceptedAnswer": {"@type": "Answer", "text": "Usually mid to late August. For Fall 2026, fall athletes moved in August 7 and other new and returning students August 13. Bethel has not posted 2027 dates."}}, {"@type": "Question", "name": "Will my student have a roommate?", "acceptedAnswer": {"@type": "Answer", "text": "Expect one for freshman year. Roommates can request each other on the Student Life Contract, and assignments are emailed starting June 15. Singles are limited and cost extra."}}, {"@type": "Question", "name": "Can my student bring a car?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Parking is free, but the vehicle must be registered with the Office of Student Life and the permit shown on the windshield."}}, {"@type": "Question", "name": "Do halls stay open over breaks?", "acceptedAnswer": {"@type": "Answer", "text": "Halls close for Christmas break. They usually close at 6 p.m. the evening before a break and reopen at 1 p.m. the day before classes. Missing a closing time costs $50 a day, up to $200."}}, {"@type": "Question", "name": "Can you bring a mini fridge to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. One mini fridge per room in Haury, no larger than 3.2 cubic feet. Full size fridges and freezers are not allowed."}}, {"@type": "Question", "name": "Can you bring a microwave to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Not allowed in Haury Hall rooms. Each Haury floor has a kitchen with public microwaves. The FAQ does not say for Voth or Warkentin."}}, {"@type": "Question", "name": "Can you bring an air fryer to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Housing FAQs say please do not bring air fryers."}}, {"@type": "Question", "name": "Can you bring toaster ovens, skillets and grills to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hot plates, toaster ovens, electric skillets, electric hotpots and George Foreman grills are not allowed."}}, {"@type": "Question", "name": "Can you bring candles and candle warmers to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "No. Candles, incense and other open flames are banned, and so are candle warmers."}}, {"@type": "Question", "name": "Can you bring space heaters to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "No. Space heaters and sunlamps are on the do not bring list."}}, {"@type": "Question", "name": "Can you bring electric blankets to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "No. Electric blankets and sheets are not allowed."}}, {"@type": "Question", "name": "Can you bring extension cords to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Extension cords must be grounded with three wires and end in a single receptacle. Multi tap adapters, cube taps and zip type cords are banned."}}, {"@type": "Question", "name": "Can you hang string lights at Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Light strings may not be hung in residence hallways."}}, {"@type": "Question", "name": "Can you bring hanging things to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only white sticky tack or Command strips. No nails or contact paper. Test any adhesive first so it does not pull paint."}}, {"@type": "Question", "name": "Can you bring lofts and risers to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Beds cannot be lofted. Beds may be raised only with Bethel College risers."}}, {"@type": "Question", "name": "Are pets allowed at Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only fish in a small tank. The FAQ says 10 gallons or smaller, and the handbook says smaller than 10 gallons."}}, {"@type": "Question", "name": "Can you bring waterbeds to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "No. Waterbeds and water chairs are on the do not bring list."}}, {"@type": "Question", "name": "Can you bring overnight guests to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Guests must be registered before staying overnight, stay with their host, and are limited to three nights a month. Opposite sex visits in rooms end during privacy hours, midnight to 9 a.m. Sunday through Thursday and 2 a.m. to 9 a.m. on weekends."}}, {"@type": "Question", "name": "Can you bring quiet hours to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Quiet hours run 10 p.m. to 10 a.m. Sunday through Thursday and midnight to 10 a.m. on Friday and Saturday. Finals week is quiet around the clock."}}, {"@type": "Question", "name": "Can you bring an alcohol to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "No. Alcoholic beverages are not allowed on college property."}}, {"@type": "Question", "name": "Can you bring smoking and vaping to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "No. Smoking, tobacco, vaporizers and e-cigarettes are banned in all college buildings."}}, {"@type": "Question", "name": "Can you bring weapons and fireworks to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "No. No firearms, ammunition or weapons on campus. Fireworks and flammable liquids are banned near the halls."}}, {"@type": "Question", "name": "Can you bring cars to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All students may have cars. Parking is free, but vehicles must be registered with the Office of Student Life."}}, {"@type": "Question", "name": "Can you bring bikes to Bethel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. No riding inside buildings. Park bikes in the campus racks."}}]}</script>
