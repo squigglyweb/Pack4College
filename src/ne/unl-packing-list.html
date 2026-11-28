@@ -1,0 +1,507 @@
+<title>Pack4College Nebraska Sample</title>
+<meta name="description" content="The Nebraska dorm packing list: bed size, what to bring and what is banned in University of Nebraska-Lincoln residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for University of Nebraska-Lincoln: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>University of Nebraska-Lincoln</em></h1>
+    <p class="lede">The Nebraska dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against Nebraska University Housing&#x27;s 2026 move-in checklist and Housing and Dining Policy Library on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Nebraska housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Nebraska dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Extra long twin<small>The checklist says beds are 36 by 80 inches. The amenities chart says Kauffman beds are 36 by 75.</small></dd></div><div><dt>Fridge</dt><dd>Provided<small>Every room comes with a refrigerator and freezer. Suites and apartments have a full size one.</small></dd></div><div><dt>Microwave</dt><dd>Some halls<small>Suites and apartments have one. Traditional rooms may bring one of 800 watts or less.</small></dd></div><div><dt>Hanging things</dt><dd>Command hooks or small nails<small>Use 3M hooks on concrete walls in traditional halls and small nails on drywall in suites and apartments.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>Fish in a tank of 25 gallons or less are the only pets allowed.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Rooms come with an extra long twin bed and mattress, closet, desk and chair, a refrigerator and freezer, a mirror, shades or blinds, a wastebasket and recycling bin, and wired and wireless internet.</p>
+    <p class="src">Source: <a href="https://housing.unl.edu/move-in/">Nebraska University Housing: Move-In 2026</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Lincoln: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>36° high, 14° low</dd></div><div><dt>July</dt><dd>89° high</dd></div><div><dt>Snow</dt><dd>26 inches a year</dd></div><div><dt>Rain</dt><dd>29 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Lincoln Airport, as listed in <a href="https://en.wikipedia.org/wiki/Lincoln,_Nebraska">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Nebraska rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Permit needed<small>Nine month resident permits for city campus halls are $405 for surface lots, or $459 to $486 for a garage. The page does not say whether first-year students may bring a car.</small></dd></div><div><dt>Breaks</dt><dd>Halls stay open<small>The Residence Halls page says all halls are open over university break periods.</small></dd></div><div><dt>Mail</dt><dd>Front desk or lockers<small>Mail and packages are processed in the afternoons, Monday to Saturday. Students get an email and pick up at the front desk with their N Card or at a package locker.</small></dd></div><div><dt>Laundry</dt><dd>Included<small>Laundry is included in the housing contract, and every hall has laundry.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://parking.unl.edu/resident-city-campus-parking/">UNL Parking: Resident City Campus Parking</a>, <a href="https://housing.unl.edu/residence-halls/">Nebraska University Housing: Residence Halls</a>, <a href="https://housing.unl.edu/residence-hall-mailing-addresses/">Nebraska University Housing: Residence Hall Mailing Addresses</a>, <a href="https://housing.unl.edu/amenities-chart/">Nebraska University Housing: Amenities Chart</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Nebraska page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Nebraska.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Nebraska?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like microwave" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="microwave">Microwave</button><button type="button" id="chip-1" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-2" data-q="space heater">Space heater</button><button type="button" id="chip-3" data-q="string lights">String lights</button><button type="button" id="chip-4" data-q="air fryer">Air fryer</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Nebraska's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Items you should not bring</h2>
+    <ul class="banned"><li>Candles and incense</li><li>Rope lights and adhesive LED lights</li><li>Microwaves and small appliances over 800 watts or outside the small appliance policy</li><li>Appliances with an open heating element or flame, or that give off grease, smoke or steam (allowed only in apartments and designated hall kitchens)</li><li>Any bed frame or loft that is not the university&#x27;s, and waterbeds</li><li>Drums and amplified guitars</li></ul><details class="fold"><summary>Show all 14</summary><ul class="banned"><li>Screws, staples, gum type adhesives, and Scotch, duct, electrical or masking tape on the walls</li><li>Paint, wallpaper, stickers and decals</li><li>Cut greenery, trees or branches</li><li>Alcohol, marijuana, illegal drugs and decorated alcohol containers</li><li>Smoking and tobacco</li><li>Weapons and ammunition, including knives, martial arts weapons and paintball guns</li><li>Fireworks and other explosives</li><li>Pets other than fish in a tank of 25 gallons or less</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Small cooking appliances</h3><p>UL approved appliances of 800 watts or less are allowed if they have no open element or flame and give off no grease, smoke or steam.</p></div>
+    <p class="note">Corrugated cardboard cannot go in the bins outside the halls, so the checklist suggests packing in tubs, bags, suitcases or laundry baskets. Talk to your roommate before bringing a TV, microwave, futon or rug.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A mini fridge.</b> <span>Every room already has a refrigerator and freezer.</span></li><li><b>Candles or incense.</b> <span>Both can lead to disciplinary action.</span></li><li><b>Rope lights or adhesive LED strips.</b> <span>They are on the do not bring list.</span></li><li><b>A loft kit or bed frame.</b> <span>Only university beds are allowed.</span></li><li><b>Drums or an amplified guitar.</b> <span>They are on the do not bring list.</span></li><li><b>Cardboard moving boxes.</b> <span>They cannot go in the bins outside the halls.</span></li><li><b>A pet other than fish.</b> <span>Fish in a tank of 25 gallons or less are the only pets allowed.</span></li></ul></details>
+    <p class="src">Source: <a href="https://housing.unl.edu/move-in/">Nebraska University Housing: Move-In 2026</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Nebraska</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Extra long twin sheets</b><span>Beds are 36 by 80 inches. Extra long and deep pocket sheets fit. <a href="https://housing.unl.edu/sites/unl.edu.student-affairs.university-housing/files/media/file/2026_move-in-checklist.pdf">See Nebraska&#x27;s 2026 move-in checklist</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Nebraska rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Comforter, blankets, pillow and pillowcase</b><span>On the checklist.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-3"><div><b>Surge protector</b><span>On the checklist. Power strips need a circuit breaker or surge protector.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Nebraska rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Computer with updated security</b><span>On the useful list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Flashlight and batteries</b><span>On the useful list.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-6"><div><b>Microwave, 800 watts or less</b><span>For traditional rooms only, after talking with your roommate. <a href="https://housing.unl.edu/housing-dining-policy-library/items-your-space/small-appliance-policy/">See Nebraska&#x27;s Small Appliance Policy</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>700 watt compact microwave</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Portable fan</b><span>On the useful list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Nebraska rules</span><b>Clip on fan</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-8"><div><b>Towels and washcloths</b><span>On the checklist.</span></div></label></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Shower caddy, robe and shower shoes</b><span>All are on the checklist.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Nebraska rules</span><b>Shower caddy tote</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>HE laundry detergent</b><span>Laundry is included in the contract. The checklist names high efficiency detergent.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Nebraska rules</span><b>HE laundry detergent</b><button type="button" class="shop" id="shop-l10">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Laundry basket and iron</b><span>Both are on the useful list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Shower curtain</b><span>Apartment style residents bring their own.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Shower curtain and hooks</b><button type="button" class="shop" id="shop-l12">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-13"><div><b>3M hanging tabs</b><span>For the concrete walls in traditional halls.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Command strips</b><button type="button" class="shop" id="shop-l13">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Clothes hangers</b><span>On the checklist.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Desk or floor lamp, not halogen</b><span>On the useful list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Nebraska rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l15">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Toilet paper and paper towels</b><span>Suite and apartment residents bring their own.</span></div></label></li>
+<li><label><input type="checkbox" id="i-17"><div><b>Pots, pans and dishes</b><span>Apartment style residents must bring kitchen items.</span></div></label></li>
+<li><label><input type="checkbox" id="i-18"><div><b>Reusable tubs or bags for packing</b><span>Cardboard cannot go in the bins outside the halls.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Label every container with name, hall, room number and cell phone number for curbside move-in. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Provided. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Some halls. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+University+of+Nebraska-Lincoln">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+University+of+Nebraska-Lincoln">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Nebraska checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Nebraska checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Nebraska move-in questions</h2>
+    <div><details id="faq-0"><summary>Do first-year students have to live on campus?</summary><p>Yes. Incoming first-year students taking six or more credit hours live in approved on campus housing, unless an exemption applies, such as turning 19 before the contract starts or commuting from a parent&#x27;s home.</p></details><details id="faq-1"><summary>What are the halls?</summary><p>Traditional: Abel, Harper, Kauffman, Massengale, Sandoz, Schramm, Selleck and Smith. Suites: University Suites, Eastside Suites and Knoll. Apartments: Courtyards, Village and Massengale.</p></details><details id="faq-2"><summary>What does it cost?</summary><p>The 2026 to 2027 rate for a traditional double is $3,980 a semester for the room. Most meal plans are $2,995 a semester.</p></details><details id="faq-3"><summary>How does move-in work?</summary><p>For 2026, curbside move-in ran August 16 to 19 by hall, with times emailed in July. Carts are in each hall for self serve move-in. Bring your N Card.</p></details><details id="faq-4"><summary>Is laundry extra?</summary><p>No. Laundry is included in the housing contract.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Nebraska dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 18 answers</summary><div><details id="qa-0"><summary>Can you bring a microwave to Nebraska?</summary><p>Yes, with limits. Traditional rooms may have one of 800 watts or less. Suites and apartments already have a full size microwave.</p></details><details id="qa-1"><summary>Can you bring a mini fridge to Nebraska?</summary><p>No. Skip it. Every room comes with a refrigerator and freezer.</p></details><details id="qa-2"><summary>Can you bring cooking appliances to Nebraska?</summary><p>Yes, with limits. Anything that makes grease, smoke or steam, or has an open element, is allowed only in apartments and designated hall kitchens. Others must be UL approved and 800 watts or less.</p></details><details id="qa-3"><summary>Can you bring a coffee maker to Nebraska?</summary><p>Yes, with limits. Not named in the policy. It must be UL approved, 800 watts or less, and give off no shooting steam or water.</p></details><details id="qa-4"><summary>Can you bring space heaters to Nebraska?</summary><p>Yes, with limits. Allowed only if UL approved, 800 watts or less, with anti tip technology and a cool front.</p></details><details id="qa-5"><summary>Can you bring rope and adhesive lights to Nebraska?</summary><p>No. Rope lights and adhesive LED lights are on the do not bring list. Light strings are not allowed in hallways.</p></details><details id="qa-6"><summary>Can you bring lamps to Nebraska?</summary><p>Yes, with limits. Desk and floor lamps are on the useful list. The checklist says to avoid halogen.</p></details><details id="qa-7"><summary>Can you bring candles and incense to Nebraska?</summary><p>No. Both can lead to disciplinary action.</p></details><details id="qa-8"><summary>Can you bring power strips to Nebraska?</summary><p>Yes, with limits. Extension cords must be UL approved. Multiple outlet plugs need a circuit breaker or surge protector.</p></details><details id="qa-9"><summary>Can you bring hanging things to Nebraska?</summary><p>Yes, with limits. Use 3M hooks on concrete walls and small nails on drywall. No screws, staples, putty or Scotch, duct or masking tape.</p></details><details id="qa-10"><summary>Can you bring lofts and bed frames to Nebraska?</summary><p>No. Do not bring a loft or bed frame. Beds are already adjustable, and waterbeds are not permitted.</p></details><details id="qa-11"><summary>Can you bring TV, futon and rug to Nebraska?</summary><p>Yes. All are on the list to discuss with your roommate.</p></details><details id="qa-12"><summary>Can you bring drums and amps to Nebraska?</summary><p>No. Drums and amplified guitars are on the do not bring list.</p></details><details id="qa-13"><summary>Are pets allowed at Nebraska?</summary><p>Yes, with limits. Fish in a tank of 25 gallons or less only. Other animals need prior approval through Services for Students with Disabilities.</p></details><details id="qa-14"><summary>Can you bring overnight guests to Nebraska?</summary><p>Yes, with limits. Allowed with your roommates&#x27; consent, up to four days (96 hours) a month, and guests must be escorted.</p></details><details id="qa-15"><summary>Can you bring a smoking to Nebraska?</summary><p>No. Smoking and tobacco use are prohibited on all university property.</p></details><details id="qa-16"><summary>Can you bring weapons and fireworks to Nebraska?</summary><p>No. Weapons, ammunition, knives, paintball guns and fireworks can lead to disciplinary action.</p></details><details id="qa-17"><summary>Can you bring a shower curtain to Nebraska?</summary><p>Only in some housing. Suites provide one. Apartment style residents bring their own.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from University of Nebraska-Lincoln's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>The checklist and amenities chart say beds are 36 by 80 inches, but one row of the amenities chart lists the extra long twin mattress as 38 by 80, and Kauffman beds are 36 by 75. We show the 36 by 80 figure most pages use. The Small Appliance Policy does not name microwaves, coffee makers or air fryers, so those rows apply its general rules. The parking page does not show a year or say whether first-year students may bring cars. Fall 2027 move-in dates are not posted.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Bellevue</li><li>CCC Columbus</li><li>CCC Hastings</li><li>Chadron State</li><li>Clarkson</li><li>Concordia</li><li>Creighton</li><li>Doane</li><li>Hastings</li><li>Little Priest</li><li>Midland</li><li>McCook</li><li>North Platte</li><li>NCTA</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by University of Nebraska-Lincoln. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://housing.unl.edu/move-in/">Nebraska University Housing: Move-In 2026</a></li><li><a href="https://housing.unl.edu/sites/unl.edu.student-affairs.university-housing/files/media/file/2026_move-in-checklist.pdf">Nebraska University Housing: 2026 Move-In Checklist (PDF)</a></li><li><a href="https://housing.unl.edu/amenities-chart/">Nebraska University Housing: Amenities Chart</a></li><li><a href="https://housing.unl.edu/housing-dining-policy-library/items-your-space/small-appliance-policy/">Nebraska University Housing: Small Appliance Policy</a></li><li><a href="https://housing.unl.edu/housing-dining-policy-library/items-your-space/decorations/">Nebraska University Housing: Decorations</a></li><li><a href="https://housing.unl.edu/housing-dining-policy-library/items-your-space/animals/">Nebraska University Housing: Animals</a></li><li><a href="https://housing.unl.edu/housing-dining-policy-library/items-your-space/extension-cords/">Nebraska University Housing: Extension Cords</a></li><li><a href="https://housing.unl.edu/housing-dining-policy-library/items-your-space/furnishings/">Nebraska University Housing: Furnishings</a></li><li><a href="https://housing.unl.edu/housing-dining-policy-library/living-community/guesthost-responsibility/">Nebraska University Housing: Guest/Host Responsibility</a></li><li><a href="https://housing.unl.edu/residency/">Nebraska University Housing: On-Campus Residency Requirement</a></li><li><a href="https://housing.unl.edu/residence-halls/">Nebraska University Housing: Residence Halls</a></li><li><a href="https://housing.unl.edu/billing-rates/">Nebraska University Housing: Billing Rates</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-unl-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["microwave"], "limits", "Microwave", "Traditional rooms may have one of 800 watts or less. Suites and apartments already have a full size microwave."], [["fridge", "refrigerator", "mini fridge"], "no", "Mini fridge", "Skip it. Every room comes with a refrigerator and freezer."], [["air fryer", "toaster", "hot plate", "grill", "rice cooker", "instant pot"], "limits", "Cooking appliances", "Anything that makes grease, smoke or steam, or has an open element, is allowed only in apartments and designated hall kitchens. Others must be UL approved and 800 watts or less."], [["coffee", "keurig"], "limits", "Coffee maker", "Not named in the policy. It must be UL approved, 800 watts or less, and give off no shooting steam or water."], [["heater", "space heater"], "limits", "Space heaters", "Allowed only if UL approved, 800 watts or less, with anti tip technology and a cool front."], [["string light", "fairy light", "rope light", "led strip", "led light", "christmas light"], "no", "Rope and adhesive lights", "Rope lights and adhesive LED lights are on the do not bring list. Light strings are not allowed in hallways."], [["lamp", "halogen"], "limits", "Lamps", "Desk and floor lamps are on the useful list. The checklist says to avoid halogen."], [["candle", "incense", "wax"], "no", "Candles and incense", "Both can lead to disciplinary action."], [["surge", "power strip", "extension"], "limits", "Power strips", "Extension cords must be UL approved. Multiple outlet plugs need a circuit breaker or surge protector."], [["command", "nail", "tape", "poster", "hang"], "limits", "Hanging things", "Use 3M hooks on concrete walls and small nails on drywall. No screws, staples, putty or Scotch, duct or masking tape."], [["loft", "bed riser", "bed frame", "waterbed"], "no", "Lofts and bed frames", "Do not bring a loft or bed frame. Beds are already adjustable, and waterbeds are not permitted."], [["tv", "television", "futon", "rug", "carpet", "game"], "yes", "TV, futon and rug", "All are on the list to discuss with your roommate."], [["drum", "guitar", "amp"], "no", "Drums and amps", "Drums and amplified guitars are on the do not bring list."], [["pet", "fish", "dog", "cat", "esa", "emotional support"], "limits", "Pets", "Fish in a tank of 25 gallons or less only. Other animals need prior approval through Services for Students with Disabilities."], [["guest", "visit", "overnight"], "limits", "Overnight guests", "Allowed with your roommates' consent, up to four days (96 hours) a month, and guests must be escorted."], [["smok", "vape", "tobacco"], "no", "Smoking", "Smoking and tobacco use are prohibited on all university property."], [["weapon", "gun", "knife", "firework", "paintball"], "no", "Weapons and fireworks", "Weapons, ammunition, knives, paintball guns and fireworks can lead to disciplinary action."], [["shower curtain"], "some", "Shower curtain", "Suites provide one. Apartment style residents bring their own."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Nebraska", FIRST = "microwave";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do first-year students have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Incoming first-year students taking six or more credit hours live in approved on campus housing, unless an exemption applies, such as turning 19 before the contract starts or commuting from a parent's home."}}, {"@type": "Question", "name": "What are the halls?", "acceptedAnswer": {"@type": "Answer", "text": "Traditional: Abel, Harper, Kauffman, Massengale, Sandoz, Schramm, Selleck and Smith. Suites: University Suites, Eastside Suites and Knoll. Apartments: Courtyards, Village and Massengale."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The 2026 to 2027 rate for a traditional double is $3,980 a semester for the room. Most meal plans are $2,995 a semester."}}, {"@type": "Question", "name": "How does move-in work?", "acceptedAnswer": {"@type": "Answer", "text": "For 2026, curbside move-in ran August 16 to 19 by hall, with times emailed in July. Carts are in each hall for self serve move-in. Bring your N Card."}}, {"@type": "Question", "name": "Is laundry extra?", "acceptedAnswer": {"@type": "Answer", "text": "No. Laundry is included in the housing contract."}}, {"@type": "Question", "name": "Can you bring a microwave to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Traditional rooms may have one of 800 watts or less. Suites and apartments already have a full size microwave."}}, {"@type": "Question", "name": "Can you bring a mini fridge to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "No. Skip it. Every room comes with a refrigerator and freezer."}}, {"@type": "Question", "name": "Can you bring cooking appliances to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Anything that makes grease, smoke or steam, or has an open element, is allowed only in apartments and designated hall kitchens. Others must be UL approved and 800 watts or less."}}, {"@type": "Question", "name": "Can you bring a coffee maker to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Not named in the policy. It must be UL approved, 800 watts or less, and give off no shooting steam or water."}}, {"@type": "Question", "name": "Can you bring space heaters to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed only if UL approved, 800 watts or less, with anti tip technology and a cool front."}}, {"@type": "Question", "name": "Can you bring rope and adhesive lights to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rope lights and adhesive LED lights are on the do not bring list. Light strings are not allowed in hallways."}}, {"@type": "Question", "name": "Can you bring lamps to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Desk and floor lamps are on the useful list. The checklist says to avoid halogen."}}, {"@type": "Question", "name": "Can you bring candles and incense to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both can lead to disciplinary action."}}, {"@type": "Question", "name": "Can you bring power strips to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Extension cords must be UL approved. Multiple outlet plugs need a circuit breaker or surge protector."}}, {"@type": "Question", "name": "Can you bring hanging things to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Use 3M hooks on concrete walls and small nails on drywall. No screws, staples, putty or Scotch, duct or masking tape."}}, {"@type": "Question", "name": "Can you bring lofts and bed frames to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "No. Do not bring a loft or bed frame. Beds are already adjustable, and waterbeds are not permitted."}}, {"@type": "Question", "name": "Can you bring TV, futon and rug to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All are on the list to discuss with your roommate."}}, {"@type": "Question", "name": "Can you bring drums and amps to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "No. Drums and amplified guitars are on the do not bring list."}}, {"@type": "Question", "name": "Are pets allowed at Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Fish in a tank of 25 gallons or less only. Other animals need prior approval through Services for Students with Disabilities."}}, {"@type": "Question", "name": "Can you bring overnight guests to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed with your roommates' consent, up to four days (96 hours) a month, and guests must be escorted."}}, {"@type": "Question", "name": "Can you bring a smoking to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "No. Smoking and tobacco use are prohibited on all university property."}}, {"@type": "Question", "name": "Can you bring weapons and fireworks to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "No. Weapons, ammunition, knives, paintball guns and fireworks can lead to disciplinary action."}}, {"@type": "Question", "name": "Can you bring a shower curtain to Nebraska?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Suites provide one. Apartment style residents bring their own."}}]}</script>
