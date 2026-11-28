@@ -169,7 +169,7 @@ S.append(dict(slug='central-bible', short='Central Bible', name='Central Bible U
          [['meal', 'cafeteria', 'food'], 'limits', 'Meal plans', 'Students buy one cafeteria meal plan each semester. The meal count resets each week.']],
   list=[('Sleep', [('Sheets, pillow and blanket', 'Central does not give a bed size, so check with the Residence Director first.')]),
         ('Power and tech', [('Laptop and phone charger', 'Wi-Fi runs throughout the halls.')]),
-        ('Small appliances', [('Kitchen basics if you will live in a suite', 'Foundation Hall suites and apartments have kitchens.', None, False)]),
+        ('Small appliances', [('Kitchen basics if you will live in a suite', 'Foundation Hall suites and apartments have kitchens.')]),
         ('Bath and laundry', [('Towels and toiletries', 'Foundation Hall units each have a private bathroom.')]),
         ('Room', [('Lanyard for a key card', 'Halls use keycard or passcode entry, and rooms have personal locks.', 'ID badge lanyard')])],
   tape_note='Room assignments are made for the year. Talk to the Residence Director about any changes.',
