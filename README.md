@@ -10,9 +10,9 @@ Everything here is a **sample**. Nothing is live on pack4college.com yet.
 |---|---|
 | `gen.py` | The college page template, plus Clemson, App State, UNC Charlotte and Texas A&M |
 | `gen_nc.py`, `gen_nc2.py`, `gen_nc3.py`, `gen_chowan.py` | North Carolina schools and Chowan |
-| `gen_sc.py`, `gen_va.py`, `gen_tn.py`, `gen_ga.py`, `gen_al.py`, `gen_ky.py`, `gen_wv.py`, `gen_ms.py`, `gen_fl.py`, `gen_la.py`, `gen_ar.py`, `gen_ok.py`, `gen_mo.py` | One script per state, each writing that state's college pages into its folder |
+| `gen_sc.py`, `gen_va.py`, `gen_tn.py`, `gen_ga.py`, `gen_al.py`, `gen_ky.py`, `gen_wv.py`, `gen_ms.py`, `gen_fl.py`, `gen_la.py`, `gen_ar.py`, `gen_ok.py`, `gen_mo.py`, `gen_tx.py` | One script per state, each writing that state's college pages into its folder |
 | `gen_state.py` | The North Carolina comparison page |
-| `gen_trade.py` | The trade school template, plus UTI Mooresville, Houston, Exton, Avondale, Orlando and Miramar, and Tulsa Welding School Atlanta, Jacksonville and Tulsa |
+| `gen_trade.py` | The trade school template, plus UTI Mooresville, Houston, Dallas, San Antonio, Exton, Avondale, Orlando and Miramar, Tulsa Welding School Atlanta, Jacksonville, Tulsa, Houston and Dallas, and Escoffier Austin |
 | `gen_banned.py` | The "what colleges ban most often" guide and chart |
 | `collect.py` | Tallies rules across every school for the chart |
 | `jmu-packing-list.html` | The hand-built JMU page. Every other page takes its styles from this file |
