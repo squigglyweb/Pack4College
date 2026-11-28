@@ -898,7 +898,7 @@ ULH = 'https://www.uti.edu/support-services/housing-assistance/lisle-student-hou
 ULC = 'https://www.housingservices.com/uti/lisle/'
 ul = campus('Lisle', 'Illinois', 'uti-lisle', ULH, ULC,
      [('Budget', 'Not listed', 'Not listed'), ('Basic', '$989', 'Not listed'), ('Moderate', '$1,019', 'Not listed'), ('Premium', '$1,099', '$1,519'), ('Premium Plus', 'Not listed', 'Not listed')],
-     'a shared bedroom at $989 to $1,099 a month, depending on the category. A private bedroom was listed only in the Premium category, at $1,519 a month',
+     'a shared bedroom at $989 to $1,099, depending on the category. A private bedroom was listed only in the Premium category, at $1,519',
      'UTI says public transportation options in Lisle are limited. Students without a car typically bike, walk, take a taxi or use the Pace bus route, which UTI says has limited access. The school keeps a carpool list.',
      'It helps. UTI says there are limited public transportation options in Lisle, and students without a car typically bike, walk, use a taxi or ride the Pace bus route, which has limited access. The school keeps a carpool list of students willing to share rides. Ask about the commute from your apartment before you sign.',
      ['UTI Mooresville', 'UTI Houston', 'UTI Exton', 'UTI Avondale', 'UTI Dallas', 'Tulsa Welding School'], checked='November 28, 2026')
@@ -924,7 +924,7 @@ ul['list'] = lst
 faq = []
 for q, a in ul['faq']:
     if q.startswith('Where do'): a = 'UTI Lisle works with Collegiate Housing Services. Students moving on their own can choose CHS shared housing, a furnished full-size apartment shared with other students, typically within 10 miles of campus. Students who want their own place, or who are relocating with family or pets, can use CHS independent housing.'
-    if q.startswith('How much is housing'): a = 'On November 28, 2026, CHS listed a shared bedroom at $989 to $1,099 a month, depending on the category, and a private bedroom only in the Premium category, at $1,519 a month. That covers rent, furniture and a utility allowance. There is also a $50 application fee and a $180 program service fee.'
+    if q.startswith('How much is housing'): a = 'On November 28, 2026, CHS listed a shared bedroom at $989 to $1,099, depending on the category, and a private bedroom only in the Premium category, at $1,519. Its price table does not say whether that is monthly. That covers rent, furniture and a utility allowance. There is also a $50 application fee and a $180 program service fee.'
     if q.startswith('How many roommates'): a = 'UTI says the typical setup is four students in a two-bedroom apartment. CHS says a two-bedroom holds two to four students and a three-bedroom holds three to six. Another part of the same CHS page says two-bedrooms are typically shared by three or four students and three and four bedroom apartments by four to six. Shared bedrooms hold two students.'
     if q.startswith('Can you bring a pet'): a = 'Not to CHS shared housing, where animals are on the do-not-bring list. UTI suggests independent housing for students relocating with pets, and CHS can help with that search.'
     faq.append((q, a))
@@ -935,6 +935,7 @@ ul['trustnote'] += (' CHS does not label its Lisle prices as monthly in its pric
                     ' The CHS Lisle page says shared apartments have two bedrooms minimum and three maximum, but also mentions three and four bedroom apartments.')
 ul['sources'] = ul['sources'] + [('UTI: Lisle campus', 'https://www.uti.edu/locations/illinois/lisle')]
 ul['checked'] = 'November 28, 2026'
+ul['costhead'] = 'What it costs'
 ALL.append(ul)
 
 TRADE_STATES = {'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
@@ -942,6 +943,9 @@ CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)
     out = outfile(d['slug'], TRADE_STATES[d['slug']])
-    open(out, 'w').write(tpage(d))
+    page = tpage(d)
+    if d.get('costhead'):
+        page = page.replace('<summary>What it costs each month</summary>', '<summary>%s</summary>' % d['costhead'])
+    open(out, 'w').write(page)
     open(D + '/chk-%s.js' % d['slug'], 'w').write(re.search(r'<script>(.*?)</script>', open(out).read(), re.S).group(1))
     print(out, len(open(out).read()))
