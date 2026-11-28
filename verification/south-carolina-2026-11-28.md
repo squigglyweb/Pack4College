@@ -52,7 +52,7 @@ The CHS trade school pages in South Carolina were not part of this pass.
 
 - 34 schools checked.
 - 3 pages corrected: Bob Jones, Francis Marion, Spartanburg Methodist.
-- 15 confirmed (counting USC Beaufort from the earlier sample), 9 partly confirmed, 5 not confirmed, 2 need a person (Columbia College, and one line at Spartanburg Methodist).
+- 16 confirmed (counting USC Beaufort from the earlier sample), 9 partly confirmed, 5 not confirmed, 1 needs a person (Columbia College). One line at Spartanburg Methodist also needs a person.
 - No page had a core fact (bed size, fridge, microwave) contradicted outright. Presbyterian's bed size differs between two of the school's own pages.
 
 ## Not covered
