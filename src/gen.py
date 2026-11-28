@@ -319,6 +319,24 @@ def outfile(slug, state=None):
     return D + '/%s/%s-packing-list.html' % (st, slug)
 AD = '''<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>'''
 
+MONTHS = dict(jan=1, feb=2, mar=3, apr=4, may=5, jun=6, jul=7, aug=8, sep=9, oct=10, nov=11, dec=12)
+def stamp(checked, word='Rules'):
+    """'November 26, 2026' -> 'Rules checked Nov 2026'."""
+    m = re.match(r'([A-Z][a-z]{2})[a-z]* \d+, (\d{4})', checked)
+    return '%s checked %s %s' % (word, m.group(1), m.group(2)) if m else '%s checked %s' % (word, checked)
+def chip(facts, checked, word='Rules'):
+    """The corner of the header. A countdown when the school has posted a move-in date with a year,
+    counted in the browser to the first move-in day; once that day passes it falls back to the freshness
+    stamp. With no date posted it is the freshness stamp from the start. Never guesses a date."""
+    quiet = '<span class="sample quiet">%s</span>' % e(stamp(checked, word))
+    for f in facts:
+        if f[0] != 'Move-in': continue
+        m = re.search(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})\b[^,;]{0,14}, (20\d\d)\b', f[1])
+        if not m: break
+        iso = '%s-%02d-%02d' % (m.group(3), MONTHS[m.group(1).lower()], int(m.group(2)))
+        return '<span class="sample" data-movein="%s" data-stamp="%s" title="Counting to the first move-in day the school lists">Move-in %s %d, %s</span>' % (
+            iso, e(stamp(checked, word)), m.group(1), int(m.group(2)), m.group(3))
+    return quiet
 def tidy(page):
     """Last pass over a finished page. Names that end in s take a bare apostrophe (Dallas' own pages, not Dallas's)."""
     page = re.sub(r"\b([A-Z][A-Za-z.&-]*s)'s\b", r"\1'", page)
@@ -378,7 +396,7 @@ def page(s):
 
 <header class="hero">
   <div class="wrap wide">
-    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b>%(chip)s</div>
     <h1>What to pack for <em>%(name)s</em></h1>
     <p class="lede">%(theshort)s dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
     <p class="checked">Facts checked against %(srcname)s on %(checked)s. Product picks and photos are placeholders until the links are connected.</p>
@@ -580,7 +598,7 @@ def page(s):
 </script>
 %(topbtn)s
 %(ld)s
-''' % dict(checked=CHECKED, theshort=e(short if short.startswith('The ') else 'The ' + short), short=e(short), name=e(s['name']), css=CSS + ROOMCSS, srcname=e(s['srcname']), facts=facts, factnote=e(s['factnote']),
+''' % dict(chip=chip(s['facts'], CHECKED), checked=CHECKED, theshort=e(short if short.startswith('The ') else 'The ' + short), short=e(short), name=e(s['name']), css=CSS + ROOMCSS, srcname=e(s['srcname']), facts=facts, factnote=e(s['factnote']),
            first=e(first), chips=chips, bannedtitle=e(s['bannedtitle']), banned=banned, exc=exc, bannednote=e(s['bannednote']),
            groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others, srcs=srcs, slug=s['slug'],
            rules=json.dumps([r + [R['rules'][r[2]]] if r[2] in R.get('rules', {}) else r for r in s['rules']]), switch=roomswitch(R),

@@ -35,6 +35,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
 .brand b span { color: var(--tape); }
 .sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.sample { white-space: nowrap; }
+.brand b { white-space: nowrap; }
+.brand { flex-wrap: wrap; }
+@media (max-width: 430px) { .sample { font-size: 0.62rem; letter-spacing: 0.04em; padding: 3px 6px; } }
+a.sample { text-decoration: none; }
+a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
+.sample.quiet { background: transparent; color: var(--band-muted); box-shadow: inset 0 0 0 1px var(--band-muted); font-weight: 600; }
 .hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
 .hero h1 em { font-style: normal; color: var(--tape); }
 .hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
@@ -206,7 +213,7 @@ h2 { scroll-margin-top: 16px; }
 
 <header class="hero">
   <div class="wrap wide">
-    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample quiet">Rules checked Nov 2026</span></div>
     <h1>What to pack for <em>North Central Missouri College</em></h1>
     <p class="lede">The North Central dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
     <p class="checked">Facts checked against North Central&#x27;s What to Bring page and its Residence Life Policies and Procedures on November 27, 2026. Product picks and photos are placeholders until the links are connected.</p>
@@ -487,6 +494,20 @@ h2 { scroll-margin-top: 16px; }
     window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
   });
   show();
+})();
+</script>
+<script>
+(function () {
+  var c = document.querySelector("[data-movein]");
+  if (!c) return;
+  var p = c.getAttribute("data-movein").split("-");
+  var day = new Date(+p[0], p[1] - 1, +p[2]), now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var n = Math.round((day - now) / 864e5);
+  if (n > 1) c.textContent = n + " days to move-in";
+  else if (n === 1) c.textContent = "Move-in is tomorrow";
+  else if (n === 0) c.textContent = "Move-in is today";
+  else { c.textContent = c.getAttribute("data-stamp"); c.className = "sample quiet"; c.removeAttribute("title"); }
 })();
 </script>
 

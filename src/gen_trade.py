@@ -116,7 +116,7 @@ def tpage(s):
     qahtml = ''.join('<details id="qa-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(qa))
     flag = '<p class="flag"><b>Worth knowing</b>%s</p>' % e(s['trustnote']) if s.get('trustnote') else ''
     first = s['chips'][0].lower()
-    v = dict(short=e(short), name=e(s['name']), partner=e(s['partner']), pshort=e(s['pshort']), css=CSS + XCSS, checked=s.get('checked', CHECKED),
+    v = dict(chip=chip(s['facts'], s.get('checked', CHECKED), 'Prices'), short=e(short), name=e(s['name']), partner=e(s['partner']), pshort=e(s['pshort']), css=CSS + XCSS, checked=s.get('checked', CHECKED),
              lede=e(s['lede']), metadesc=e(s['metadesc']), facts=facts, factnote=e(s['factnote']), chips=chips, first=e(first),
              banned=banned, bannednote=e(s['bannednote']), groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others,
              srcs=srcs, slug=s['slug'], why=why, know=know, prices=prices, pricenote=e(s['pricenote']), chslead=e(s['chslead']),
@@ -139,7 +139,7 @@ PAGE = '''<title>Pack4College [[short]] Sample</title>
 
 <header class="hero">
   <div class="wrap wide">
-    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b>[[chip]]</div>
     <span class="track">Trade school</span>
     <h1>What to pack for <em>[[name]]</em></h1>
     <p class="lede">[[lede]]</p>
