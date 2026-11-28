@@ -2,7 +2,7 @@ import os, re
 D = os.path.dirname(os.path.abspath(__file__))
 exec(open(D + '/gen.py').read().split("\nNO2027")[0])
 NO2027 = ('Move-in', '2027 dates not posted', 'Check back in spring.')
-CHECKED = 'November 27, 2026'
+CHECKED = 'November 28, 2026'
 S = []
 
 # ---- ut-austin ----
