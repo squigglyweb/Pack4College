@@ -68,6 +68,63 @@ S.append(dict(slug='ave-maria', short='Ave Maria', name='Ave Maria University', 
 TRUSTNOTE['ave-maria'] = "Ave Maria has no packing list we could find, and the Residence Life FAQ page did not load, so the bring list here is short and bed size is unknown. The 2026 to 2027 handbook is the file linked from Ave Maria's residence halls page, hosted on a file server rather than avemaria.edu. Its banned list includes anything with a chargeable lithium battery; it sits next to the scooter rules but does not say what else it covers, so ask Residence Life about chargers and battery packs. Fall 2027 move in dates are not posted."
 WEATHER['ave-maria'] = ('Ave Maria', 'Page Field in Fort Myers, about 30 miles northwest and the nearest climate table used here', 75.0, 54.3, 91.6, 57.41, None, 'https://en.wikipedia.org/wiki/Fort_Myers,_Florida', True)
 
+# ---- aviator ----
+S.append(dict(slug='aviator', short='Aviator College', name='Aviator College of Aeronautical Science and Technology', srcname="Aviator College's housing page",
+  facts=[('Bed size', 'Queen or full sheets', 'The housing page says students need queen or full size sheets. It does not name the bed size for each room, so ask which one before buying.'),
+         ('Kitchen', 'Stocked', 'Units come with dishes, glasses, cookware, silverware and a microwave oven.'),
+         ('TV and furniture', 'Provided', 'Units are furnished and come with a television.'),
+         ('Laundry', 'Off campus houses only', 'The Portofino Landings houses have a washer and dryer. The page does not mention laundry for the on campus units.'),
+         ('Who lives here', 'First year students', 'First year students must live in Aviator College housing. M-1 visa students live in school housing for the whole program.'),
+         NO2027],
+  factnote='On campus units in Fort Pierce have four bedrooms and four bathrooms, and a bedroom can be split into two spaces. Off campus houses at Portofino Landings in Vero Beach have three bedrooms, two bathrooms and a full kitchen. Both come furnished with dishes, cookware, a microwave and a TV, but no linens.',
+  bannedtitle='Not allowed in Aviator College housing',
+  banned=[],
+  exception=('Kitchen gear is already there', 'Aviator says the units come with dishes, glasses, cookware, silverware and a microwave oven, so you can leave most of the kitchen at home.'),
+  bannednote="Aviator's website does not post a packing list, a banned items list or housing rules, so no banned items are listed here. Ask the housing office for the rules before you pack.",
+  chips=['Sheets', 'Microwave', 'Washer', 'TV', 'Wifi'],
+  rules=[[['sheet', 'bedding', 'linen', 'queen', 'full', 'twin'], 'limits', 'Sheets', 'Linens are not included. The housing page says students need queen or full size sheets.'],
+         [['towel'], 'yes', 'Towels', 'Bring your own. The housing page says students need towels.'],
+         [['microwave'], 'yes', 'Microwave', 'Every unit already comes with a microwave oven.'],
+         [['dish', 'cookware', 'pots', 'pans', 'silverware', 'glasses', 'kitchen'], 'yes', 'Dishes and cookware', 'Units come with dishes, glasses, cookware and silverware. The off campus houses have full kitchens.'],
+         [['tv', 'television'], 'yes', 'Television', 'Units come with a television.'],
+         [['furniture', 'desk', 'bed', 'dresser'], 'yes', 'Furniture', 'Units come furnished. The page does not list each piece.'],
+         [['washer', 'dryer', 'laundry', 'detergent'], 'some', 'Laundry', 'The off campus houses at Portofino Landings have a washer and dryer. The page does not say what the on campus units have.'],
+         [['wifi', 'internet', 'laptop'], 'limits', 'Wi-Fi', 'The degree page lists Wi-Fi among the additional fees. It does not give the amount.'],
+         [['mail', 'mailbox', 'package'], 'limits', 'Mailbox', 'The degree page lists a mailbox fee among the additional fees. It does not give the amount.'],
+         [['key card', 'key', 'card'], 'limits', 'Key card', 'The degree page lists a key card fee among the additional fees.'],
+         [['pool', 'swim', 'tennis', 'volleyball'], 'yes', 'Pool and courts', 'On campus housing has an outdoor pool and tennis and volleyball courts.'],
+         [['gym', 'fitness', 'workout'], 'yes', 'Gym', 'Aviator students get a discounted membership at Vero Fitness in Vero Beach, a few miles from the college.'],
+         [['live on campus', 'first year', 'off campus', 'apartment'], 'limits', 'Living on campus', 'First year students must live in Aviator College housing for their first year.'],
+         [['visa', 'm-1', 'f-1', 'international'], 'limits', 'International students', 'M-1 visa students must live in school housing for the whole program. F-1 students live in school housing for the first year and may move out during their internship once all instructor ratings are done.'],
+         [['family', 'spouse', 'married', 'medical'], 'limits', 'Moving out of school housing', 'To ask to move out, family members must hold M-2 or F-2 visas, and students with a disability or medical condition need a doctor\'s letter.']],
+  list=[('Sleep', [('Queen or full size sheets', 'Linens are not included, and Aviator says to bring queen or full size sheets.', 'Queen sheet set', False),
+                   ('Pillow and a blanket or comforter', 'Linens are not included.')]),
+        ('Power and tech', [('Laptop and phone charger', 'Wi-Fi is billed as an additional fee.')]),
+        ('Bath and laundry', [('Towels', 'The housing page says students need towels.', 'Bath towel set'),
+                              ('Laundry detergent', 'The off campus houses have a washer and dryer.')]),
+        ('Room', [('Swimsuit', 'On campus housing has an outdoor pool.')])],
+  tape_note='Students pay a non refundable housing deposit. Ask the college which room and bed size your student will have before move in.',
+  skip=[('A microwave.', 'Every unit already has one.'),
+        ('Dishes, pots and silverware.', 'Units come with dishes, glasses, cookware and silverware.'),
+        ('A TV.', 'Units come with a television.'),
+        ('Furniture.', 'Units come furnished.'),
+        ('Anything you are unsure about.', "Aviator's website does not post its housing rules or a banned items list.")],
+  faq=[('Does my student have to live on campus?', 'Yes, for the first year. Aviator says first year students must live in Aviator College housing. M-1 visa students must live in school housing for the whole program.'),
+       ('Where is the housing?', 'There are on campus units in Fort Pierce with four bedrooms and four bathrooms, and off campus houses at Portofino Landings in Vero Beach, just north of Fort Pierce, with three bedrooms and two bathrooms.'),
+       ('What does housing cost?', 'The degree page lists a shared on campus room at $550 a month ($6,600 for 12 months) and a private off campus room at $650 a month ($7,800 for 12 months). It does not say what year these prices are for.'),
+       ('What size sheets do we need?', 'Queen or full, per the housing page. Linens and towels are not included.'),
+       ('When do classes start?', 'The degree page says programs start in January, May and September. 2027 move in dates are not posted.')],
+  sources=[('Aviator College: Housing', 'https://www.aviator.edu/housing'),
+           ('Aviator College: Aviation Degrees (costs and start dates)', 'https://www.aviator.edu/bachelor-degree')]))
+WEATHER['aviator'] = ('Fort Pierce', 'Palm Beach International Airport in West Palm Beach, about 55 miles south and the nearest climate table used here', 74.7, 57.9, 90.0, 61.75, None, 'https://en.wikipedia.org/wiki/West_Palm_Beach,_Florida', True)
+ROOM['aviator'] = [('Housing cost', '$550 to $650 a month', 'A shared on campus room is $550 a month and a private off campus room is $650 a month, per the degree page. No year is given.'),
+                   ('Mail', 'Mailbox fee', 'A mailbox fee is listed among the additional fees. The amount is not given.'),
+                   ('Laundry', 'Off campus houses', 'The Portofino Landings houses have a washer and dryer. On campus laundry is not described.')]
+ROOMSRC['aviator'] = [('Aviator College: Aviation Degrees (costs and start dates)', 'https://www.aviator.edu/bachelor-degree'),
+                      ('Aviator College: Housing', 'https://www.aviator.edu/housing')]
+TRUSTNOTE['aviator'] = "Aviator posts no packing list, no banned items and no housing rules on its website, and its student documents site could not be opened, so this page only covers the housing page and the degree page. The housing page asks for queen or full size sheets but does not say which rooms have which bed. It does not name who runs the housing. Housing prices carry no year, and the housing deposit amount is not given. Cars, parking, breaks and mail pickup are not covered. Programs start in January, May and September; 2027 dates are not posted."
+LOCAL['aviator'] = 'On campus housing has an outdoor pool. Pack a swimsuit.'
+
 # ---- barry ----
 S.append(dict(slug='barry', short='Barry', name='Barry University', srcname='the Barry Housing and Residence Life pages',
   facts=[('Bed size', 'Twin XL sheets', 'Barry lists Twin XL sheets and a mattress cover on its what to bring page.'),
