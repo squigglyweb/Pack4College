@@ -545,7 +545,63 @@ for q, a in av['faq']:
 av['faq'] = faq
 av['sources'] = av['sources'] + [('UTI: Avondale campus', 'https://www.uti.edu/locations/arizona/avondale')]
 ALL.append(av)
-TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az'}
+# Tulsa Welding School, Atlanta Metro campus (Decatur, GA). Facts checked November 27, 2026 against TWS's housing and Atlanta campus pages and the CHS TWS Atlanta page.
+# TWS's Atlanta campus page still names EDUrent; its housing page and CHS name CHS. Bryan (CHS) confirmed on November 28, 2026 that CHS now runs it.
+TWSH = 'https://www.tws.edu/student-resources/student-housing-assistance/'
+TWSC = 'https://www.tws.edu/campus/atlanta/'
+CHST = 'https://www.housingservices.com/tws/tws-atl/'
+WEATHER['tws-atlanta'] = ('Decatur', 'Atlanta Hartsfield-Jackson Airport', 54.0, 35.6, 90.1, 50.43, 2.2, W + 'Atlanta', True,
+    'Normals for Atlanta Hartsfield-Jackson Airport, the nearest major station to Decatur, from <a href="%sAtlanta">Wikipedia\'s climate table</a>' % W)
+tw = campus('Atlanta', 'Georgia', 'tws-atlanta', TWSH, CHST,
+     [('Basic', '$729', '$1,109'), ('Moderate', '$989', '$1,329'), ('Premium', '$1,109', '$1,469'), ('Premium Plus', 'Not listed', 'Not listed')],
+     'a shared bedroom at $729 to $1,109 a month and a private bedroom at $1,109 to $1,469 a month, depending on the category',
+     'CHS says its locations are close to campus, shopping and public transit. The campus sits off I-285 near I-20. Neither TWS nor CHS says anything about parking, so ask before you move.',
+     'Neither TWS nor CHS says. CHS says its locations are close to campus, shopping and public transit, and TWS says apartments are typically within 10 miles of campus, which sits off I-285 near I-20. Ask about the commute from your apartment before you sign.',
+     ['UTI Mooresville', 'UTI Houston', 'UTI Exton', 'UTI Avondale', 'Northwest Lineman College'])
+tw = swap(tw, 'UTI Atlanta', 'TWS Atlanta')
+tw.update(short='TWS Atlanta', name='Tulsa Welding School Atlanta')
+tw['metadesc'] = 'The Tulsa Welding School Atlanta packing list: what a CHS student apartment near the Decatur campus includes, what to bring, what is not allowed, and what student housing costs each month.'
+tw['lede'] = 'Trade school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where students at the Tulsa Welding School Atlanta Metro campus in Decatur live.'
+tw['facts'] = [('Housing', 'Furnished shared apartments', 'Run by Collegiate Housing Services, typically within 10 miles of campus.'),
+         ('Bed size', 'Twin', 'Standard twin sheets, not the Twin XL that dorms use.'),
+         ('Already there', 'Furniture, heat and A/C', 'Living room, dining room and bedroom furniture, with a utility allowance.'),
+         ('You bring', 'Linens, cookware, food', 'Plus clothes and cleaning supplies.'),
+         ('Roommates', 'Two to a shared bedroom', 'No apartment has a private bathroom.'),
+         ('Programs', 'Welding, refrigeration, electrical', 'TWS lists each as a 7 month program at this campus.')]
+tw['factnote'] = 'CHS does not say whether internet is included, so ask before you sign.'
+tw['chslead'] = "Tulsa Welding School's Atlanta Metro campus partners with Collegiate Housing Services to house students. If you are moving to Decatur on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why."
+tw['why'] = [('One payment covers it', 'TWS says the payment covers rent, furniture, basic utilities and roommate coordination. There is no power bill to split and no couch to buy.'),
+       ('Your lease is yours alone', 'Every student signs an individual lease, so your housing cost is not affected by your roommates.'),
+       ('The lease fits your program', 'CHS says the lease complements your training term and allows transfers.'),
+       ('It is furnished before you get there', 'Living room, dining room and bedroom furniture, with twin beds. You carry in bags, not a mattress.'),
+       ('Roommates are matched for you', 'CHS coordinates roommates by lifestyle preferences.'),
+       ('No security deposit with a guarantor', 'CHS does not require one when you have an approved lease guarantor.'),
+       ('There is someone to call', 'CHS has Resident Assistants in most markets, and the number below reaches CHS.')]
+tw['versus'] = 'The other route is finding an apartment of your own near Decatur. That is the better fit if you are bringing family or a pet.'
+tw['pricenote'] = 'Per student, per month, as listed on November 27, 2026. CHS places students by price category, not by a specific apartment community, and you pick your top three categories on the application. CHS lists no Premium Plus price for Atlanta. There is also a $50 application fee, which is not refundable, and a $200 program service fee, which is refundable up to 30 days before your scheduled move-in.'
+tw['know'] = ['No apartment has a private bathroom. A private bedroom is the only private space, and those are limited.',
+        'Pets are on the CHS do-not-bring list for shared housing. If you are bringing one, plan on independent housing.',
+        'Neither TWS nor CHS says anything about parking. CHS says its locations are close to public transit.',
+        'Placement priority goes by the date you apply and pay the program service fee, so earlier is better.',
+        'No smoking or vaping inside any CHS apartment.',
+        'CHS does not say whether internet is included. Ask.']
+for r in tw['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list for shared housing.'
+tw['skip'] = [('A pet.', 'On the CHS do-not-bring list for shared housing.') if x[0] == 'A pet.' else x for x in tw['skip']]
+faq = []
+for q, a in tw['faq']:
+    if q.startswith('Where do'): q, a = 'Where do TWS Atlanta students live?', 'Tulsa Welding School works with Collegiate Housing Services. Students who move on their own can choose CHS shared housing, a furnished apartment shared with other students, typically within 10 miles of the Decatur campus.'
+    if q.startswith('How much is housing'): a = 'On November 27, 2026, CHS listed %s. That covers rent, furniture and a utility allowance. There is also a $50 application fee and a $200 program service fee.' % 'a shared bedroom at $729 to $1,109 a month and a private bedroom at $1,109 to $1,469 a month, depending on the category'
+    if q.startswith('How many roommates'): a = 'TWS says most apartments house four students in a two-bedroom, two-bathroom layout. CHS says a two-bedroom holds two to four students and a three-bedroom holds three to six, and another part of the same CHS page says three to four and four to six.'
+    if q.startswith('Can you bring a pet'): a = 'Not to CHS shared housing, where animals are on the do-not-bring list. Plan on independent housing if you are bringing a pet.'
+    faq.append((q, a))
+tw['faq'] = faq
+tw['trustnote'] = "TWS's Atlanta campus page still names EDUrent as its housing partner. TWS's student housing page and CHS both name CHS, and the editor, who works for CHS, confirms CHS recently took over the Atlanta program. The CHS suggested items page lists toaster ovens under both what to bring and what not to bring."
+tw['sources'] = [('Tulsa Welding School: student housing assistance', TWSH), ('Collegiate Housing Services: Tulsa Welding School Atlanta housing', CHST),
+                 ('Collegiate Housing Services: suggested items to bring', CHSL), ('Collegiate Housing Services: FAQ', 'https://www.housingservices.com/faq/'),
+                 ('Tulsa Welding School: Atlanta Metro campus', TWSC)]
+ALL.append(tw)
+TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga'}
 for d in ALL:
     out = outfile(d['slug'], TRADE_STATES[d['slug']])
     open(out, 'w').write(tpage(d))
