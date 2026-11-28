@@ -818,7 +818,44 @@ tdl = twscampus('tws-dallas', 'Irving', 'Dallas Metro campus', 'https://www.tws.
 tdl = swap(tdl, 'TWS Irving', 'TWS Dallas')
 tdl['short'] = 'TWS Dallas'
 ALL.append(tdl)
-TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx'}
+# Escoffier Austin. Facts checked November 28, 2026 against Escoffier's housing, Austin campus and program pages and CHS's Austin page.
+ESCH = 'https://www.escoffier.edu/admissions-aid/student-housing/'
+ESCC = 'https://www.escoffier.edu/about/campuses/austin/'
+ESCU = 'https://www.housingservices.com/auguste-escoffier/austin-tx/'
+WEATHER['escoffier-austin'] = ('Austin', 'Camp Mabry in Austin', 62.5, 41.8, 96.6, 36.25, 0.2, W + 'Austin,_Texas', True,
+    'Normals for Camp Mabry in Austin from <a href="%sAustin,_Texas">Wikipedia\'s climate table</a>' % W)
+EP = 'a shared bedroom at $859 to $989 a month and a private bedroom at $1,399 to $1,599 a month, depending on the category'
+es = copy.deepcopy(th)
+es.update(slug='escoffier-austin', state='Texas', applyurl=ESCU, short='Escoffier Austin', name='Auguste Escoffier School of Culinary Arts Austin campus',
+          others=['UTI Dallas', 'UTI San Antonio', 'UTI Houston', 'TWS Houston', 'TWS Dallas', 'UTI Avondale'])
+es['metadesc'] = 'The Auguste Escoffier School of Culinary Arts Austin packing list: what a CHS student apartment near campus includes, what to bring, what is not allowed, and what student housing costs each month.'
+es['lede'] = 'Culinary school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where students at the Auguste Escoffier School of Culinary Arts in Austin live.'
+es['facts'] = [('Housing', 'Furnished shared apartments', 'Through Collegiate Housing Services, which Escoffier refers students to.') if f[0] == 'Housing' else
+               ('Programs', 'Culinary arts, baking and pastry', 'Diplomas and associate degrees. Next start listed: January 4, 2027.') if f[0] == 'Programs' else f for f in es['facts']]
+es['chslead'] = "Escoffier's Austin campus refers students to Collegiate Housing Services for housing. If you are moving to Austin on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why."
+es['why'] = [('One payment covers it', 'CHS says the payment covers rent, a basic furniture package and a utility allowance. There is no power bill to split and no couch to buy.') if w[0] == 'One payment covers it' else w for w in es['why']]
+es['versus'] = 'The other route is finding an apartment of your own in Austin. That is the better fit if you are bringing family or a pet.'
+es['prices'] = [('Basic', '$859', '$1,399'), ('Moderate', 'Not listed', '$1,509'), ('Premium', '$989', '$1,599'), ('Premium Plus', 'Not listed', 'Not listed')]
+es['pricenote'] = th['pricenote'].replace('Houston', 'Austin')
+es['know'] = [k if 'parking' not in k else 'Neither Escoffier nor CHS says anything about parking or public transit for Austin. The campus is at 6020-B Dillard Circle.' for k in es['know']]
+es['list'] = [(g if g != 'Power, school and shop' else 'Power and school', items) for g, items in es['list']]
+faq = []
+for q, a in es['faq']:
+    if q.startswith('Where do'): q, a = 'Where do Escoffier Austin students live?', 'Escoffier does not have on-campus housing. It refers Austin students to Collegiate Housing Services, which places students in furnished apartments shared with other students near campus.'
+    if q.startswith('How much is housing'): q, a = 'How much is housing at Escoffier Austin?', 'On November 28, 2026, CHS listed %s. That covers rent, furniture and a utility allowance. There is also a $50 application fee and a $200 program service fee.' % EP
+    if q.startswith('How many roommates'): a = 'Two students share a bedroom in shared housing. CHS says a two-bedroom holds two to four students and a three-bedroom holds three to six, and another part of the same CHS page says three to four and four to six.'
+    if q.startswith('Do you need a car'): q, a = 'Do you need a car in Austin?', 'Neither Escoffier nor CHS says. CHS says its locations are close to campus, shopping and public transit. Ask about the commute from your apartment before you sign.'
+    faq.append((q, a))
+es['faq'] = faq
+es['trustnote'] = ("Escoffier calls its housing referral provider a third-party entity that operates independently of the school. Escoffier says tuition includes a toolkit and uniforms but does not list what the toolkit holds. "
+                   "If it includes knives, ask CHS how to keep them, since its do-not-bring list includes pocket knives. CHS's Austin page says both that you can pick up to five price categories and that you must pick your top three. "
+                   "The CHS suggested items page lists toaster ovens under both what to bring and what not to bring.")
+es['sources'] = [('Auguste Escoffier School of Culinary Arts: student housing', ESCH), ('Collegiate Housing Services: Escoffier Austin housing', ESCU),
+                 ('Collegiate Housing Services: suggested items to bring', CHSL), ('Collegiate Housing Services: FAQ', 'https://www.housingservices.com/faq/'),
+                 ('Auguste Escoffier School of Culinary Arts: Austin campus', ESCC), ('Escoffier: tuition', 'https://www.escoffier.edu/admissions-aid/tuition/')]
+es['checked'] = 'November 28, 2026'
+ALL.append(es)
+TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)
