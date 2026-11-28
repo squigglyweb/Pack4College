@@ -762,7 +762,63 @@ us['facts'] += [('Programs', 'HVAC, welding, aviation, electrical and more', 'Al
 us['trustnote'] += ' CHS does not label its San Antonio prices as monthly; UTI describes one monthly payment, so confirm the billing period when you apply.'
 us['sources'] = us['sources'] + [('UTI: San Antonio campus', 'https://www.uti.edu/locations/texas/san-antonio')]
 ALL.append(us)
-TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx'}
+def twscampus(slug, city, campusname, campusurl, chsurl, prices, ptext, prog, know, carfaq, extra_trust, others):
+    d = copy.deepcopy(tw)
+    short = 'TWS ' + city
+    d = swap(d, 'TWS Atlanta', short)
+    d = swap(d, 'Tulsa Welding School Atlanta Metro campus in Decatur', 'Tulsa Welding School ' + campusname)
+    d = swap(d, 'Tulsa Welding School Atlanta', 'Tulsa Welding School ' + campusname)
+    d = swap(d, 'Atlanta Metro campus', campusname)
+    d = swap(d, 'near Decatur', 'in ' + city)
+    d = swap(d, 'to Decatur', 'to ' + city)
+    d = swap(d, 'Decatur', city)
+    d = swap(d, 'Atlanta', city)
+    d.update(slug=slug, state='Texas', applyurl=chsurl, short=short, name='Tulsa Welding School ' + campusname, others=others)
+    d['metadesc'] = 'The Tulsa Welding School %s packing list: what a CHS student apartment near campus includes, what to bring, what is not allowed, and what student housing costs each month.' % campusname
+    d['lede'] = 'Trade school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where students at the Tulsa Welding School %s live.' % campusname
+    d['prices'] = prices
+    d['pricenote'] = tw['pricenote'].replace('Atlanta', city).replace('November 27, 2026', 'November 28, 2026')
+    d['facts'] = [f if f[0] != 'Programs' else ('Programs', prog[0], prog[1]) for f in d['facts']]
+    d['know'] = [k if 'parking' not in k else know for k in d['know']]
+    faq = []
+    for q, a in d['faq']:
+        if q.startswith('How much is housing'): a = 'On November 28, 2026, CHS listed %s. That covers rent, furniture and a utility allowance. There is also a $50 application fee and a $200 program service fee.' % ptext
+        if q.startswith('Do you need a car'): a = carfaq
+        faq.append((q, a))
+    d['faq'] = faq
+    d['trustnote'] = ("TWS's %s campus page names EDUrent as its housing partner. TWS's student housing page and CHS's %s page both name CHS, which is the housing shown here. Ask TWS which applies before you sign. " % (city, city)) + extra_trust + " The CHS suggested items page lists toaster ovens under both what to bring and what not to bring."
+    d['sources'] = [('Tulsa Welding School: student housing assistance', TWSH), ('Collegiate Housing Services: Tulsa Welding School %s housing' % city, chsurl),
+                    ('Collegiate Housing Services: suggested items to bring', CHSL), ('Collegiate Housing Services: FAQ', 'https://www.housingservices.com/faq/'),
+                    ('Tulsa Welding School: %s campus' % city, campusurl)]
+    d['checked'] = 'November 28, 2026'
+    return d
+
+WEATHER['tws-houston'] = ('Houston', 'Houston Intercontinental Airport', 63.8, 43.7, 94.5, 51.84, 0.1, W + 'Houston', True,
+    'Normals for Houston Intercontinental Airport, a few miles from campus, from <a href="%sHouston">Wikipedia\'s climate table</a>' % W)
+HP = 'a shared bedroom at $639 to $739 a month and a private bedroom at $1,069 to $1,299 a month, depending on the category'
+th = twscampus('tws-houston', 'Houston', 'Houston campus', 'https://www.tws.edu/campus/houston/', 'https://www.housingservices.com/tws/tws-hou/',
+     [('Basic', '$639', '$1,069'), ('Moderate', '$679', '$1,199'), ('Premium', '$739', '$1,299'), ('Premium Plus', 'Not listed', 'Not listed')], HP,
+     ('Welding, pipefitting, refrigeration, electrical', 'Plus welding inspection and electro-mechanical. Next starts listed: Jan 11 and Feb 15, 2027.'),
+     'Neither TWS nor CHS says anything about parking or public transit for Houston. The campus is at 243A Greens Road, just east of I-45 and north of Beltway 8.',
+     'Neither TWS nor CHS says. TWS says apartments are typically within 10 miles of campus, which sits at 243A Greens Road in Houston. Ask about the commute from your apartment before you sign.',
+     "CHS's Houston page names one apartment community, The Preakness, without saying which price category it falls in.",
+     ['TWS Dallas', 'UTI Houston', 'UTI Dallas', 'UTI San Antonio', 'TWS Tulsa', 'TWS Atlanta'])
+ALL.append(th)
+
+WEATHER['tws-dallas'] = ('Irving', 'Dallas Love Field', 57.7, 37.9, 96.9, 39.33, 1.7, W + 'Dallas', True,
+    'Normals for Dallas Love Field, the nearest major station to Irving, from <a href="%sDallas">Wikipedia\'s climate table</a>' % W)
+DP = 'a shared bedroom at $769 to $1,089 a month and a private bedroom at $1,289 to $1,639 a month, depending on the category'
+tdl = twscampus('tws-dallas', 'Irving', 'Dallas Metro campus', 'https://www.tws.edu/campus/dallas/', 'https://www.housingservices.com/tws/tws-dal/',
+     [('Basic', '$769', '$1,289'), ('Moderate', '$919', '$1,529'), ('Premium', '$1,089', '$1,639'), ('Premium Plus', 'Not listed', 'Not listed')], DP,
+     ('Welding, refrigeration, electrical', 'Plus welding inspection. Next welding starts listed: Dec 4, 2026 and Jan 11, 2027.'),
+     'Neither TWS nor CHS says anything about parking or public transit for this campus. It is at 700 East Airport Freeway in Irving, off TX-183 near Loop 12.',
+     'Neither TWS nor CHS says. TWS says apartments are typically within 10 miles of campus, which sits at 700 East Airport Freeway in Irving. Ask about the commute from your apartment before you sign.',
+     "CHS's page for this campus names no apartment communities yet and shows a coming soon image.",
+     ['TWS Houston', 'UTI Dallas', 'UTI Houston', 'UTI San Antonio', 'TWS Tulsa', 'TWS Atlanta'])
+tdl = swap(tdl, 'TWS Irving', 'TWS Dallas')
+tdl['short'] = 'TWS Dallas'
+ALL.append(tdl)
+TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)
