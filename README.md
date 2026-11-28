@@ -14,6 +14,7 @@ Everything here is a **sample**. Nothing is live on pack4college.com yet.
 | `gen_state.py` | The North Carolina comparison page |
 | `gen_trade.py` | The trade school template, plus UTI Mooresville, Houston, Dallas, San Antonio, Exton, Avondale, Orlando and Miramar, Tulsa Welding School Atlanta, Jacksonville, Tulsa, Houston and Dallas, and Escoffier Austin and Boulder |
 | `gen_banned.py` | The "what colleges ban most often" guide and chart |
+| `gen_home.py` | Fills the homepage school finder (search, state map, state lists) from every built page. Run it last. `P4C_MODE=site python3 gen_home.py` builds the links for the real site |
 | `collect.py` | Tallies rules across every school for the chart |
 | `jmu-packing-list.html` | The hand-built JMU page. Every other page takes its styles from this file |
 | `p4c-homepage.html` | The homepage, hand-built |
