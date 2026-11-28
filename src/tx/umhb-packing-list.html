@@ -1,0 +1,507 @@
+<title>Pack4College UMHB Sample</title>
+<meta name="description" content="The UMHB dorm packing list: bed size, what to bring and what is banned in University of Mary Hardin-Baylor residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for University of Mary Hardin-Baylor: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>University of Mary Hardin-Baylor</em></h1>
+    <p class="lede">The UMHB dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against UMHB Residence Life&#x27;s packing list, FAQ and Guide to Campus Housing on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against UMHB housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">UMHB dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>80 inch mattress in most halls<small>Stribling Hall and some Independence Village units have 75 inch mattresses. UMHB says to check your building before buying twin sheets.</small></dd></div><div><dt>Mini fridge</dt><dd>Provided<small>Every residence hall room comes with a refrigerator, and apartments and houses have a full size one. Do not bring an extra.</small></dd></div><div><dt>Microwave</dt><dd>Provided<small>Every residence hall room comes with a microwave. Extra microwaves are on the prohibited list.</small></dd></div><div><dt>Hanging things</dt><dd>Not stated<small>The housing guide does not name nails, tape or strips. It says hanging things the wrong way leads to a damage charge, so ask your Resident Director.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>One aquarium of 10 gallons or less per room, fish only.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Every residence hall room comes with a microwave and a refrigerator, plus a wired internet jack and cable TV connection at no extra cost.</p>
+    <p class="src">Source: <a href="https://www.umhb.edu/students/residence/packing-list">UMHB Residence Life: Packing List</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Belton: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>60° high, 36° low</dd></div><div><dt>July</dt><dd>96° high</dd></div><div><dt>Snow</dt><dd>Not in the record</dd></div><div><dt>Rain</dt><dd>35 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>Winters are mild. A medium jacket covers most days.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Killeen, the nearest town west of Belton with a climate table, as listed in <a href="https://en.wikipedia.org/wiki/Killeen,_Texas">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">UMHB rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Placard emailed<small>Fall freshman residents get a printable parking placard by email about a week before move-in.</small></dd></div><div><dt>Breaks</dt><dd>Halls close<small>Halls close for Thanksgiving, Christmas and spring break. Staying needs permission from Residence Life.</small></dd></div><div><dt>Mail</dt><dd>Campus Post Office<small>Hall residents get an assigned mailbox at the Post Office. Bring a photo ID for packages. It is closed weekends and most holidays.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.umhb.edu/students/residence/frequently-asked-questions">UMHB Residence Life: Frequently Asked Questions</a>, <a href="https://university-mhb.files.svdcdn.com/production/files/2026-2027-Guide-to-Campus-Housing.pdf">UMHB: Guide to Campus Housing (PDF)</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">UMHB page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for UMHB.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to UMHB?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="candle warmer">Candle warmer</button><button type="button" id="chip-3" data-q="extension cord">Extension cord</button><button type="button" id="chip-4" data-q="fish tank">Fish tank</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from UMHB's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Prohibited items (leave at home)</h2>
+    <ul class="banned"><li>Alcohol and drugs, including paraphernalia and related posters, clothing or printed material</li><li>Candles, including electric candles, and incense</li><li>Open element cooking devices like toaster ovens, electric skillets, griddles, hot plates, deep fryers and George Foreman grills</li><li>Charcoal or gas grills and charcoal starter</li><li>Extra microwaves, extra mini fridges and freezers</li><li>Halogen lamps and electric space heaters</li></ul><details class="fold"><summary>Show all 15</summary><ul class="banned"><li>Light duty extension cords and multiple plug adapters</li><li>Curtains and hangings that are not flame resistant</li><li>Christmas lights used as room decor, and live trees or greens</li><li>Bed lofts other than approved Dorm Bed Loft kits, and waterbeds</li><li>Firearms, ammunition, knives, bows and anything that looks like a weapon</li><li>Airsoft, pellet, BB and paint guns</li><li>Fireworks, explosives and flammable chemicals</li><li>Pornographic material</li><li>Pets other than fish</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Some small appliances are allowed</h3><p>The packing list allows coffee pots, toasters, crock pots, blenders, popcorn poppers, bread machines, air purifiers and dehumidifiers. The housing guide says any appliance must stay at or under 1200 watts.</p></div>
+    <p class="note">UMHB says staff confiscate prohibited items, and the full list is in the Guide to Campus Housing. Room checks are pass or fail, and a second failed check may bring a $25 fine.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A mini fridge or microwave.</b> <span>Every hall room already has both.</span></li><li><b>Candles and incense.</b> <span>Banned, including electric candles.</span></li><li><b>A toaster oven or George Foreman grill.</b> <span>Open element cooking devices are banned.</span></li><li><b>A halogen lamp or space heater.</b> <span>Both are prohibited.</span></li><li><b>A homemade loft.</b> <span>Only Dorm Bed Loft kits are allowed.</span></li><li><b>Christmas lights for room decor.</b> <span>Only allowed on a tree during the holidays.</span></li><li><b>Pets other than fish.</b> <span>Fish in a tank of 10 gallons or less only.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.umhb.edu/students/residence/packing-list">UMHB Residence Life: Packing List</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to UMHB</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin sheets sized for your hall</b><span>Most halls have 80 inch mattresses. Stribling Hall and some Independence Village units have 75 inch ones. <a href="https://www.umhb.edu/students/residence/frequently-asked-questions">See UMHB&#x27;s mattress sizes by hall</a></span></div></label></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Mattress pad or egg crate</b><span>On the UMHB packing list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Blankets, pillows and a comforter</b><span>On the UMHB packing list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>UL approved power strip</b><span>On the packing list. Light duty extension cords and multiple plug adapters are banned.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UMHB rules</span><b>UL listed surge protector power strip</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Ethernet cable</b><span>Every hall room has a wired internet jack.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UMHB rules</span><b>Ethernet cable 10 ft</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Alarm clock and headphones</b><span>On the UMHB packing list.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-7"><div><b>Coffee pot</b><span>On the permitted appliances list. Stay at or under 1200 watts.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UMHB rules</span><b>Drip coffee maker</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Small fan</b><span>On the UMHB packing list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UMHB rules</span><b>Small desk fan</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-9"><div><b>Shower caddy or toiletry bucket</b><span>UMHB suggests a bucket for buildings with community baths.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UMHB rules</span><b>Shower caddy tote</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Shower shoes, towels and a robe</b><span>A robe helps in buildings with community bathrooms.</span></div></label></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Laundry supplies</b><span>Laundry is free, and every hall has a laundry room.</span></div></label></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Bathroom cleaning supplies, broom and mop</b><span>Vacuums are provided, but brooms and mops are not.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-13"><div><b>Bedside or study lamp</b><span>On the packing list. Halogen lamps are banned.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UMHB rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l13">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Airtight under bed storage</b><span>On the UMHB packing list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UMHB rules</span><b>Under bed storage containers</b><button type="button" class="shop" id="shop-l14">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Trash can with liners</b><span>On the UMHB packing list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Bike lock</b><span>Bikes cannot go inside residence halls.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits UMHB rules</span><b>U lock bike lock</b><button type="button" class="shop" id="shop-l16">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-17"><div><b>A few plates, cups, utensils and a can opener</b><span>On the UMHB packing list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-18"><div><b>First aid kit, sewing kit and flashlight</b><span>All three are on the UMHB packing list.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Fall move-in opens the Wednesday before classes, and new students get an email with a check-in time about a week ahead. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Provided. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Provided. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+University+of+Mary+Hardin-Baylor">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+University+of+Mary+Hardin-Baylor">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable UMHB checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every UMHB checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">UMHB move-in questions</h2>
+    <div><details id="faq-0"><summary>Do students have to live on campus?</summary><p>Usually, yes. UMHB students typically must live in campus housing unless they live with a spouse, parent or guardian nearby, have 75 or more hours, are at least 21, or attend part time.</p></details><details id="faq-1"><summary>Do residence halls close over breaks?</summary><p>Yes. Halls close for Thanksgiving, Christmas and spring break. Students who need to stay must get permission from Residence Life, and meals are not served during breaks.</p></details><details id="faq-2"><summary>Is a meal plan required?</summary><p>Yes, in traditional halls. Students who do not pick one are placed on the 10 meal plan. Apartment residents do not have to buy one.</p></details><details id="faq-3"><summary>Is laundry free?</summary><p>Yes. Laundry is free for all students, and every residence hall has one or more laundry rooms.</p></details><details id="faq-4"><summary>Does UMHB insure my student&#x27;s things?</summary><p>No. UMHB does not insure personal property and recommends checking a homeowner or renter policy. Record serial numbers for valuables.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">UMHB dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 19 answers</summary><div><details id="qa-0"><summary>Can you bring an extra mini fridge to UMHB?</summary><p>No. Every hall room already has a refrigerator. Extra mini fridges and freezers are not allowed without permission.</p></details><details id="qa-1"><summary>Can you bring an extra microwave to UMHB?</summary><p>No. Every hall room already has a microwave, and extra microwaves are on the prohibited list.</p></details><details id="qa-2"><summary>Can you bring a coffee pot to UMHB?</summary><p>Yes. Coffee pots are on the permitted appliances list. Keep any appliance at or under 1200 watts.</p></details><details id="qa-3"><summary>Can you bring toasters and crock pots to UMHB?</summary><p>Yes, with limits. The packing list allows toasters, crock pots, blenders, popcorn poppers and bread machines. The housing guide restricts most cooking devices other than the provided microwave, so ask Residence Life before you pack one.</p></details><details id="qa-4"><summary>Can you bring toaster ovens, hot plates and grills to UMHB?</summary><p>No. Open element cooking devices are banned, including toaster ovens, electric skillets, griddles, hot plates, deep fryers and George Foreman grills.</p></details><details id="qa-5"><summary>Can you bring candles and incense to UMHB?</summary><p>No. Candles, including electric candles, and incense are prohibited in all residential buildings.</p></details><details id="qa-6"><summary>Can you bring a candle warmer to UMHB?</summary><p>Yes, with limits. The packing list allows candle warmers used only with wax inserts made for them. The housing guide bans candles, including electric candles, so check with your Resident Director.</p></details><details id="qa-7"><summary>Can you bring power strips and cords to UMHB?</summary><p>Yes, with limits. Bring a UL approved power strip. Light duty extension cords and multiple plug adapters are banned. The packing list allows heavy duty UL rated cords, and the guide allows medium gauge grounded ones.</p></details><details id="qa-8"><summary>Can you bring halogen lamps and space heaters to UMHB?</summary><p>No. Halogen lamps and portable space heaters are prohibited.</p></details><details id="qa-9"><summary>Can you hang string lights at UMHB?</summary><p>Yes, with limits. Christmas lights may not be used as room decor, only on a tree during the holidays. Lights may not hang from windows or bed frames, and live trees or greens are banned.</p></details><details id="qa-10"><summary>Can you bring hanging things to UMHB?</summary><p>Yes, with limits. The guide does not name an approved method. Damage from hanging items the wrong way brings a charge, so ask your Resident Director first.</p></details><details id="qa-11"><summary>Can you hang curtains at UMHB?</summary><p>Yes, with limits. Rooms have mini blinds. Curtains and hangings must be flame resistant, and UMHB asks you to check window sizes and ask your Resident Director before hanging anything.</p></details><details id="qa-12"><summary>Can you bring bed lofts to UMHB?</summary><p>Yes, with limits. Lofts are only available through Dorm Bed Loft, the one approved company. Homemade lofts and waterbeds are not allowed.</p></details><details id="qa-13"><summary>Are pets allowed at UMHB?</summary><p>Yes, with limits. Fish are the only pets allowed, in one aquarium of 10 gallons or less.</p></details><details id="qa-14"><summary>Can you bring guests to UMHB?</summary><p>Yes, with limits. Visiting hours in residence halls are 7 p.m. to 10 p.m. on Tuesday and Thursday. Apartments and houses allow visitors noon to midnight every day. Guests may stay no more than 6 nights total per semester.</p></details><details id="qa-15"><summary>Can you bring bikes and scooters to UMHB?</summary><p>Yes, with limits. No kind of transportation is allowed inside any building. Lock bikes and park them at least 20 feet from buildings.</p></details><details id="qa-16"><summary>Can you bring weapons and fireworks to UMHB?</summary><p>No. Firearms, ammunition, knives, bows, look alike weapons, airsoft, pellet, BB and paint guns, and fireworks are all prohibited.</p></details><details id="qa-17"><summary>Can you bring alcohol and drugs to UMHB?</summary><p>No. Alcohol, drugs and paraphernalia are prohibited, even as posters or clothing. Items taken are not returned.</p></details><details id="qa-18"><summary>Can you bring smoking and vaping to UMHB?</summary><p>No. The housing guide lists smoking and vaping as violations and points to the Student Handbook for details.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from University of Mary Hardin-Baylor's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>The packing list was last updated in September 2022. The Guide to Campus Housing is filed as 2026 to 2027 and is linked from UMHB&#x27;s handbook page on its own file server, but its text says revised April 2025. The two disagree on candle warmers, extension cords and small cooking appliances, so we show both. UMHB has not posted 2027 move-in dates.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>ACU</li><li>Angelo State</li><li>Austin College</li><li>Baylor</li><li>Concordia</li><li>DBU</li><li>East Texas A&amp;M</li><li>ETBU</li><li>HCU</li><li>Howard Payne</li><li>Hardin-Simmons</li><li>Lamar</li><li>LCU</li><li>McMurry</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by University of Mary Hardin-Baylor. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.umhb.edu/students/residence/packing-list">UMHB Residence Life: Packing List</a></li><li><a href="https://www.umhb.edu/students/residence/frequently-asked-questions">UMHB Residence Life: Frequently Asked Questions</a></li><li><a href="https://www.umhb.edu/students/residence/">UMHB Residence Life: Home</a></li><li><a href="https://www.umhb.edu/students/student-handbook">UMHB Student Life: Student Handbook</a></li><li><a href="https://university-mhb.files.svdcdn.com/production/files/2026-2027-Guide-to-Campus-Housing.pdf">UMHB: Guide to Campus Housing (PDF)</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-umhb-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge", "freezer"], "no", "Extra mini fridge", "Every hall room already has a refrigerator. Extra mini fridges and freezers are not allowed without permission."], [["microwave"], "no", "Extra microwave", "Every hall room already has a microwave, and extra microwaves are on the prohibited list."], [["coffee", "keurig"], "yes", "Coffee pot", "Coffee pots are on the permitted appliances list. Keep any appliance at or under 1200 watts."], [["toaster", "crock pot", "crockpot", "slow cooker", "blender", "popcorn", "bread machine"], "limits", "Toasters and crock pots", "The packing list allows toasters, crock pots, blenders, popcorn poppers and bread machines. The housing guide restricts most cooking devices other than the provided microwave, so ask Residence Life before you pack one."], [["toaster oven", "hot plate", "grill", "foreman", "skillet", "griddle", "deep fryer", "fryer"], "no", "Toaster ovens, hot plates and grills", "Open element cooking devices are banned, including toaster ovens, electric skillets, griddles, hot plates, deep fryers and George Foreman grills."], [["candle", "incense", "wax"], "no", "Candles and incense", "Candles, including electric candles, and incense are prohibited in all residential buildings."], [["candle warmer", "wax warmer", "warmer"], "limits", "Candle warmer", "The packing list allows candle warmers used only with wax inserts made for them. The housing guide bans candles, including electric candles, so check with your Resident Director."], [["extension", "power strip", "surge", "outlet", "adapter"], "limits", "Power strips and cords", "Bring a UL approved power strip. Light duty extension cords and multiple plug adapters are banned. The packing list allows heavy duty UL rated cords, and the guide allows medium gauge grounded ones."], [["halogen", "lamp", "heater", "space heater"], "no", "Halogen lamps and space heaters", "Halogen lamps and portable space heaters are prohibited."], [["string lights", "christmas lights", "lights", "tree"], "limits", "String lights", "Christmas lights may not be used as room decor, only on a tree during the holidays. Lights may not hang from windows or bed frames, and live trees or greens are banned."], [["command", "tape", "nail", "poster", "hang"], "limits", "Hanging things", "The guide does not name an approved method. Damage from hanging items the wrong way brings a charge, so ask your Resident Director first."], [["curtain", "drapes"], "limits", "Curtains", "Rooms have mini blinds. Curtains and hangings must be flame resistant, and UMHB asks you to check window sizes and ask your Resident Director before hanging anything."], [["loft", "bunk", "bed riser", "waterbed"], "limits", "Bed lofts", "Lofts are only available through Dorm Bed Loft, the one approved company. Homemade lofts and waterbeds are not allowed."], [["pet", "fish", "aquarium", "dog", "cat"], "limits", "Pets", "Fish are the only pets allowed, in one aquarium of 10 gallons or less."], [["guest", "visitor", "visitation", "overnight", "open house"], "limits", "Guests", "Visiting hours in residence halls are 7 p.m. to 10 p.m. on Tuesday and Thursday. Apartments and houses allow visitors noon to midnight every day. Guests may stay no more than 6 nights total per semester."], [["bike", "bicycle", "scooter", "hoverboard"], "limits", "Bikes and scooters", "No kind of transportation is allowed inside any building. Lock bikes and park them at least 20 feet from buildings."], [["weapon", "gun", "knife", "airsoft", "bb gun", "firework"], "no", "Weapons and fireworks", "Firearms, ammunition, knives, bows, look alike weapons, airsoft, pellet, BB and paint guns, and fireworks are all prohibited."], [["alcohol", "beer", "wine", "drug"], "no", "Alcohol and drugs", "Alcohol, drugs and paraphernalia are prohibited, even as posters or clothing. Items taken are not returned."], [["vape", "smok", "e cig", "tobacco"], "no", "Smoking and vaping", "The housing guide lists smoking and vaping as violations and points to the Student Handbook for details."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "UMHB", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do students have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. UMHB students typically must live in campus housing unless they live with a spouse, parent or guardian nearby, have 75 or more hours, are at least 21, or attend part time."}}, {"@type": "Question", "name": "Do residence halls close over breaks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Halls close for Thanksgiving, Christmas and spring break. Students who need to stay must get permission from Residence Life, and meals are not served during breaks."}}, {"@type": "Question", "name": "Is a meal plan required?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in traditional halls. Students who do not pick one are placed on the 10 meal plan. Apartment residents do not have to buy one."}}, {"@type": "Question", "name": "Is laundry free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Laundry is free for all students, and every residence hall has one or more laundry rooms."}}, {"@type": "Question", "name": "Does UMHB insure my student's things?", "acceptedAnswer": {"@type": "Answer", "text": "No. UMHB does not insure personal property and recommends checking a homeowner or renter policy. Record serial numbers for valuables."}}, {"@type": "Question", "name": "Can you bring an extra mini fridge to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every hall room already has a refrigerator. Extra mini fridges and freezers are not allowed without permission."}}, {"@type": "Question", "name": "Can you bring an extra microwave to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every hall room already has a microwave, and extra microwaves are on the prohibited list."}}, {"@type": "Question", "name": "Can you bring a coffee pot to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Coffee pots are on the permitted appliances list. Keep any appliance at or under 1200 watts."}}, {"@type": "Question", "name": "Can you bring toasters and crock pots to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The packing list allows toasters, crock pots, blenders, popcorn poppers and bread machines. The housing guide restricts most cooking devices other than the provided microwave, so ask Residence Life before you pack one."}}, {"@type": "Question", "name": "Can you bring toaster ovens, hot plates and grills to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "No. Open element cooking devices are banned, including toaster ovens, electric skillets, griddles, hot plates, deep fryers and George Foreman grills."}}, {"@type": "Question", "name": "Can you bring candles and incense to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "No. Candles, including electric candles, and incense are prohibited in all residential buildings."}}, {"@type": "Question", "name": "Can you bring a candle warmer to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The packing list allows candle warmers used only with wax inserts made for them. The housing guide bans candles, including electric candles, so check with your Resident Director."}}, {"@type": "Question", "name": "Can you bring power strips and cords to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Bring a UL approved power strip. Light duty extension cords and multiple plug adapters are banned. The packing list allows heavy duty UL rated cords, and the guide allows medium gauge grounded ones."}}, {"@type": "Question", "name": "Can you bring halogen lamps and space heaters to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "No. Halogen lamps and portable space heaters are prohibited."}}, {"@type": "Question", "name": "Can you hang string lights at UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Christmas lights may not be used as room decor, only on a tree during the holidays. Lights may not hang from windows or bed frames, and live trees or greens are banned."}}, {"@type": "Question", "name": "Can you bring hanging things to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The guide does not name an approved method. Damage from hanging items the wrong way brings a charge, so ask your Resident Director first."}}, {"@type": "Question", "name": "Can you hang curtains at UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Rooms have mini blinds. Curtains and hangings must be flame resistant, and UMHB asks you to check window sizes and ask your Resident Director before hanging anything."}}, {"@type": "Question", "name": "Can you bring bed lofts to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Lofts are only available through Dorm Bed Loft, the one approved company. Homemade lofts and waterbeds are not allowed."}}, {"@type": "Question", "name": "Are pets allowed at UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Fish are the only pets allowed, in one aquarium of 10 gallons or less."}}, {"@type": "Question", "name": "Can you bring guests to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Visiting hours in residence halls are 7 p.m. to 10 p.m. on Tuesday and Thursday. Apartments and houses allow visitors noon to midnight every day. Guests may stay no more than 6 nights total per semester."}}, {"@type": "Question", "name": "Can you bring bikes and scooters to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. No kind of transportation is allowed inside any building. Lock bikes and park them at least 20 feet from buildings."}}, {"@type": "Question", "name": "Can you bring weapons and fireworks to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "No. Firearms, ammunition, knives, bows, look alike weapons, airsoft, pellet, BB and paint guns, and fireworks are all prohibited."}}, {"@type": "Question", "name": "Can you bring alcohol and drugs to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "No. Alcohol, drugs and paraphernalia are prohibited, even as posters or clothing. Items taken are not returned."}}, {"@type": "Question", "name": "Can you bring smoking and vaping to UMHB?", "acceptedAnswer": {"@type": "Answer", "text": "No. The housing guide lists smoking and vaping as violations and points to the Student Handbook for details."}}]}</script>
