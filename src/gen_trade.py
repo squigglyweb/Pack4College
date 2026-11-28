@@ -128,7 +128,7 @@ def tpage(s):
     for k, val in v.items():
         out = out.replace('[[%s]]' % k, val)
     assert not re.findall(r'\[\[[a-z_]+\]\]', out), re.findall(r'\[\[[a-z_]+\]\]', out)
-    return out
+    return re.sub(r"\b([A-Z][A-Za-z.&-]*s)'s\b", r"\1'", out)
 
 PAGE = '''<title>Pack4College [[short]] Sample</title>
 <meta name="description" content="[[metadesc]]">

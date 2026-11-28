@@ -267,6 +267,25 @@ def room(slug, short, base):
     </details>
   </section>
 """ % (e(short), facts, links)
+SPLIT = [  # (case-insensitive pattern, case-sensitive pattern or None, line)
+ (r'roommate', None, '%s.'),
+ (r'\brent', None, '%s. Decide whether to split the rental.'),
+ (r'depends on (the )?(hall|room|unit|complex|building)|\b(most|some|two|three|several) (halls|rooms|suites|housing)|only in|halls? only|suites only|apartments|traditional|by hall|\bplus\b|extra|, or |^only|rooms without|first-years',
+  r'[A-Z][a-z]+ Hall\b|\b[Ii]n [A-Z][a-z]+|^Not in [A-Z]|^[A-Z][a-z]+ and [A-Z][a-z]+:', '%s. Check your own hall, then decide who brings it.'),
+ (r'not stated|not addressed|not spelled|not named|not on the list|not on its own|no size|size not|limits not|unclear|disagree|differ|check first|ask first|see the handbook|sources?\b|two limits|depends',
+  None, '%s. Ask housing before either of you buys one.'),
+ (r'do not bring|leave (it|at) home|no personal|^not (allowed|authorized|in )|mostly no|use only what is provided|use the hall|only if provided', None, '%s. Leave it off both lists.'),
+ (r'^(provided|included|already|usually provided|shared|built in|full size|kitchen fridge|part of the room|listed with room)|micro-?fridge (provided|in )|^in (the|hall|house|community|common|first-year)|^one (is already|provided)|(kitchens?|lounges|common area|kitchenette) only|^kitchen in',
+  None, '%s. Nobody needs to bring one.'),
+]
+GENERIC = ('Kitchen', 'Kitchens', 'Rental', 'Small', 'Mini', 'Dorm', 'Basic', 'Microfridge', 'MicroFridge', 'Compact', 'Lounges', 'Shared', 'Provided', 'Apartments', 'Suites')
+def split_tail(val):
+    """One line for the roommate section. 'Provided' must never end in 'decide who brings it'."""
+    v = val.rstrip('.')
+    for ci, cs, out in SPLIT:
+        if (cs and (re.search(cs, v) or (re.match(r'[A-Z][a-z]+ only$', v) and not v.startswith(GENERIC)))) or re.search(ci, v, re.I):
+            return out % v
+    return '%s. Decide who brings it.' % v
 def split(facts):
     rows, seen = [], set()
     for key, word in (('fridge', 'The fridge'), ('microwave', 'The microwave')):
@@ -274,9 +293,7 @@ def split(facts):
         if not hit or hit[0] in seen: continue
         seen.add(hit[0]); val = hit[0][1]
         if 'fridge' in hit[0][0].lower() and 'microwave' in hit[0][0].lower(): word = 'The fridge and microwave'
-        if val.lower().startswith('already'): tail = 'Already in the room, so nobody needs to bring one.'
-        elif val.lower().startswith('not '): tail = '%s, so leave it off both lists.' % val
-        else: tail = '%s. Decide who brings it.' % val
+        tail = split_tail(val)
         rows.append('<li><b>%s.</b> <span>%s</span></li>' % (word, e(tail)))
     rows.append('<li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li>')
     rows.append('<li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li>')
@@ -302,6 +319,10 @@ def outfile(slug, state=None):
     return D + '/%s/%s-packing-list.html' % (st, slug)
 AD = '''<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>'''
 
+def tidy(page):
+    """Last pass over a finished page. Names that end in s take a bare apostrophe (Dallas' own pages, not Dallas's)."""
+    page = re.sub(r"\b([A-Z][A-Za-z.&-]*s)'s\b", r"\1'", page)
+    return page.replace("campuses's", "campuses'")
 def page(s):
     short = s['short']
     R = s.get('rooms', {})
@@ -348,8 +369,8 @@ def page(s):
     qa = qa_pairs(short, s['rules'])
     qahtml = ''.join('<details id="qa-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(qa))
     ld = faq_ld(list(s['faq']) + qa)
-    return '''<title>Pack4College %(short)s Sample</title>
-<meta name="description" content="The %(short)s dorm packing list: bed size, what to bring and what is banned in %(name)s residence halls, checked against the school's own housing rules.">
+    return tidy('''<title>Pack4College %(short)s Sample</title>
+<meta name="description" content="%(theshort)s dorm packing list: bed size, what to bring and what is banned in %(name)s residence halls, checked against the school's own housing rules.">
 <meta property="og:title" content="What to Pack for %(name)s: Dorm Packing List and Banned Items">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
@@ -359,7 +380,7 @@ def page(s):
   <div class="wrap wide">
     <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
     <h1>What to pack for <em>%(name)s</em></h1>
-    <p class="lede">The %(short)s dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="lede">%(theshort)s dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
     <p class="checked">Facts checked against %(srcname)s on %(checked)s. Product picks and photos are placeholders until the links are connected.</p>
   </div>
 </header>
@@ -559,11 +580,11 @@ def page(s):
 </script>
 %(topbtn)s
 %(ld)s
-''' % dict(checked=CHECKED, short=e(short), name=e(s['name']), css=CSS + ROOMCSS, srcname=e(s['srcname']), facts=facts, factnote=e(s['factnote']),
+''' % dict(checked=CHECKED, theshort=e(short if short.startswith('The ') else 'The ' + short), short=e(short), name=e(s['name']), css=CSS + ROOMCSS, srcname=e(s['srcname']), facts=facts, factnote=e(s['factnote']),
            first=e(first), chips=chips, bannedtitle=e(s['bannedtitle']), banned=banned, exc=exc, bannednote=e(s['bannednote']),
            groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others, srcs=srcs, slug=s['slug'],
            rules=json.dumps([r + [R['rules'][r[2]]] if r[2] in R.get('rules', {}) else r for r in s['rules']]), switch=roomswitch(R),
-           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), topbtn=TOPBTN, room=room(s['slug'], short, s['sources'][0 if s['slug'] == 'appstate' else -1]), split=split(s['facts']), go=go(s['name']), weather=weather(s['slug']), wxlink='<a href="#wx-h">Weather</a>' if s['slug'] in WEATHER else '', tape=e(s['tape_note']), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first))
+           roomsjs=json.dumps(dict(first=R['types'][0][0], blurbs=R['blurbs']) if R else None), qahtml=qahtml, qan=len(qa), topbtn=TOPBTN, room=room(s['slug'], short, s['sources'][0 if s['slug'] == 'appstate' else -1]), split=split(s['facts']), go=go(s['name']), weather=weather(s['slug']), wxlink='<a href="#wx-h">Weather</a>' if s['slug'] in WEATHER else '', tape=e(s['tape_note']), ld=ld, ad=AD, srcl=srcline(*s['sources'][0]), trust=trust(s['name'], TRUSTNOTE.get(s['slug'], '')), shortjs=json.dumps(short), firstjs=json.dumps(first)))
 
 NO2027 = ('Move-in', '2027 dates not posted', 'Check back in spring.')
 S = []
