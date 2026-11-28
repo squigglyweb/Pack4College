@@ -993,7 +993,77 @@ uc['checked'] = 'November 28, 2026'
 uc['costhead'] = 'What it costs'
 ALL.append(uc)
 
-TRADE_STATES = {'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
+# LIFT Academy Indianapolis (Indiana). Facts checked November 28, 2026 against LIFT's housing, campus and location FAQ pages on flywithlift.com,
+# the CHS LIFT Academy Indianapolis page, the CHS suggested items and FAQ pages, and Wikipedia's climate table for Indianapolis
+# (Indianapolis International Airport). Needs 'lift-indy': 'in' added to TRADE_STATES.
+# The CHS Indianapolis page shows "No properties available at this time" and lists no rents, so every price is 'Not listed'.
+# LIFT's only Indianapolis price is in a 2023 blog post and is left off the page on purpose.
+# LIFT's own Indianapolis location page and FAQ page render with JavaScript and could not be read, so no programs or class dates are shown.
+WEATHER['lift-indy'] = ('Indianapolis', 'Indianapolis International Airport', 36.1, 20.9, 85.2, 43.63, 25.5, W + 'Indianapolis', True,
+    'Normals for Indianapolis International Airport, 1991 to 2020, from <a href="%sIndianapolis">Wikipedia\'s climate table for Indianapolis</a>' % W)
+LIH = 'https://flywithlift.com/life-at-lift/find-the-right-housing-at-lift-academy/'
+LIC = 'https://www.housingservices.com/lift-academy/indy/'
+la = campus('Indianapolis', 'Indiana', 'lift-indy', LIH, LIC,
+     [('Budget', 'Not listed', 'Not listed'), ('Basic', 'Not listed', 'Not listed'), ('Moderate', 'Not listed', 'Not listed'), ('Premium', 'Not listed', 'Not listed'), ('Premium Plus', 'Not listed', 'Not listed')],
+     'no current prices and no available properties for Indianapolis',
+     'LIFT does not say whether you need a car in Indianapolis. CHS says its shared housing locations are close to campus, shopping and public transit, and LIFT says housing options are only minutes away from the airport. Ask about the commute from your apartment before you move.',
+     'LIFT does not say. Its housing and campus pages do not mention transit, parking or cars in Indianapolis. CHS says its shared housing locations are close to campus, shopping and public transit, and LIFT says housing options are only minutes away from the airport or the Republic Aviation Campus. Ask about the commute from your apartment before you sign.',
+     ['Skyborne Airline Academy', 'UTI Lisle', 'UTI Canton', 'UTI Mooresville', 'Tulsa Welding School', 'Escoffier'], checked='November 28, 2026')
+la['short'] = 'LIFT Academy Indianapolis'
+la['name'] = 'LIFT Academy Indianapolis'
+la['metadesc'] = 'The LIFT Academy Indianapolis packing list: what a CHS student apartment near Indianapolis International Airport includes, what to bring for an Indiana winter, what is not allowed, and what CHS lists for student housing.'
+la['lede'] = 'Flight school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where LIFT Academy students in Indianapolis live. LIFT is headquartered at Indianapolis International Airport, and winters there bring real snow, about 25 inches a year.'
+la['facts'] = [('Housing', 'Furnished shared apartments', 'Run by Collegiate Housing Services. LIFT says options are only minutes away from the airport.') if f[0] == 'Housing' else f for f in la['facts']]
+la['facts'] += [('Training at', 'Indianapolis International Airport', "LIFT's headquarters. LIFT says it was founded there in 2018."),
+                ('Program', 'Pilot flight training', 'LIFT describes a defined career pathway. The airport is the base of operation for Republic Airways.')]
+la['factnote'] = "CHS says most apartments include dishwashers and full-size appliances, and that communities typically have on-site laundry. The CHS page does not mention internet. LIFT's 2023 housing post says CHS utilities include WiFi, so confirm before you sign."
+la['chslead'] = 'LIFT Academy partners with Collegiate Housing Services for student housing in Indianapolis. If you are moving to Indianapolis on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why.'
+WHY = {'One payment covers it': 'Your monthly housing payment covers the apartment, a basic furniture package and utilities up to a generous allowance. There is no couch to buy.',
+       'There is someone to call': 'LIFT names CHS as its housing partner, CHS lists the number below, and CHS has Resident Assistants in most markets.'}
+la['why'] = [(w[0], WHY.get(w[0], w[1])) for w in la['why']]
+la['versus'] = 'The other route is renting your own place. CHS calls this independent housing, and LIFT calls it referral housing: CHS connects you with local landlords and you sign a lease directly with the landlord. LIFT says it suits students with good credit who might be moving families or pets.'
+la['pricenote'] = ('As checked on November 28, 2026, the CHS Indianapolis page lists no current prices and says no properties are available at this time. Check prices with CHS when you apply. '
+                   'CHS places students by price category (Budget, Basic, Moderate, Premium and Premium Plus), not by apartment property, and you select your top three categories on the application. '
+                   'There is also a $50 application fee, which is not refundable, and a $180 program service fee, which is refundable up to 30 days before your originally scheduled move-in date.')
+KNOW = []
+for k in la['know']:
+    if k.startswith('Pets are not allowed'): k = 'Pets are on the CHS do-not-bring list. LIFT says CHS referral housing suits students moving with families or pets.'
+    if k.startswith('No smoking'): k = 'No smoking or vaping inside any CHS room or shared apartment.'
+    if k.startswith('CHS does not say whether internet'): k = "The CHS page does not mention internet. LIFT's 2023 housing post says CHS utilities include WiFi. Confirm when you apply."
+    KNOW.append(k)
+la['know'] = ['On November 28, 2026, the CHS Indianapolis page showed no properties available and listed no prices. Ask CHS about openings for your class start.'] + KNOW
+for r in la['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list. LIFT says CHS referral housing suits students moving with pets.'
+    if r[2] == 'Smoking and vaping': r[3] = 'Not allowed inside any CHS room or shared apartment.'
+la['skip'] = [('A pet.', 'On the CHS do-not-bring list.') if x[0] == 'A pet.' else x for x in la['skip']]
+faq = []
+for q, a in la['faq']:
+    q = q.replace('UTI Indianapolis', 'LIFT Academy Indianapolis')
+    if q.startswith('Where do'): a = ('LIFT Academy partners with Collegiate Housing Services. CHS says shared housing is its most popular option at LIFT Academy in Indianapolis: a furnished apartment shared with other students, '
+                                      'with options LIFT says are only minutes away from the airport. Students who want their own place, or who are moving with family or pets, can use CHS independent housing, which LIFT calls referral housing.')
+    if q.startswith('How much is housing'): a = ('On November 28, 2026, the CHS Indianapolis page listed no current prices and said no properties were available at this time. Check prices and openings with CHS when you apply. '
+                                                 'CHS lists a $50 application fee, which is not refundable, and a $180 program service fee, which is refundable up to 30 days before your originally scheduled move-in date.')
+    if q.startswith('Is the apartment furnished'): a = 'Yes. CHS says apartments typically include living room, dining room and bedroom furniture, twin beds, and heat and air conditioning with budgeted utility costs. You bring linens, cookware, food, clothes and cleaning supplies.'
+    if q.startswith('How many roommates'): a = ('LIFT says you share a two or three bedroom apartment, with shared and private bedrooms depending on the unit. The CHS Indianapolis page says two bedroom apartments are typically shared by three or four students '
+                                                'and three and four bedroom apartments by four to six. Its FAQ section says two to four students in a two bedroom and three to six in a three bedroom. Shared bedrooms hold two students.')
+    if q.startswith('Can you bring a pet'): a = 'Not to CHS shared housing, where animals are on the do-not-bring list. LIFT says CHS referral housing, which connects students with local landlords, suits students with good credit who might be moving families or pets.'
+    faq.append((q, a))
+la['faq'] = faq
+la['trustnote'] = ('The CHS suggested items page lists toaster ovens under both what to bring and what not to bring.'
+                   ' On November 28, 2026, the CHS Indianapolis page listed no prices and showed no properties available, so this page shows no prices. LIFT gives an Indianapolis price only in a 2023 blog post, which may be out of date.'
+                   ' The CHS Indianapolis page gives two occupancy ranges, and says shared apartments have two bedrooms minimum and three maximum while also mentioning three and four bedroom apartments, so the versions are shown together.'
+                   " LIFT's 2023 housing post says CHS utilities include WiFi, but the current CHS page does not mention internet."
+                   " LIFT's Indianapolis location page could not be read, so programs and class start dates are not shown.")
+la['sources'] = [('LIFT Academy: find the right housing at LIFT Academy', LIH),
+                 ('Collegiate Housing Services: LIFT Academy Indianapolis housing', LIC)] + la['sources'][2:] + [
+                 ('LIFT Academy: housing options at LIFT Academy (2023)', 'https://flywithlift.com/life-at-lift/housing-options-at-lift-academy/'),
+                 ('LIFT Academy: which campus is right for you', 'https://flywithlift.com/life-at-lift/which-campus-is-right-for-you/'),
+                 ('LIFT Academy: where is LIFT located', 'https://flywithlift.com/faqs/where-is-lift-located-are-classes-on-site-or-remote/')]
+la['checked'] = 'November 28, 2026'
+la['costhead'] = 'What it costs'
+ALL.append(la)
+
+TRADE_STATES = {'lift-indy': 'in', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)

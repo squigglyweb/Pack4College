@@ -1,0 +1,510 @@
+<title>Holy Cross Dorm Packing List</title>
+<meta name="description" content="The Holy Cross dorm packing list: bed size, what to bring and what is banned in Holy Cross College residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Holy Cross College: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.sample { white-space: nowrap; }
+.brand b { white-space: nowrap; }
+.brand { flex-wrap: wrap; }
+@media (max-width: 430px) { .sample { font-size: 0.62rem; letter-spacing: 0.04em; padding: 3px 6px; } }
+a.sample { text-decoration: none; }
+a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
+.sample.quiet { background: transparent; color: var(--band-muted); box-shadow: inset 0 0 0 1px var(--band-muted); font-weight: 600; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample quiet">Rules checked Nov 2026</span></div>
+    <h1>What to pack for <em>Holy Cross College</em></h1>
+    <p class="lede">The Holy Cross dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against Holy Cross&#x27;s What to Bring and Know page, its residence hall FAQs and its 2026 to 2027 Student Handbook on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Holy Cross housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Holy Cross dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>Mattresses are 36 by 80 inches, extra long twin. Residents taller than 6 feet 6 inches can ask for a 36 by 90 inch bed, but very few exist.</small></dd></div><div><dt>Fridge</dt><dd>Up to 2.5 cubic feet<small>A mini fridge is allowed if it is no larger than 2.5 cubic feet.</small></dd></div><div><dt>Microwave</dt><dd>Apartments only<small>The What to Bring page allows microwaves only in Pulte and South Halls. The hall FAQs name the Pulte and Legacy apartments. Other halls have one in the lounge.</small></dd></div><div><dt>Hanging things</dt><dd>Small push pins<small>Holy Cross discourages 3M and Command strips because they can peel paint. Small push pins are fine.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Not allowed<small>Pets are on the prohibited list.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">All assigned furniture must stay in the room. Rooms are wired for internet, Wi-Fi covers campus, and laundry is free for residents.</p>
+    <p class="src">Source: <a href="https://www.hcc-nd.edu/what-to-bring-and-know/">Holy Cross College: What to Bring and Know</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Notre Dame: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>31° high, 17° low</dd></div><div><dt>July</dt><dd>83° high</dd></div><div><dt>Snow</dt><dd>64.5 inches a year</dd></div><div><dt>Rain</dt><dd>39 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for South Bend Regional Airport, the nearest climate table used here (1981 to 2010 normals), as listed in <a href="https://en.wikipedia.org/wiki/South_Bend,_Indiana">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Holy Cross rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Allowed, free decal<small>All students may park on campus. Register with campus security by the first day of class. The first vehicle is free, and a replacement decal is $30.</small></dd></div><div><dt>Breaks</dt><dd>Closed for Fall, Christmas and Spring Break<small>Halls stay open over Thanksgiving and Easter, but no meals are served.</small></dd></div><div><dt>Mail</dt><dd>Student Union mailboxes<small>Mail goes to student mailboxes in the Student Union, and packages to the package room across from the dining hall.</small></dd></div><div><dt>Laundry</dt><dd>Free<small>Laundry is included in room and board. Machines are in North, Pulte and South Halls, and near the Student Union for Basil, James and Anselm.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.hcc-nd.edu/what-to-bring-and-know/">Holy Cross College: What to Bring and Know</a>, <a href="https://www.hcc-nd.edu/wp-content/uploads/2026/10/Student-Handbook-2026-2027-Update-10-20-26-1.pdf">Holy Cross College: Student Handbook 2026 to 2027 (PDF)</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Holy Cross page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Holy Cross.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Holy Cross?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="keurig">Keurig</button><button type="button" id="chip-3" data-q="led strip lights">LED strip lights</button><button type="button" id="chip-4" data-q="candles">Candles</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Holy Cross' published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Not allowed in the residence halls</h2>
+    <ul class="banned"><li>Alcohol, empty alcohol containers including shot glasses, and alcohol themed decorations</li><li>Drugs and paraphernalia, and decorations that promote illicit drugs</li><li>Firearms and other weapons</li><li>Fireworks</li><li>Candles and incense</li><li>LED strip lights and halogen lamps</li></ul><details class="fold"><summary>Show all 16</summary><ul class="banned"><li>Hot plates and broilers</li><li>Microwaves, toasters and toaster ovens outside the apartment halls</li><li>Bed lofts</li><li>Ceiling fans</li><li>Air conditioners that need an outside vent</li><li>Subwoofers</li><li>Dartboards</li><li>Pets</li><li>Hoverboards, electric skateboards and similar gear</li><li>Pornographic or sexually explicit material</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Coffee makers are fine</h3><p>The hall FAQs say you are welcome to bring a standard coffee maker or Keurig, a tea kettle or a mini fridge.</p></div>
+    <p class="note">Holy Cross is a dry campus. Even residents who are 21 or older may not have alcohol in their rooms.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>LED strip lights.</b> <span>Prohibited in the halls.</span></li><li><b>Candles or incense.</b> <span>Not allowed.</span></li><li><b>A bed loft.</b> <span>Prohibited, and hall furniture cannot be lofted.</span></li><li><b>A microwave or toaster, unless you live in an apartment hall.</b> <span>Not allowed in most rooms. Lounges have microwaves.</span></li><li><b>A subwoofer.</b> <span>Only bookshelf style speakers are allowed.</span></li><li><b>Command strips.</b> <span>Discouraged because they can peel paint. Use small push pins.</span></li><li><b>Anything with alcohol on it, even empty bottles or shot glasses.</b> <span>Holy Cross is a dry campus.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.hcc-nd.edu/what-to-bring-and-know/">Holy Cross College: What to Bring and Know</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Holy Cross</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets</b><span>Mattresses are 36 by 80 inches, extra long twin.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Holy Cross rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Blanket, bedspread and pillows</b><span>On the bring list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-3"><div><b>UL listed extension cord</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Holy Cross rules</span><b>UL listed extension cord</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Surge protector</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Holy Cross rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Headphones</b><span>Required with any stereo or sound system.</span></div></label></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Flashlight</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Winter coat, gloves and snow boots</b><span>All three are on the bring list, along with a raincoat and umbrella.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-8"><div><b>Mini fridge</b><span>Up to 2.5 cubic feet.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Holy Cross rules</span><b>Compact refrigerator 2.5 cubic feet</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Coffee maker or Keurig</b><span>The hall FAQs say you are welcome to bring one.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Holy Cross rules</span><b>Single serve coffee maker</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Fan</b><span>Allowed. Ceiling fans are not.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-11"><div><b>Towels and washcloths</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Laundry supplies</b><span>Laundry is free for residents.</span></div></label></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Hair dryer</b><span>On the bring list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-14"><div><b>Small push pins</b><span>Holy Cross suggests push pins over Command strips.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Floor lamp</b><span>Allowed. Halogen lamps are not.</span></div></label></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Hangers and cleaning supplies</b><span>Both are on the bring list.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Holy Cross cannot store items before you arrive, so anything you ship must be picked up by a student already on campus. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Up to 2.5 cubic feet. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Apartments only. Check your own hall, then decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Holy+Cross+College">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Holy+Cross+College">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Holy Cross checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Holy Cross checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Holy Cross move-in questions</h2>
+    <div><details id="faq-0"><summary>Do students have to live on campus?</summary><p>The handbook requires full time students in their first or second year to live on campus unless exempted.</p></details><details id="faq-1"><summary>Which halls are for whom?</summary><p>James, North and the second floor of Pulte house women. Anselm, Basil, Pulte and Legacy house men. Holy Cross Hall, the newest hall, houses 110 students.</p></details><details id="faq-2"><summary>What is University Edge?</summary><p>Holy Cross says University Edge is an off campus, co-ed apartment complex one mile from the College. Holy Cross says, &quot;We lease one building from University Edge, and sublease the apartment units directly to students.&quot; Only upperclassmen with a certain number of credits can live there.</p></details><details id="faq-3"><summary>Do the halls close for breaks?</summary><p>The halls and cafeteria close for Fall, Christmas and Spring Break, and residents may not stay. The halls stay open over Thanksgiving and Easter, but no meals are served.</p></details><details id="faq-4"><summary>When do new students learn their room?</summary><p>New student room assignments are posted in the Holy Cross Portal at the end of July.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Holy Cross dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 20 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to Holy Cross?</summary><p>Yes, with limits. Allowed if it is no larger than 2.5 cubic feet.</p></details><details id="qa-1"><summary>Can you bring a microwave to Holy Cross?</summary><p>Only in some housing. Only in the apartment halls. The What to Bring page names Pulte and South Halls, and the hall FAQs name Pulte and Legacy. Other halls have a microwave in the lounge, and Holy Cross Hall has kitchenettes with microwaves on floors 2 and 3.</p></details><details id="qa-2"><summary>Can you bring toasters to Holy Cross?</summary><p>Only in some housing. Toasters and toaster ovens are allowed only in Pulte and South Halls, per the What to Bring page.</p></details><details id="qa-3"><summary>Coffee maker and kettle at Holy Cross: what are the rules?</summary><p>A standard coffee maker, Keurig or tea kettle is welcome.</p></details><details id="qa-4"><summary>Can you bring hot plates and broilers to Holy Cross?</summary><p>No. Both are on the prohibited list.</p></details><details id="qa-5"><summary>Can you bring candles and incense to Holy Cross?</summary><p>No. Prohibited. The handbook forbids setting fires, including candles and incense, indoors or out.</p></details><details id="qa-6"><summary>Can you bring LED strips and halogen lamps to Holy Cross?</summary><p>No. LED strip lights and halogen lamps are prohibited. A floor lamp is fine.</p></details><details id="qa-7"><summary>Extension cord and surge protector at Holy Cross: what are the rules?</summary><p>Bring a UL listed extension cord and a surge protector. Both are on the bring list.</p></details><details id="qa-8"><summary>Hanging things at Holy Cross: what are the rules?</summary><p>Command strips are discouraged because they can peel paint. Use small push pins.</p></details><details id="qa-9"><summary>Lofting at Holy Cross: what are the rules?</summary><p>Bed lofts are prohibited, and hall furniture cannot be lofted. Holy Cross Hall also does not allow stacking desks or dressers.</p></details><details id="qa-10"><summary>Can you bring fans and air conditioners to Holy Cross?</summary><p>Yes, with limits. A fan is allowed. Ceiling fans and air conditioners that need outside venting are not.</p></details><details id="qa-11"><summary>Can you bring speakers to Holy Cross?</summary><p>Yes, with limits. Bookshelf style speakers are allowed. Subwoofers are not, and headphones are required with any sound system.</p></details><details id="qa-12"><summary>TV and printer at Holy Cross: what are the rules?</summary><p>Both are on the list of things you may add to your room.</p></details><details id="qa-13"><summary>Are pets allowed at Holy Cross?</summary><p>No. Pets are on the prohibited list.</p></details><details id="qa-14"><summary>Visitors of the opposite sex at Holy Cross: what are the rules?</summary><p>No opposite sex visitors in rooms from midnight to 10 a.m. Sunday through Thursday, or from 1 a.m. to 10 a.m. Friday and Saturday. There is no curfew.</p></details><details id="qa-15"><summary>Can you bring hoverboards to Holy Cross?</summary><p>No. Electric skateboards and similar gear are prohibited in the residence halls.</p></details><details id="qa-16"><summary>Can you bring a bike to Holy Cross?</summary><p>Yes. A bicycle is on the bring list.</p></details><details id="qa-17"><summary>Alcohol at Holy Cross: what are the rules?</summary><p>Holy Cross is a dry campus, even for residents 21 or older. Empty containers and alcohol themed decorations are banned too.</p></details><details id="qa-18"><summary>Smoking and vaping at Holy Cross: what are the rules?</summary><p>Smoking is banned in College buildings except a designated area, and the handbook treats vaping as smoking. Chewing tobacco is also banned in buildings.</p></details><details id="qa-19"><summary>Can you bring weapons and fireworks to Holy Cross?</summary><p>No. Firearms, other weapons and fireworks are prohibited.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Holy Cross College's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>The What to Bring page names South Hall, which is not on the current residence hall page, and it lists different microwave halls than the hall FAQs, so check which halls allow a microwave. Holy Cross Hall is the newest hall and its page still has placeholder room details. The visitation FAQ notes that hours were adjusted for COVID. For University Edge we used only what Holy Cross itself says, since the apartments are in a building Holy Cross leases. We could not read the Residence Life section of the 2026 to 2027 handbook, so guest stays, quiet hours and check out rules are not covered here.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Anderson</li><li>Ball State</li><li>Bethel</li><li>Butler</li><li>Calumet College</li><li>DePauw</li><li>Earlham</li><li>UE</li><li>Franklin</li><li>Goshen</li><li>Grace</li><li>Hanover</li><li>Huntington</li><li>Hyles-Anderson</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Holy Cross College. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.hcc-nd.edu/what-to-bring-and-know/">Holy Cross College: What to Bring and Know</a></li><li><a href="https://www.hcc-nd.edu/residence-information/">Holy Cross College: Residence Information</a></li><li><a href="https://www.hcc-nd.edu/wp-content/uploads/2026/10/Student-Handbook-2026-2027-Update-10-20-26-1.pdf">Holy Cross College: Student Handbook 2026 to 2027 (PDF)</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-holy-cross-in-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "limits", "Mini fridge", "Allowed if it is no larger than 2.5 cubic feet."], [["microwave"], "some", "Microwave", "Only in the apartment halls. The What to Bring page names Pulte and South Halls, and the hall FAQs name Pulte and Legacy. Other halls have a microwave in the lounge, and Holy Cross Hall has kitchenettes with microwaves on floors 2 and 3."], [["toaster", "toaster oven"], "some", "Toasters", "Toasters and toaster ovens are allowed only in Pulte and South Halls, per the What to Bring page."], [["coffee", "keurig", "kettle", "tea"], "yes", "Coffee maker and kettle", "A standard coffee maker, Keurig or tea kettle is welcome."], [["hot plate", "broiler", "grill"], "no", "Hot plates and broilers", "Both are on the prohibited list."], [["candle", "incense"], "no", "Candles and incense", "Prohibited. The handbook forbids setting fires, including candles and incense, indoors or out."], [["led", "light strip", "string light", "halogen"], "no", "LED strips and halogen lamps", "LED strip lights and halogen lamps are prohibited. A floor lamp is fine."], [["extension cord", "power strip", "surge"], "yes", "Extension cord and surge protector", "Bring a UL listed extension cord and a surge protector. Both are on the bring list."], [["command", "push pin", "tape", "poster", "hang"], "limits", "Hanging things", "Command strips are discouraged because they can peel paint. Use small push pins."], [["loft", "bunk", "stack"], "no", "Lofting", "Bed lofts are prohibited, and hall furniture cannot be lofted. Holy Cross Hall also does not allow stacking desks or dressers."], [["fan", "air conditioner", "ac unit", "window unit"], "limits", "Fans and air conditioners", "A fan is allowed. Ceiling fans and air conditioners that need outside venting are not."], [["speaker", "subwoofer", "stereo"], "limits", "Speakers", "Bookshelf style speakers are allowed. Subwoofers are not, and headphones are required with any sound system."], [["tv", "television", "printer"], "yes", "TV and printer", "Both are on the list of things you may add to your room."], [["pet", "dog", "cat", "fish"], "no", "Pets", "Pets are on the prohibited list."], [["guest", "visitor", "visitation"], "limits", "Visitors of the opposite sex", "No opposite sex visitors in rooms from midnight to 10 a.m. Sunday through Thursday, or from 1 a.m. to 10 a.m. Friday and Saturday. There is no curfew."], [["hoverboard", "scooter", "electric skateboard"], "no", "Hoverboards", "Electric skateboards and similar gear are prohibited in the residence halls."], [["bike", "bicycle"], "yes", "Bike", "A bicycle is on the bring list."], [["alcohol", "beer", "shot glass"], "no", "Alcohol", "Holy Cross is a dry campus, even for residents 21 or older. Empty containers and alcohol themed decorations are banned too."], [["vape", "smok", "cigarette", "tobacco"], "limits", "Smoking and vaping", "Smoking is banned in College buildings except a designated area, and the handbook treats vaping as smoking. Chewing tobacco is also banned in buildings."], [["weapon", "gun", "firearm", "firework"], "no", "Weapons and fireworks", "Firearms, other weapons and fireworks are prohibited."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Holy Cross", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+<script>
+(function () {
+  var c = document.querySelector("[data-movein]");
+  if (!c) return;
+  var p = c.getAttribute("data-movein").split("-");
+  var day = new Date(+p[0], p[1] - 1, +p[2]), now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var n = Math.round((day - now) / 864e5);
+  if (n > 1) c.textContent = n + " days to move-in";
+  else if (n === 1) c.textContent = "Move-in is tomorrow";
+  else if (n === 0) c.textContent = "Move-in is today";
+  else { c.textContent = c.getAttribute("data-stamp"); c.className = "sample quiet"; c.removeAttribute("title"); }
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do students have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "The handbook requires full time students in their first or second year to live on campus unless exempted."}}, {"@type": "Question", "name": "Which halls are for whom?", "acceptedAnswer": {"@type": "Answer", "text": "James, North and the second floor of Pulte house women. Anselm, Basil, Pulte and Legacy house men. Holy Cross Hall, the newest hall, houses 110 students."}}, {"@type": "Question", "name": "What is University Edge?", "acceptedAnswer": {"@type": "Answer", "text": "Holy Cross says University Edge is an off campus, co-ed apartment complex one mile from the College. Holy Cross says, \"We lease one building from University Edge, and sublease the apartment units directly to students.\" Only upperclassmen with a certain number of credits can live there."}}, {"@type": "Question", "name": "Do the halls close for breaks?", "acceptedAnswer": {"@type": "Answer", "text": "The halls and cafeteria close for Fall, Christmas and Spring Break, and residents may not stay. The halls stay open over Thanksgiving and Easter, but no meals are served."}}, {"@type": "Question", "name": "When do new students learn their room?", "acceptedAnswer": {"@type": "Answer", "text": "New student room assignments are posted in the Holy Cross Portal at the end of July."}}, {"@type": "Question", "name": "Can you bring a mini fridge to Holy Cross?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed if it is no larger than 2.5 cubic feet."}}, {"@type": "Question", "name": "Can you bring a microwave to Holy Cross?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Only in the apartment halls. The What to Bring page names Pulte and South Halls, and the hall FAQs name Pulte and Legacy. Other halls have a microwave in the lounge, and Holy Cross Hall has kitchenettes with microwaves on floors 2 and 3."}}, {"@type": "Question", "name": "Can you bring toasters to Holy Cross?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Toasters and toaster ovens are allowed only in Pulte and South Halls, per the What to Bring page."}}, {"@type": "Question", "name": "Coffee maker and kettle at Holy Cross: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "A standard coffee maker, Keurig or tea kettle is welcome."}}, {"@type": "Question", "name": "Can you bring hot plates and broilers to Holy Cross?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both are on the prohibited list."}}, {"@type": "Question", "name": "Can you bring candles and incense to Holy Cross?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited. The handbook forbids setting fires, including candles and incense, indoors or out."}}, {"@type": "Question", "name": "Can you bring LED strips and halogen lamps to Holy Cross?", "acceptedAnswer": {"@type": "Answer", "text": "No. LED strip lights and halogen lamps are prohibited. A floor lamp is fine."}}, {"@type": "Question", "name": "Extension cord and surge protector at Holy Cross: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Bring a UL listed extension cord and a surge protector. Both are on the bring list."}}, {"@type": "Question", "name": "Hanging things at Holy Cross: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Command strips are discouraged because they can peel paint. Use small push pins."}}, {"@type": "Question", "name": "Lofting at Holy Cross: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Bed lofts are prohibited, and hall furniture cannot be lofted. Holy Cross Hall also does not allow stacking desks or dressers."}}, {"@type": "Question", "name": "Can you bring fans and air conditioners to Holy Cross?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A fan is allowed. Ceiling fans and air conditioners that need outside venting are not."}}, {"@type": "Question", "name": "Can you bring speakers to Holy Cross?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Bookshelf style speakers are allowed. Subwoofers are not, and headphones are required with any sound system."}}, {"@type": "Question", "name": "TV and printer at Holy Cross: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Both are on the list of things you may add to your room."}}, {"@type": "Question", "name": "Are pets allowed at Holy Cross?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pets are on the prohibited list."}}, {"@type": "Question", "name": "Visitors of the opposite sex at Holy Cross: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "No opposite sex visitors in rooms from midnight to 10 a.m. Sunday through Thursday, or from 1 a.m. to 10 a.m. Friday and Saturday. There is no curfew."}}, {"@type": "Question", "name": "Can you bring hoverboards to Holy Cross?", "acceptedAnswer": {"@type": "Answer", "text": "No. Electric skateboards and similar gear are prohibited in the residence halls."}}, {"@type": "Question", "name": "Can you bring a bike to Holy Cross?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A bicycle is on the bring list."}}, {"@type": "Question", "name": "Alcohol at Holy Cross: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Holy Cross is a dry campus, even for residents 21 or older. Empty containers and alcohol themed decorations are banned too."}}, {"@type": "Question", "name": "Smoking and vaping at Holy Cross: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Smoking is banned in College buildings except a designated area, and the handbook treats vaping as smoking. Chewing tobacco is also banned in buildings."}}, {"@type": "Question", "name": "Can you bring weapons and fireworks to Holy Cross?", "acceptedAnswer": {"@type": "Answer", "text": "No. Firearms, other weapons and fireworks are prohibited."}}]}</script>
