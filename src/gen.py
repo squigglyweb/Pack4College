@@ -387,7 +387,7 @@ def page(s):
     qa = qa_pairs(short, s['rules'])
     qahtml = ''.join('<details id="qa-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(qa))
     ld = faq_ld(list(s['faq']) + qa)
-    return tidy('''<title>Pack4College %(short)s Sample</title>
+    return tidy('''<title>%(short)s Dorm Packing List</title>
 <meta name="description" content="%(theshort)s dorm packing list: bed size, what to bring and what is banned in %(name)s residence halls, checked against the school's own housing rules.">
 <meta property="og:title" content="What to Pack for %(name)s: Dorm Packing List and Banned Items">
 <meta name="claude:viewport-fit-sides" content="cover">

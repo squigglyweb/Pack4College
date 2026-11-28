@@ -70,7 +70,7 @@ EXTRA = '''
 .all a { font-weight: 600; }
 .all .where { font-size: 0.85rem; color: var(--muted); }
 '''
-page = '''<title>Pack4College North Carolina Sample</title>
+page = '''<title>North Carolina Packing Lists</title>
 <meta name="description" content="North Carolina college packing lists, compared. See which NC colleges allow microwaves, air fryers, mini-fridges and Command strips in the dorms, school by school.">
 <meta property="og:title" content="North Carolina College Packing Lists: Dorm Rules Compared">
 <meta name="claude:viewport-fit-sides" content="cover">

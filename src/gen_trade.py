@@ -130,7 +130,7 @@ def tpage(s):
     assert not re.findall(r'\[\[[a-z_]+\]\]', out), re.findall(r'\[\[[a-z_]+\]\]', out)
     return re.sub(r"\b([A-Z][A-Za-z.&-]*s)'s\b", r"\1'", out)
 
-PAGE = '''<title>Pack4College [[short]] Sample</title>
+PAGE = '''<title>[[short]] Packing List</title>
 <meta name="description" content="[[metadesc]]">
 <meta property="og:title" content="What to Pack for [[name]]: Apartment Packing List and Student Housing">
 <meta name="claude:viewport-fit-sides" content="cover">
