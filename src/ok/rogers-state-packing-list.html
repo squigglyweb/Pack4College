@@ -1,0 +1,511 @@
+<title>Pack4College Rogers State Sample</title>
+<meta name="description" content="The Rogers State dorm packing list: bed size, what to bring and what is banned in Rogers State University residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Rogers State University: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>Rogers State University</em></h1>
+    <p class="lede">The Rogers State dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against Rogers State Residential Life&#x27;s University Village B page, Housing FAQs and Move In Day page on November 27, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Rogers State housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Rogers State dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>The University Village B page lists an extra long twin bed with adjustable height, up to 3 feet.</small></dd></div><div><dt>Kitchen</dt><dd>Depends on the unit<small>University Village B 4 bedroom units have a fridge, dishwasher and stove with oven. The 2 and 1 bedroom units have a fridge, dishwasher and microwave.</small></dd></div><div><dt>Hanging things</dt><dd>Command strips<small>3M Command strips are on the bring list. No curtain hardware is allowed, so bring tension rods.</small></dd></div><div><dt>Internet</dt><dd>Included<small>Internet is included in semester rent, by wireless or wired connection.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Breaks</dt><dd>Stay open<small>Students may stay in all three complexes while the university is closed for academic breaks.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">University Village B bedrooms come with a bed, a stackable 4 drawer dresser, a desk, a desk chair and a nightstand, and living rooms are furnished.</p>
+    <p class="src">Source: <a href="https://www.rsu.edu/campus-life/housing/university-village-b/">RSU Residential Life: University Village B</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Claremore: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>49° high, 28° low</dd></div><div><dt>July</dt><dd>94° high</dd></div><div><dt>Snow</dt><dd>8.7 inches a year</dd></div><div><dt>Rain</dt><dd>41 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Tulsa International Airport, about 20 miles southwest, as listed in <a href="https://en.wikipedia.org/wiki/Tulsa,_Oklahoma">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Rogers State rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Breaks</dt><dd>Stay open<small>Students may stay in all three complexes while the university is closed for academic breaks.</small></dd></div><div><dt>Internet</dt><dd>Included<small>Wireless or wired internet is included in semester rent.</small></dd></div><div><dt>Laundry</dt><dd>On site<small>University Village B has its own laundry room, and the clubhouse lists on site laundry.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.rsu.edu/campus-life/housing/faqs/">RSU Residential Life: Housing FAQs</a>, <a href="https://www.rsu.edu/campus-life/housing/university-village-b/">RSU Residential Life: University Village B</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Rogers State page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Rogers State.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Rogers State?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like toaster" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="toaster">Toaster</button><button type="button" id="chip-1" data-q="command strips">Command strips</button><button type="button" id="chip-2" data-q="curtains">Curtains</button><button type="button" id="chip-3" data-q="dehumidifier">Dehumidifier</button><button type="button" id="chip-4" data-q="vape">Vape</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Rogers State's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Rules we could confirm</h2>
+    <ul class="banned"><li>Tobacco, electronic cigarettes and vaping devices anywhere on RSU property</li><li>Curtain hardware (windows have blinds only)</li><li>Moving the provided furniture out of the unit</li></ul>
+    <div class="except"><h3>Your own furniture</h3><p>You may bring your own furniture if you can store the provided furniture inside the unit.</p></div>
+    <p class="note">Rogers State posts a What to Leave at Home page, but it would not open for us, so this list is short. Check that page before you pack.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Curtain rods that mount to the wall.</b> <span>Curtain hardware is not allowed. Bring tension rods.</span></li><li><b>Tobacco and vapes.</b> <span>RSU property is tobacco and vape free.</span></li><li><b>More than you need on day one.</b> <span>RSU asks residents to bring only necessary items to keep check in quick.</span></li><li><b>A router.</b> <span>Internet is already included in rent.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.rsu.edu/campus-life/housing/university-village-b/">RSU Residential Life: University Village B</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Rogers State</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets and bedding</b><span>University Village B beds are extra long twin. <a href="https://www.rsu.edu/campus-life/housing/university-village-b/">See RSU&#x27;s University Village B page</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Rogers State rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Twin XL mattress pad</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Rogers State rules</span><b>Twin XL mattress pad</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Alarm clock</b><span>On the bring list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>Surge protectors</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Rogers State rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Laptop</b><span>On the bring list. Keep the operating system and anti virus up to date.</span></div></label></li>
+<li><label><input type="checkbox" id="i-6"><div><b>TV and DVD player</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Desk lamp</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Rogers State rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-8"><div><b>Toaster</b><span>On the University Village B bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>2 slice toaster</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Dehumidifier or moisture absorber</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Rogers State rules</span><b>Small dehumidifier</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Kitchen</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-10"><div><b>Utensils, plates and glasses</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Pots and pans</b><span>On the bring list for 4 bedroom units.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Basic cookware set</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Kitchen trash can and liners</b><span>On the bring list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-13"><div><b>Shower curtain and hooks</b><span>On the bring list. You share a bathroom with roommates.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Rogers State rules</span><b>Shower curtain and hooks</b><button type="button" class="shop" id="shop-l13">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Towels and washcloths</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Small bathroom trash can</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Laundry supplies</b><span>University Village B has its own laundry room.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-17"><div><b>3M Command strips</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Rogers State rules</span><b>Command strips</b><button type="button" class="shop" id="shop-l17">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-18"><div><b>Tension rods for curtains</b><span>Curtain hardware is not allowed and windows have blinds only.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Rogers State rules</span><b>Tension curtain rod</b><button type="button" class="shop" id="shop-l18">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-19"><div><b>Clothes hangers</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-20"><div><b>Cleaning supplies</b><span>On the bring list.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Check in at the University Village Clubhouse. Your application, $200 deposit, contract and meningococcal record must be complete, and staff help finish anything missing. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Rogers+State+University">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Rogers+State+University">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Rogers State checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Rogers State checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Rogers State move-in questions</h2>
+    <div><details id="faq-0"><summary>Who can live on campus?</summary><p>RSU students who are enrolled or plan to enroll full time, 12 credit hours, can sign a housing contract.</p></details><details id="faq-1"><summary>When is move in?</summary><p>The page we read lists only the 2025 schedule, with most residents moving in August 14 to 16, 2025, from 9 a.m. to 3 p.m. No fall 2027 dates are posted.</p></details><details id="faq-2"><summary>Do the apartments close for breaks?</summary><p>No. Students may stay in all three complexes while the university is closed for academic breaks.</p></details><details id="faq-3"><summary>Is there a curfew?</summary><p>No. A guest between 2 a.m. and 7 a.m. needs a guest pass, and residents get five passes a semester.</p></details><details id="faq-4"><summary>What do I need for check in?</summary><p>A completed application, the $200 deposit, a signed contract and meningococcal compliance. Check in is at the University Village Clubhouse.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Rogers State dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 16 answers</summary><div><details id="qa-0"><summary>Can you bring a bed size to Rogers State?</summary><p>Yes. University Village B beds are extra long twin with adjustable height. An extra long twin mattress pad is on the bring list.</p></details><details id="qa-1"><summary>Can you bring a fridge to Rogers State?</summary><p>Only in some housing. University Village B units come with a refrigerator. The pages we read do not say whether a mini fridge is allowed.</p></details><details id="qa-2"><summary>Can you bring a microwave to Rogers State?</summary><p>Only in some housing. University Village B 2 and 1 bedroom units come with a microwave. The 4 bedroom unit list does not include one.</p></details><details id="qa-3"><summary>Can you bring a toaster to Rogers State?</summary><p>Yes. A toaster is on the University Village B bring list.</p></details><details id="qa-4"><summary>Can you bring a cookware to Rogers State?</summary><p>Only in some housing. Pots and pans are on the bring list for 4 bedroom units, which have a stove and oven.</p></details><details id="qa-5"><summary>Can you use Command strips at Rogers State?</summary><p>Yes. 3M Command strips are on the bring list.</p></details><details id="qa-6"><summary>Can you hang curtains at Rogers State?</summary><p>Yes, with limits. No curtain hardware is allowed and all windows have blinds only. Bring tension rods for curtains.</p></details><details id="qa-7"><summary>Can you bring a furniture to Rogers State?</summary><p>Yes, with limits. Provided furniture must stay in the unit. You may bring your own if you can store the provided pieces inside the unit.</p></details><details id="qa-8"><summary>Can you bring a dehumidifier to Rogers State?</summary><p>Yes. A dehumidifier or moisture absorber is on the bring list.</p></details><details id="qa-9"><summary>Can you bring a surge protector to Rogers State?</summary><p>Yes. Surge protectors are on the bring list.</p></details><details id="qa-10"><summary>Can you bring a TV to Rogers State?</summary><p>Yes. A TV and DVD player are on the bring list.</p></details><details id="qa-11"><summary>Can you bring an internet to Rogers State?</summary><p>Yes. Internet is included in rent, wireless or wired. Devices need an up to date operating system and anti virus software.</p></details><details id="qa-12"><summary>Can you bring a laundry to Rogers State?</summary><p>Yes. University Village B has its own laundry room, and the clubhouse lists on site laundry. Laundry supplies are on the bring list.</p></details><details id="qa-13"><summary>Can you bring guests to Rogers State?</summary><p>Yes, with limits. There is no curfew. A guest between 2 a.m. and 7 a.m. needs a guest pass, and each resident gets five a semester.</p></details><details id="qa-14"><summary>Can you bring breaks to Rogers State?</summary><p>Yes. Students may stay in all three complexes while the university is closed for academic breaks.</p></details><details id="qa-15"><summary>Can you bring smoking and vaping to Rogers State?</summary><p>No. All RSU properties are tobacco, electronic cigarette and vaping device free.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 27, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Rogers State University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>rsu.edu refused most of our page requests, so this page is thin. We could not open RSU&#x27;s What to Leave at Home page, the University Village A and C pages, or the parking and mail pages. The room details and bring list come from the University Village B page only, so other complexes may differ. The pages we read do not cover candles, appliance limits, pets or cars, and the move in page still shows the 2025 schedule.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Cameron</li><li>Carl Albert</li><li>CMN</li><li>Connors</li><li>East Central</li><li>Eastern</li><li>Langston</li><li>MACU</li><li>NSU</li><li>Northwestern</li><li>OBU</li><li>Oklahoma Christian</li><li>OCU</li><li>Oklahoma State</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Rogers State University. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.rsu.edu/campus-life/housing/university-village-b/">RSU Residential Life: University Village B</a></li><li><a href="https://www.rsu.edu/campus-life/housing/faqs/">RSU Residential Life: Housing FAQs</a></li><li><a href="https://www.rsu.edu/campus-life/housing/move-in-day/">RSU Residential Life: Move In Day</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-rogers-state-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["sheet", "twin", "xl", "mattress", "bed"], "yes", "Bed size", "University Village B beds are extra long twin with adjustable height. An extra long twin mattress pad is on the bring list."], [["fridge", "refrigerator", "mini fridge"], "some", "Fridge", "University Village B units come with a refrigerator. The pages we read do not say whether a mini fridge is allowed."], [["microwave"], "some", "Microwave", "University Village B 2 and 1 bedroom units come with a microwave. The 4 bedroom unit list does not include one."], [["toaster"], "yes", "Toaster", "A toaster is on the University Village B bring list."], [["pots", "pans", "cookware", "cook", "stove"], "some", "Cookware", "Pots and pans are on the bring list for 4 bedroom units, which have a stove and oven."], [["command", "hang", "poster", "tape"], "yes", "Command strips", "3M Command strips are on the bring list."], [["curtain", "rod", "blind"], "limits", "Curtains", "No curtain hardware is allowed and all windows have blinds only. Bring tension rods for curtains."], [["furniture", "couch", "futon"], "limits", "Furniture", "Provided furniture must stay in the unit. You may bring your own if you can store the provided pieces inside the unit."], [["dehumidifier", "moisture"], "yes", "Dehumidifier", "A dehumidifier or moisture absorber is on the bring list."], [["surge", "power strip"], "yes", "Surge protector", "Surge protectors are on the bring list."], [["tv", "television", "dvd"], "yes", "TV", "A TV and DVD player are on the bring list."], [["internet", "wifi", "ethernet", "router"], "yes", "Internet", "Internet is included in rent, wireless or wired. Devices need an up to date operating system and anti virus software."], [["laundry", "washer", "detergent"], "yes", "Laundry", "University Village B has its own laundry room, and the clubhouse lists on site laundry. Laundry supplies are on the bring list."], [["guest", "visitor", "curfew", "overnight"], "limits", "Guests", "There is no curfew. A guest between 2 a.m. and 7 a.m. needs a guest pass, and each resident gets five a semester."], [["break", "thanksgiving", "winter"], "yes", "Breaks", "Students may stay in all three complexes while the university is closed for academic breaks."], [["smok", "vape", "cigarette", "tobacco"], "no", "Smoking and vaping", "All RSU properties are tobacco, electronic cigarette and vaping device free."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Rogers State", FIRST = "toaster";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who can live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "RSU students who are enrolled or plan to enroll full time, 12 credit hours, can sign a housing contract."}}, {"@type": "Question", "name": "When is move in?", "acceptedAnswer": {"@type": "Answer", "text": "The page we read lists only the 2025 schedule, with most residents moving in August 14 to 16, 2025, from 9 a.m. to 3 p.m. No fall 2027 dates are posted."}}, {"@type": "Question", "name": "Do the apartments close for breaks?", "acceptedAnswer": {"@type": "Answer", "text": "No. Students may stay in all three complexes while the university is closed for academic breaks."}}, {"@type": "Question", "name": "Is there a curfew?", "acceptedAnswer": {"@type": "Answer", "text": "No. A guest between 2 a.m. and 7 a.m. needs a guest pass, and residents get five passes a semester."}}, {"@type": "Question", "name": "What do I need for check in?", "acceptedAnswer": {"@type": "Answer", "text": "A completed application, the $200 deposit, a signed contract and meningococcal compliance. Check in is at the University Village Clubhouse."}}, {"@type": "Question", "name": "Can you bring a bed size to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. University Village B beds are extra long twin with adjustable height. An extra long twin mattress pad is on the bring list."}}, {"@type": "Question", "name": "Can you bring a fridge to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. University Village B units come with a refrigerator. The pages we read do not say whether a mini fridge is allowed."}}, {"@type": "Question", "name": "Can you bring a microwave to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. University Village B 2 and 1 bedroom units come with a microwave. The 4 bedroom unit list does not include one."}}, {"@type": "Question", "name": "Can you bring a toaster to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A toaster is on the University Village B bring list."}}, {"@type": "Question", "name": "Can you bring a cookware to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Pots and pans are on the bring list for 4 bedroom units, which have a stove and oven."}}, {"@type": "Question", "name": "Can you use Command strips at Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. 3M Command strips are on the bring list."}}, {"@type": "Question", "name": "Can you hang curtains at Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. No curtain hardware is allowed and all windows have blinds only. Bring tension rods for curtains."}}, {"@type": "Question", "name": "Can you bring a furniture to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Provided furniture must stay in the unit. You may bring your own if you can store the provided pieces inside the unit."}}, {"@type": "Question", "name": "Can you bring a dehumidifier to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A dehumidifier or moisture absorber is on the bring list."}}, {"@type": "Question", "name": "Can you bring a surge protector to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Surge protectors are on the bring list."}}, {"@type": "Question", "name": "Can you bring a TV to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A TV and DVD player are on the bring list."}}, {"@type": "Question", "name": "Can you bring an internet to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Internet is included in rent, wireless or wired. Devices need an up to date operating system and anti virus software."}}, {"@type": "Question", "name": "Can you bring a laundry to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. University Village B has its own laundry room, and the clubhouse lists on site laundry. Laundry supplies are on the bring list."}}, {"@type": "Question", "name": "Can you bring guests to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. There is no curfew. A guest between 2 a.m. and 7 a.m. needs a guest pass, and each resident gets five a semester."}}, {"@type": "Question", "name": "Can you bring breaks to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Students may stay in all three complexes while the university is closed for academic breaks."}}, {"@type": "Question", "name": "Can you bring smoking and vaping to Rogers State?", "acceptedAnswer": {"@type": "Answer", "text": "No. All RSU properties are tobacco, electronic cigarette and vaping device free."}}]}</script>
