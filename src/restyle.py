@@ -6,7 +6,7 @@ brings already-built pages in line without re-running every generator. Safe to r
 import os, re, sys
 D = os.path.dirname(os.path.abspath(__file__))
 MARK = '/* one-look */'
-PAPER_SEL = ['section[aria-labelledby="facts-h"]', 'section[aria-labelledby="list-h"]', 'section.trust', 'section#schools', '.paper']
+PAPER_SEL = ['section[aria-labelledby="facts-h"]', 'section[aria-labelledby="list-h"]', 'section[aria-labelledby="chart-h"]', 'section[aria-labelledby="cmp-h"]', 'section[aria-labelledby="gear-h"]', 'section.trust', 'section#schools', '.paper']
 PAPER = MARK + '''
 %s {
   --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
