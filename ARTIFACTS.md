@@ -26,6 +26,6 @@ Each source file in `src/` and the Claude artifact it is published to. Republish
 | nc/ecsu-packing-list.html | https://claude.ai/artifact/6anDL8xV97kWkzhigLRRGn |
 | nc/chowan-packing-list.html | https://claude.ai/artifact/ArYNZg1Lt8vZ37UPdok2cA |
 | nc/uti-mooresville-packing-list.html | https://claude.ai/artifact/TbYrqtHjvysqvWu4B6Zfba |
-| tx/uti-houston-packing-list.html | not published yet |
-| pa/uti-exton-packing-list.html | not published yet |
+| tx/uti-houston-packing-list.html | https://claude.ai/artifact/HXMdUePeQCiZSpL6FWB3vJ |
+| pa/uti-exton-packing-list.html | https://claude.ai/artifact/WoXU16GtrweonueKDSa2mQ |
 | az/uti-avondale-packing-list.html | not published yet |

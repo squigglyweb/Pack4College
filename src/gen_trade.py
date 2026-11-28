@@ -66,7 +66,8 @@ def tpage(s):
     skip = ''.join('<li><b>%s</b> <span>%s</span></li>' % (e(a), e(b)) for a, b in s['skip'])
     faq = ''.join('<details id="faq-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(s['faq']))
     srcs = ''.join('<li><a href="%s">%s</a></li>' % (e(u), e(t)) for t, u in s['sources'])
-    others = ''.join('<li>%s</li>' % e(o) for o in s['others'])
+    TU = {'UTI Mooresville': 'TbYrqtHjvysqvWu4B6Zfba', 'UTI Houston': 'HXMdUePeQCiZSpL6FWB3vJ', 'UTI Exton': 'WoXU16GtrweonueKDSa2mQ'}
+    others = ''.join('<li class="on"><a href="https://claude.ai/artifact/%s">%s</a></li>' % (TU[o], e(o)) if o in TU else '<li>%s</li>' % e(o) for o in s['others'])
     why = ''.join('<li><details class="whyd"><summary><b>%s</b></summary><span>%s</span></details></li>' % (e(a), e(b)) for a, b in s['why'])
     know = ''.join('<li>%s</li>' % e(k) for k in s['know'])
     prices = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (e(a), e(b), e(c)) for a, b, c in s['prices'])
