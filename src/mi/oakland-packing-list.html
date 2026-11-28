@@ -1,0 +1,487 @@
+<title>Pack4College Oakland Sample</title>
+<meta name="description" content="The Oakland dorm packing list: bed size, what to bring and what is banned in Oakland University residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Oakland University: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>Oakland University</em></h1>
+    <p class="lede">The Oakland dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against Oakland University Housing&#x27;s Moving Information page and housing handbook policies on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Oakland housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Oakland dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Extra long twin in most halls<small>Hamlin, Vandenberg and Hillcrest have extra long twin beds. Oak View private suites and the Ann V. Nicholson apartments have full size beds.</small></dd></div><div><dt>Fridge</dt><dd>Depends on the hall<small>Oak View and Hillcrest provide a 3.1 cubic foot fridge with freezer and a microwave. Hamlin and Vandenberg do not, so bring a fridge of 4 cubic feet or less.</small></dd></div><div><dt>Microwave</dt><dd>900 watts max<small>The Moving Information page says a microwave should not exceed 900 watts.</small></dd></div><div><dt>Air conditioning</dt><dd>Depends on the hall<small>Every hall and apartment lists central air except Hamlin and Vandenberg.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Hanging things</dt><dd>Frog tape only<small>Frog tape is the only approved adhesive. Command strips, Command hooks and nails are not allowed.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Hamlin and Vandenberg rooms come with an extra long twin bed, mattress, dresser, desk and chair, shelves, closet space, lighting and blinds. A Vandenberg room is 11 feet 2 inches by 12 feet 3 inches.</p>
+    <p class="src">Source: <a href="https://www.oakland.edu/housing/movinginfo/">Oakland Housing: Moving Information</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Rochester Hills: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>31° high, 17° low</dd></div><div><dt>July</dt><dd>82° high</dd></div><div><dt>Snow</dt><dd>36 inches a year</dd></div><div><dt>Rain</dt><dd>34 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for the Pontiac WWTP station, the nearest climate table used here, as listed in <a href="https://en.wikipedia.org/wiki/Pontiac,_Michigan">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Oakland rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Overnight rules<small>At move-in, move your car as soon as it is unloaded. Overnight parking is only in spaces marked with green lines, and parking is banned in most lots from 2 a.m. to 6 a.m.</small></dd></div><div><dt>Breaks</dt><dd>Halls close for winter<small>Halls close December 15, 2026 at 6 p.m. and reopen January 5, 2027 at 10 a.m. The calendar does not say halls close for Thanksgiving.</small></dd></div><div><dt>Mail</dt><dd>Pick up at the service desk<small>Residence hall students get an email and pick up packages at a service desk with their student ID.</small></dd></div><div><dt>Laundry</dt><dd>Free<small>Every housing unit has at least one laundry room, free of charge.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.oakland.edu/housing/movinginfo/">Oakland Housing: Moving Information</a>, <a href="https://www.oakland.edu/police/services/parking-services/">Oakland University Police: Parking Services</a>, <a href="https://www.oakland.edu/housing/current-residents/calendar/">Oakland Housing: Housing Calendar</a>, <a href="https://www.oakland.edu/housing/current-residents/services/">Oakland Housing: Services</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Oakland page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Oakland.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Oakland?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="air fryer">Air fryer</button><button type="button" id="chip-3" data-q="command strips">Command strips</button><button type="button" id="chip-4" data-q="candles">Candles</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Oakland's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">What not to bring</h2>
+    <ul class="banned"><li>Candles, incense and candle warmers</li><li>Command strips or hooks, and nails</li><li>Air fryers, deep fryers, toasters and toaster ovens</li><li>Electric skillets, grills (including George Foreman), hot plates, pizza ovens and sandwich makers</li><li>Rice cookers, Instant Pots and slow cookers</li><li>Air conditioning units, space heaters, halogen lamps, lava lamps, sun lamps and 3-D printers</li></ul><details class="fold"><summary>Show all 14</summary><ul class="banned"><li>Any device that broadcasts a wireless signal, including printers</li><li>LED lights with adhesive backing</li><li>Electric bikes, electric scooters, electric longboards and hoverboards</li><li>Refrigerators over 4 cubic feet</li><li>Pets other than fish in a tank of 10 gallons or less</li><li>Amplifiers and subwoofers</li><li>Weapons, mace and fireworks</li><li>Alcohol if under 21, kegs, tobacco and vape products, and illegal drugs</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Coffee makers</h3><p>A coffee maker is on Oakland&#x27;s what to bring list, even though most other cooking appliances are banned.</p></div>
+    <p class="note">Oakland says its list is not all inclusive. Personally built lofts are not allowed, and a bed not returned to its original position at move-out costs a $150 service charge.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Command strips, Command hooks and nails.</b> <span>Frog tape is the only approved adhesive.</span></li><li><b>An air fryer, toaster or Instant Pot.</b> <span>All banned in Oakland housing.</span></li><li><b>Candles, incense and wax warmers.</b> <span>All banned.</span></li><li><b>A wireless printer or router.</b> <span>Any device that broadcasts a wireless signal is banned.</span></li><li><b>A hoverboard.</b> <span>Not allowed in or around housing buildings.</span></li><li><b>A homemade loft.</b> <span>Personally built lofts are prohibited.</span></li><li><b>Subwoofers or amplifiers.</b> <span>Not permitted in residences.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.oakland.edu/housing/movinginfo/">Oakland Housing: Moving Information</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Oakland</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Extra long twin sheets</b><span>Hamlin, Vandenberg and Hillcrest have extra long twin beds. Oak View private suites and the apartments use full size.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Comforter, blankets and pillows</b><span>On the Oakland what to bring list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-3"><div><b>Surge protector with internal breaker</b><span>Oakland prefers surge strips with internal breakers.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Oakland rules</span><b>Surge protector power strip with circuit breaker</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Fan</b><span>On the what to bring list. Hamlin and Vandenberg do not list central air.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Oakland rules</span><b>Box fan</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Flashlight with batteries</b><span>On the Oakland what to bring list.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-6"><div><b>Mini fridge</b><span>For Hamlin and Vandenberg. Up to 4 cubic feet. Oak View and Hillcrest already provide one.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact refrigerator 3.1 cubic feet</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Microwave, 900 watts or less</b><span>For Hamlin and Vandenberg. Oak View and Hillcrest already provide one.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact microwave 700 watt</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Coffee maker</b><span>On the Oakland what to bring list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-9"><div><b>Shower caddy, shower shoes and bathrobe</b><span>On the what to bring list. Most halls share a suite bathroom.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Oakland rules</span><b>Shower caddy tote</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Laundry basket and detergent</b><span>Laundry rooms are free for residents.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-11"><div><b>Frog tape</b><span>The only approved way to hang things on walls. <a href="https://www.oakland.edu/housing/movinginfo/">See Oakland&#x27;s Moving Information page</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Oakland rules</span><b>FrogTape painters tape</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Break resistant dishes</b><span>Oakland suggests plastic or other break resistant kitchen items.</span></div></label></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Plastic storage containers</b><span>On the Oakland what to bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Umbrella and rain gear</b><span>On the Oakland what to bring list.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Moving carts can be checked out with a picture ID. Once your car is unloaded, someone in your group must move it right away. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Depends on the hall. Check your own hall, then decide who brings it.</span></li><li><b>The microwave.</b> <span>900 watts max. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Oakland+University">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Oakland+University">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Oakland checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Oakland checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Oakland move-in questions</h2>
+    <div><details id="faq-0"><summary>Which halls are for freshmen?</summary><p>Hamlin is open to freshman students, and Vandenberg is open to incoming first year students and non first year students. Oak View is for Honors College students, and Hillcrest is for upperclassmen.</p></details><details id="faq-1"><summary>Do the dorms have air conditioning?</summary><p>Every hall and apartment lists central air except Hamlin and Vandenberg, so a fan helps there.</p></details><details id="faq-2"><summary>Do the halls close for winter break?</summary><p>Yes. On the 2026 to 2027 calendar, halls close December 15 at 6 p.m. and reopen January 5, 2027 at 10 a.m.</p></details><details id="faq-3"><summary>Can friends stay over?</summary><p>Yes, up to two guests at a time, for no more than two nights in a row and four nights in a week. Guests 16 or younger need approval at least 48 hours ahead.</p></details><details id="faq-4"><summary>Do Oakland Community College students live here too?</summary><p>Yes. Oakland opened its residence halls to OCC students in Fall 2024. Its OCC page says &quot;All fall 2026 residents will be housed in Vandenberg Hall.&quot; OCC students must be 18 or older and enrolled in at least six credit hours at OCC.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Oakland dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 19 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to Oakland?</summary><p>Yes, with limits. Up to 4 cubic feet, one per person or two per room. Oak View and Hillcrest already provide a 3.1 cubic foot fridge.</p></details><details id="qa-1"><summary>Can you bring a microwave to Oakland?</summary><p>Yes, with limits. Allowed if it does not exceed 900 watts, says the Moving Information page.</p></details><details id="qa-2"><summary>Can you bring a coffee maker to Oakland?</summary><p>Yes. A coffee maker is on the what to bring list.</p></details><details id="qa-3"><summary>Can you bring air fryers and toasters to Oakland?</summary><p>No. Air fryers, deep fryers, toasters and toaster ovens are not allowed.</p></details><details id="qa-4"><summary>Other cooking appliances at Oakland: what are the rules?</summary><p>Rice cookers, Instant Pots, slow cookers, hot plates, electric skillets, grills, pizza ovens and sandwich makers are banned.</p></details><details id="qa-5"><summary>Can you bring candles and incense to Oakland?</summary><p>No. Open flame or continuous burning objects are banned, including candles, incense and candle warmers.</p></details><details id="qa-6"><summary>Hanging things at Oakland: what are the rules?</summary><p>Frog tape is the only approved adhesive. Command strips, Command hooks, nails and contact paper are not allowed, and rooms may not be painted.</p></details><details id="qa-7"><summary>Can you hang string lights at Oakland?</summary><p>Yes, with limits. UL approved mini string lights that give off no noticeable heat are fine in rooms, but not on doors or in hallways. LED strips with adhesive backing may not be hung on walls or ceilings.</p></details><details id="qa-8"><summary>Cords and surge strips at Oakland: what are the rules?</summary><p>Surge strips with internal breakers are preferred. No extension cords may run from rooms into hallways.</p></details><details id="qa-9"><summary>Can you bring heaters, AC units and lamps to Oakland?</summary><p>No. Space heaters, air conditioning units, halogen lamps, lava lamps and sun lamps are not allowed.</p></details><details id="qa-10"><summary>Wireless devices at Oakland: what are the rules?</summary><p>Any device that broadcasts a wireless signal is banned, including printers.</p></details><details id="qa-11"><summary>Can you bring bikes and scooters to Oakland?</summary><p>Yes, with limits. Hoverboards are banned in and around housing. The what not to bring list includes electric bikes and scooters, while the policies say motorized scooters must be stored and charged only in designated outdoor areas. Park regular bikes in the racks.</p></details><details id="qa-12"><summary>Lofts at Oakland: what are the rules?</summary><p>Personally built lofts are prohibited and full size beds cannot be lofted. A bed not reset at move-out costs $150.</p></details><details id="qa-13"><summary>Guests at Oakland: what are the rules?</summary><p>Up to two guests at a time, for no more than two nights in a row and four nights in a week. Guests 16 or younger need approval 48 hours ahead.</p></details><details id="qa-14"><summary>Quiet hours at Oakland: what are the rules?</summary><p>Sunday through Thursday 11 p.m. to 7 a.m., Friday and Saturday 1 a.m. to 7 a.m. Amplifiers and subwoofers are not allowed.</p></details><details id="qa-15"><summary>Are pets allowed at Oakland?</summary><p>Yes, with limits. Non aggressive fish are the only pets allowed, with roommate approval, in a tank of 10 gallons or less.</p></details><details id="qa-16"><summary>Alcohol at Oakland: what are the rules?</summary><p>Only residents 21 and older may have alcohol, and only in rooms where the occupant is 21 or older. Kegs are not allowed.</p></details><details id="qa-17"><summary>Smoking and vaping at Oakland: what are the rules?</summary><p>Oakland is a smoke free campus, including e-cigarettes and vaporizers.</p></details><details id="qa-18"><summary>Are weapons allowed at Oakland?</summary><p>No. Weapons, mace and fireworks are banned. A firearm is allowed on campus only if registered and stored with OU Police.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Oakland University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>Oakland&#x27;s printable What to Bring PDF would not load, so we used the lists on the Moving Information page. The handbook policies page shows no year. The 900 watt microwave limit comes from the Moving Information page, since the policies page gives none. The what not to bring list bans electric scooters and bikes, while the policies only limit where motorized scooters are stored and charged, so we show both. Some key pick up lines on the moving page still say 2025. We did not find a freshman live on rule or a resident parking price. Fall 2026 move-in was August 31 to September 1, and 2027 dates are not posted.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Adrian</li><li>Albion</li><li>Alma</li><li>ACC</li><li>Andrews</li><li>Aquinas</li><li>Baker Cadillac</li><li>Baker Muskegon</li><li>Baker Owosso</li><li>Baker Port Huron</li><li>Bay College</li><li>Calvin</li><li>CCS</li><li>Cleary</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Oakland University. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.oakland.edu/housing/movinginfo/">Oakland Housing: Moving Information</a></li><li><a href="https://www.oakland.edu/housing/current-residents/handbook/policies/">Oakland Housing Handbook: Policies</a></li><li><a href="https://www.oakland.edu/housing/options/residencehalls/">Oakland Housing: Residence Halls</a></li><li><a href="https://oakland.edu/housing/options/oakland-community-college-residents/">Oakland Housing: Oakland Community College Residents</a></li><li><a href="https://www.oakland.edu/housing/current-residents/calendar/">Oakland Housing: Housing Calendar</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-oakland-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "limits", "Mini fridge", "Up to 4 cubic feet, one per person or two per room. Oak View and Hillcrest already provide a 3.1 cubic foot fridge."], [["microwave"], "limits", "Microwave", "Allowed if it does not exceed 900 watts, says the Moving Information page."], [["coffee", "keurig"], "yes", "Coffee maker", "A coffee maker is on the what to bring list."], [["air fryer", "deep fryer", "toaster", "toaster oven"], "no", "Air fryers and toasters", "Air fryers, deep fryers, toasters and toaster ovens are not allowed."], [["rice cooker", "instant pot", "slow cooker", "crock", "hot plate", "skillet", "grill", "pizza oven", "sandwich maker"], "no", "Other cooking appliances", "Rice cookers, Instant Pots, slow cookers, hot plates, electric skillets, grills, pizza ovens and sandwich makers are banned."], [["candle", "incense", "wax warmer"], "no", "Candles and incense", "Open flame or continuous burning objects are banned, including candles, incense and candle warmers."], [["command strip", "command hook", "nail", "tape", "frog tape", "poster", "wall"], "limits", "Hanging things", "Frog tape is the only approved adhesive. Command strips, Command hooks, nails and contact paper are not allowed, and rooms may not be painted."], [["string light", "led", "lights"], "limits", "String lights", "UL approved mini string lights that give off no noticeable heat are fine in rooms, but not on doors or in hallways. LED strips with adhesive backing may not be hung on walls or ceilings."], [["extension cord", "power strip", "surge"], "limits", "Cords and surge strips", "Surge strips with internal breakers are preferred. No extension cords may run from rooms into hallways."], [["space heater", "heater", "air conditioner", "halogen", "lava lamp"], "no", "Heaters, AC units and lamps", "Space heaters, air conditioning units, halogen lamps, lava lamps and sun lamps are not allowed."], [["printer", "router", "wifi", "wireless"], "no", "Wireless devices", "Any device that broadcasts a wireless signal is banned, including printers."], [["scooter", "e-bike", "hoverboard", "longboard", "bike"], "limits", "Bikes and scooters", "Hoverboards are banned in and around housing. The what not to bring list includes electric bikes and scooters, while the policies say motorized scooters must be stored and charged only in designated outdoor areas. Park regular bikes in the racks."], [["loft", "bunk"], "no", "Lofts", "Personally built lofts are prohibited and full size beds cannot be lofted. A bed not reset at move-out costs $150."], [["guest", "visitor", "overnight"], "limits", "Guests", "Up to two guests at a time, for no more than two nights in a row and four nights in a week. Guests 16 or younger need approval 48 hours ahead."], [["quiet hours", "noise", "subwoofer", "speaker"], "limits", "Quiet hours", "Sunday through Thursday 11 p.m. to 7 a.m., Friday and Saturday 1 a.m. to 7 a.m. Amplifiers and subwoofers are not allowed."], [["pet", "fish", "cat", "dog"], "limits", "Pets", "Non aggressive fish are the only pets allowed, with roommate approval, in a tank of 10 gallons or less."], [["alcohol", "beer", "keg"], "limits", "Alcohol", "Only residents 21 and older may have alcohol, and only in rooms where the occupant is 21 or older. Kegs are not allowed."], [["vape", "smoke", "cigarette", "tobacco"], "no", "Smoking and vaping", "Oakland is a smoke free campus, including e-cigarettes and vaporizers."], [["weapon", "gun", "firearm", "knife", "mace"], "no", "Weapons", "Weapons, mace and fireworks are banned. A firearm is allowed on campus only if registered and stored with OU Police."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Oakland", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which halls are for freshmen?", "acceptedAnswer": {"@type": "Answer", "text": "Hamlin is open to freshman students, and Vandenberg is open to incoming first year students and non first year students. Oak View is for Honors College students, and Hillcrest is for upperclassmen."}}, {"@type": "Question", "name": "Do the dorms have air conditioning?", "acceptedAnswer": {"@type": "Answer", "text": "Every hall and apartment lists central air except Hamlin and Vandenberg, so a fan helps there."}}, {"@type": "Question", "name": "Do the halls close for winter break?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On the 2026 to 2027 calendar, halls close December 15 at 6 p.m. and reopen January 5, 2027 at 10 a.m."}}, {"@type": "Question", "name": "Can friends stay over?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, up to two guests at a time, for no more than two nights in a row and four nights in a week. Guests 16 or younger need approval at least 48 hours ahead."}}, {"@type": "Question", "name": "Do Oakland Community College students live here too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Oakland opened its residence halls to OCC students in Fall 2024. Its OCC page says \"All fall 2026 residents will be housed in Vandenberg Hall.\" OCC students must be 18 or older and enrolled in at least six credit hours at OCC."}}, {"@type": "Question", "name": "Can you bring a mini fridge to Oakland?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Up to 4 cubic feet, one per person or two per room. Oak View and Hillcrest already provide a 3.1 cubic foot fridge."}}, {"@type": "Question", "name": "Can you bring a microwave to Oakland?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed if it does not exceed 900 watts, says the Moving Information page."}}, {"@type": "Question", "name": "Can you bring a coffee maker to Oakland?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A coffee maker is on the what to bring list."}}, {"@type": "Question", "name": "Can you bring air fryers and toasters to Oakland?", "acceptedAnswer": {"@type": "Answer", "text": "No. Air fryers, deep fryers, toasters and toaster ovens are not allowed."}}, {"@type": "Question", "name": "Other cooking appliances at Oakland: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Rice cookers, Instant Pots, slow cookers, hot plates, electric skillets, grills, pizza ovens and sandwich makers are banned."}}, {"@type": "Question", "name": "Can you bring candles and incense to Oakland?", "acceptedAnswer": {"@type": "Answer", "text": "No. Open flame or continuous burning objects are banned, including candles, incense and candle warmers."}}, {"@type": "Question", "name": "Hanging things at Oakland: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Frog tape is the only approved adhesive. Command strips, Command hooks, nails and contact paper are not allowed, and rooms may not be painted."}}, {"@type": "Question", "name": "Can you hang string lights at Oakland?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. UL approved mini string lights that give off no noticeable heat are fine in rooms, but not on doors or in hallways. LED strips with adhesive backing may not be hung on walls or ceilings."}}, {"@type": "Question", "name": "Cords and surge strips at Oakland: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Surge strips with internal breakers are preferred. No extension cords may run from rooms into hallways."}}, {"@type": "Question", "name": "Can you bring heaters, AC units and lamps to Oakland?", "acceptedAnswer": {"@type": "Answer", "text": "No. Space heaters, air conditioning units, halogen lamps, lava lamps and sun lamps are not allowed."}}, {"@type": "Question", "name": "Wireless devices at Oakland: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Any device that broadcasts a wireless signal is banned, including printers."}}, {"@type": "Question", "name": "Can you bring bikes and scooters to Oakland?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Hoverboards are banned in and around housing. The what not to bring list includes electric bikes and scooters, while the policies say motorized scooters must be stored and charged only in designated outdoor areas. Park regular bikes in the racks."}}, {"@type": "Question", "name": "Lofts at Oakland: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Personally built lofts are prohibited and full size beds cannot be lofted. A bed not reset at move-out costs $150."}}, {"@type": "Question", "name": "Guests at Oakland: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Up to two guests at a time, for no more than two nights in a row and four nights in a week. Guests 16 or younger need approval 48 hours ahead."}}, {"@type": "Question", "name": "Quiet hours at Oakland: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Sunday through Thursday 11 p.m. to 7 a.m., Friday and Saturday 1 a.m. to 7 a.m. Amplifiers and subwoofers are not allowed."}}, {"@type": "Question", "name": "Are pets allowed at Oakland?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Non aggressive fish are the only pets allowed, with roommate approval, in a tank of 10 gallons or less."}}, {"@type": "Question", "name": "Alcohol at Oakland: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Only residents 21 and older may have alcohol, and only in rooms where the occupant is 21 or older. Kegs are not allowed."}}, {"@type": "Question", "name": "Smoking and vaping at Oakland: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Oakland is a smoke free campus, including e-cigarettes and vaporizers."}}, {"@type": "Question", "name": "Are weapons allowed at Oakland?", "acceptedAnswer": {"@type": "Answer", "text": "No. Weapons, mace and fireworks are banned. A firearm is allowed on campus only if registered and stored with OU Police."}}]}</script>

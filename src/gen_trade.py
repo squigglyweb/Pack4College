@@ -938,7 +938,62 @@ ul['checked'] = 'November 28, 2026'
 ul['costhead'] = 'What it costs'
 ALL.append(ul)
 
-TRADE_STATES = {'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
+# UTI Canton (Michigan). Facts checked November 28, 2026 against UTI's Canton housing and campus pages, the CHS UTI Canton shared housing page,
+# the CHS suggested items and FAQ pages, and Wikipedia's climate table for Detroit (DTW). Needs 'uti-canton': 'mi' added to TRADE_STATES.
+# Wikipedia's Canton, Michigan article has no climate table, so the Detroit Metro Airport (DTW) normals are used.
+# Neither UTI Canton page mentions MIAT College of Technology, so the page does not say "formerly MIAT".
+WEATHER['uti-canton'] = ('Canton', 'Detroit Metro Airport (DTW)', 32.3, 19.2, 83.7, 34.32, 45.0, W + 'Detroit', True,
+    'Normals for Detroit Metro Airport (DTW) from <a href="%sDetroit">Wikipedia\'s climate table for Detroit</a>. Wikipedia\'s article on Canton itself has no climate table' % W)
+UCH = 'https://www.uti.edu/support-services/housing-assistance/canton-student-housing'
+UCC = 'https://www.housingservices.com/uti/canton-mi/shared/'
+uc = campus('Canton', 'Michigan', 'uti-canton', UCH, UCC,
+     [('Budget', 'Not listed', 'Not listed'), ('Basic', '$759', 'Not listed'), ('Moderate', '$809', 'Not listed'), ('Premium', '$859', 'Not listed'), ('Premium Plus', '$909', 'Not listed')],
+     'a shared bedroom at $759 to $909, depending on the category, with no billing period shown next to the prices. No Budget or private bedroom price was listed',
+     'UTI does not say whether you need a car in Canton. CHS says its shared housing locations are close to campus, shopping and public transit. Ask about the commute from your apartment before you move.',
+     'UTI does not say. Its Canton housing and campus pages do not mention transit, parking or a carpool list. CHS says its shared housing locations are close to campus, shopping and public transit. Ask about the commute from your apartment before you sign.',
+     ['UTI Lisle', 'UTI Mooresville', 'UTI Houston', 'UTI Exton', 'UTI Avondale', 'Tulsa Welding School'], checked='November 28, 2026')
+uc['metadesc'] = 'The UTI Canton packing list: what a CHS student apartment near the Canton, Michigan campus includes, what to bring for a Michigan winter, what is not allowed, and what CHS lists for student housing.'
+uc['lede'] = 'Trade school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where UTI Canton students live. Winters near Detroit bring real snow, about 45 inches a year at Detroit Metro Airport.'
+uc['facts'] = [('Housing', 'Furnished shared apartments', 'Run by Collegiate Housing Services, typically within 10 miles of campus.') if f[0] == 'Housing' else f for f in uc['facts']]
+uc['facts'] += [('Tools', 'Mostly provided by UTI', 'Some programs may need a digital multimeter.'),
+                ('Programs', 'HVACR, welding, aviation and more', 'Also energy, industrial maintenance, robotics and wind power. No auto or diesel listed.'),
+                ('Next class starts', 'Jan 4, Jan 13', 'The 2027 dates UTI lists for the Canton campus. It does not say which programs start when.')]
+uc['factnote'] = 'CHS says most apartments include dishwashers and full-size appliances, and lists on-site laundry among typical amenities. CHS does not say whether internet is included, so ask before you sign.'
+uc['chslead'] = "UTI Canton teams with Collegiate Housing Services to help students who need housing. If you are moving to Canton on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why."
+uc['why'] = [('There is someone to call', 'UTI lists CHS as the housing contact for Canton, at the number below, and CHS has Resident Assistants in most markets.') if w[0] == 'There is someone to call' else w for w in uc['why']]
+uc['pricenote'] = ('As listed on November 28, 2026. CHS shows no billing period next to these prices. The CHS Canton page lists six apartment communities, two at $759 (Basic), one at $809 (Moderate), two at $859 (Premium) and one at $909 (Premium Plus), '
+                   'and lists no Budget price and no private bedroom price. CHS says placements are based on availability in the pricing categories you choose and that it cannot guarantee placement at any specific property. '
+                   'You pick your top three categories on the application, and CHS says categories tend to expire each quarter. '
+                   'There is also a $50 application fee, which is not refundable, and a $180 program service fee, which is refundable up to 30 days before your originally scheduled move-in.')
+uc['know'] = [k.replace('Pets are not allowed in shared housing.', 'Pets are on the CHS do-not-bring list.') for k in uc['know']]
+for r in uc['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list. UTI points students relocating with pets to independent housing.'
+uc['skip'] = [('A pet.', 'On the CHS do-not-bring list.') if x[0] == 'A pet.' else x for x in uc['skip']] + [('A full tool chest.', 'UTI provides most of the tools and equipment for training.')]
+lst = []
+for gname, items in uc['list']:
+    if gname.startswith('Power'):
+        items = items[:4] + [('Digital multimeter, if your program needs one', 'UTI provides most tools and equipment. Ask your program before you buy.')] + items[4:]
+    lst.append((gname, items))
+uc['list'] = lst
+faq = []
+for q, a in uc['faq']:
+    if q.startswith('Where do'): a = 'UTI Canton works with Collegiate Housing Services. CHS says its most popular option at UTI Canton is shared housing, a furnished full-size apartment shared with other students, which UTI says is typically within 10 miles of campus. Students who want their own place, or who are relocating with family or pets, can use CHS independent housing.'
+    if q.startswith('How many roommates'): a = 'UTI says the typical setup is four students in a two-bedroom apartment. The CHS FAQ says a two-bedroom holds two to four students and a three-bedroom holds three to six. The CHS Canton page says two-bedrooms are typically shared by three or four students and three and four bedroom apartments by four to six. Shared bedrooms hold two students.'
+    if q.startswith('Can you bring a pet'): a = 'Not to CHS shared housing, where animals are on the do-not-bring list. UTI suggests independent housing for students relocating with pets, and CHS can help with that search.'
+    faq.append((q, a))
+    if q.startswith('How many roommates'):
+        faq.append(('Do you need your own tools?', 'UTI says it provides access to the majority of industry-standard tools and equipment needed for your training. Some programs may require the additional purchase of a digital multimeter.'))
+uc['faq'] = faq
+uc['trustnote'] += (' CHS shows no billing period next to its Canton prices; the same page talks about your monthly housing payment, so confirm the billing period when you apply.'
+                    ' The CHS Canton page lists six apartment communities, and a message that no properties are available at this time sits next to one of them, Green Meadows, so ask CHS which are open.'
+                    ' The same page says shared apartments have two bedrooms minimum and three maximum, but also mentions three and four bedroom apartments.'
+                    " UTI's Canton campus page has a housing heading that names Sacramento; the text under it describes CHS housing typically within 10 miles of campus.")
+uc['sources'] = uc['sources'] + [('UTI: Canton campus', 'https://www.uti.edu/locations/michigan/canton')]
+uc['checked'] = 'November 28, 2026'
+uc['costhead'] = 'What it costs'
+ALL.append(uc)
+
+TRADE_STATES = {'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)
