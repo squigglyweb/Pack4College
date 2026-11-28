@@ -1,0 +1,505 @@
+<title>Pack4College OKWU Sample</title>
+<meta name="description" content="The OKWU dorm packing list: bed size, what to bring and what is banned in Oklahoma Wesleyan University residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Oklahoma Wesleyan University: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #16233b;
+  --muted: #5a6577;
+  --rule: #d9dcd6;
+  --band: #16233b;
+  --band-ink: #f7f7f4;
+  --band-muted: #b4bccb;
+  --tape: #f2b705;
+  --tape-ink: #2b2200;
+  --no: #b3261e;
+  --no-bg: #fbeceb;
+  --ok: #1d6b45;
+  --warn: #8a5a00;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample">Sample page</span></div>
+    <h1>What to pack for <em>Oklahoma Wesleyan University</em></h1>
+    <p class="lede">The OKWU dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against the OKWU Student Handbook 2026-2027 and OKWU&#x27;s What to Pack move-in article on November 27, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against OKWU housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">OKWU dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>OKWU&#x27;s 2025 What to Pack article lists Twin XL sheets. The handbook and housing page do not give a size.</small></dd></div><div><dt>Fridge</dt><dd>Up to 2.5 cubic feet<small>The Student Handbook allows fridges up to 2.5 cubic feet in rooms. Large refrigerators are not allowed.</small></dd></div><div><dt>Microwave</dt><dd>Allowed<small>The handbook lists microwaves as allowed. It does not give a wattage limit.</small></dd></div><div><dt>Hanging things</dt><dd>Sticky tack or non marking adhesive<small>Holes are not allowed in walls. Wallpaper and contact paper are not allowed either.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>None<small>The handbook says no pets of any kind are permitted.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Rooms come with double occupancy furniture, which must stay in the room. Triple rooms get a triple bunk bed plus an extra dresser, desk and chair.</p>
+    <p class="src">Source: <a href="https://www.okwu.edu/wp-content/uploads/2026/06/Student-Handbook-2026-2027.pdf">OKWU: Student Handbook 2026-2027 (PDF)</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Bartlesville: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>47° high, 22° low</dd></div><div><dt>July</dt><dd>93° high</dd></div><div><dt>Snow</dt><dd>8.2 inches a year</dd></div><div><dt>Rain</dt><dd>40 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Bartlesville Municipal Airport, a few miles from campus, as listed in <a href="https://en.wikipedia.org/wiki/Bartlesville,_Oklahoma">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">OKWU rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Allowed with registration<small>Vehicles must be registered at the Campus Safety office within 48 hours of arriving on campus.</small></dd></div><div><dt>Breaks</dt><dd>Halls close<small>Residence halls are not available over summer vacation, winter break and spring break.</small></dd></div><div><dt>Laundry</dt><dd>In most halls<small>The housing page lists laundry in Chapman, Colaw, Phillippe, Scott, Wesley and Wert, and in Parsons House.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.okwu.edu/wp-content/uploads/2026/06/Student-Handbook-2026-2027.pdf">OKWU: Student Handbook 2026-2027 (PDF)</a>, <a href="https://www.okwu.edu/campus-life/campus-housing/">OKWU: On-Campus Housing</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">OKWU page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for OKWU.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to OKWU?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="air fryer">Air fryer</button><button type="button" id="chip-3" data-q="candles">Candles</button><button type="button" id="chip-4" data-q="command hooks">Command hooks</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from OKWU's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Not allowed in the residence halls</h2>
+    <ul class="banned"><li>Candles that are lit, incense and open flames</li><li>Halogen lamps</li><li>Hot plates and open coil appliances</li><li>Large refrigerators over 2.5 cubic feet</li><li>Air conditioners</li><li>More than one extension cord per outlet</li></ul><details class="fold"><summary>Show all 13</summary><ul class="banned"><li>Wallpaper and contact paper</li><li>Nails or anything that puts holes in the walls</li><li>Pets of any kind</li><li>Weapons of any kind, including hunting weapons and airsoft</li><li>Alcohol, including empty containers</li><li>Tobacco, smoking or chewing</li><li>Extra furniture</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Candle warmers are fine</h3><p>Candles may be used on a candle warmer as long as they are never lit. The move-in article also suggests plug in air fresheners.</p></div>
+    <p class="note">The handbook allows popcorn poppers, microwaves, automatic coffee makers and crockpots. Rooms must keep at least double occupancy furniture at all times.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Candles you plan to light, or incense.</b> <span>Candles may only be used on a warmer.</span></li><li><b>A hot plate.</b> <span>Hot plates and open coil appliances are not allowed.</span></li><li><b>A big refrigerator.</b> <span>Fridges over 2.5 cubic feet are not allowed.</span></li><li><b>A window air conditioner.</b> <span>Air conditioners are not allowed.</span></li><li><b>Extra furniture.</b> <span>Rooms come furnished and the move-in list says to leave it home.</span></li><li><b>Any weapon, including airsoft or hunting gear.</b> <span>Not allowed in the residence halls.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.okwu.edu/wp-content/uploads/2026/06/Student-Handbook-2026-2027.pdf">OKWU: Student Handbook 2026-2027 (PDF)</a>. Checked November 27, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to OKWU</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets and a comforter</b><span>On OKWU&#x27;s move-in list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits OKWU rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Mattress protector or pad</b><span>On OKWU&#x27;s move-in list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits OKWU rules</span><b>Twin XL mattress protector</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Pillows</b><span>The move-in list says more than one.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>Power strip</b><span>The move-in list calls it a hot commodity. Only one extension cord per outlet.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits OKWU rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Desk lamp</b><span>On the move-in list. Halogen lamps are not allowed.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits OKWU rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-6"><div><b>TV or gaming system</b><span>On OKWU&#x27;s move-in list.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-7"><div><b>Mini fridge, 2.5 cubic feet or smaller</b><span>The handbook limit is 2.5 cubic feet. <a href="https://www.okwu.edu/wp-content/uploads/2026/06/Student-Handbook-2026-2027.pdf">See OKWU&#x27;s Student Handbook</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits OKWU rules</span><b>Compact refrigerator 2.5 cu ft</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Microwave</b><span>Allowed by the handbook.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits OKWU rules</span><b>Compact microwave</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Fan</b><span>The move-in article says Wesley Hall gets toasty.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits OKWU rules</span><b>Box fan</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Coffee maker</b><span>Automatic coffee makers are allowed.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits OKWU rules</span><b>Single serve coffee maker</b><button type="button" class="shop" id="shop-l10">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-11"><div><b>Laundry basket or hamper</b><span>On OKWU&#x27;s move-in list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits OKWU rules</span><b>Laundry hamper</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Shower caddy and shower shoes</b><span>Scott and Wesley have a community bathroom on each floor.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Shower caddy</b><button type="button" class="shop" id="shop-l12">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-13"><div><b>Command hooks and sticky tack</b><span>Holes are not allowed in walls.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits OKWU rules</span><b>Command hooks</b><button type="button" class="shop" id="shop-l13">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Small rug</b><span>On OKWU&#x27;s move-in list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Mini trash can</b><span>On OKWU&#x27;s move-in list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Candle warmer or plug in air freshener</b><span>Allowed in place of lit candles.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits OKWU rules</span><b>Candle warmer</b><button type="button" class="shop" id="shop-l16">Shop this pick</button></div></div></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Students may not move in before their assigned date and move-in time slot, so plan your drive around it. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Up to 2.5 cubic feet. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Allowed. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Oklahoma+Wesleyan+University">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Oklahoma+Wesleyan+University">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable OKWU checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every OKWU checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">OKWU move-in questions</h2>
+    <div><details id="faq-0"><summary>Does my student have to live on campus?</summary><p>Yes, in most cases. Unmarried students taking 12 or more credit hours must live on campus. Students living with parents, students 22 or older, and seniors may apply to live off campus.</p></details><details id="faq-1"><summary>Is there a curfew?</summary><p>Yes. The handbook says students are to be in the residence halls by 2 a.m.</p></details><details id="faq-2"><summary>Do the halls close over breaks?</summary><p>Yes. The handbook says the halls are not available over summer vacation, winter break and spring break.</p></details><details id="faq-3"><summary>Can my student bring a car?</summary><p>Yes. Vehicles must be registered at the Campus Safety office within 48 hours of arriving. The handbook calls having a car on campus a privilege.</p></details><details id="faq-4"><summary>What are the bathrooms like?</summary><p>It depends on the hall. Chapman and Colaw are suites where two rooms share a bathroom, Phillippe has three rooms per bathroom, Wert has four rooms sharing a lounge and bathroom, and Scott and Wesley have a community bathroom on each floor.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">OKWU dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 20 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to OKWU?</summary><p>Yes, with limits. Allowed up to 2.5 cubic feet. Large refrigerators are not allowed.</p></details><details id="qa-1"><summary>Can you bring a microwave to OKWU?</summary><p>Yes. The handbook lists microwaves as allowed. No wattage limit is given.</p></details><details id="qa-2"><summary>Can you bring coffee makers and crockpots to OKWU?</summary><p>Yes. Automatic coffee makers, crockpots and popcorn poppers are allowed.</p></details><details id="qa-3"><summary>Can you bring air fryers and grills to OKWU?</summary><p>Yes, with limits. OKWU&#x27;s 2025 move-in article lists an air fryer, griddle, George Foreman grill or ice machine as things to bring. The handbook does not name them, so check with your RD.</p></details><details id="qa-4"><summary>Can you bring hot plates to OKWU?</summary><p>No. Hot plates and open coil appliances are not allowed.</p></details><details id="qa-5"><summary>Can you bring candles and incense to OKWU?</summary><p>No. Candles may never be lit. Incense and open flames are never allowed.</p></details><details id="qa-6"><summary>Can you bring candle warmers to OKWU?</summary><p>Yes. A candle may be used on a candle warmer. Plug in air fresheners are suggested too.</p></details><details id="qa-7"><summary>Can you bring halogen lamps to OKWU?</summary><p>No. Halogen lamps are never allowed. A desk lamp is on the move-in list.</p></details><details id="qa-8"><summary>Can you bring extension cords and power strips to OKWU?</summary><p>Yes, with limits. Only one extension cord per outlet. The move-in article calls a power strip a hot commodity.</p></details><details id="qa-9"><summary>Can you bring AC units and heaters to OKWU?</summary><p>Yes, with limits. Air conditioners are not allowed. The handbook does not mention space heaters.</p></details><details id="qa-10"><summary>Can you bring hanging things to OKWU?</summary><p>Yes, with limits. Use sticky tack or another non marking adhesive. Holes are not allowed. Wallpaper and contact paper are not allowed.</p></details><details id="qa-11"><summary>Can you bring a furniture to OKWU?</summary><p>Yes, with limits. Room furniture must stay in the room unless the RD approves. The move-in article says to leave extra furniture at home.</p></details><details id="qa-12"><summary>Are pets allowed at OKWU?</summary><p>No. No pets of any kind are permitted.</p></details><details id="qa-13"><summary>Can you bring a curfew to OKWU?</summary><p>Yes, with limits. Students are to be in the residence halls by 2 a.m.</p></details><details id="qa-14"><summary>Can you bring a visitation to OKWU?</summary><p>Yes, with limits. Open house hours are Sunday 1 to 8 p.m. and Tuesday and Thursday 6 to 10 p.m. Lounges are open to visitors from 9 a.m. until curfew.</p></details><details id="qa-15"><summary>Can you bring overnight guests to OKWU?</summary><p>Yes, with limits. A guest may stay up to three days a semester unless an RD approves more. Register guests with Campus Safety, the RD and the RA ahead of time.</p></details><details id="qa-16"><summary>Can you bring quiet hours to OKWU?</summary><p>Yes, with limits. Quiet hours run 10 p.m. to 7 a.m. Sunday to Thursday and midnight to 7 a.m. Friday and Saturday. They go to 24 hours during finals.</p></details><details id="qa-17"><summary>Are weapons allowed at OKWU?</summary><p>No. Weapons may not be carried or stored in the residence halls. The move-in article includes hunting weapons and airsoft.</p></details><details id="qa-18"><summary>Can you bring an alcohol to OKWU?</summary><p>No. Alcohol is not allowed. Even empty containers count as possession.</p></details><details id="qa-19"><summary>Can you bring a tobacco to OKWU?</summary><p>No. Use or possession of smoking or chewing tobacco is a violation.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 27, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Oklahoma Wesleyan University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>OKWU does not post a packing list on its housing page, so the bring list comes from a July 2025 news article on OKWU&#x27;s site. That article suggests an air fryer, griddle, George Foreman grill or ice machine, while the 2026-2027 handbook does not name those, so check with your Resident Director. The housing page says nine residence halls but lists ten names, and it does not say which halls are for men or women. OKWU has not posted 2027 move-in dates.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Cameron</li><li>Langston</li><li>MACU</li><li>NSU</li><li>Northwestern</li><li>OBU</li><li>Oklahoma Christian</li><li>OCU</li><li>Oklahoma State</li><li>ORU</li><li>OU</li><li>Randall</li><li>Southeastern</li><li>SNU</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Oklahoma Wesleyan University. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.okwu.edu/wp-content/uploads/2026/06/Student-Handbook-2026-2027.pdf">OKWU: Student Handbook 2026-2027 (PDF)</a></li><li><a href="https://www.okwu.edu/news/2025/07/what-to-pack-and-what-to-pray-over-for-move-in-day-at-okwu/">OKWU News: What to Pack (and What to Pray Over) for Move-In Day</a></li><li><a href="https://www.okwu.edu/campus-life/campus-housing/">OKWU: On-Campus Housing</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-okwu-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "limits", "Mini fridge", "Allowed up to 2.5 cubic feet. Large refrigerators are not allowed."], [["microwave"], "yes", "Microwave", "The handbook lists microwaves as allowed. No wattage limit is given."], [["coffee", "keurig", "crock", "slow cooker", "popcorn"], "yes", "Coffee makers and crockpots", "Automatic coffee makers, crockpots and popcorn poppers are allowed."], [["air fryer", "george foreman", "griddle", "ice machine"], "limits", "Air fryers and grills", "OKWU's 2025 move-in article lists an air fryer, griddle, George Foreman grill or ice machine as things to bring. The handbook does not name them, so check with your RD."], [["hot plate", "coil", "toaster"], "no", "Hot plates", "Hot plates and open coil appliances are not allowed."], [["candle", "incense"], "no", "Candles and incense", "Candles may never be lit. Incense and open flames are never allowed."], [["wax", "warmer", "air freshener"], "yes", "Candle warmers", "A candle may be used on a candle warmer. Plug in air fresheners are suggested too."], [["halogen", "lamp"], "no", "Halogen lamps", "Halogen lamps are never allowed. A desk lamp is on the move-in list."], [["extension cord", "power strip", "surge"], "limits", "Extension cords and power strips", "Only one extension cord per outlet. The move-in article calls a power strip a hot commodity."], [["air conditioner", "ac unit", "heater"], "limits", "AC units and heaters", "Air conditioners are not allowed. The handbook does not mention space heaters."], [["command", "tack", "tape", "nail", "poster", "wallpaper"], "limits", "Hanging things", "Use sticky tack or another non marking adhesive. Holes are not allowed. Wallpaper and contact paper are not allowed."], [["furniture", "futon", "couch"], "limits", "Furniture", "Room furniture must stay in the room unless the RD approves. The move-in article says to leave extra furniture at home."], [["pet", "fish", "dog", "cat"], "no", "Pets", "No pets of any kind are permitted."], [["curfew", "late"], "limits", "Curfew", "Students are to be in the residence halls by 2 a.m."], [["visitation", "open house", "opposite"], "limits", "Visitation", "Open house hours are Sunday 1 to 8 p.m. and Tuesday and Thursday 6 to 10 p.m. Lounges are open to visitors from 9 a.m. until curfew."], [["guest", "overnight"], "limits", "Overnight guests", "A guest may stay up to three days a semester unless an RD approves more. Register guests with Campus Safety, the RD and the RA ahead of time."], [["quiet", "noise"], "limits", "Quiet hours", "Quiet hours run 10 p.m. to 7 a.m. Sunday to Thursday and midnight to 7 a.m. Friday and Saturday. They go to 24 hours during finals."], [["weapon", "gun", "airsoft", "hunting"], "no", "Weapons", "Weapons may not be carried or stored in the residence halls. The move-in article includes hunting weapons and airsoft."], [["alcohol", "beer"], "no", "Alcohol", "Alcohol is not allowed. Even empty containers count as possession."], [["smoke", "tobacco", "vape", "cigarette"], "no", "Tobacco", "Use or possession of smoking or chewing tobacco is a violation."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "OKWU", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my student have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in most cases. Unmarried students taking 12 or more credit hours must live on campus. Students living with parents, students 22 or older, and seniors may apply to live off campus."}}, {"@type": "Question", "name": "Is there a curfew?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The handbook says students are to be in the residence halls by 2 a.m."}}, {"@type": "Question", "name": "Do the halls close over breaks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The handbook says the halls are not available over summer vacation, winter break and spring break."}}, {"@type": "Question", "name": "Can my student bring a car?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Vehicles must be registered at the Campus Safety office within 48 hours of arriving. The handbook calls having a car on campus a privilege."}}, {"@type": "Question", "name": "What are the bathrooms like?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the hall. Chapman and Colaw are suites where two rooms share a bathroom, Phillippe has three rooms per bathroom, Wert has four rooms sharing a lounge and bathroom, and Scott and Wesley have a community bathroom on each floor."}}, {"@type": "Question", "name": "Can you bring a mini fridge to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed up to 2.5 cubic feet. Large refrigerators are not allowed."}}, {"@type": "Question", "name": "Can you bring a microwave to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The handbook lists microwaves as allowed. No wattage limit is given."}}, {"@type": "Question", "name": "Can you bring coffee makers and crockpots to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Automatic coffee makers, crockpots and popcorn poppers are allowed."}}, {"@type": "Question", "name": "Can you bring air fryers and grills to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. OKWU's 2025 move-in article lists an air fryer, griddle, George Foreman grill or ice machine as things to bring. The handbook does not name them, so check with your RD."}}, {"@type": "Question", "name": "Can you bring hot plates to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hot plates and open coil appliances are not allowed."}}, {"@type": "Question", "name": "Can you bring candles and incense to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Candles may never be lit. Incense and open flames are never allowed."}}, {"@type": "Question", "name": "Can you bring candle warmers to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A candle may be used on a candle warmer. Plug in air fresheners are suggested too."}}, {"@type": "Question", "name": "Can you bring halogen lamps to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Halogen lamps are never allowed. A desk lamp is on the move-in list."}}, {"@type": "Question", "name": "Can you bring extension cords and power strips to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only one extension cord per outlet. The move-in article calls a power strip a hot commodity."}}, {"@type": "Question", "name": "Can you bring AC units and heaters to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Air conditioners are not allowed. The handbook does not mention space heaters."}}, {"@type": "Question", "name": "Can you bring hanging things to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Use sticky tack or another non marking adhesive. Holes are not allowed. Wallpaper and contact paper are not allowed."}}, {"@type": "Question", "name": "Can you bring a furniture to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Room furniture must stay in the room unless the RD approves. The move-in article says to leave extra furniture at home."}}, {"@type": "Question", "name": "Are pets allowed at OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "No. No pets of any kind are permitted."}}, {"@type": "Question", "name": "Can you bring a curfew to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Students are to be in the residence halls by 2 a.m."}}, {"@type": "Question", "name": "Can you bring a visitation to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Open house hours are Sunday 1 to 8 p.m. and Tuesday and Thursday 6 to 10 p.m. Lounges are open to visitors from 9 a.m. until curfew."}}, {"@type": "Question", "name": "Can you bring overnight guests to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A guest may stay up to three days a semester unless an RD approves more. Register guests with Campus Safety, the RD and the RA ahead of time."}}, {"@type": "Question", "name": "Can you bring quiet hours to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Quiet hours run 10 p.m. to 7 a.m. Sunday to Thursday and midnight to 7 a.m. Friday and Saturday. They go to 24 hours during finals."}}, {"@type": "Question", "name": "Are weapons allowed at OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Weapons may not be carried or stored in the residence halls. The move-in article includes hunting weapons and airsoft."}}, {"@type": "Question", "name": "Can you bring an alcohol to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Alcohol is not allowed. Even empty containers count as possession."}}, {"@type": "Question", "name": "Can you bring a tobacco to OKWU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use or possession of smoking or chewing tobacco is a violation."}}]}</script>
