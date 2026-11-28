@@ -80,7 +80,7 @@ def tpage(s):
     qahtml = ''.join('<details id="qa-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(qa))
     flag = '<p class="flag"><b>Worth knowing</b>%s</p>' % e(s['trustnote']) if s.get('trustnote') else ''
     first = s['chips'][0].lower()
-    v = dict(short=e(short), name=e(s['name']), partner=e(s['partner']), pshort=e(s['pshort']), css=CSS + XCSS, checked=CHECKED,
+    v = dict(short=e(short), name=e(s['name']), partner=e(s['partner']), pshort=e(s['pshort']), css=CSS + XCSS, checked=s.get('checked', CHECKED),
              lede=e(s['lede']), metadesc=e(s['metadesc']), facts=facts, factnote=e(s['factnote']), chips=chips, first=e(first),
              banned=banned, bannednote=e(s['bannednote']), groups=groups, gear=gearhtml, skip=skip, faq=faq, others=others,
              srcs=srcs, slug=s['slug'], why=why, know=know, prices=prices, pricenote=e(s['pricenote']), chslead=e(s['chslead']),
@@ -601,8 +601,71 @@ tw['sources'] = [('Tulsa Welding School: student housing assistance', TWSH), ('C
                  ('Collegiate Housing Services: suggested items to bring', CHSL), ('Collegiate Housing Services: FAQ', 'https://www.housingservices.com/faq/'),
                  ('Tulsa Welding School: Atlanta Metro campus', TWSC)]
 ALL.append(tw)
-TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga'}
+# Florida CHS campuses. Facts checked November 28, 2026 against UTI's and TWS's own housing and campus pages and the CHS pages for each campus.
+FLO = ['UTI Mooresville', 'UTI Houston', 'UTI Exton', 'UTI Avondale', 'Tulsa Welding School']
+WEATHER['uti-orlando'] = ('Orlando', 'Orlando International Airport', 71.8, 49.5, 92.0, 51.45, None, W + 'Orlando,_Florida', True,
+    'Normals for Orlando International Airport from <a href="%sOrlando,_Florida">Wikipedia\'s climate table</a>' % W)
+uo = campus('Orlando', 'Florida', 'uti-orlando', 'https://www.uti.edu/support-services/housing-assistance/orlando-student-housing', 'https://www.housingservices.com/uti/orlando-fl/',
+     [('Budget', '$809', 'Not listed'), ('Basic', '$849', 'Not listed'), ('Moderate', '$899', '$1,319'), ('Premium', '$989', '$1,359'), ('Premium Plus', '$1,079', 'Not listed')],
+     'a shared bedroom at $809 to $1,079 a month, depending on the category. Private bedrooms were listed only in two categories, at $1,319 and $1,359 a month',
+     'Orlando has the Lynx bus system and the SunRail train, and UTI keeps a carpool list of students willing to share rides.',
+     'Not always. UTI points to the Lynx bus system and the SunRail train, and the school keeps a carpool list of students willing to share rides. Ask about the commute from your apartment before you sign.',
+     ['UTI Miramar', 'TWS Jacksonville'] + FLO, checked='November 28, 2026')
+uo['facts'] += [('Programs', 'Auto, diesel, HVACR, motorcycle, marine', 'All listed for the Orlando campus.'),
+                ('Next class starts', 'Jan 4, Jan 25, Feb 15', 'The 2027 dates UTI lists for Orlando.')]
+uo['trustnote'] += ' CHS also has a separate page for UTI MSAT Orlando with the same prices. One block on that page lists a $25 application fee instead of $50, so confirm the fee when you apply.'
+uo['sources'] = uo['sources'] + [('UTI: Orlando campus', 'https://www.uti.edu/locations/florida/orlando-uti'), ('Collegiate Housing Services: UTI MSAT Orlando housing', 'https://www.housingservices.com/uti/msat-orlando-fl/')]
+ALL.append(uo)
+
+WEATHER['uti-miramar'] = ('Miramar', 'Fort Lauderdale-Hollywood International Airport', 75.6, 60.9, 90.0, 60.95, None, W + 'Fort_Lauderdale,_Florida', True,
+    'Normals for Fort Lauderdale-Hollywood International Airport, the nearest major station to Miramar, from <a href="%sFort_Lauderdale,_Florida">Wikipedia\'s climate table</a>' % W)
+um = campus('Miramar', 'Florida', 'uti-miramar', 'https://www.uti.edu/support-services/housing-assistance/miramar-student-housing', 'https://www.housingservices.com/uti/miramar-fl/',
+     [('Budget', 'Not listed', 'Not listed'), ('Basic', '$1,149', 'Not listed'), ('Moderate', '$1,199', 'Not listed'), ('Premium', '$1,289', 'Not listed'), ('Premium Plus', 'Not listed', 'Not listed')],
+     'a shared bedroom at $1,149 to $1,289 a month, depending on the category. No private bedroom price was listed',
+     'The city of Miramar runs a free community shuttle with four routes, weekdays from 7 a.m. to 4:30 p.m. UTI lists nearby neighborhoods 4 to 9 miles from campus.',
+     'It helps. The city of Miramar runs a free community shuttle with four routes on weekdays, and UTI lists nearby neighborhoods 4 to 9 miles from campus. UTI does not mention a carpool list here. Ask about the commute from your apartment before you sign.',
+     ['UTI Orlando', 'TWS Jacksonville'] + FLO, checked='November 28, 2026')
+um['facts'] += [('Programs', 'Auto, diesel, HVACR, welding, aviation', 'All listed for the Miramar campus.'),
+                ('Next class starts', 'Jan 4, Jan 25, Feb 15', 'The 2027 dates UTI lists for Miramar. It does not say which programs start when.')]
+um['sources'] = um['sources'] + [('UTI: Miramar campus', 'https://www.uti.edu/locations/florida/miramar')]
+ALL.append(um)
+
+TWSJ = 'https://www.tws.edu/campus/jacksonville/'
+CHSJ = 'https://www.housingservices.com/tws/tws-jax/'
+WEATHER['tws-jacksonville'] = ('Jacksonville', 'Jacksonville International Airport', 65.5, 42.4, 91.9, 53.40, None, W + 'Jacksonville,_Florida', True,
+    'Normals for Jacksonville International Airport from <a href="%sJacksonville,_Florida">Wikipedia\'s climate table</a>' % W)
+tj = copy.deepcopy(tw)
+tj = swap(tj, 'TWS Atlanta', 'TWS Jacksonville')
+tj = swap(tj, 'Tulsa Welding School Atlanta', 'Tulsa Welding School Jacksonville')
+tj = swap(tj, 'Atlanta Metro campus', 'Jacksonville campus')
+tj = swap(tj, 'near Decatur', 'in Jacksonville')
+tj = swap(tj, 'to Decatur', 'to Jacksonville')
+tj = swap(tj, 'Decatur', 'Jacksonville')
+tj = swap(tj, 'Atlanta', 'Jacksonville')
+tj.update(slug='tws-jacksonville', state='Florida', applyurl=CHSJ, short='TWS Jacksonville', name='Tulsa Welding School Jacksonville',
+          others=['UTI Orlando', 'UTI Miramar', 'TWS Atlanta'] + FLO[:4])
+tj['prices'] = [('Basic', '$669', '$1,099'), ('Moderate', '$749', '$1,299'), ('Premium', '$839', '$1,479'), ('Premium Plus', 'Not listed', 'Not listed')]
+JP = 'a shared bedroom at $669 to $839 a month and a private bedroom at $1,099 to $1,479 a month, depending on the category'
+tj['pricenote'] = tj['pricenote'].replace('November 27, 2026', 'November 28, 2026').replace('Atlanta', 'Jacksonville').replace('Jacksonville', 'Jacksonville')
+tj['lede'] = 'Trade school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where students at the Tulsa Welding School Jacksonville campus live.'
+tj['facts'] = [f if f[0] != 'Programs' else ('Programs', 'Welding, HVAC/R, electrical', 'Next starts listed: Dec 1, 2026 and Jan 11, 2027.') for f in tj['facts']]
+tj['know'] = [k if 'parking' not in k else 'Neither TWS nor CHS says anything about parking or public transit for Jacksonville. The campus is on Southside Boulevard just north of the Arlington Expressway.' for k in tj['know']]
+faq = []
+for q, a in tj['faq']:
+    if q.startswith('How much is housing'): a = 'On November 28, 2026, CHS listed %s. That covers rent, furniture and a utility allowance. There is also a $50 application fee and a $200 program service fee.' % JP
+    if q.startswith('Do you need a car'): a = 'Neither TWS nor CHS says. TWS says apartments are typically within 10 miles of campus, which sits on Southside Boulevard just north of the Arlington Expressway. Ask about the commute from your apartment before you sign.'
+    faq.append((q, a))
+tj['faq'] = faq
+tj['trustnote'] = "TWS's Jacksonville campus page names EDUrent as its housing partner. TWS's student housing page and CHS's Jacksonville page both name CHS, which is the housing shown here. Ask TWS which applies before you sign. The CHS suggested items page lists toaster ovens under both what to bring and what not to bring."
+tj['sources'] = [('Tulsa Welding School: student housing assistance', TWSH), ('Collegiate Housing Services: Tulsa Welding School Jacksonville housing', CHSJ),
+                 ('Collegiate Housing Services: suggested items to bring', CHSL), ('Collegiate Housing Services: FAQ', 'https://www.housingservices.com/faq/'),
+                 ('Tulsa Welding School: Jacksonville campus', TWSJ)]
+for x in (uo, um, tj): x['checked'] = 'November 28, 2026'
+ALL.append(tj)
+TRADE_STATES = {'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl'}
+CHECKED0 = CHECKED
 for d in ALL:
+    CHECKED = d.get('checked', CHECKED0)
     out = outfile(d['slug'], TRADE_STATES[d['slug']])
     open(out, 'w').write(tpage(d))
     open(D + '/chk-%s.js' % d['slug'], 'w').write(re.search(r'<script>(.*?)</script>', open(out).read(), re.S).group(1))

@@ -11,12 +11,12 @@ Everything here is a **sample**. Nothing is live on pack4college.com yet.
 | `gen.py` | The college page template, plus Clemson, App State, UNC Charlotte and Texas A&M |
 | `gen_nc.py`, `gen_nc2.py`, `gen_chowan.py` | North Carolina schools and Chowan |
 | `gen_state.py` | The North Carolina comparison page |
-| `gen_trade.py` | The trade school template, plus UTI Mooresville, Houston, Exton and Avondale, and Tulsa Welding School Atlanta |
+| `gen_trade.py` | The trade school template, plus UTI Mooresville, Houston, Exton, Avondale, Orlando and Miramar, and Tulsa Welding School Atlanta and Jacksonville |
 | `gen_banned.py` | The "what colleges ban most often" guide and chart |
 | `collect.py` | Tallies rules across every school for the chart |
 | `jmu-packing-list.html` | The hand-built JMU page. Every other page takes its styles from this file |
 | `p4c-homepage.html` | The homepage, hand-built |
-| `nc/`, `sc/`, `tx/`, `pa/`, `az/` | College and trade school pages produced by the scripts above, one folder per state |
+| `nc/`, `sc/`, `va/`, `tn/`, `ga/`, `al/`, `ky/`, `wv/`, `ms/`, `fl/`, `tx/`, `pa/`, `az/` | College and trade school pages produced by the scripts above, one folder per state |
 | other `.html` files | Guides and trade school pages produced by the scripts above |
 
 ## Rebuilding pages
