@@ -8,12 +8,32 @@ def pick(pid, name, fits, short):
     return ('<div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body">%s<b>%s</b>'
             '<button type="button" class="shop" id="shop-%s">Shop this pick</button></div></div>') % (f, e(name), pid)
 
-KEEP = ('Christmas', 'Ethernet', 'Command', 'Instant', 'George', 'Blink', 'LED', 'TV', 'UL', '3D', 'Nerf', 'MicroFridge', 'Wi-Fi', 'Ring', 'E-')
+KEEP = ('Christmas', 'Ethernet', 'Command', 'Instant', 'George', 'Blink', 'LED', 'TV', 'UL', '3D', 'Nerf', 'MicroFridge', 'Wi-Fi', 'Ring', 'E-', 'Crock', 'Keurig', 'BBQ', 'DVD', 'AC ', 'A/C', 'RV', 'PC', 'Xbox', 'PlayStation', 'Roku', 'Alexa', 'Bluetooth', 'Scentsy', 'Halloween', 'Greek')
 NOART = ('Your', 'Lofting', 'Fish', 'Tape', 'Poster', 'Removable', 'Countertop', 'Cooking', 'Open-', 'Stick', 'Lithium')
 WORDS = {'yes': 'Yes', 'no': 'No', 'limits': 'Yes, with limits', 'some': 'Only in some housing', 'grace': 'Only in one hall'}
+# ---- question wording (inserted into gen.py) ----
+# A label is only asked as "Can you bring ...?" when it is plainly a thing you carry in. Anything else
+# (guests, quiet hours, laundry, parking) is asked as "<Label> at <school>: what are the rules?" with no
+# Yes/No in front of the answer, because "Can you bring a quiet hours" is not a sentence.
+ITEM = re.compile(r"(microwave|fridge|refrigerator|freezer|coffee (maker|pot|machine)s?|keurig|kettle|toaster|air ?fryer|deep fryer|fryer|hot ?plate|grill|griddle|skillet|fry(ing)? pan|"
+ r"crock-?pot|slow cooker|instant pot|instapot|pressure cooker|rice cooker|blender|popcorn (popper|maker|machine)|waffle (iron|maker)|panini|sandwich maker|appliances?$|"
+ r"candles?|wax (warmer|melt)s?|warmers?$|lamps?$|lanterns?$|string lights|christmas lights|holiday lights|fairy lights|space heaters?|heaters?$|air conditioners?|ac units?|window units?|"
+ r"fans?$|humidifiers?|dehumidifiers?|purifiers?|diffusers?|air fresheners?|irons?$|steamers?|vacuums?|tvs?$|televisions?|game consoles?|gaming consoles?|computers?$|laptops?|printers?|"
+ r"routers?$|extension cords?|power strips?|surge protectors?|cords?$|adapters?|rugs?$|area rugs?|curtains?$|bed risers?|risers?$|mattress(es)?$|mattress (topper|pad)s?|futons?|couch(es)?|sofas?|"
+ r"chairs?$|bean ?bags?|bookcases?|shelves$|mirrors?$|bikes?$|bicycles?|scooters?$|hoverboards?|skateboards?|e-bikes?|mopeds?|motorcycles?|fish$|aquariums?|fish tanks?|"
+ r"weapons?$|kni(fe|ves)$|guns?$|firearms?|fireworks$|darts?$|dart ?boards?|weights?$|dumbbells?|barbells?|instruments?$|drums?$|drum sets?|amplifiers?|speakers?$|subwoofers?|stereos?|"
+ r"drones?$|waterbeds?|hot tubs?|pools?$|hammocks?|trees?$|plants?$|hookahs?|safes?$|washers?$|dryers?$|dishwashers?|water coolers?|electric blankets?|heated blankets?|heating pads?|"
+ r"hair dryers?|straighteners?|curling irons?|sewing machines?|tools?$|generators?|batter(y|ies)$|chargers?$|3d printers?|laminators?|cinder ?blocks?|bricks?$|halogen)", re.I)
+NOTITEM = re.compile(r"(^\w+ing\b|guest|visit|quiet|smok|vap|tobacco|alcohol|drug|laundry|parking|internet|curfew|meal|kitchens?$|provided|polic|rules?$|fees?$|storage|service|hours|"
+ r"\bin\b|\bfrom\b|\bfor\b|\bwith\b|\buse\b|\bduring\b|\bby\b|limit|size|cable (tv|service)|tv service|inside|outside|indoors?|outdoors?|\bonly\b|allowed|\bnear\b|\bon\b|\bat\b|\bto\b|rental|rent\b|your|own\b|other|extra|large|small appliances with|free|shared|common|community|hall\b|room\b)", re.I)
+USEIT = re.compile(r"^(command|3m|adhesive|sticky|mounting|poster|painter|masking|duct|double-sided|removable)?\s*(strips?|hooks?|tape|tack|tacks|putty|nails|screws|thumb ?tacks|push ?pins|stickers|decals|"
+ r"contact paper|wallpaper)(\s+(and|or)\s+.*)?$", re.I)
+MASS = ('alcohol', 'incense', 'bedding', 'luggage', 'clothing', 'food', 'cookware', 'equipment', 'gear', 'decor', 'lighting', 'putty', 'tack', 'tape', 'paint', 'bleach', 'fish',
+        'paraphernalia', 'ammunition', 'gasoline', 'propane', 'fuel', 'charcoal', 'art', 'artwork', 'shelving', 'seating', 'carpet', 'carpeting', 'paper', 'wallpaper', 'furniture', 'halogen')
 def phrase(label):
     t = label if label.startswith(KEEP) or (len(label) > 1 and label[1].isupper()) else label[0].lower() + label[1:]
-    if not label.startswith(NOART) and not label.endswith('s') and ' and ' not in label:
+    last = re.split(r'[ -]', label.lower())[-1]
+    if not label.startswith(NOART) and not last.endswith('s') and last not in MASS and not re.search(r' and |,', label):
         t = ('an ' if t[0].lower() in 'aeiou' else 'a ') + t
     return t
 QOVER = {
@@ -45,11 +65,21 @@ QOVER = {
  'Stickers, contact paper and wallpaper': 'Can you use contact paper or stickers at {s}?',
  'Wall decorations': 'How much of the wall can you decorate at {s}?',
 }
+def question(label, short):
+    """Returns (question, keep the Yes/No in front of the answer?)."""
+    if label in QOVER: return QOVER[label].format(s=short), True
+    first = re.split(r',| and | or ', label)[0].strip()
+    compound = bool(re.search(r',| and ', label))
+    if USEIT.match(label) and (label.lower().endswith(('s', 'tape', 'tack', 'putty', 'paper')) ):
+        return 'Can you use %s at %s?' % (phrase(label) if not compound else (label if label.startswith(KEEP) else label[0].lower() + label[1:]), short), True
+    if ITEM.search(label) and not NOTITEM.search(label) and (not compound or first.lower().endswith('s')):
+        return 'Can you bring %s to %s?' % (phrase(label), short), True
+    return '%s at %s: what are the rules?' % (label, short), False
 def qa_pairs(short, rules):
     out = []
     for r in rules:
-        q = QOVER[r[2]].format(s=short) if r[2] in QOVER else 'Can you bring %s to %s?' % (phrase(r[2]), short)
-        out.append((q, '%s. %s' % (WORDS[r[1]], r[3])))
+        q, yn = question(r[2], short)
+        out.append((q, '%s. %s' % (WORDS[r[1]], r[3]) if yn else r[3]))
     return out
 def faq_ld(pairs):
     d = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
