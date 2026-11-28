@@ -1,0 +1,509 @@
+<title>Valor Dorm Packing List</title>
+<meta name="description" content="The Valor dorm packing list: bed size, what to bring and what is banned in Valor Christian College residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Valor Christian College: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.sample { white-space: nowrap; }
+.brand b { white-space: nowrap; }
+.brand { flex-wrap: wrap; }
+@media (max-width: 430px) { .sample { font-size: 0.62rem; letter-spacing: 0.04em; padding: 3px 6px; } }
+a.sample { text-decoration: none; }
+a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
+.sample.quiet { background: transparent; color: var(--band-muted); box-shadow: inset 0 0 0 1px var(--band-muted); font-weight: 600; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample quiet">Rules checked Nov 2026</span></div>
+    <h1>What to pack for <em>Valor Christian College</em></h1>
+    <p class="lede">The Valor dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against Valor&#x27;s Welcome Weekend What You Need page, its Welcome Weekend FAQ and its 2026 to 2027 Academic Catalog on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Valor housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Valor dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Bunk bed, size not stated<small>Rooms come with a bunk bed with mattresses. The pages we read do not give a mattress size.</small></dd></div><div><dt>Fridge</dt><dd>One in every room<small>Each room comes with a small refrigerator, so you do not need to bring one.</small></dd></div><div><dt>Hall kitchen and laundry</dt><dd>Yes<small>The catalog says each hall has a laundry room, a main lounge and a kitchen area.</small></dd></div><div><dt>Hanging things</dt><dd>Sticky tack<small>Sticky tack is on the bring list. The pages do not mention tape, nails or Command strips.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Who lives on campus</dt><dd>Most single students<small>Single incoming students 35 or younger with no children are required to live in the residence halls.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Rooms come with a bunk bed with mattresses, a chest of drawers, a desk area and chairs, a small refrigerator, mini blinds, shelving, closets and a mirror. Women live in Cunningham Hall and men live in Jude Hall.</p>
+    <p class="src">Source: <a href="https://v2.valorcollege.edu/welcome/whatyouneed">Valor Welcome Weekend: What You Need</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Canal Winchester: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>37° high, 22° low</dd></div><div><dt>July</dt><dd>85° high</dd></div><div><dt>Snow</dt><dd>28.2 inches a year</dd></div><div><dt>Rain</dt><dd>42 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for John Glenn Columbus International Airport, from the Columbus climate table, used here for Canal Winchester, as listed in <a href="https://en.wikipedia.org/wiki/Columbus,_Ohio">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Valor rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>$50 permit each semester<small>A permit covers one operable vehicle in one space. Cars without a permit can be fined.</small></dd></div><div><dt>Breaks</dt><dd>Halls close at semester end<small>For 2026 to 2027 the catalog says halls close December 6, 2026 and reopen January 5 for returning students and January 7 for new students. The campus is closed for Thanksgiving, November 26 to 29.</small></dd></div><div><dt>Mail</dt><dd>Packages to the campus address<small>The FAQ gives 10165 Wright Road, Canal Winchester, Columbus, OH 43110 for packages.</small></dd></div><div><dt>Meals</dt><dd>Weekday lunch and dinner<small>The cafeteria serves lunch 1:30 to 2:30 p.m. and dinner 5 to 6 p.m., Monday through Friday. It is closed on weekends and holidays.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://v2.valorcollege.edu/root/pdf/academics/catalog/2026-2027_Academic_Catalog.pdf">Valor Christian College: 2026 to 2027 Academic Catalog</a>, <a href="https://v2.valorcollege.edu/welcome/faq">Valor Welcome Weekend: FAQ</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Valor page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Valor.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Valor?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like space heater" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="space heater">Space heater</button><button type="button" id="chip-1" data-q="candles">Candles</button><button type="button" id="chip-2" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-3" data-q="speakers">Speakers</button><button type="button" id="chip-4" data-q="clip-on lamp">Clip-on lamp</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Valor's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Items to NOT bring</h2>
+    <ul class="banned"><li>Space heaters and electric blankets</li><li>Furniture and portable closets</li><li>Candles</li><li>Clip-on lamps</li><li>Large radios, stereos and speakers</li><li>Secular music</li><li>Weapons of any kind</li><li>Large luggage</li></ul>
+    
+    <p class="note">Valor also asks students to use headphones in the residence halls rather than playing music loudly. Personal items and knick knacks should be limited.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A space heater or electric blanket.</b> <span>Both are on the Items to NOT bring list.</span></li><li><b>Candles.</b> <span>On the Items to NOT bring list.</span></li><li><b>A mini fridge.</b> <span>Every room already has a small refrigerator.</span></li><li><b>Furniture or a portable closet.</b> <span>Rooms come furnished with closets and shelving.</span></li><li><b>A clip-on lamp.</b> <span>On the Items to NOT bring list.</span></li><li><b>Big speakers or a stereo.</b> <span>Large radios, stereos and speakers are not allowed. Bring headphones.</span></li><li><b>Large luggage.</b> <span>Pack in stackable plastic crates instead.</span></li></ul></details>
+    <p class="src">Source: <a href="https://v2.valorcollege.edu/welcome/whatyouneed">Valor Welcome Weekend: What You Need</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Valor</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Sheets, pillow and bedspread</b><span>On the Valor bring list. The pages do not give a mattress size, so ask the housing team before you buy sheets.</span></div></label></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Cotton mattress cover</b><span>Valor asks for a cotton mattress cover.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Cotton mattress cover</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-3"><div><b>Computer or phone with internet access</b><span>Valor asks students to bring one to orientation.</span></div></label></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Headphones</b><span>Valor asks students to use headphones rather than play music loudly.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Valor rules</span><b>Over ear headphones</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>ID, Social Security card and insurance card</b><span>Valor asks students to bring a valid state ID or license, a Social Security card and an insurance card to orientation.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-6"><div><b>Travel iron</b><span>On the Valor bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Valor rules</span><b>Travel iron</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-7"><div><b>Towels</b><span>On the Valor bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Slippers or slide-on shoes</b><span>On the Valor bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Valor rules</span><b>Shower slides</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Small clothes hamper</b><span>On the Valor bring list. Each hall has a laundry room.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Valor rules</span><b>Small laundry hamper</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-10"><div><b>Hangers</b><span>On the Valor bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Valor rules</span><b>Clothes hangers</b><button type="button" class="shop" id="shop-l10">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Stackable plastic crates</b><span>On the bring list, in place of large luggage and portable closets.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Valor rules</span><b>Stackable storage crates</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Sticky tack</b><span>On the bring list for hanging things.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Valor rules</span><b>Sticky tack putty</b><button type="button" class="shop" id="shop-l12">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Umbrella</b><span>On the Valor bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Plastic plates, cups, bowls and utensils</b><span>On the bring list. The cafeteria is closed on weekends and holidays.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Valor rules</span><b>Reusable plastic dinnerware set</b><button type="button" class="shop" id="shop-l14">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Sealed plastic food containers</b><span>On the Valor bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Valor rules</span><b>Food storage containers with lids</b><button type="button" class="shop" id="shop-l15">Shop this pick</button></div></div></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Fall 2026 move-in ran from 10 a.m. to 6 p.m., and parents and guests were asked to leave campus by 6 p.m. Fill out the move-in checklist that day to report anything broken. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>One in every room. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Valor+Christian+College">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Valor+Christian+College">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Valor checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Valor checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Valor move-in questions</h2>
+    <div><details id="faq-0"><summary>Does my student have to live on campus?</summary><p>In most cases, yes. The catalog says single incoming students 35 or younger with no children are required to live in the residence halls. The What You Need page lists exceptions, such as married students and students living with a close relative in the Columbus area.</p></details><details id="faq-1"><summary>What does housing cost?</summary><p>The 2026 to 2027 catalog lists $3,100 a semester for a double room and $4,475 for a single. Residents pay a $400 nonrefundable deposit on acceptance and a $400 nonrefundable Room and Board Fee before moving in, plus a $150 dorm activities and laundry fee each semester.</p></details><details id="faq-2"><summary>Is a meal plan required?</summary><p>Yes, for all residential students. The 10 meal a week plan is listed at $1,895 a semester on one catalog page and $1,750 on another. The cafeteria serves lunch and dinner Monday through Friday and is closed on weekends and holidays.</p></details><details id="faq-3"><summary>What are the curfew and visitor rules?</summary><p>Curfew is 12 a.m. Sunday through Thursday and 1 a.m. on Friday and Saturday. Visitors get a badge at the front office, and overnight guests need an approved form first.</p></details><details id="faq-4"><summary>When is move-in?</summary><p>For Fall 2026, residence halls opened August 11 for returning students and August 13 for new students, and classes began August 17. Valor has not posted 2027 dates.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Valor dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 19 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to Valor?</summary><p>Yes. Every room already comes with a small refrigerator, so you do not need to bring one.</p></details><details id="qa-1"><summary>Can you bring space heaters to Valor?</summary><p>No. Space heaters are on the Items to NOT bring list.</p></details><details id="qa-2"><summary>Can you bring electric blankets to Valor?</summary><p>No. Electric blankets are on the Items to NOT bring list.</p></details><details id="qa-3"><summary>Can you bring candles to Valor?</summary><p>No. Candles are on the Items to NOT bring list.</p></details><details id="qa-4"><summary>Clip-on lamps at Valor: what are the rules?</summary><p>Clip-on lamps are on the Items to NOT bring list. The pages say nothing about other lamps.</p></details><details id="qa-5"><summary>Furniture and portable closets at Valor: what are the rules?</summary><p>Leave furniture and portable closets at home. Rooms come with closets, shelving, a chest of drawers and a desk area.</p></details><details id="qa-6"><summary>Large speakers and stereos at Valor: what are the rules?</summary><p>Large radios, stereos and speakers are not allowed. Use headphones rather than playing music loudly.</p></details><details id="qa-7"><summary>Secular music at Valor: what are the rules?</summary><p>Secular music is on the Items to NOT bring list.</p></details><details id="qa-8"><summary>Are weapons allowed at Valor?</summary><p>No. Weapons of any kind are on the Items to NOT bring list.</p></details><details id="qa-9"><summary>Large luggage at Valor: what are the rules?</summary><p>Large luggage is on the Items to NOT bring list. Stackable plastic crates are on the bring list.</p></details><details id="qa-10"><summary>Hanging things at Valor: what are the rules?</summary><p>Sticky tack is on the bring list. The pages do not mention tape, nails or Command strips, so ask before using them.</p></details><details id="qa-11"><summary>Can you bring an iron to Valor?</summary><p>Yes. A travel iron is on the bring list.</p></details><details id="qa-12"><summary>Curfew at Valor: what are the rules?</summary><p>Residence hall curfew is 12 a.m. Sunday through Thursday and 1 a.m. on Friday and Saturday. Curfew lifts at 7 a.m.</p></details><details id="qa-13"><summary>Visitors at Valor: what are the rules?</summary><p>Visitors check in at the front office for a badge. Overnight guests need an approved overnight visitors form before they stay.</p></details><details id="qa-14"><summary>Cars at Valor: what are the rules?</summary><p>A $50 parking permit each semester covers one vehicle. Bring a copy of your license and current car insurance to registration.</p></details><details id="qa-15"><summary>Meal plan at Valor: what are the rules?</summary><p>A meal plan is mandatory for all residential students. The cafeteria is closed on weekends and holidays.</p></details><details id="qa-16"><summary>Laundry at Valor: what are the rules?</summary><p>Each hall has a laundry room. The catalog lists a $150 dorm activities and laundry fee each semester.</p></details><details id="qa-17"><summary>Trash at Valor: what are the rules?</summary><p>Take trash to the large dumpsters behind the Ministry Activity Center. Personal trash should not go in the kitchen or communal areas.</p></details><details id="qa-18"><summary>Keys at Valor: what are the rules?</summary><p>If you lock yourself out, contact your Resident Director or the housing team. A replacement key is $50.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Valor Christian College's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>Valor&#x27;s packing and room details come from its 2026 Welcome Weekend pages, which give no bed size and say nothing about microwaves, coffee makers or other appliances. We did not find a current student handbook online. The only one we found was from 2021 to 2022, so we did not use it. The catalog gives two different meal plan prices, so we show both. The welcome page lists 4595 Gender Road, Canal Winchester as the campus location, while the FAQ gives 10165 Wright Road for packages, so ask which to use. Valor has not posted 2027 move-in dates.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Akron</li><li>AWC</li><li>Antioch</li><li>Art Academy</li><li>Ashland</li><li>BW</li><li>BGSU</li><li>Bluffton</li><li>Capital</li><li>Cedarville</li><li>Central State</li><li>CIA</li><li>CIM</li><li>UC</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Valor Christian College. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://v2.valorcollege.edu/welcome/whatyouneed">Valor Welcome Weekend: What You Need</a></li><li><a href="https://v2.valorcollege.edu/welcome/faq">Valor Welcome Weekend: FAQ</a></li><li><a href="https://v2.valorcollege.edu/welcome">Valor Welcome Weekend 2026</a></li><li><a href="https://v2.valorcollege.edu/root/pdf/academics/catalog/2026-2027_Academic_Catalog.pdf">Valor Christian College: 2026 to 2027 Academic Catalog</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-valor-christian-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "yes", "Mini fridge", "Every room already comes with a small refrigerator, so you do not need to bring one."], [["space heater", "heater"], "no", "Space heaters", "Space heaters are on the Items to NOT bring list."], [["electric blanket", "heated blanket"], "no", "Electric blankets", "Electric blankets are on the Items to NOT bring list."], [["candle", "incense"], "no", "Candles", "Candles are on the Items to NOT bring list."], [["clip-on lamp", "clip lamp"], "no", "Clip-on lamps", "Clip-on lamps are on the Items to NOT bring list. The pages say nothing about other lamps."], [["furniture", "portable closet", "closet", "futon"], "no", "Furniture and portable closets", "Leave furniture and portable closets at home. Rooms come with closets, shelving, a chest of drawers and a desk area."], [["speaker", "stereo", "radio"], "no", "Large speakers and stereos", "Large radios, stereos and speakers are not allowed. Use headphones rather than playing music loudly."], [["music", "secular"], "no", "Secular music", "Secular music is on the Items to NOT bring list."], [["weapon", "gun", "firearm"], "no", "Weapons", "Weapons of any kind are on the Items to NOT bring list."], [["luggage", "suitcase"], "no", "Large luggage", "Large luggage is on the Items to NOT bring list. Stackable plastic crates are on the bring list."], [["sticky tack", "poster", "command", "tape", "nail"], "limits", "Hanging things", "Sticky tack is on the bring list. The pages do not mention tape, nails or Command strips, so ask before using them."], [["iron"], "yes", "Iron", "A travel iron is on the bring list."], [["curfew", "late"], "limits", "Curfew", "Residence hall curfew is 12 a.m. Sunday through Thursday and 1 a.m. on Friday and Saturday. Curfew lifts at 7 a.m."], [["guest", "visitor", "overnight", "sleepover"], "limits", "Visitors", "Visitors check in at the front office for a badge. Overnight guests need an approved overnight visitors form before they stay."], [["car", "parking", "vehicle"], "limits", "Cars", "A $50 parking permit each semester covers one vehicle. Bring a copy of your license and current car insurance to registration."], [["meal", "cafeteria", "food"], "limits", "Meal plan", "A meal plan is mandatory for all residential students. The cafeteria is closed on weekends and holidays."], [["laundry", "washer", "dryer"], "yes", "Laundry", "Each hall has a laundry room. The catalog lists a $150 dorm activities and laundry fee each semester."], [["trash", "garbage"], "limits", "Trash", "Take trash to the large dumpsters behind the Ministry Activity Center. Personal trash should not go in the kitchen or communal areas."], [["key", "lockout", "locked out"], "limits", "Keys", "If you lock yourself out, contact your Resident Director or the housing team. A replacement key is $50."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Valor", FIRST = "space heater";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+<script>
+(function () {
+  var c = document.querySelector("[data-movein]");
+  if (!c) return;
+  var p = c.getAttribute("data-movein").split("-");
+  var day = new Date(+p[0], p[1] - 1, +p[2]), now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var n = Math.round((day - now) / 864e5);
+  if (n > 1) c.textContent = n + " days to move-in";
+  else if (n === 1) c.textContent = "Move-in is tomorrow";
+  else if (n === 0) c.textContent = "Move-in is today";
+  else { c.textContent = c.getAttribute("data-stamp"); c.className = "sample quiet"; c.removeAttribute("title"); }
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my student have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "In most cases, yes. The catalog says single incoming students 35 or younger with no children are required to live in the residence halls. The What You Need page lists exceptions, such as married students and students living with a close relative in the Columbus area."}}, {"@type": "Question", "name": "What does housing cost?", "acceptedAnswer": {"@type": "Answer", "text": "The 2026 to 2027 catalog lists $3,100 a semester for a double room and $4,475 for a single. Residents pay a $400 nonrefundable deposit on acceptance and a $400 nonrefundable Room and Board Fee before moving in, plus a $150 dorm activities and laundry fee each semester."}}, {"@type": "Question", "name": "Is a meal plan required?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for all residential students. The 10 meal a week plan is listed at $1,895 a semester on one catalog page and $1,750 on another. The cafeteria serves lunch and dinner Monday through Friday and is closed on weekends and holidays."}}, {"@type": "Question", "name": "What are the curfew and visitor rules?", "acceptedAnswer": {"@type": "Answer", "text": "Curfew is 12 a.m. Sunday through Thursday and 1 a.m. on Friday and Saturday. Visitors get a badge at the front office, and overnight guests need an approved form first."}}, {"@type": "Question", "name": "When is move-in?", "acceptedAnswer": {"@type": "Answer", "text": "For Fall 2026, residence halls opened August 11 for returning students and August 13 for new students, and classes began August 17. Valor has not posted 2027 dates."}}, {"@type": "Question", "name": "Can you bring a mini fridge to Valor?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every room already comes with a small refrigerator, so you do not need to bring one."}}, {"@type": "Question", "name": "Can you bring space heaters to Valor?", "acceptedAnswer": {"@type": "Answer", "text": "No. Space heaters are on the Items to NOT bring list."}}, {"@type": "Question", "name": "Can you bring electric blankets to Valor?", "acceptedAnswer": {"@type": "Answer", "text": "No. Electric blankets are on the Items to NOT bring list."}}, {"@type": "Question", "name": "Can you bring candles to Valor?", "acceptedAnswer": {"@type": "Answer", "text": "No. Candles are on the Items to NOT bring list."}}, {"@type": "Question", "name": "Clip-on lamps at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Clip-on lamps are on the Items to NOT bring list. The pages say nothing about other lamps."}}, {"@type": "Question", "name": "Furniture and portable closets at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Leave furniture and portable closets at home. Rooms come with closets, shelving, a chest of drawers and a desk area."}}, {"@type": "Question", "name": "Large speakers and stereos at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Large radios, stereos and speakers are not allowed. Use headphones rather than playing music loudly."}}, {"@type": "Question", "name": "Secular music at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Secular music is on the Items to NOT bring list."}}, {"@type": "Question", "name": "Are weapons allowed at Valor?", "acceptedAnswer": {"@type": "Answer", "text": "No. Weapons of any kind are on the Items to NOT bring list."}}, {"@type": "Question", "name": "Large luggage at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Large luggage is on the Items to NOT bring list. Stackable plastic crates are on the bring list."}}, {"@type": "Question", "name": "Hanging things at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Sticky tack is on the bring list. The pages do not mention tape, nails or Command strips, so ask before using them."}}, {"@type": "Question", "name": "Can you bring an iron to Valor?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A travel iron is on the bring list."}}, {"@type": "Question", "name": "Curfew at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Residence hall curfew is 12 a.m. Sunday through Thursday and 1 a.m. on Friday and Saturday. Curfew lifts at 7 a.m."}}, {"@type": "Question", "name": "Visitors at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Visitors check in at the front office for a badge. Overnight guests need an approved overnight visitors form before they stay."}}, {"@type": "Question", "name": "Cars at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "A $50 parking permit each semester covers one vehicle. Bring a copy of your license and current car insurance to registration."}}, {"@type": "Question", "name": "Meal plan at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "A meal plan is mandatory for all residential students. The cafeteria is closed on weekends and holidays."}}, {"@type": "Question", "name": "Laundry at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Each hall has a laundry room. The catalog lists a $150 dorm activities and laundry fee each semester."}}, {"@type": "Question", "name": "Trash at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Take trash to the large dumpsters behind the Ministry Activity Center. Personal trash should not go in the kitchen or communal areas."}}, {"@type": "Question", "name": "Keys at Valor: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "If you lock yourself out, contact your Resident Director or the housing team. A replacement key is $50."}}]}</script>

@@ -1063,7 +1063,99 @@ la['checked'] = 'November 28, 2026'
 la['costhead'] = 'What it costs'
 ALL.append(la)
 
-TRADE_STATES = {'lift-indy': 'in', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
+# Ohio Technical College (Ohio Tech), Cleveland, Ohio. Facts checked November 28, 2026 against Ohio Tech's student housing and programs pages
+# and its 2026 to 2027 catalog on ohiotech.edu, the CHS Ohio Technical College Cleveland page, the CHS suggested items and FAQ pages,
+# and Wikipedia's climate table for Cleveland (Hopkins Airport). Needs 'ohio-tech': 'oh' added to TRADE_STATES.
+# The CHS Cleveland page lists five example communities with prices and, below them, "No properties available at this time", so both are reported.
+# CHS and the Ohio Tech catalog both give a $200 program service fee, not the $180 the helper writes, so every fee line is overridden.
+# Ohio Tech's pages list no class start dates and do not say whether students must buy tools, so neither is shown as a fact.
+WEATHER['ohio-tech'] = ('Cleveland', 'Cleveland Hopkins Airport', 35.8, 22.3, 83.7, 41.03, 63.8, W + 'Cleveland', True,
+    'Normals for Cleveland Hopkins Airport, 1991 to 2020, from <a href="%sCleveland">Wikipedia\'s climate table for Cleveland</a>' % W)
+OTH = 'https://www.ohiotech.edu/student-services/student-housing/'
+OTC = 'https://www.housingservices.com/otc/cleveland-oh/'
+FEES = ('There is also a $50 application fee, which is not refundable, and a $200 program service fee, '
+        'which is refundable up to 30 days before your originally scheduled move-in date.')
+ot = campus('Cleveland', 'Ohio', 'ohio-tech', OTH, OTC,
+     [('Budget', '$679', 'Not listed'), ('Basic', '$699', '$999'), ('Moderate', '$769', '$1,119'), ('Premium', 'Not listed', 'Not listed'), ('Premium Plus', 'Not listed', 'Not listed')],
+     'a shared bedroom at $679 to $769 and a private bedroom at $999 to $1,119, depending on the category, with no billing period shown next to the prices. No Premium or Premium Plus price was listed',
+     'Ohio Tech does not say whether you need a car. It says some apartment complexes offer an optional parking garage, and CHS says its locations are close to campus, shopping and public transit. Ask about the commute from your apartment before you move.',
+     'Ohio Tech does not say. Its housing page says the apartments are typically within 20 minutes of Ohio Tech and that some complexes offer an optional parking garage. CHS says its shared housing locations are close to campus, shopping and public transit. Ask about the commute from your apartment before you sign.',
+     ['UTI Canton', 'UTI Lisle', 'LIFT Academy', 'UTI Mooresville', 'Tulsa Welding School', 'Escoffier'], checked='November 28, 2026')
+ot['short'] = 'Ohio Tech'
+ot['name'] = 'Ohio Technical College'
+ot['metadesc'] = 'The Ohio Tech packing list: what a CHS student apartment near Ohio Technical College in Cleveland includes, what to bring for a Cleveland winter, what is not allowed, and what CHS lists for student housing.'
+ot['lede'] = 'Trade school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where Ohio Tech students in Cleveland live. Winters bring real snow, about 64 inches a year at Cleveland Hopkins Airport.'
+FACT = {'Housing': ('Housing', 'Furnished shared apartments', 'Run by Collegiate Housing Services. Ohio Tech says they are typically within 20 minutes of Ohio Tech.'),
+        'Already there': ('Already there', 'Furniture, heat and A/C', 'Beds, a dinette set, a couch, lamps and kitchen appliances, with a utility allowance.')}
+ot['facts'] = [FACT.get(f[0], f) for f in ot['facts']]
+ot['facts'] += [('Programs', 'Auto, collision, diesel, welding and more', 'Also PowerSport and High Performance Motorsports and Racing. Ohio Tech lists six programs.')]
+ot['factnote'] = ('CHS says most apartments include dishwashers and full-size appliances, and that communities typically have on-site laundry. '
+                  'Ohio Tech says some complexes offer a pool, workout facilities and an optional parking garage. The CHS page does not mention internet, so ask before you sign.')
+ot['chslead'] = 'Ohio Tech offers student housing through Collegiate Housing Services. If you are moving to Cleveland on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why.'
+WHY = {'One payment covers it': 'Your monthly housing payment covers the apartment, a basic furniture package and utilities up to a generous allowance. There is no couch to buy.',
+       'There is someone to call': 'Ohio Tech says a Collegiate Housing representative is available at the College to help with housing questions, CHS lists the number below, and CHS has Resident Assistants in most markets.'}
+ot['why'] = [(w[0], WHY.get(w[0], w[1])) for w in ot['why']]
+ot['versus'] = ('The other route is finding a place on your own. Ohio Tech says students may seek housing on their own, and that Collegiate Housing Services can provide additional apartment listings. '
+                'CHS also runs an Independent Housing program, which it says offers the flexibility to live on your own or with roommates.')
+ot['pricenote'] = ('As listed on November 28, 2026. CHS shows no billing period next to these prices. The CHS Cleveland page lists five apartment communities as examples: '
+                   'shared bedrooms at $679 (Budget) at two, $699 (Basic) at two and $769 (Moderate) at one, and private bedrooms at $999 (Basic) at one and $1,119 (Moderate) at two. '
+                   'It lists no Premium or Premium Plus price. The same page also says no properties are available at this time, so check with CHS which communities are open when you apply. '
+                   'CHS places students by pricing category, not by apartment property, you pick your top three categories on the application, and CHS says categories tend to expire on a quarterly basis. ' + FEES)
+KNOW = []
+for k in ot['know']:
+    if k.startswith('Pets are not allowed'): k = 'Pets are on the CHS do-not-bring list.'
+    if k.startswith('Placement goes by'): k = 'CHS bases placement on the date you pay your Program Service Fee and your school start date. Ohio Tech recommends reserving housing at least 90 days before your start date.'
+    if k.startswith('No smoking'): k = 'No smoking or vaping inside any CHS room or shared apartment. Some complexes ban it outdoors too.'
+    if k.startswith('CHS does not say whether internet'): k = 'The CHS Cleveland page does not mention internet. Ask.'
+    KNOW.append(k)
+ot['know'] = (['On November 28, 2026, the CHS Cleveland page listed example communities and prices but also said no properties were available at this time. Ask CHS about openings for your class start.'] + KNOW +
+              ['Ohio Tech says students may be required to have a parent or guardian guarantee the housing agreement.',
+               "Ohio Tech's catalog says students relocating to Cleveland should plan to have $1,200 to $1,500 available before classes start."])
+for r in ot['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list.'
+    if r[2] == 'Smoking and vaping': r[3] = 'Not allowed inside any CHS room or shared apartment. Some complexes ban it outdoors as well.'
+ot['skip'] = [('A pet.', 'On the CHS do-not-bring list.') if x[0] == 'A pet.' else x for x in ot['skip']]
+ot['list'] = [(g, [('Desk lamp, no halogen bulb', 'On the CHS list. Ohio Tech says the apartments come with lamps, so you may not need one.', it[2]) if it[0].startswith('Desk lamp') else it for it in items])
+              for g, items in ot['list']]
+faq = []
+for q, a in ot['faq']:
+    q = q.replace('UTI Cleveland', 'Ohio Tech')
+    if q.startswith('Where do'):
+        q = 'Where do Ohio Tech students live?'
+        a = ('Ohio Tech offers housing through Collegiate Housing Services. CHS shared housing is a furnished apartment shared with other students, in residential apartment complexes '
+             'that Ohio Tech says are typically within 20 minutes of Ohio Tech. Students may also seek housing on their own, and CHS runs an Independent Housing program for students who want to live on their own or with roommates.')
+    if q.startswith('How much is housing'):
+        q = 'How much is housing at Ohio Tech?'
+        a = ('On November 28, 2026, CHS listed example communities with a shared bedroom at $679 to $769 and a private bedroom at $999 to $1,119, depending on the category, with no billing period shown next to the prices. '
+             'The same page also said no properties were available at this time, so check prices and openings with CHS when you apply. '
+             'CHS says the housing payment covers housing costs, a basic furniture package and utilities up to a generous allowance. ' + FEES)
+    if q.startswith('Is the apartment furnished'):
+        a = ('Yes. Ohio Tech says all apartments are fully furnished with a refrigerator, dishwasher, stove, dinette set, beds, nightstand, lamps, a chest of drawers per bedroom, a couch, coffee table and end table. '
+             'CHS says apartments typically include twin beds, and heat and air conditioning with budgeted utility costs. You bring linens, cookware, food, clothes and cleaning supplies.')
+    if q.startswith('How many roommates'):
+        a = ('The CHS Cleveland page says shared housing comes in two bedroom apartments with two to four occupants and three bedroom apartments with three to six. '
+             'Another part of the same page says two bedroom apartments are typically shared by three or four students and three and four bedroom apartments by four to six. '
+             'Shared bedrooms hold two students, and private bedrooms have limited availability.')
+    if q.startswith('Can you bring a pet'):
+        a = "Not to CHS shared housing, where animals are on the do-not-bring list. Ohio Tech's housing page does not mention pets, so ask CHS before you plan around one."
+    faq.append((q, a))
+    if q.startswith('How many roommates'):
+        faq.append(('Do you need your own tools?', "Ohio Tech's catalog says it maintains a fully stocked tool room available to all students during class hours. It does not say whether your program asks you to buy tools, so ask admissions before you buy."))
+ot['faq'] = faq
+ot['trustnote'] = ('The CHS suggested items page lists toaster ovens under both what to bring and what not to bring.'
+                   ' On November 28, 2026, the CHS Cleveland page listed five example communities with prices but also said no properties are available at this time, so ask CHS which communities are open.'
+                   ' CHS shows no billing period next to its Cleveland prices; the same page talks about your monthly housing payment, so confirm the billing period when you apply.'
+                   ' The CHS Cleveland page gives two occupancy ranges, and says shared apartments have two bedrooms minimum and three maximum while also mentioning three and four bedroom apartments, so the versions are shown together.'
+                   " Ohio Tech's pages list its programs but no class start dates, so none are shown.")
+ot['sources'] = [('Ohio Tech: student housing', OTH),
+                 ('Collegiate Housing Services: Ohio Technical College housing', OTC)] + ot['sources'][2:] + [
+                 ('Ohio Tech: programs', 'https://www.ohiotech.edu/programs/'),
+                 ('Ohio Tech: 2026 to 2027 college catalog', 'https://ohiotech.edu/wp-content/uploads/2026/08/2026-2027-Catalog_FINAL.pdf')]
+ot['checked'] = 'November 28, 2026'
+ot['costhead'] = 'What it costs'
+ALL.append(ot)
+
+TRADE_STATES = {'ohio-tech': 'oh', 'lift-indy': 'in', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)
