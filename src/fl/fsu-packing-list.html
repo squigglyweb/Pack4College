@@ -6,37 +6,21 @@
 <style>
 /* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
 :root {
-  --bg: #f7f7f4;
-  --surface: #ffffff;
-  --ink: #16233b;
-  --muted: #5a6577;
-  --rule: #d9dcd6;
-  --band: #16233b;
-  --band-ink: #f7f7f4;
-  --band-muted: #b4bccb;
-  --tape: #f2b705;
-  --tape-ink: #2b2200;
-  --no: #b3261e;
-  --no-bg: #fbeceb;
-  --ok: #1d6b45;
-  --warn: #8a5a00;
-  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
-  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
-    --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
-    --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
   --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
   --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
   --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
 }
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
 .wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
