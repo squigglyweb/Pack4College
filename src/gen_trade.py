@@ -1249,7 +1249,169 @@ ift['checked'] = 'November 29, 2026'
 ift['costhead'] = 'What it costs'
 ALL.append(ift)
 
-TRADE_STATES = {'infinity-flight-trenton': 'nj', 'ohio-tech': 'oh', 'lift-indy': 'in', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
+# Tulsa Welding School, Phoenix campus (formerly The Refrigeration School). Facts checked November 29, 2026 against TWS's student housing
+# and Phoenix campus pages, the CHS TWS Phoenix page, the CHS suggested items and FAQ pages, and Wikipedia's climate table for Phoenix Int'l.
+# Needs 'tws-phoenix': 'az' added to TRADE_STATES. CHS lists a $200 program service fee here, not the $180 that campus() writes.
+TWPC = 'https://www.tws.edu/campus/phoenix/'
+CHSPX = 'https://www.housingservices.com/tws/tws-phx/'
+WEATHER['tws-phoenix'] = ('Phoenix', "Phoenix International Airport", 67.6, 46.0, 106.5, 7.22, None, W + 'Phoenix,_Arizona', True,
+    'NOAA 1991 to 2020 normals from the Phoenix Int\'l table in <a href="%sPhoenix,_Arizona">Wikipedia\'s article on Phoenix</a>, the table used here for Phoenix. The table has no snowfall row' % W)
+TWPP = 'a shared bedroom at $719 to $949 a month and a private bedroom at $1,199 to $1,499 a month, depending on the category'
+twp = campus('Phoenix', 'Arizona', 'tws-phoenix', TWSH, CHSPX,
+     [('Budget', 'Not listed', 'Not listed'), ('Basic', '$719', '$1,199'), ('Moderate', '$819', '$1,399'), ('Premium', '$949', '$1,499'), ('Premium Plus', 'Not listed', 'Not listed')],
+     TWPP,
+     'CHS says its locations are close to campus, shopping and public transit. TWS says the campus sits just off I-10 near the US-60 and Loop 202 interchange. Neither TWS nor CHS says anything about parking, so ask before you move.',
+     'Neither TWS nor CHS says. CHS says its locations are close to campus, shopping and public transit, and TWS says apartments are typically within 10 miles of campus, which sits just off I-10 near the US-60 and Loop 202 interchange. Ask about the commute from your apartment before you sign.',
+     ['UTI Avondale', 'TWS Dallas', 'TWS Houston', 'TWS Tulsa', 'TWS Atlanta'], checked='November 29, 2026')
+twp = swap(twp, 'UTI Phoenix', 'TWS Phoenix')
+twp.update(short='TWS Phoenix', name='Tulsa Welding School Phoenix')
+twp['metadesc'] = 'The Tulsa Welding School Phoenix packing list: what a CHS student apartment near the Phoenix campus includes, what to bring for the desert heat, what is not allowed, and what student housing costs.'
+twp['lede'] = 'Trade school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where students at the Tulsa Welding School Phoenix campus live. The campus was formerly The Refrigeration School.'
+twp['facts'] = [('Housing', 'Furnished shared apartments', 'Run by Collegiate Housing Services, typically within 10 miles of campus.'),
+         ('Bed size', 'Twin', 'Standard twin sheets, not the Twin XL that dorms use.'),
+         ('Already there', 'Furniture, heat and A/C', 'Living room, dining room and bedroom furniture, with a utility allowance.'),
+         ('You bring', 'Linens, cookware, food', 'Plus clothes and cleaning supplies.'),
+         ('Roommates', 'Two to a shared bedroom', 'No apartment has a private bathroom.'),
+         ('Programs', 'Welding, refrigeration, electrical', 'TWS lists each as a 7 month program here, plus electro-mechanical at 10 months.'),
+         ('Next class starts', 'Jan 11 and Feb 15, 2027', 'The dates TWS lists for welding, HVAC/R and electrical.')]
+twp['factnote'] = 'CHS says amenities generally include A/C, a dishwasher and on-site laundry, and the communities typically have clubhouses, pools or gyms. CHS does not say whether internet is included, so ask before you sign.'
+twp['chslead'] = "Tulsa Welding School partners with Collegiate Housing Services to house students at its Phoenix campus. If you are moving to Phoenix on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why."
+twp['why'] = [('One payment covers it', 'TWS says the payment covers rent, furniture, basic utilities and roommate coordination. In a Phoenix summer, not splitting a power bill matters.'),
+       ('Your lease is yours alone', 'Every student signs an individual lease, so your housing cost is not affected by your roommates.'),
+       ('The lease fits your program', 'CHS says the lease complements your training term and allows transfers.'),
+       ('It is furnished before you get there', 'Living room, dining room and bedroom furniture, with twin beds. You carry in bags, not a mattress.'),
+       ('Roommates are matched for you', 'CHS coordinates roommates by lifestyle preferences.'),
+       ('No security deposit with a guarantor', 'CHS does not require one when you have an approved lease guarantor.'),
+       ('Pools are common', 'CHS says its communities typically have on-site laundry, clubhouses, pools or gyms. In Phoenix, a pool earns its keep.'),
+       ('There is someone to call', 'CHS has Resident Assistants in most markets, and the number below reaches CHS.')]
+twp['versus'] = 'The other route is CHS independent housing, which CHS says lets you live on your own or with roommates. Animals are on the CHS do-not-bring list, so ask about independent housing if you are bringing a pet.'
+twp['pricenote'] = ('As listed on November 29, 2026. CHS places students by price category, not by a specific apartment community, and you pick your top three categories on the application. '
+                    'CHS lists no Budget or Premium Plus price for this campus. There is also a $50 application fee, which is not refundable, and a $200 program service fee, which is refundable up to 30 days before your originally scheduled move-in.')
+twp['know'] = ['No apartment has a private bathroom. A private bedroom is the only private space, and those are limited.',
+        'Pets are on the CHS do-not-bring list. If you are bringing one, ask CHS about independent housing.',
+        'Neither TWS nor CHS says anything about parking. CHS says its locations are close to public transit.',
+        'Placement priority goes by the date you apply and pay the program service fee, so earlier is better.',
+        'No smoking or vaping inside any CHS apartment. Some communities ban it outdoors too.',
+        'CHS does not say whether internet is included. Ask.']
+for r in twp['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list.'
+twp['chips'] = ['Air fryer', 'Toaster oven', 'Pets', 'Extension cord', 'Grill']
+twp['listnote'] = 'Built from the CHS suggested items list, plus a section for the desert sun. For shared things like a vacuum or a TV, see what your roommates bring before you buy.'
+twp_sun = ('Desert sun', [('Big insulated water bottle', 'Average highs run above 100 degrees from June through August. Ice water that stays cold through a shop day is worth it.', '40 oz insulated bottle'),
+                          ('Sunscreen and sunglasses', 'Phoenix gets about 7 inches of rain a year, so expect sun most days.'),
+                          ('A hat with a brim', 'For the walk from the parking lot or the bus stop.'),
+                          ('Windshield sunshade', 'If you drive, a car parked in July gets too hot to touch.', 'Foldable windshield sunshade'),
+                          ('Light, breathable clothes and one hoodie', 'Lows from December to February average in the mid to upper 40s.')])
+lst = []
+for gname, items in twp['list']:
+    if gname == 'Kitchen':
+        items = [('Crock-Pot or air fryer (optional)', 'Both are on the CHS list. Neither heats up the kitchen like an oven in August.', 'Small air fryer') if it[0].startswith('Crock') else it for it in items]
+    lst.append((gname, items))
+    if gname == 'Bedroom': lst.append(twp_sun)
+twp['list'] = lst
+twp['skip'] = [('A pet.', 'On the CHS do-not-bring list.') if x[0] == 'A pet.' else x for x in twp['skip']] + [('A space heater.', 'On the do-not-bring list, and heat comes with the apartment.')]
+faq = []
+for q, a in twp['faq']:
+    if q.startswith('Where do'): q, a = 'Where do TWS Phoenix students live?', 'Tulsa Welding School works with Collegiate Housing Services. Students who move on their own can choose CHS shared housing, a furnished apartment shared with other students, typically within 10 miles of the Phoenix campus.'
+    if q.startswith('How much is housing'): a = 'On November 29, 2026, CHS listed %s. That covers rent, furniture and a utility allowance. There is also a $50 application fee and a $200 program service fee.' % TWPP
+    if q.startswith('How many roommates'): a = 'TWS says most apartments house four students in a two-bedroom, two-bathroom layout. CHS says a two-bedroom holds two to four students and a three-bedroom holds three to six, and another part of the same CHS page says three to four and four to six. Shared bedrooms hold two students.'
+    if q.startswith('Can you bring a pet'): a = 'Not to CHS shared housing, where animals are on the do-not-bring list. Ask CHS about independent housing if you are bringing a pet.'
+    faq.append((q, a))
+    if q.startswith('How many roommates'):
+        faq.append(('How hot does it get in Phoenix?', 'Very. Average highs are 104 to 107 degrees in June, July and August. Winters are mild, with January highs in the upper 60s and lows in the mid 40s.'))
+twp['faq'] = faq
+twp['trustnote'] = ("CHS lists a $200 program service fee for this campus, and that is the figure shown here. "
+                    "CHS's Phoenix page says both that you can pick up to five price categories and that you must pick your top three. "
+                    "The same CHS page says shared apartments have two bedrooms minimum and three maximum, but also mentions three and four bedroom apartments. "
+                    "The CHS suggested items page lists toaster ovens under both what to bring and what not to bring.")
+twp['sources'] = [('Tulsa Welding School: student housing assistance', TWSH), ('Collegiate Housing Services: Tulsa Welding School Phoenix housing', CHSPX),
+                  ('Collegiate Housing Services: suggested items to bring', CHSL), ('Collegiate Housing Services: FAQ', 'https://www.housingservices.com/faq/'),
+                  ('Tulsa Welding School: Phoenix campus', TWPC)]
+twp['checked'] = 'November 29, 2026'
+ALL.append(twp)
+
+# UTI Phoenix (formerly Motorcycle Mechanics Institute, MMI), UTI's motorcycle campus at 10695 West Pierce Street, Suite 200, Avondale, AZ.
+# UTI Avondale is Suite 100 at the same street address. UTI gives this campus its own campus page and its own housing page, and CHS
+# calls it "Universal Technical Institute - MOTO - Avondale, AZ" with the same prices and communities as UTI Avondale.
+# Facts checked November 29, 2026 against UTI's Phoenix housing and campus pages, the CHS UTI MOTO page, the CHS suggested items and FAQ pages,
+# and Wikipedia's climate table for Avondale (the same table the Avondale block uses). Needs 'uti-phoenix': 'az' added to TRADE_STATES.
+UPXH = 'https://www.uti.edu/support-services/housing-assistance/phoenix-student-housing'
+UPXC = 'https://www.housingservices.com/uti/phoenix/'
+UPXP = 'a shared bedroom at $799 to $919 a month and a private bedroom at $1,229 to $1,469 a month, depending on the category'
+WEATHER['uti-phoenix'] = ('Avondale', 'Avondale', 65, 42, 105, 8.9, None, W + 'Avondale,_AZ', True,
+    'Monthly averages from <a href="%sAvondale,_AZ">Wikipedia\'s climate table for Avondale</a>, the table used here for Avondale, where the campus is. The table names no station. These are not NOAA normals' % W)
+upx = campus('Phoenix', 'Arizona', 'uti-phoenix', UPXH, UPXC,
+     [('Budget', '$799', '$1,229'), ('Basic', '$849', '$1,349'), ('Moderate', '$899', '$1,429'), ('Premium', '$919', '$1,469'), ('Premium Plus', 'Not listed', 'Not listed')],
+     UPXP,
+     'UTI says Valley Metro Transit offers a variety of public transportation options. Students without a car typically bike, walk or use Uber, Lyft or a taxi, and the school keeps a carpool list divided by the cities students live in.',
+     'Not always. UTI says Valley Metro Transit offers a variety of public transportation options, and students without a car typically bike, walk or use car services like Uber, Lyft or a taxi. The school keeps a carpool list of students willing to ride-share, divided by the cities they live in. Ask about the commute from your apartment before you sign.',
+     ['UTI Avondale', 'UTI Houston', 'UTI Dallas', 'UTI Mooresville', 'TWS Atlanta'], checked='November 29, 2026')
+upx['metadesc'] = 'The UTI Phoenix packing list: what a CHS student apartment near the motorcycle campus in Avondale includes, what to bring for the desert heat, what is not allowed, and what student housing costs each month.'
+upx['lede'] = 'Trade school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where UTI Phoenix students live. UTI Phoenix, formerly Motorcycle Mechanics Institute (MMI), is the motorcycle campus, and its address is on West Pierce Street in Avondale.'
+upx['facts'] = [('Housing', 'Furnished shared apartments', 'Run by Collegiate Housing Services, typically within 10 miles of campus.'),
+         ('Bed size', 'Twin', 'Standard twin sheets, not the Twin XL that dorms use.'),
+         ('Already there', 'Furniture, heat and A/C', 'Living room, dining room and bedroom furniture, with a utility allowance.'),
+         ('You bring', 'Linens, cookware, food', 'Plus clothes and cleaning supplies.'),
+         ('Roommates', 'Two to a shared bedroom', 'No apartment has a private bathroom.'),
+         ('Campus', 'Avondale, Arizona', '10695 West Pierce Street, Suite 200. UTI Avondale is Suite 100 at the same street address.'),
+         ('Programs', 'Motorcycle and powersports', 'Plus manufacturer-specific advanced technician training.'),
+         ('Tools', 'Mostly provided by UTI', 'Some programs may need a digital multimeter.'),
+         ('Next class starts', 'Jan 4 and Feb 15, 2027', 'The 2027 dates UTI lists for this campus.')]
+upx['factnote'] = 'CHS says most apartments have a dishwasher and full-size appliances, and the communities typically have on-site laundry, and often a pool or a gym. CHS does not say whether internet is included, so ask before you sign.'
+upx['chslead'] = "UTI Phoenix's Student Services team works with Collegiate Housing Services to house students. If you are moving to the Phoenix area on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why."
+upx['why'] = [('One payment covers it', 'Rent, furniture, a basic utility allowance and roommate matching are all in one monthly payment. In a desert summer, not splitting a power bill matters.'),
+       ('Your lease is yours alone', 'Every student signs an individual lease, so your price is locked in and a roommate moving out does not change it.'),
+       ('The lease ends when school does', 'UTI and CHS both say the lease can be tailored to your graduation date.'),
+       ('It is furnished before you get there', 'Living room, dining room and bedroom furniture, with twin beds. You carry in bags, not a mattress.'),
+       ('Roommates are matched for you', 'Matching is part of the program. Friends can apply together by listing each other on their applications.'),
+       ('No security deposit with a guarantor', 'CHS does not require one when you have an approved lease guarantor.'),
+       ('Pools are common', 'CHS says its communities typically have on-site laundry, clubhouses, pools or gyms. In the desert, a pool earns its keep.'),
+       ('There is someone to call', 'UTI lists CHS as the housing contact for this campus, at the number below, and CHS has Resident Assistants in most markets.')]
+upx['versus'] = 'The other route is independent housing: an apartment of your own or a rented room. UTI says that, except for rooms for rent, it tends to be more expensive and typically requires good credit or a cosigner. It is the better fit if you are bringing family or a pet, and CHS helps with that search too.'
+upx['pricenote'] = ('As listed on November 29, 2026. CHS places students by price category, not by a specific apartment community, you pick your top three categories on the application, and CHS says categories tend to expire each quarter. '
+                    'CHS lists no Premium Plus price for this campus. There is also a $50 application fee, which is not refundable, and a $180 program service fee, which is refundable up to 30 days before your originally scheduled move-in.')
+upx['know'] = [k.replace('Pets are not allowed in shared housing. If you are bringing one, ask CHS about independent housing.', 'Pets are on the CHS do-not-bring list. UTI points students relocating with pets to independent housing.') for k in upx['know']]
+for r in upx['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list. UTI points students relocating with pets to independent housing.'
+    if r[2] == 'Vacuum': r[3] = 'On the suggested list. One per apartment is enough, so check with your roommates.'
+upx['chips'] = ['Air fryer', 'Toaster oven', 'Pets', 'Extension cord', 'Grill']
+upx['listnote'] = 'Built from the CHS suggested items list, plus a section for the desert sun. For shared things like a vacuum or a TV, see what your roommates bring before you buy.'
+upx_sun = ('Desert sun', [('Big insulated water bottle', 'Summer highs average over 100 degrees. Ice water that stays cold through a shop day is worth it.', '40 oz insulated bottle'),
+                          ('Sunscreen and sunglasses', 'Avondale gets about 9 inches of rain a year, so expect sun most days.'),
+                          ('A hat with a brim', 'For the walk from the parking lot or the bus stop.'),
+                          ('Windshield sunshade', 'If you drive, a car parked in July gets too hot to touch.', 'Foldable windshield sunshade'),
+                          ('Light, breathable clothes and one hoodie', 'Mornings from December to February average in the low to mid 40s.')])
+lst = []
+for gname, items in upx['list']:
+    if gname.startswith('Power'):
+        items = items[:4] + [('Digital multimeter, if your program needs one', 'UTI provides most tools and equipment. Ask your program before you buy.')] + items[4:]
+    if gname == 'Kitchen':
+        items = [('Crock-Pot or air fryer (optional)', 'Both are on the CHS list. Neither heats up the kitchen like an oven in August.', 'Small air fryer') if it[0].startswith('Crock') else it for it in items]
+    lst.append((gname, items))
+    if gname == 'Bedroom': lst.append(upx_sun)
+upx['list'] = lst
+upx['skip'] = [('A pet.', 'On the CHS do-not-bring list.') if x[0] == 'A pet.' else x for x in upx['skip']] + [('A space heater.', 'On the do-not-bring list, and heat comes with the apartment.'), ('A full tool chest.', 'UTI provides most of the tools and equipment for training.')]
+faq = []
+for q, a in upx['faq']:
+    if q.startswith('Where do'): a = 'UTI Phoenix works with Collegiate Housing Services. Students moving to the area by themselves can choose CHS shared housing, a furnished full-size apartment shared with other students, typically within 10 miles of campus. Students who want their own place, or who are relocating with family or pets, can use CHS independent housing.'
+    if q.startswith('How many roommates'): a = 'UTI does not say for this campus. CHS says a two-bedroom holds two to four students and a three-bedroom holds three to six. Another part of the same CHS page says two-bedrooms are typically shared by three or four students and three and four bedroom apartments by four to six. Shared bedrooms hold two students.'
+    if q.startswith('Do you need a car'): q = 'Do you need a car at UTI Phoenix?'
+    if q.startswith('Can you bring a pet'): a = 'Not to CHS shared housing, where animals are on the do-not-bring list. UTI suggests independent housing for students relocating with pets, and CHS can help with that search.'
+    faq.append((q, a))
+    if q.startswith('How many roommates'):
+        faq.append(('How hot does it get in Avondale?', 'Very. Average highs are 103 to 105 degrees in June, July and August, and they stay at or above 100 all summer. Winters are mild, with highs in the mid 60s and lows in the low 40s.'))
+        faq.append(('Do you need your own tools?', 'UTI says it provides access to the majority of industry-standard tools and equipment needed for your training. Some programs may require the additional purchase of a digital multimeter.'))
+upx['faq'] = faq
+upx['trustnote'] = ("The CHS suggested items page lists toaster ovens under both what to bring and what not to bring."
+                    " UTI's Phoenix housing page names Collegiate Housing Services in its text, but its page description names Compass Rose. CHS calls this campus UTI MOTO, in Avondale."
+                    " CHS's page says both that you can pick up to five price categories and that you must pick your top three."
+                    " The same CHS page says shared apartments have two bedrooms minimum and three maximum, but also mentions three and four bedroom apartments."
+                    " UTI's Phoenix housing page lists nearby cities with distances from campus, such as Glendale at 5 miles and Tempe at 30. We could not confirm those against the campus's Avondale address, so they are left out here.")
+upx['sources'] = upx['sources'] + [('UTI: Phoenix campus', 'https://www.uti.edu/locations/arizona/phoenix')]
+upx['checked'] = 'November 29, 2026'
+ALL.append(upx)
+
+TRADE_STATES = {'tws-phoenix': 'az', 'uti-phoenix': 'az', 'infinity-flight-trenton': 'nj', 'ohio-tech': 'oh', 'lift-indy': 'in', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)
