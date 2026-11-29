@@ -1,0 +1,508 @@
+<title>PennWest Clarion Dorm Packing List</title>
+<meta name="description" content="The PennWest Clarion dorm packing list: bed size, what to bring and what is banned in Pennsylvania Western University, Clarion residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Pennsylvania Western University, Clarion: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.sample { white-space: nowrap; }
+.brand b { white-space: nowrap; }
+.brand { flex-wrap: wrap; }
+@media (max-width: 430px) { .sample { font-size: 0.62rem; letter-spacing: 0.04em; padding: 3px 6px; } }
+a.sample { text-decoration: none; }
+a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
+.sample.quiet { background: transparent; color: var(--band-muted); box-shadow: inset 0 0 0 1px var(--band-muted); font-weight: 600; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample quiet">Rules checked Nov 2026</span></div>
+    <h1>What to pack for <em>Pennsylvania Western University, Clarion</em></h1>
+    <p class="lede">The PennWest Clarion dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against PennWest Clarion&#x27;s Residence Life and Housing Handbook and PennWest&#x27;s What to Bring list on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against PennWest Clarion housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">PennWest Clarion dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin, not stated as XL<small>The Clarion housing page lists twin beds in Suites on Main and full size beds in Reinhard Villages. It does not say Twin XL, so check before you buy sheets.</small></dd></div><div><dt>Mini fridge</dt><dd>Allowed, 4.5 cu ft max<small>One refrigerator per resident, up to 4.5 cubic feet.</small></dd></div><div><dt>Microwave</dt><dd>Allowed, 700 watts max<small>Microwaves up to 700 watts. The What to Bring list says one per bedroom.</small></dd></div><div><dt>Hanging things</dt><dd>No adhesive hooks or nails<small>PennWest&#x27;s list bans Command hooks and strips, nails, screws, tacks, glue and masking tape for hanging things.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>Fish in a tank of up to 10 gallons, one aquarium per person.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Furniture in the room at move-in must stay there all year. Suites on Main rooms have twin beds and central air. Reinhard Villages apartments come furnished with a full kitchen and a washer and dryer.</p>
+    <p class="src">Source: <a href="https://www.pennwest.edu/_resources/docs/campuses/clarion/rlh-handbook-clarion.pdf">PennWest Clarion: Residence Life and Housing Handbook (PDF)</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Clarion: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>33° high, 16° low</dd></div><div><dt>July</dt><dd>82° high</dd></div><div><dt>Snow</dt><dd>Not in the record</dd></div><div><dt>Rain</dt><dd>47 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>Winter mornings dip to freezing, with little snow. A warm coat and layers will cover it.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for the Clarion 3 SW weather station, as listed in <a href="https://en.wikipedia.org/wiki/Clarion,_Pennsylvania">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">PennWest Clarion rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Register with Public Safety<small>Cars in campus lots must be registered with Public Safety. The handbook does not give a price or say whether first year students may bring one.</small></dd></div><div><dt>Breaks</dt><dd>Halls close<small>Residence halls close for breaks, and others who ask to stay may pay $50 a night. Reinhard Villages residents may stay.</small></dd></div><div><dt>Mail</dt><dd>Weekdays<small>The handbook says mail comes every day except Saturdays, Sundays and federal holidays.</small></dd></div><div><dt>Laundry</dt><dd>Paid by card<small>The handbook says laundry is paid with Shop Dollars on the OneCard. The What to Bring list mentions the CleanPay app.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.pennwest.edu/_resources/docs/campuses/clarion/rlh-handbook-clarion.pdf">PennWest Clarion: Residence Life and Housing Handbook (PDF)</a>, <a href="https://www.pennwest.edu/_resources/docs/campuses/housing-what-to-bring-list.pdf">PennWest Residence Life and Housing: What to Bring (PDF)</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">PennWest Clarion page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for PennWest Clarion.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to PennWest Clarion?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like air fryer" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="air fryer">Air fryer</button><button type="button" id="chip-1" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-2" data-q="microwave">Microwave</button><button type="button" id="chip-3" data-q="command strips">Command strips</button><button type="button" id="chip-4" data-q="coffee maker">Coffee maker</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from PennWest Clarion's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">What not to bring</h2>
+    <ul class="banned"><li>Air fryers, deep fryers, Instant Pots and crockpots</li><li>Toasters, toaster ovens, rice cookers and waffle makers</li><li>Space heaters and air conditioners</li><li>Halogen lamps, lava lamps and ceiling fans</li><li>Extension cords</li><li>Candles, candle warmers and incense, even for decoration</li></ul><details class="fold"><summary>Show all 17</summary><ul class="banned"><li>LED rope lights fastened with adhesive</li><li>Command hooks and strips, nails, screws, tacks, glue or masking tape for hanging things</li><li>Wireless routers and printers</li><li>Bunk beds, lofts and waterbeds</li><li>Electric bikes, scooters and hoverboards in any university building</li><li>Smoke or fog machines</li><li>Alcohol in the residence halls, including empty containers</li><li>Illegal drugs and paraphernalia</li><li>Smoking devices and vapes</li><li>Knives other than pocket knives, and other weapons</li><li>Pets other than fish in a tank of 10 gallons or less</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Ninja Creami and coffee makers</h3><p>The handbook approves a Ninja Creami, an electric tea kettle, a fan, a TV and coffee makers with automatic shutoff.</p></div>
+    <p class="note">Reinhard Villages has a few rules of its own. Residents 21 and older may have alcohol there, but it must be locked in the bedroom if anyone in the apartment is under 21.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>An air fryer or Instant Pot.</b> <span>Both are prohibited.</span></li><li><b>Command hooks or strips.</b> <span>Adhesive hooks are on the do not bring list.</span></li><li><b>Extension cords.</b> <span>Banned. Bring a power strip with a breaker instead.</span></li><li><b>A loft kit.</b> <span>Lofts and bunk beds are prohibited.</span></li><li><b>A space heater or AC unit.</b> <span>Both are prohibited.</span></li><li><b>A wireless router or printer.</b> <span>Both are on the prohibited list.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.pennwest.edu/_resources/docs/campuses/clarion/rlh-handbook-clarion.pdf">PennWest Clarion: Residence Life and Housing Handbook (PDF)</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to PennWest Clarion</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin sheets, pillow and blankets</b><span>The housing page lists twin beds in Suites on Main. Reinhard Villages has full size beds.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Twin sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-2"><div><b>Power strip with a 15 amp breaker and surge protector</b><span>Extension cords are banned, and this is the kind of strip the list asks for.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits PennWest Clarion rules</span><b>Surge protector power strip with circuit breaker</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Desk lamp with UL approved lighting</b><span>On the What to Bring list. Halogen lamps are banned.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits PennWest Clarion rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Flashlight and batteries</b><span>On the What to Bring list.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-5"><div><b>Mini fridge, 4.5 cubic feet or less</b><span>One per resident is allowed. Reinhard Villages apartments already have a refrigerator. <a href="https://www.pennwest.edu/_resources/docs/campuses/housing-what-to-bring-list.pdf">See PennWest&#x27;s What to Bring list</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Compact refrigerator 4.5 cu ft</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Microwave, 700 watts or less</b><span>Allowed up to 700 watts.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits PennWest Clarion rules</span><b>700 watt compact microwave</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Coffee maker with auto shutoff</b><span>Approved if it shuts off automatically.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits PennWest Clarion rules</span><b>Coffee maker with auto shut off</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-8"><div><b>Towels and washcloths</b><span>On the What to Bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Shower curtain</b><span>On the What to Bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Laundry bag and detergent</b><span>On the What to Bring list. Reinhard Villages apartments have their own washer and dryer.</span></div></label></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Toiletries and a first aid kit</b><span>Both are on the What to Bring list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-12"><div><b>Curtains</b><span>On the list. Check your room dimensions first.</span></div></label></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Storage totes and a dolly</b><span>Both are on the What to Bring list for move-in.</span></div></label></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Snow shovel and snow brush</b><span>The list says to pack both if you bring a car.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Submit the meningitis form before move-in. Keys are not issued until it is done, and new students pick up their OneCard at check in. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Allowed, 4.5 cu ft max. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Allowed, 700 watts max. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Pennsylvania+Western+University%2C+Clarion">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Pennsylvania+Western+University%2C+Clarion">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable PennWest Clarion checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every PennWest Clarion checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">PennWest Clarion move-in questions</h2>
+    <div><details id="faq-0"><summary>Do freshmen have to live on campus?</summary><p>Yes. Full time first time students and transfers with fewer than 48 credits live in university housing for their first four semesters. Exemptions include living with a parent within 30 miles of Clarion. Requests go through the housing portal.</p></details><details id="faq-1"><summary>Where do students live?</summary><p>The handbook names Suites on Main, Campus View, Valley View Suites and Reinhard Villages. The housing page says Reinhard Villages apartments are for sophomores, juniors and seniors.</p></details><details id="faq-2"><summary>What does a room cost?</summary><p>A two person semi suite in Suites on Main is listed at $3,680 per student a semester. Reinhard Villages runs $4,100 to $4,800. The page does not say which year these prices are for.</p></details><details id="faq-3"><summary>Do the halls close for breaks?</summary><p>Yes, the residence halls close. Students required to stay get break housing, and others may pay $50 a night. Reinhard Villages residents may stay through breaks.</p></details><details id="faq-4"><summary>When is move-in?</summary><p>Fall 2026 move-in for new students was Friday, August 21, from 9 a.m. to 3 p.m. PennWest has not posted fall 2027 dates.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">PennWest Clarion dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 20 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to PennWest Clarion?</summary><p>Yes, with limits. One per resident, 4.5 cubic feet or smaller.</p></details><details id="qa-1"><summary>Can you bring a microwave to PennWest Clarion?</summary><p>Yes, with limits. Up to 700 watts. The What to Bring list allows one per bedroom.</p></details><details id="qa-2"><summary>Can you bring air fryers and Instant Pots to PennWest Clarion?</summary><p>No. Air fryers, deep fryers, Instant Pots and crockpots are prohibited.</p></details><details id="qa-3"><summary>Can you bring toasters and rice cookers to PennWest Clarion?</summary><p>No. Toasters, toaster ovens, rice cookers and waffle makers are prohibited.</p></details><details id="qa-4"><summary>Coffee maker and kettle at PennWest Clarion: what are the rules?</summary><p>Coffee makers with an automatic shutoff and electric tea kettles are approved.</p></details><details id="qa-5"><summary>Ninja Creami at PennWest Clarion: what are the rules?</summary><p>The handbook lists the Ninja Creami as approved.</p></details><details id="qa-6"><summary>Can you bring grills to PennWest Clarion?</summary><p>No. Reinhard Villages does not allow grills except the ones provided in the pool area.</p></details><details id="qa-7"><summary>Can you bring space heaters and AC units to PennWest Clarion?</summary><p>No. Space heaters and air conditioners are prohibited.</p></details><details id="qa-8"><summary>Heating pads and electric blankets at PennWest Clarion: what are the rules?</summary><p>Allowed if they are UL certified and shut off automatically.</p></details><details id="qa-9"><summary>Can you bring candles and incense to PennWest Clarion?</summary><p>No. Candles, candle warmers and incense are not allowed, even for decoration.</p></details><details id="qa-10"><summary>Halogen and lava lamps at PennWest Clarion: what are the rules?</summary><p>Halogen lamps, lava lamps, ceiling fans and smoke or fog machines are prohibited.</p></details><details id="qa-11"><summary>Can you put up LED lights at PennWest Clarion?</summary><p>Yes, with limits. PennWest bans LED rope lights fastened with adhesive, because they damage walls.</p></details><details id="qa-12"><summary>Can you bring power strips to PennWest Clarion?</summary><p>Yes, with limits. Extension cords are banned. Bring a power strip with a 15 amp circuit breaker and built in surge protector.</p></details><details id="qa-13"><summary>Can you use Command strips and nails at PennWest Clarion?</summary><p>No. Adhesive hooks and strips, nails, screws, tacks, glue and masking tape may not be used to hang things. Reinhard Villages also bans dartboards.</p></details><details id="qa-14"><summary>Can you bring lofts and risers to PennWest Clarion?</summary><p>Yes, with limits. Bunk beds, lofts and waterbeds are prohibited. Risers of 4 inches or less are fine in the halls, but not in Reinhard Villages.</p></details><details id="qa-15"><summary>Can you bring routers and wireless printers to PennWest Clarion?</summary><p>No. Wireless routers and printers are prohibited.</p></details><details id="qa-16"><summary>Guests at PennWest Clarion: what are the rules?</summary><p>Guests are allowed 24 hours a day if escorted and your roommate agrees, up to three at once. The same guest may stay overnight no more than three days in any seven day period.</p></details><details id="qa-17"><summary>Are pets allowed at PennWest Clarion?</summary><p>Yes, with limits. Fish in a tank up to 10 gallons only. Emotional support animals need approval from the Office for Students with Disabilities. An unapproved animal is billed $300.</p></details><details id="qa-18"><summary>Can you bring E-bikes and scooters to PennWest Clarion?</summary><p>No. Electric bikes, scooters and hoverboards are banned in all university buildings.</p></details><details id="qa-19"><summary>Smoking, vaping and alcohol at PennWest Clarion: what are the rules?</summary><p>No smoking or vaping in housing or within 25 feet of it. Alcohol is banned on campus, except for residents 21 and older in Reinhard Villages.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Pennsylvania Western University, Clarion's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>The Clarion handbook we read says it was updated 11/2/26. The housing page lists twin beds but does not say Twin XL. The handbook says laundry is paid with Shop Dollars on the OneCard, while PennWest&#x27;s shared What to Bring list names the CleanPay app. The housing page prices do not say which year they are for, and the handbook does not give a parking permit price.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Albright</li><li>Allegheny</li><li>Alvernia</li><li>Arcadia</li><li>Bloomsburg</li><li>Bryn Athyn</li><li>Bryn Mawr</li><li>Bucknell</li><li>Cairn</li><li>Carlow</li><li>Carnegie Mellon</li><li>Cedar Crest</li><li>Central Penn</li><li>Chatham</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Pennsylvania Western University, Clarion. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.pennwest.edu/_resources/docs/campuses/clarion/rlh-handbook-clarion.pdf">PennWest Clarion: Residence Life and Housing Handbook (PDF)</a></li><li><a href="https://www.pennwest.edu/_resources/docs/campuses/housing-what-to-bring-list.pdf">PennWest Residence Life and Housing: What to Bring (PDF)</a></li><li><a href="https://www.pennwest.edu/about/offices-services/rlh/moving-in.php">PennWest Residence Life and Housing: Moving In</a></li><li><a href="https://www.pennwest.edu/campuses/clarion/housing/index.php">PennWest Clarion: Housing</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-pennwest-clarion-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "limits", "Mini fridge", "One per resident, 4.5 cubic feet or smaller."], [["microwave"], "limits", "Microwave", "Up to 700 watts. The What to Bring list allows one per bedroom."], [["air fryer", "fryer", "instant pot", "crock"], "no", "Air fryers and Instant Pots", "Air fryers, deep fryers, Instant Pots and crockpots are prohibited."], [["toaster", "rice cooker", "waffle", "hot plate"], "no", "Toasters and rice cookers", "Toasters, toaster ovens, rice cookers and waffle makers are prohibited."], [["coffee", "keurig", "kettle", "tea"], "limits", "Coffee maker and kettle", "Coffee makers with an automatic shutoff and electric tea kettles are approved."], [["ninja creami", "creami", "ice cream"], "yes", "Ninja Creami", "The handbook lists the Ninja Creami as approved."], [["grill"], "no", "Grills", "Reinhard Villages does not allow grills except the ones provided in the pool area."], [["heater", "space heater", "air conditioner", "ac unit"], "no", "Space heaters and AC units", "Space heaters and air conditioners are prohibited."], [["heating pad", "electric blanket"], "limits", "Heating pads and electric blankets", "Allowed if they are UL certified and shut off automatically."], [["candle", "incense", "wax", "warmer"], "no", "Candles and incense", "Candles, candle warmers and incense are not allowed, even for decoration."], [["halogen", "lava lamp", "ceiling fan", "fog"], "no", "Halogen and lava lamps", "Halogen lamps, lava lamps, ceiling fans and smoke or fog machines are prohibited."], [["string light", "led", "rope light", "lights"], "limits", "LED lights", "PennWest bans LED rope lights fastened with adhesive, because they damage walls."], [["extension", "surge", "power strip", "outlet"], "limits", "Power strips", "Extension cords are banned. Bring a power strip with a 15 amp circuit breaker and built in surge protector."], [["command", "nail", "tape", "tack", "poster", "hang", "dartboard"], "no", "Command strips and nails", "Adhesive hooks and strips, nails, screws, tacks, glue and masking tape may not be used to hang things. Reinhard Villages also bans dartboards."], [["loft", "bunk", "bed riser", "riser", "waterbed"], "limits", "Lofts and risers", "Bunk beds, lofts and waterbeds are prohibited. Risers of 4 inches or less are fine in the halls, but not in Reinhard Villages."], [["router", "printer", "wifi"], "no", "Routers and wireless printers", "Wireless routers and printers are prohibited."], [["guest", "visitor", "overnight"], "limits", "Guests", "Guests are allowed 24 hours a day if escorted and your roommate agrees, up to three at once. The same guest may stay overnight no more than three days in any seven day period."], [["pet", "fish", "dog", "cat", "esa", "emotional support"], "limits", "Pets", "Fish in a tank up to 10 gallons only. Emotional support animals need approval from the Office for Students with Disabilities. An unapproved animal is billed $300."], [["bike", "scooter", "hoverboard", "e-bike"], "no", "E-bikes and scooters", "Electric bikes, scooters and hoverboards are banned in all university buildings."], [["vape", "smok", "alcohol", "beer"], "no", "Smoking, vaping and alcohol", "No smoking or vaping in housing or within 25 feet of it. Alcohol is banned on campus, except for residents 21 and older in Reinhard Villages."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "PennWest Clarion", FIRST = "air fryer";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+<script>
+(function () {
+  var c = document.querySelector("[data-movein]");
+  if (!c) return;
+  var p = c.getAttribute("data-movein").split("-");
+  var day = new Date(+p[0], p[1] - 1, +p[2]), now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var n = Math.round((day - now) / 864e5);
+  if (n > 1) c.textContent = n + " days to move-in";
+  else if (n === 1) c.textContent = "Move-in is tomorrow";
+  else if (n === 0) c.textContent = "Move-in is today";
+  else { c.textContent = c.getAttribute("data-stamp"); c.className = "sample quiet"; c.removeAttribute("title"); }
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do freshmen have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Full time first time students and transfers with fewer than 48 credits live in university housing for their first four semesters. Exemptions include living with a parent within 30 miles of Clarion. Requests go through the housing portal."}}, {"@type": "Question", "name": "Where do students live?", "acceptedAnswer": {"@type": "Answer", "text": "The handbook names Suites on Main, Campus View, Valley View Suites and Reinhard Villages. The housing page says Reinhard Villages apartments are for sophomores, juniors and seniors."}}, {"@type": "Question", "name": "What does a room cost?", "acceptedAnswer": {"@type": "Answer", "text": "A two person semi suite in Suites on Main is listed at $3,680 per student a semester. Reinhard Villages runs $4,100 to $4,800. The page does not say which year these prices are for."}}, {"@type": "Question", "name": "Do the halls close for breaks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the residence halls close. Students required to stay get break housing, and others may pay $50 a night. Reinhard Villages residents may stay through breaks."}}, {"@type": "Question", "name": "When is move-in?", "acceptedAnswer": {"@type": "Answer", "text": "Fall 2026 move-in for new students was Friday, August 21, from 9 a.m. to 3 p.m. PennWest has not posted fall 2027 dates."}}, {"@type": "Question", "name": "Can you bring a mini fridge to PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. One per resident, 4.5 cubic feet or smaller."}}, {"@type": "Question", "name": "Can you bring a microwave to PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Up to 700 watts. The What to Bring list allows one per bedroom."}}, {"@type": "Question", "name": "Can you bring air fryers and Instant Pots to PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "No. Air fryers, deep fryers, Instant Pots and crockpots are prohibited."}}, {"@type": "Question", "name": "Can you bring toasters and rice cookers to PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "No. Toasters, toaster ovens, rice cookers and waffle makers are prohibited."}}, {"@type": "Question", "name": "Coffee maker and kettle at PennWest Clarion: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Coffee makers with an automatic shutoff and electric tea kettles are approved."}}, {"@type": "Question", "name": "Ninja Creami at PennWest Clarion: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "The handbook lists the Ninja Creami as approved."}}, {"@type": "Question", "name": "Can you bring grills to PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "No. Reinhard Villages does not allow grills except the ones provided in the pool area."}}, {"@type": "Question", "name": "Can you bring space heaters and AC units to PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "No. Space heaters and air conditioners are prohibited."}}, {"@type": "Question", "name": "Heating pads and electric blankets at PennWest Clarion: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Allowed if they are UL certified and shut off automatically."}}, {"@type": "Question", "name": "Can you bring candles and incense to PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "No. Candles, candle warmers and incense are not allowed, even for decoration."}}, {"@type": "Question", "name": "Halogen and lava lamps at PennWest Clarion: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Halogen lamps, lava lamps, ceiling fans and smoke or fog machines are prohibited."}}, {"@type": "Question", "name": "Can you put up LED lights at PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. PennWest bans LED rope lights fastened with adhesive, because they damage walls."}}, {"@type": "Question", "name": "Can you bring power strips to PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Extension cords are banned. Bring a power strip with a 15 amp circuit breaker and built in surge protector."}}, {"@type": "Question", "name": "Can you use Command strips and nails at PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "No. Adhesive hooks and strips, nails, screws, tacks, glue and masking tape may not be used to hang things. Reinhard Villages also bans dartboards."}}, {"@type": "Question", "name": "Can you bring lofts and risers to PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Bunk beds, lofts and waterbeds are prohibited. Risers of 4 inches or less are fine in the halls, but not in Reinhard Villages."}}, {"@type": "Question", "name": "Can you bring routers and wireless printers to PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "No. Wireless routers and printers are prohibited."}}, {"@type": "Question", "name": "Guests at PennWest Clarion: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Guests are allowed 24 hours a day if escorted and your roommate agrees, up to three at once. The same guest may stay overnight no more than three days in any seven day period."}}, {"@type": "Question", "name": "Are pets allowed at PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Fish in a tank up to 10 gallons only. Emotional support animals need approval from the Office for Students with Disabilities. An unapproved animal is billed $300."}}, {"@type": "Question", "name": "Can you bring E-bikes and scooters to PennWest Clarion?", "acceptedAnswer": {"@type": "Answer", "text": "No. Electric bikes, scooters and hoverboards are banned in all university buildings."}}, {"@type": "Question", "name": "Smoking, vaping and alcohol at PennWest Clarion: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "No smoking or vaping in housing or within 25 feet of it. Alcohol is banned on campus, except for residents 21 and older in Reinhard Villages."}}]}</script>
