@@ -1,0 +1,506 @@
+<title>Western Dorm Packing List</title>
+<meta name="description" content="The Western dorm packing list: bed size, what to bring and what is banned in Western Connecticut State University residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Western Connecticut State University: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.sample { white-space: nowrap; }
+.brand b { white-space: nowrap; }
+.brand { flex-wrap: wrap; }
+@media (max-width: 430px) { .sample { font-size: 0.62rem; letter-spacing: 0.04em; padding: 3px 6px; } }
+a.sample { text-decoration: none; }
+a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
+.sample.quiet { background: transparent; color: var(--band-muted); box-shadow: inset 0 0 0 1px var(--band-muted); font-weight: 600; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample quiet">Rules checked Nov 2026</span></div>
+    <h1>What to pack for <em>Western Connecticut State University</em></h1>
+    <p class="lede">The Western dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against Western Housing and Residence Life&#x27;s What to Pack page, HRL Guide and FAQ on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Western housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Western dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Regular twin<small>Western says its mattresses are regular twin size, not Twin XL.</small></dd></div><div><dt>Mini fridge</dt><dd>Allowed, size limits differ<small>The HRL Guide says no larger than 3.6 cubic feet. The older What to Pack page says less than 4.5 cubic feet.</small></dd></div><div><dt>Microwave</dt><dd>Depends on the hall<small>Centennial, Grasso and Pinney have microwaves provided. Midtown halls only allow the microwave in a Microfridge rental unit.</small></dd></div><div><dt>Cable and internet</dt><dd>Provided<small>Basic cable TV comes with each room, and internet works wired or wireless.</small></dd></div></dl><details class="fold"><summary>Show all 5 quick facts</summary><dl class="facts"><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Each room at Western comes with a bed, desk, desk chair, dresser, and wardrobe or closet. Grasso and Pinney kitchens have a microwave and refrigerator, and Centennial has a microwave but no refrigerator.</p>
+    <p class="src">Source: <a href="https://www.wcsu.edu/housing/whattopack/">Western Housing: What to Pack</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Danbury: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>36° high, 20° low</dd></div><div><dt>July</dt><dd>86° high</dd></div><div><dt>Snow</dt><dd>49.3 inches a year</dd></div><div><dt>Rain</dt><dd>56 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>It rains a lot here, about 56 inches a year. Pack a rain jacket and shoes that can get wet.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for the Danbury station, the table used here for Danbury, as listed in <a href="https://en.wikipedia.org/wiki/Danbury,_Connecticut">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Western rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>First-years eligible<small>First-year students are eligible for parking, in designated resident areas on both the Midtown and Westside campuses. No price was given on the pages we read.</small></dd></div><div><dt>Breaks</dt><dd>Open for short breaks<small>Students may stay over Thanksgiving and spring break at no extra charge with pre-registration. Intersession costs extra and not all buildings stay open.</small></dd></div><div><dt>Mail</dt><dd>Midtown Student Center<small>Mail Services is in the basement of the Midtown Student Center. Bring your WestConnect ID to pick up a package.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.wcsu.edu/parking/parking-shuttle-frequently-asked-questions/">Western Parking: Parking and Shuttle FAQ</a>, <a href="https://wcsu.edu/housing/faq">Western Housing: Frequently Asked Questions</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Western page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Western.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Western?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="air fryer">Air fryer</button><button type="button" id="chip-3" data-q="candles">Candles</button><button type="button" id="chip-4" data-q="string lights">String lights</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Western's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Prohibited items in the residence halls</h2>
+    <ul class="banned"><li>Microwaves on the Midtown campus other than Microfridge rental units, and any microwave other than the university one on the Westside</li><li>Grills, hot plates, toasters and toaster ovens, electric frying pans, crock pots, air fryers and immersion heating coils on the Midtown campus</li><li>Air fryers in Centennial, Grasso and Pinney</li><li>Room air conditioners and space heaters</li><li>Halogen lamps</li><li>Incense or candles of any kind, burnt or unburnt</li></ul><details class="fold"><summary>Show all 16</summary><ul class="banned"><li>Flammable or non UL approved decorations, including string lights</li><li>Extension cords, octopus plugs and outlet extenders that are not surge protected</li><li>Beds from home and waterbeds</li><li>Wicker or other flammable decorations</li><li>Combustible or flammable materials</li><li>Bikes inside the halls, electric scooters and hoverboards</li><li>Pets other than non meat eating fish</li><li>Firearms, anything that looks like a firearm, and weapons of any kind</li><li>Fireworks and explosives</li><li>Smoking and vaping anywhere on campus</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Toasters on the Westside</h3><p>Centennial, Grasso and Pinney Halls are allowed to have toasters, but not air fryers.</p></div>
+    <p class="note">Western&#x27;s What to Pack page was last updated in 2018, and its HRL Guide in 2026. Where they differ, as on fridge size, we show both.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Twin XL sheets.</b> <span>Western beds are regular twin.</span></li><li><b>Your own mattress or waterbed.</b> <span>Beds from home are banned.</span></li><li><b>Extension cords.</b> <span>Only surge protected power strips are allowed.</span></li><li><b>Candles and incense.</b> <span>Banned, burnt or unburnt.</span></li><li><b>Halogen lamps.</b> <span>Banned.</span></li><li><b>A microwave for a Midtown room.</b> <span>Only the Microfridge rental unit is allowed there.</span></li><li><b>A hoverboard or electric scooter.</b> <span>Banned in the halls.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.wcsu.edu/housing/whattopack/">Western Housing: What to Pack</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Western</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin sheets</b><span>Western mattresses are regular twin, not Twin XL.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Western rules</span><b>Twin sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Mattress pad</b><span>On the What to Pack list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Western rules</span><b>Twin mattress pad</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Pillows and pillow cases</b><span>On the What to Pack list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>UL power strip with surge protector</b><span>Extension cords and extenders without surge protection are banned.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Western rules</span><b>UL listed surge protector power strip</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>TV</b><span>Basic cable is provided in each room.</span></div></label></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Student ID</b><span>You need your WestConnect ID card to pick up packages.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-7"><div><b>Mini fridge</b><span>Pick one 3.6 cubic feet or smaller to meet both of Western&#x27;s size limits.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Western rules</span><b>Compact refrigerator 3.1 cu ft</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-8"><div><b>Shower caddy</b><span>In Newbury, bathrooms are down the hall near the lounges.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Shower caddy tote</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Laundry basket</b><span>Newbury has laundry on floors 2 to 5.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Laundry basket</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-10"><div><b>Removable poster strips and hooks</b><span>The only way to hang decorations.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Western rules</span><b>Removable poster strips</b><button type="button" class="shop" id="shop-l10">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Non halogen desk lamp</b><span>Halogen lamps are banned.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Western rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Small plastic shelves or drawers</b><span>Allowed for storage in Centennial, Grasso and Pinney.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Plastic storage drawers</b><button type="button" class="shop" id="shop-l12">Shop this pick</button></div></div></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> First-year and transfer check-in in fall 2026 started Friday, August 21 at 9 a.m. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Allowed, size limits differ. Ask housing before either of you buys one.</span></li><li><b>The microwave.</b> <span>Depends on the hall. Check your own hall, then decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Western+Connecticut+State+University">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Western+Connecticut+State+University">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Western checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Western checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Western move-in questions</h2>
+    <div><details id="faq-0"><summary>Does my student have to live on campus?</summary><p>The pages we read do not say first-years must. Any admitted full-time, matriculated student is eligible, and new students who pay the $250 deposit by May 1 are guaranteed space for fall.</p></details><details id="faq-1"><summary>Where do first-years live?</summary><p>Newbury Hall on the Midtown campus houses mainly first-year students in double rooms. Nearly all returning students live on the Westside, so space there is limited for new students. Shuttles run about every 15 minutes between the two campuses on weekdays.</p></details><details id="faq-2"><summary>Can a first-year bring a car?</summary><p>Yes. First-year students are eligible for parking, and resident parking is on both campuses. The pages we read do not give a price.</p></details><details id="faq-3"><summary>Do the halls close for breaks?</summary><p>Students may stay over Thanksgiving and spring break at no extra charge if they register ahead. Staying over intersession costs extra, not all buildings stay open, and there is no meal plan over breaks.</p></details><details id="faq-4"><summary>When is move-in?</summary><p>For fall 2026, first-year and transfer check-in started Friday, August 21 at 9 a.m., and returning students checked in Sunday, August 23. Western has not posted 2027 dates.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Western dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 20 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to Western?</summary><p>Yes, with limits. Allowed, one per resident. The HRL Guide says no larger than 3.6 cubic feet, while the What to Pack page says less than 4.5 cubic feet. A 3.6 cubic foot or smaller fridge meets both.</p></details><details id="qa-1"><summary>Can you bring a microwave to Western?</summary><p>Only in some housing. Midtown halls only allow the microwave in a Microfridge rental unit, and there are microwaves in the floor lounges. The Westside may only have the university provided microwave.</p></details><details id="qa-2"><summary>Cooking appliances at Western: what are the rules?</summary><p>Grills, hot plates, toaster ovens, electric frying pans, crock pots, air fryers and immersion coils are banned on Midtown. Air fryers are also banned in Centennial, Grasso and Pinney.</p></details><details id="qa-3"><summary>Can you bring a toaster to Western?</summary><p>Only in some housing. Allowed in Centennial, Grasso and Pinney. Banned on the Midtown campus.</p></details><details id="qa-4"><summary>Can you bring candles and incense to Western?</summary><p>No. Incense or candles of any kind, burnt or unburnt, are not allowed.</p></details><details id="qa-5"><summary>Can you hang string lights at Western?</summary><p>Yes, with limits. Flammable or non UL approved decorations, including string lights, are banned, and decorations may never be placed outside the room.</p></details><details id="qa-6"><summary>Can you bring cords and power strips to Western?</summary><p>Yes, with limits. Extension cords, octopus plugs and outlet extenders that are not surge protected are banned. UL approved power strips with surge protection are allowed.</p></details><details id="qa-7"><summary>Can you bring lamps to Western?</summary><p>Yes, with limits. Halogen lamps are banned. Desk and floor lamps with non halogen bulbs are on the pack list.</p></details><details id="qa-8"><summary>Can you bring AC units and heaters to Western?</summary><p>No. Room air conditioners and space heaters are not allowed.</p></details><details id="qa-9"><summary>Hanging things at Western: what are the rules?</summary><p>Decorations may be hung only with removable poster strips or hooks. In Westside halls, no duct tape, packing tape, nails or anchors.</p></details><details id="qa-10"><summary>Furniture at Western: what are the rules?</summary><p>Room furniture must stay in the room. In Centennial, Grasso and Pinney the only outside furniture allowed is one small entertainment center, plus small plastic or metal shelves and drawers.</p></details><details id="qa-11"><summary>Your own bed at Western: what are the rules?</summary><p>Beds from home and waterbeds are not allowed.</p></details><details id="qa-12"><summary>Are pets allowed at Western?</summary><p>Yes, with limits. Only non meat eating fish, in containers up to ten gallons.</p></details><details id="qa-13"><summary>Guests at Western: what are the rules?</summary><p>Guests must be 18 or older unless they have a signed parental permission form. Overnight guests need every roommate to agree and may stay no more than two nights in a seven day period.</p></details><details id="qa-14"><summary>Quiet hours at Western: what are the rules?</summary><p>Quiet hours run 11 p.m. to 8 a.m. Sunday through Thursday and midnight to noon Friday and Saturday, with 24 hour quiet hours during finals.</p></details><details id="qa-15"><summary>Can you bring bikes and hoverboards to Western?</summary><p>No. Bikes may not be kept in the halls, including in rooms. Electric scooters and hoverboards are banned.</p></details><details id="qa-16"><summary>Alcohol at Western: what are the rules?</summary><p>Students of legal drinking age may not have alcohol in the room if any roommate is under age, and open containers are never allowed in public areas.</p></details><details id="qa-17"><summary>Vaping and weapons at Western: what are the rules?</summary><p>The campus is smoke and vape free everywhere. Firearms, look alike firearms and weapons of any kind are banned.</p></details><details id="qa-18"><summary>Cars at Western: what are the rules?</summary><p>First-year students are eligible for parking, with resident parking on both the Midtown and Westside campuses.</p></details><details id="qa-19"><summary>Cable and internet at Western: what are the rules?</summary><p>Basic cable TV and wired or wireless internet are provided in each room.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Western Connecticut State University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>Western&#x27;s What to Pack page was last updated in 2018, while the HRL Guide was updated in 2026. They give different fridge size limits, 3.6 and 4.5 cubic feet, so we show both. We could not find a page naming every first-year hall, only Newbury, which houses mainly first-year students. The parking pages we read give no price. Fall 2027 move-in dates are not posted.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Albertus</li><li>Central Connecticut State</li><li>Conn College</li><li>Eastern</li><li>Fairfield</li><li>Mitchell</li><li>Post</li><li>Quinnipiac</li><li>Sacred Heart</li><li>Southern</li><li>Trinity</li><li>UConn Hartford</li><li>UConn Stamford</li><li>UConn Storrs</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Western Connecticut State University. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.wcsu.edu/housing/whattopack/">Western Housing: What to Pack</a></li><li><a href="https://www.wcsu.edu/housing/policies/">Western Housing: HRL Guide, Policies, and Procedures</a></li><li><a href="https://wcsu.edu/housing/faq">Western Housing: Frequently Asked Questions</a></li><li><a href="https://wcsu.edu/housing/incoming-students">Western Housing: New Students</a></li><li><a href="https://www.wcsu.edu/housing/residencehalls/">Western Housing: Residence Halls</a></li><li><a href="https://www.wcsu.edu/housing/residencehalls/newbury/">Western Housing: Newbury Hall</a></li><li><a href="https://www.wcsu.edu/parking/parking-shuttle-frequently-asked-questions/">Western Parking: Parking and Shuttle FAQ</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-western-connecticut-state-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "limits", "Mini fridge", "Allowed, one per resident. The HRL Guide says no larger than 3.6 cubic feet, while the What to Pack page says less than 4.5 cubic feet. A 3.6 cubic foot or smaller fridge meets both."], [["microwave", "microfridge"], "some", "Microwave", "Midtown halls only allow the microwave in a Microfridge rental unit, and there are microwaves in the floor lounges. The Westside may only have the university provided microwave."], [["air fryer", "hot plate", "grill", "crock pot", "frying pan", "cook", "appliance"], "no", "Cooking appliances", "Grills, hot plates, toaster ovens, electric frying pans, crock pots, air fryers and immersion coils are banned on Midtown. Air fryers are also banned in Centennial, Grasso and Pinney."], [["toaster"], "some", "Toaster", "Allowed in Centennial, Grasso and Pinney. Banned on the Midtown campus."], [["candle", "incense"], "no", "Candles and incense", "Incense or candles of any kind, burnt or unburnt, are not allowed."], [["string light", "christmas light", "holiday", "decoration"], "limits", "String lights", "Flammable or non UL approved decorations, including string lights, are banned, and decorations may never be placed outside the room."], [["extension cord", "power strip", "surge"], "limits", "Cords and power strips", "Extension cords, octopus plugs and outlet extenders that are not surge protected are banned. UL approved power strips with surge protection are allowed."], [["lamp", "halogen"], "limits", "Lamps", "Halogen lamps are banned. Desk and floor lamps with non halogen bulbs are on the pack list."], [["air conditioner", "ac unit", "space heater", "heater"], "no", "AC units and heaters", "Room air conditioners and space heaters are not allowed."], [["tape", "poster", "hook", "command", "nail"], "limits", "Hanging things", "Decorations may be hung only with removable poster strips or hooks. In Westside halls, no duct tape, packing tape, nails or anchors."], [["furniture", "shelf", "entertainment center"], "limits", "Furniture", "Room furniture must stay in the room. In Centennial, Grasso and Pinney the only outside furniture allowed is one small entertainment center, plus small plastic or metal shelves and drawers."], [["mattress", "waterbed", "bed from home"], "no", "Your own bed", "Beds from home and waterbeds are not allowed."], [["pet", "fish"], "limits", "Pets", "Only non meat eating fish, in containers up to ten gallons."], [["guest", "visitor", "overnight"], "limits", "Guests", "Guests must be 18 or older unless they have a signed parental permission form. Overnight guests need every roommate to agree and may stay no more than two nights in a seven day period."], [["quiet hours", "noise"], "limits", "Quiet hours", "Quiet hours run 11 p.m. to 8 a.m. Sunday through Thursday and midnight to noon Friday and Saturday, with 24 hour quiet hours during finals."], [["bike", "hoverboard", "scooter"], "no", "Bikes and hoverboards", "Bikes may not be kept in the halls, including in rooms. Electric scooters and hoverboards are banned."], [["alcohol"], "limits", "Alcohol", "Students of legal drinking age may not have alcohol in the room if any roommate is under age, and open containers are never allowed in public areas."], [["vape", "smoke", "weapon", "gun"], "no", "Vaping and weapons", "The campus is smoke and vape free everywhere. Firearms, look alike firearms and weapons of any kind are banned."], [["car", "parking"], "yes", "Cars", "First-year students are eligible for parking, with resident parking on both the Midtown and Westside campuses."], [["cable", "tv", "wifi", "internet"], "yes", "Cable and internet", "Basic cable TV and wired or wireless internet are provided in each room."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Western", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+<script>
+(function () {
+  var c = document.querySelector("[data-movein]");
+  if (!c) return;
+  var p = c.getAttribute("data-movein").split("-");
+  var day = new Date(+p[0], p[1] - 1, +p[2]), now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var n = Math.round((day - now) / 864e5);
+  if (n > 1) c.textContent = n + " days to move-in";
+  else if (n === 1) c.textContent = "Move-in is tomorrow";
+  else if (n === 0) c.textContent = "Move-in is today";
+  else { c.textContent = c.getAttribute("data-stamp"); c.className = "sample quiet"; c.removeAttribute("title"); }
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my student have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "The pages we read do not say first-years must. Any admitted full-time, matriculated student is eligible, and new students who pay the $250 deposit by May 1 are guaranteed space for fall."}}, {"@type": "Question", "name": "Where do first-years live?", "acceptedAnswer": {"@type": "Answer", "text": "Newbury Hall on the Midtown campus houses mainly first-year students in double rooms. Nearly all returning students live on the Westside, so space there is limited for new students. Shuttles run about every 15 minutes between the two campuses on weekdays."}}, {"@type": "Question", "name": "Can a first-year bring a car?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. First-year students are eligible for parking, and resident parking is on both campuses. The pages we read do not give a price."}}, {"@type": "Question", "name": "Do the halls close for breaks?", "acceptedAnswer": {"@type": "Answer", "text": "Students may stay over Thanksgiving and spring break at no extra charge if they register ahead. Staying over intersession costs extra, not all buildings stay open, and there is no meal plan over breaks."}}, {"@type": "Question", "name": "When is move-in?", "acceptedAnswer": {"@type": "Answer", "text": "For fall 2026, first-year and transfer check-in started Friday, August 21 at 9 a.m., and returning students checked in Sunday, August 23. Western has not posted 2027 dates."}}, {"@type": "Question", "name": "Can you bring a mini fridge to Western?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed, one per resident. The HRL Guide says no larger than 3.6 cubic feet, while the What to Pack page says less than 4.5 cubic feet. A 3.6 cubic foot or smaller fridge meets both."}}, {"@type": "Question", "name": "Can you bring a microwave to Western?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Midtown halls only allow the microwave in a Microfridge rental unit, and there are microwaves in the floor lounges. The Westside may only have the university provided microwave."}}, {"@type": "Question", "name": "Cooking appliances at Western: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Grills, hot plates, toaster ovens, electric frying pans, crock pots, air fryers and immersion coils are banned on Midtown. Air fryers are also banned in Centennial, Grasso and Pinney."}}, {"@type": "Question", "name": "Can you bring a toaster to Western?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Allowed in Centennial, Grasso and Pinney. Banned on the Midtown campus."}}, {"@type": "Question", "name": "Can you bring candles and incense to Western?", "acceptedAnswer": {"@type": "Answer", "text": "No. Incense or candles of any kind, burnt or unburnt, are not allowed."}}, {"@type": "Question", "name": "Can you hang string lights at Western?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Flammable or non UL approved decorations, including string lights, are banned, and decorations may never be placed outside the room."}}, {"@type": "Question", "name": "Can you bring cords and power strips to Western?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Extension cords, octopus plugs and outlet extenders that are not surge protected are banned. UL approved power strips with surge protection are allowed."}}, {"@type": "Question", "name": "Can you bring lamps to Western?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Halogen lamps are banned. Desk and floor lamps with non halogen bulbs are on the pack list."}}, {"@type": "Question", "name": "Can you bring AC units and heaters to Western?", "acceptedAnswer": {"@type": "Answer", "text": "No. Room air conditioners and space heaters are not allowed."}}, {"@type": "Question", "name": "Hanging things at Western: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Decorations may be hung only with removable poster strips or hooks. In Westside halls, no duct tape, packing tape, nails or anchors."}}, {"@type": "Question", "name": "Furniture at Western: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Room furniture must stay in the room. In Centennial, Grasso and Pinney the only outside furniture allowed is one small entertainment center, plus small plastic or metal shelves and drawers."}}, {"@type": "Question", "name": "Your own bed at Western: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Beds from home and waterbeds are not allowed."}}, {"@type": "Question", "name": "Are pets allowed at Western?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only non meat eating fish, in containers up to ten gallons."}}, {"@type": "Question", "name": "Guests at Western: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Guests must be 18 or older unless they have a signed parental permission form. Overnight guests need every roommate to agree and may stay no more than two nights in a seven day period."}}, {"@type": "Question", "name": "Quiet hours at Western: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Quiet hours run 11 p.m. to 8 a.m. Sunday through Thursday and midnight to noon Friday and Saturday, with 24 hour quiet hours during finals."}}, {"@type": "Question", "name": "Can you bring bikes and hoverboards to Western?", "acceptedAnswer": {"@type": "Answer", "text": "No. Bikes may not be kept in the halls, including in rooms. Electric scooters and hoverboards are banned."}}, {"@type": "Question", "name": "Alcohol at Western: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Students of legal drinking age may not have alcohol in the room if any roommate is under age, and open containers are never allowed in public areas."}}, {"@type": "Question", "name": "Vaping and weapons at Western: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "The campus is smoke and vape free everywhere. Firearms, look alike firearms and weapons of any kind are banned."}}, {"@type": "Question", "name": "Cars at Western: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "First-year students are eligible for parking, with resident parking on both the Midtown and Westside campuses."}}, {"@type": "Question", "name": "Cable and internet at Western: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Basic cable TV and wired or wireless internet are provided in each room."}}]}</script>
