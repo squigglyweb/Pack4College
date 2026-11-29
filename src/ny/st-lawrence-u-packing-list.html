@@ -1,0 +1,515 @@
+<title>St. Lawrence Dorm Packing List</title>
+<meta name="description" content="The St. Lawrence dorm packing list: bed size, what to bring and what is banned in St. Lawrence University residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for St. Lawrence University: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.sample { white-space: nowrap; }
+.brand b { white-space: nowrap; }
+.brand { flex-wrap: wrap; }
+@media (max-width: 430px) { .sample { font-size: 0.62rem; letter-spacing: 0.04em; padding: 3px 6px; } }
+a.sample { text-decoration: none; }
+a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
+.sample.quiet { background: transparent; color: var(--band-muted); box-shadow: inset 0 0 0 1px var(--band-muted); font-weight: 600; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample quiet">Rules checked Nov 2026</span></div>
+    <h1>What to pack for <em>St. Lawrence University</em></h1>
+    <p class="lede">The St. Lawrence dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against the St. Lawrence Things to Bring page, the Residence Life FAQ and the 2026 to 2027 Student Handbook on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against St. Lawrence housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">St. Lawrence dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>Mattresses are 80 inches long and 36 inches wide.</small></dd></div><div><dt>Fridge</dt><dd>One per room, up to 4.0 cubic feet<small>The handbook sets the size limit. Plug it straight into the wall.</small></dd></div><div><dt>Microwave</dt><dd>Small microwaves allowed<small>No wattage limit is given. Plug it straight into the wall, not a power strip.</small></dd></div><div><dt>Hanging things</dt><dd>Command Strips on the bring list<small>Decorations must not damage walls. Nothing may hang from ceilings or sprinkler pipes.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>The FAQ says fish are the only pets allowed, because of allergies.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Each student gets a bed, desk, chair, dresser, closet space and a wastebasket. Rooms also have window drapes or shades, and laundry is free.</p>
+    <p class="src">Source: <a href="https://www.stlawu.edu/offices/first-year-program/things-bring">St. Lawrence First-Year Program: Things to Bring</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Canton: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>27° high, 7° low</dd></div><div><dt>July</dt><dd>80° high</dd></div><div><dt>Snow</dt><dd>77.3 inches a year</dd></div><div><dt>Rain</dt><dd>38 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for the Canton 4 SE station, the table used here for Canton, as listed in <a href="https://en.wikipedia.org/wiki/Canton,_New_York">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">St. Lawrence rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>All students may bring one<small>Students pay a non refundable fee and get a permit for an assigned lot. A permit does not guarantee a space.</small></dd></div><div><dt>Breaks</dt><dd>Closed over Winter Break<small>Students cannot stay on campus over Winter Break, except overseas international students with special arrangements. Spring Break housing is $29 a day or $203 a week.</small></dd></div><div><dt>Laundry</dt><dd>Free<small>Each residence has high efficiency washers and dryers at no charge to residents.</small></dd></div><div><dt>Meals</dt><dd>Meal plan required<small>Students in halls with kitchenettes must still have a meal plan.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.stlawu.edu/offices/residence-life/frequently-asked-questions">St. Lawrence Residence Life: Frequently Asked Questions</a>, <a href="https://www.stlawu.edu/offices/residence-life/housing-calendar-opening-and-closing-dates-residences">St. Lawrence Residence Life: Housing Calendar</a>, <a href="https://www.stlawu.edu/offices/residence-life/information-new-students">St. Lawrence Residence Life: Information for New Students</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">St. Lawrence page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for St. Lawrence.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to St. Lawrence?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="extension cord">Extension cord</button><button type="button" id="chip-3" data-q="candles">Candles</button><button type="button" id="chip-4" data-q="command strips">Command strips</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from St. Lawrence's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">What to leave at home</h2>
+    <ul class="banned"><li>Candles, burned or unburned, and incense</li><li>Incense and potpourri burners and wax warmers</li><li>Any electrical appliance for cooking in student rooms, including toasters, toaster ovens and hot plates</li><li>Grills, including charcoal, gas and electric tabletop grills, panini makers and waffle makers</li><li>Coffee pots with external heating elements, and immersion coils</li><li>Space heaters, and air conditioners unless approved for medical reasons and provided by the University</li></ul><details class="fold"><summary>Show all 17</summary><ul class="banned"><li>Ceiling fans, dimmer switches, halogen lamps, sun lamps and Medusa lamps</li><li>Extension cords, multi plug adapters and 3 prong plug adapters</li><li>Power strips that are not UL listed, resettable and surge protected</li><li>Wireless routers, access points and wireless printers</li><li>Hoverboards, e bikes and other battery powered micro mobility units, unless approved for medical or accessibility reasons</li><li>Student built lofts and other wood structures, and waterbeds</li><li>Furniture with built in wiring or USB charging</li><li>Darts and dart boards, fog machines and 3 D printers</li><li>Hot tubs, spas and pools, and water dispensers</li><li>Natural holiday trees, bars, ashtrays, hookahs and public street signs</li><li>Fireworks and weapons</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>University lofting</h3><p>Student made lofts are not allowed, but St. Lawrence provides bed lofting materials.</p></div>
+    <p class="note">The handbook says food may be prepared in kitchen areas only. Many halls have kitchenettes, but students must still have a meal plan.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>An extension cord.</b> <span>The handbook says extension cords of any kind are not permitted, even though the Things to Bring page lists one. Ask Residence Life.</span></li><li><b>A toaster, air fryer or panini maker.</b> <span>Cooking appliances are not allowed in student rooms.</span></li><li><b>Candles, incense or a wax warmer.</b> <span>Not allowed, burned or unburned.</span></li><li><b>A space heater or window air conditioner.</b> <span>Not allowed, unless an air conditioner is approved for medical reasons and provided by the University.</span></li><li><b>A wireless router or wireless printer.</b> <span>Not allowed.</span></li><li><b>A hoverboard or e bike.</b> <span>Not allowed in residences without medical or accessibility approval.</span></li><li><b>A homemade loft.</b> <span>Not allowed. The University provides lofting materials.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.stlawu.edu/offices/first-year-program/things-bring">St. Lawrence First-Year Program: Things to Bring</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to St. Lawrence</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets</b><span>Mattresses are 80 inches long and 36 inches wide, extra long.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Mattress cover</b><span>On the St. Lawrence bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Twin XL mattress protector</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Blanket, comforter and pillows</b><span>On the St. Lawrence bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Twin XL comforter</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>UL listed surge protector power strip</b><span>Power strips must be UL listed, resettable and surge protected, and plugged straight into the wall.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Energy efficient desk lamp</b><span>On the bring list. Halogen lamps are not allowed.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Computer</b><span>On the St. Lawrence bring list. Wireless printers are not allowed.</span></div></label></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Flashlight and batteries</b><span>On the St. Lawrence bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>LED flashlight</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Winter jacket, gloves, scarf, hat and snow boots</b><span>All on the St. Lawrence bring list.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-9"><div><b>Mini fridge up to 4.0 cubic feet</b><span>One per room. Talk with your roommate first.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Mini fridge 3.1 cubic feet</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Small microwave</b><span>Talk with your roommate first. Plug it straight into the wall.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Compact microwave</b><button type="button" class="shop" id="shop-l10">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Single serve coffee maker</b><span>Allowed if it has no exposed or external heating element.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Keurig single serve coffee maker</b><button type="button" class="shop" id="shop-l11">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Fan</b><span>On the bring list. Ceiling fans are not allowed.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Desk fan</b><button type="button" class="shop" id="shop-l12">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-13"><div><b>Towels, washcloths and a shower tote</b><span>On the St. Lawrence bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Shower caddy tote</b><button type="button" class="shop" id="shop-l13">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Shower sandals</b><span>On the St. Lawrence bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Shower shoes</b><button type="button" class="shop" id="shop-l14">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-15"><div><b>High efficiency laundry detergent</b><span>Each residence has high efficiency washers and dryers, free to residents.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>HE laundry detergent</b><button type="button" class="shop" id="shop-l15">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Laundry bag</b><span>On the St. Lawrence bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Laundry bag</b><button type="button" class="shop" id="shop-l16">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-17"><div><b>Command Strips</b><span>On the bring list. Decorations must not damage walls or paint.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Command strips variety pack</b><button type="button" class="shop" id="shop-l17">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-18"><div><b>Rug, about 5 by 8</b><span>The bring list suggests a 5 x 8 rug. Talk with your roommate.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>5x8 area rug</b><button type="button" class="shop" id="shop-l18">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-19"><div><b>Clothes hangers and a storage crate</b><span>On the St. Lawrence bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits St. Lawrence rules</span><b>Storage crate</b><button type="button" class="shop" id="shop-l19">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-20"><div><b>Non toxic cleaning supplies</b><span>On the St. Lawrence bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-21"><div><b>Dishes, utensils and a mug</b><span>The bring list says these can be picked up later at a local store.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Bring a driver&#x27;s license or other government photo ID. The bring list says you will need it when you check in. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>One per room, up to 4.0 cubic feet. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Small microwaves allowed. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+St.+Lawrence+University">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+St.+Lawrence+University">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable St. Lawrence checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every St. Lawrence checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">St. Lawrence move-in questions</h2>
+    <div><details id="faq-0"><summary>Does my student have to live on campus?</summary><p>Yes. The handbook says undergraduates must live in University housing while enrolled, unless they have commuter status. Students who will be over 24 as of September 1 are not held to it.</p></details><details id="faq-1"><summary>Where do first-year students live?</summary><p>Rebert Hall primarily houses first-year students. The first-year halls page also lists Lee Hall and Whitman Hall.</p></details><details id="faq-2"><summary>Do halls close over breaks?</summary><p>The pages differ. The FAQ says residences close at 5 p.m. Friday for Thanksgiving, Winter and Spring Breaks, and the 2026 to 2027 housing calendar shows closings for those breaks. The handbook says residential buildings do not officially close for fall, Thanksgiving, mid-winter or spring break. All agree halls are closed over Winter Break. The calendar lists Spring Break housing at $29 a day or $203 a week.</p></details><details id="faq-3"><summary>Can first-year students bring a car?</summary><p>The FAQ says St. Lawrence allows all students to bring cars. Students pay a non refundable fee and get a permit for an assigned lot.</p></details><details id="faq-4"><summary>When is move-in?</summary><p>For fall 2026, new students arrived Saturday, August 22, and all residence halls opened Monday, August 24. St. Lawrence has not posted 2027 dates.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">St. Lawrence dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 20 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to St. Lawrence?</summary><p>Yes, with limits. One per room, no more than 4.0 cubic feet. It must plug straight into a wall outlet, not a power strip or extension cord.</p></details><details id="qa-1"><summary>Can you bring a microwave to St. Lawrence?</summary><p>Yes, with limits. Small microwave ovens are allowed. Plug it straight into a wall outlet, not a power strip or extension cord.</p></details><details id="qa-2"><summary>Can you bring coffee makers to St. Lawrence?</summary><p>Yes, with limits. The handbook allows Keurig style single serve coffee makers without an exposed or external heating element. Coffee pots with external heating elements are not allowed. The bring list says to talk with your roommate about a coffee maker.</p></details><details id="qa-3"><summary>Cooking appliances at St. Lawrence: what are the rules?</summary><p>Cooking and electrical appliances for cooking are strictly prohibited in student rooms. Food preparation is allowed in kitchen areas only.</p></details><details id="qa-4"><summary>Can you bring candles and wax warmers to St. Lawrence?</summary><p>No. Candles, burned or unburned, incense, potpourri burners and wax warmers are not allowed.</p></details><details id="qa-5"><summary>Heaters and AC at St. Lawrence: what are the rules?</summary><p>Space heaters are not allowed. Air conditioners are allowed only if approved for medical reasons and provided by the University.</p></details><details id="qa-6"><summary>Can you bring electric blankets to St. Lawrence?</summary><p>Yes. Electric blankets and heating pads are on the handbook list of permitted items, if they are UL or ETL listed.</p></details><details id="qa-7"><summary>Can you bring extension cords and power strips to St. Lawrence?</summary><p>Yes, with limits. The handbook says extension cords of any kind are not permitted, but the Things to Bring page lists a UL approved 3 prong extension cord. Power strips must be UL listed, resettable and surge protected, and plugged straight into the wall.</p></details><details id="qa-8"><summary>Can you bring lamps to St. Lawrence?</summary><p>Yes, with limits. Halogen lamps, sun lamps and Medusa lamps are not allowed. The bring list suggests an energy efficient desk lamp.</p></details><details id="qa-9"><summary>Can you bring fans to St. Lawrence?</summary><p>Yes, with limits. A fan is on the bring list. Ceiling fans are not allowed.</p></details><details id="qa-10"><summary>Hanging things at St. Lawrence: what are the rules?</summary><p>Command Strips are on the bring list. Tapestries may attach only to walls, and nothing may hang from ceilings, light fixtures or sprinkler pipes. Decals and stickers should not go on doors, windows, walls or ceilings.</p></details><details id="qa-11"><summary>Lofts and furniture at St. Lawrence: what are the rules?</summary><p>Student made lofts and waterbeds are not allowed, but St. Lawrence provides bed lofting materials. You may add furniture if space permits, but may not remove furniture from the room.</p></details><details id="qa-12"><summary>Can you bring routers and wireless printers to St. Lawrence?</summary><p>No. Wireless routers and wireless printers are not allowed. The bring list says wireless printers interfere with campus wireless.</p></details><details id="qa-13"><summary>Can you bring hoverboards and e bikes to St. Lawrence?</summary><p>No. Hoverboards, e bikes and battery powered micro mobility units are not allowed unless approved for medical or accessibility reasons.</p></details><details id="qa-14"><summary>Are pets allowed at St. Lawrence?</summary><p>Yes, with limits. Fish are the only pets allowed on campus, because many people have allergies.</p></details><details id="qa-15"><summary>Can you bring darts to St. Lawrence?</summary><p>No. Darts and dart boards are not allowed.</p></details><details id="qa-16"><summary>Guests at St. Lawrence: what are the rules?</summary><p>Visitors are welcome, with a 72 hour limit in each 7 day period. Guests may not sleep overnight in lounges or other common spaces.</p></details><details id="qa-17"><summary>Quiet hours at St. Lawrence: what are the rules?</summary><p>At least 11 p.m. to 8 a.m. Sunday through Thursday, and 1 a.m. to 8 a.m. Friday and Saturday. Courtesy hours apply at all times.</p></details><details id="qa-18"><summary>Alcohol at St. Lawrence: what are the rules?</summary><p>Students under 21 may not have or drink alcohol in rooms. Alcohol is prohibited at all times in the public areas of first-year halls.</p></details><details id="qa-19"><summary>Smoking and vaping at St. Lawrence: what are the rules?</summary><p>The handbook bans smoking any substance, including tobacco, marijuana, vaporizers and Juuls, in University owned indoor areas and vehicles.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from St. Lawrence University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>The Things to Bring page and the Residence Life FAQ show no year. The 2026 to 2027 Student Handbook disagrees with them in places: the bring list includes a UL approved extension cord, but the handbook says extension cords of any kind are not permitted, and the FAQ says residences close for Thanksgiving and Spring Break, while the handbook says they do not officially close. We show both. The first-year halls page still says Whitman Hall will reopen during the Fall 2025 semester. We could not read the handbook&#x27;s pet policy or mail center sections, so the pet rule comes from the FAQ. St. Lawrence has not posted 2027 move-in dates.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>AADA New York</li><li>Adelphi</li><li>ACPHS</li><li>Alfred</li><li>Bard</li><li>Barnard</li><li>Binghamton</li><li>UB</li><li>Canisius</li><li>CIA</li><li>Clarkson</li><li>Colgate</li><li>Columbia</li><li>Cooper Union</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by St. Lawrence University. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.stlawu.edu/offices/first-year-program/things-bring">St. Lawrence First-Year Program: Things to Bring</a></li><li><a href="https://www.stlawu.edu/offices/residence-life/frequently-asked-questions">St. Lawrence Residence Life: Frequently Asked Questions</a></li><li><a href="https://www.stlawu.edu/documents/student-handbook">St. Lawrence University: Student Handbook 2026 to 2027</a></li><li><a href="https://www.stlawu.edu/offices/residence-life/information-new-students">St. Lawrence Residence Life: Information for New Students</a></li><li><a href="https://www.stlawu.edu/offices/first-year-program/first-year-residence-halls">St. Lawrence First-Year Program: First-Year Residence Halls</a></li><li><a href="https://www.stlawu.edu/offices/residence-life/housing-calendar-opening-and-closing-dates-residences">St. Lawrence Residence Life: Housing Calendar</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-st-lawrence-u-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "limits", "Mini fridge", "One per room, no more than 4.0 cubic feet. It must plug straight into a wall outlet, not a power strip or extension cord."], [["microwave"], "limits", "Microwave", "Small microwave ovens are allowed. Plug it straight into a wall outlet, not a power strip or extension cord."], [["coffee", "keurig"], "limits", "Coffee makers", "The handbook allows Keurig style single serve coffee makers without an exposed or external heating element. Coffee pots with external heating elements are not allowed. The bring list says to talk with your roommate about a coffee maker."], [["toaster", "air fryer", "hot plate", "grill", "panini", "waffle", "rice cooker", "crock", "cook"], "no", "Cooking appliances", "Cooking and electrical appliances for cooking are strictly prohibited in student rooms. Food preparation is allowed in kitchen areas only."], [["candle", "incense", "wax", "warmer", "potpourri"], "no", "Candles and wax warmers", "Candles, burned or unburned, incense, potpourri burners and wax warmers are not allowed."], [["heater", "space heater", "air conditioner", "ac unit"], "no", "Heaters and AC", "Space heaters are not allowed. Air conditioners are allowed only if approved for medical reasons and provided by the University."], [["electric blanket", "heating pad"], "yes", "Electric blankets", "Electric blankets and heating pads are on the handbook list of permitted items, if they are UL or ETL listed."], [["extension cord", "power strip", "surge", "adapter"], "limits", "Extension cords and power strips", "The handbook says extension cords of any kind are not permitted, but the Things to Bring page lists a UL approved 3 prong extension cord. Power strips must be UL listed, resettable and surge protected, and plugged straight into the wall."], [["lamp", "halogen", "light"], "limits", "Lamps", "Halogen lamps, sun lamps and Medusa lamps are not allowed. The bring list suggests an energy efficient desk lamp."], [["fan", "ceiling fan"], "limits", "Fans", "A fan is on the bring list. Ceiling fans are not allowed."], [["command", "tape", "poster", "tapestry", "sticker", "decal"], "limits", "Hanging things", "Command Strips are on the bring list. Tapestries may attach only to walls, and nothing may hang from ceilings, light fixtures or sprinkler pipes. Decals and stickers should not go on doors, windows, walls or ceilings."], [["loft", "bunk", "waterbed", "furniture"], "limits", "Lofts and furniture", "Student made lofts and waterbeds are not allowed, but St. Lawrence provides bed lofting materials. You may add furniture if space permits, but may not remove furniture from the room."], [["router", "printer", "wifi"], "no", "Routers and wireless printers", "Wireless routers and wireless printers are not allowed. The bring list says wireless printers interfere with campus wireless."], [["hoverboard", "e bike", "ebike", "scooter"], "no", "Hoverboards and e bikes", "Hoverboards, e bikes and battery powered micro mobility units are not allowed unless approved for medical or accessibility reasons."], [["fish", "aquarium", "pet", "dog", "cat"], "limits", "Pets", "Fish are the only pets allowed on campus, because many people have allergies."], [["dart"], "no", "Darts", "Darts and dart boards are not allowed."], [["guest", "overnight", "visitor", "sleepover"], "limits", "Guests", "Visitors are welcome, with a 72 hour limit in each 7 day period. Guests may not sleep overnight in lounges or other common spaces."], [["quiet", "noise"], "limits", "Quiet hours", "At least 11 p.m. to 8 a.m. Sunday through Thursday, and 1 a.m. to 8 a.m. Friday and Saturday. Courtesy hours apply at all times."], [["alcohol", "beer"], "limits", "Alcohol", "Students under 21 may not have or drink alcohol in rooms. Alcohol is prohibited at all times in the public areas of first-year halls."], [["vape", "smoke", "juul", "cigarette"], "no", "Smoking and vaping", "The handbook bans smoking any substance, including tobacco, marijuana, vaporizers and Juuls, in University owned indoor areas and vehicles."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "St. Lawrence", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+<script>
+(function () {
+  var c = document.querySelector("[data-movein]");
+  if (!c) return;
+  var p = c.getAttribute("data-movein").split("-");
+  var day = new Date(+p[0], p[1] - 1, +p[2]), now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var n = Math.round((day - now) / 864e5);
+  if (n > 1) c.textContent = n + " days to move-in";
+  else if (n === 1) c.textContent = "Move-in is tomorrow";
+  else if (n === 0) c.textContent = "Move-in is today";
+  else { c.textContent = c.getAttribute("data-stamp"); c.className = "sample quiet"; c.removeAttribute("title"); }
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my student have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The handbook says undergraduates must live in University housing while enrolled, unless they have commuter status. Students who will be over 24 as of September 1 are not held to it."}}, {"@type": "Question", "name": "Where do first-year students live?", "acceptedAnswer": {"@type": "Answer", "text": "Rebert Hall primarily houses first-year students. The first-year halls page also lists Lee Hall and Whitman Hall."}}, {"@type": "Question", "name": "Do halls close over breaks?", "acceptedAnswer": {"@type": "Answer", "text": "The pages differ. The FAQ says residences close at 5 p.m. Friday for Thanksgiving, Winter and Spring Breaks, and the 2026 to 2027 housing calendar shows closings for those breaks. The handbook says residential buildings do not officially close for fall, Thanksgiving, mid-winter or spring break. All agree halls are closed over Winter Break. The calendar lists Spring Break housing at $29 a day or $203 a week."}}, {"@type": "Question", "name": "Can first-year students bring a car?", "acceptedAnswer": {"@type": "Answer", "text": "The FAQ says St. Lawrence allows all students to bring cars. Students pay a non refundable fee and get a permit for an assigned lot."}}, {"@type": "Question", "name": "When is move-in?", "acceptedAnswer": {"@type": "Answer", "text": "For fall 2026, new students arrived Saturday, August 22, and all residence halls opened Monday, August 24. St. Lawrence has not posted 2027 dates."}}, {"@type": "Question", "name": "Can you bring a mini fridge to St. Lawrence?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. One per room, no more than 4.0 cubic feet. It must plug straight into a wall outlet, not a power strip or extension cord."}}, {"@type": "Question", "name": "Can you bring a microwave to St. Lawrence?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Small microwave ovens are allowed. Plug it straight into a wall outlet, not a power strip or extension cord."}}, {"@type": "Question", "name": "Can you bring coffee makers to St. Lawrence?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The handbook allows Keurig style single serve coffee makers without an exposed or external heating element. Coffee pots with external heating elements are not allowed. The bring list says to talk with your roommate about a coffee maker."}}, {"@type": "Question", "name": "Cooking appliances at St. Lawrence: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Cooking and electrical appliances for cooking are strictly prohibited in student rooms. Food preparation is allowed in kitchen areas only."}}, {"@type": "Question", "name": "Can you bring candles and wax warmers to St. Lawrence?", "acceptedAnswer": {"@type": "Answer", "text": "No. Candles, burned or unburned, incense, potpourri burners and wax warmers are not allowed."}}, {"@type": "Question", "name": "Heaters and AC at St. Lawrence: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Space heaters are not allowed. Air conditioners are allowed only if approved for medical reasons and provided by the University."}}, {"@type": "Question", "name": "Can you bring electric blankets to St. Lawrence?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Electric blankets and heating pads are on the handbook list of permitted items, if they are UL or ETL listed."}}, {"@type": "Question", "name": "Can you bring extension cords and power strips to St. Lawrence?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The handbook says extension cords of any kind are not permitted, but the Things to Bring page lists a UL approved 3 prong extension cord. Power strips must be UL listed, resettable and surge protected, and plugged straight into the wall."}}, {"@type": "Question", "name": "Can you bring lamps to St. Lawrence?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Halogen lamps, sun lamps and Medusa lamps are not allowed. The bring list suggests an energy efficient desk lamp."}}, {"@type": "Question", "name": "Can you bring fans to St. Lawrence?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A fan is on the bring list. Ceiling fans are not allowed."}}, {"@type": "Question", "name": "Hanging things at St. Lawrence: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Command Strips are on the bring list. Tapestries may attach only to walls, and nothing may hang from ceilings, light fixtures or sprinkler pipes. Decals and stickers should not go on doors, windows, walls or ceilings."}}, {"@type": "Question", "name": "Lofts and furniture at St. Lawrence: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Student made lofts and waterbeds are not allowed, but St. Lawrence provides bed lofting materials. You may add furniture if space permits, but may not remove furniture from the room."}}, {"@type": "Question", "name": "Can you bring routers and wireless printers to St. Lawrence?", "acceptedAnswer": {"@type": "Answer", "text": "No. Wireless routers and wireless printers are not allowed. The bring list says wireless printers interfere with campus wireless."}}, {"@type": "Question", "name": "Can you bring hoverboards and e bikes to St. Lawrence?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hoverboards, e bikes and battery powered micro mobility units are not allowed unless approved for medical or accessibility reasons."}}, {"@type": "Question", "name": "Are pets allowed at St. Lawrence?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Fish are the only pets allowed on campus, because many people have allergies."}}, {"@type": "Question", "name": "Can you bring darts to St. Lawrence?", "acceptedAnswer": {"@type": "Answer", "text": "No. Darts and dart boards are not allowed."}}, {"@type": "Question", "name": "Guests at St. Lawrence: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Visitors are welcome, with a 72 hour limit in each 7 day period. Guests may not sleep overnight in lounges or other common spaces."}}, {"@type": "Question", "name": "Quiet hours at St. Lawrence: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "At least 11 p.m. to 8 a.m. Sunday through Thursday, and 1 a.m. to 8 a.m. Friday and Saturday. Courtesy hours apply at all times."}}, {"@type": "Question", "name": "Alcohol at St. Lawrence: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Students under 21 may not have or drink alcohol in rooms. Alcohol is prohibited at all times in the public areas of first-year halls."}}, {"@type": "Question", "name": "Smoking and vaping at St. Lawrence: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "The handbook bans smoking any substance, including tobacco, marijuana, vaporizers and Juuls, in University owned indoor areas and vehicles."}}]}</script>

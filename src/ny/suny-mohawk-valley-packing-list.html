@@ -1,0 +1,513 @@
+<title>MVCC Dorm Packing List</title>
+<meta name="description" content="The MVCC dorm packing list: bed size, what to bring and what is banned in Mohawk Valley Community College residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Mohawk Valley Community College: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.sample { white-space: nowrap; }
+.brand b { white-space: nowrap; }
+.brand { flex-wrap: wrap; }
+@media (max-width: 430px) { .sample { font-size: 0.62rem; letter-spacing: 0.04em; padding: 3px 6px; } }
+a.sample { text-decoration: none; }
+a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
+.sample.quiet { background: transparent; color: var(--band-muted); box-shadow: inset 0 0 0 1px var(--band-muted); font-weight: 600; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample quiet">Rules checked Nov 2026</span></div>
+    <h1>What to pack for <em>Mohawk Valley Community College</em></h1>
+    <p class="lede">The MVCC dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against MVCC&#x27;s What to Bring page and its Residence Hall eHandbook on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against MVCC housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">MVCC dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>The What to Bring page asks for Twin Extra Long sheets for a 36 by 80 inch mattress.</small></dd></div><div><dt>Fridge</dt><dd>Up to 3.2 cu ft<small>Personal fridges must be UL approved and no larger than 3.2 cubic feet, two per room at most. MVCC recommends 1.6 or 1.7 cubic feet.</small></dd></div><div><dt>Microwave</dt><dd>Not in bedrooms<small>Fire code bars microwaves in bedrooms. Each hall has common area microwaves, and a Bellamy suite may register one of 1.1 cubic feet for its gathering room.</small></dd></div><div><dt>Hanging things</dt><dd>Paper only, 50%<small>Only paper wall decorations, covering no more than half of any wall. Use Fun Tack or Command type products on doors, never nails, tacks or stickers.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Small fish only<small>Fish only, in a tank of 2.5 gallons or less with no heater, filter or special light. Emotional support animals go through Residence Life.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Each room has a bed, dresser, desk, chair, wardrobe, ceiling light and WiFi. Each complex has a cable TV lounge, and laundry is free.</p>
+    <p class="src">Source: <a href="https://mvcc.edu/housing/">MVCC: Housing and Residence Life</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Utica: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>30° high, 13° low</dd></div><div><dt>July</dt><dd>81° high</dd></div><div><dt>Snow</dt><dd>101.8 inches a year</dd></div><div><dt>Rain</dt><dd>44 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for the Utica climate table (1991 to 2020 normals), the table used here for Utica, as listed in <a href="https://en.wikipedia.org/wiki/Utica,_New_York">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">MVCC rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Breaks</dt><dd>Open some breaks<small>The halls stay open for Thanksgiving and spring break. Students have no access during other breaks, and leaving without shutting down the room brings a $25 fine.</small></dd></div><div><dt>Mail</dt><dd>Own mailbox<small>Each student gets a mailbox. Mail comes Monday through Friday by 3 p.m., and packages must be picked up within a week.</small></dd></div><div><dt>Laundry</dt><dd>Free<small>The eHandbook calls it a free laundry program.</small></dd></div><div><dt>Kitchen</dt><dd>Bellamy Hall<small>A Bellamy Hall kitchen with an air fryer, rice cooker and toaster is open to residents until 11 p.m.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.mvcc.edu/student-handbook/residence-halls/facilities-services.php">MVCC eHandbook: Amenities and Services</a>, <a href="https://www.mvcc.edu/student-handbook/residence-halls/leaving.php">MVCC eHandbook: Leaving the Residence Halls</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">MVCC page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for MVCC.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to MVCC?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="air fryer">Air fryer</button><button type="button" id="chip-3" data-q="coffee maker">Coffee maker</button><button type="button" id="chip-4" data-q="string lights">String lights</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from MVCC's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Prohibited items</h2>
+    <ul class="banned"><li>E-bikes, e-scooters, hoverboards, Segways and other lithium ion battery devices</li><li>Wireless routers</li><li>Standard household extension cords and plug adapters</li><li>Microwaves in student bedrooms</li><li>Heat producing cooking appliances such as hot plates and air fryers</li><li>Candles and incense</li></ul><details class="fold"><summary>Show all 20</summary><ul class="banned"><li>Halogen and lava lamps</li><li>Non-LED holiday lights</li><li>Electric blankets and heating pads</li><li>Space heaters and air conditioners</li><li>Irons and hair tools without auto shut off</li><li>Duct tape</li><li>Cinder blocks, waterbeds and bed risers over 8 inches</li><li>Loft beds not built by maintenance</li><li>Real Christmas trees and snow spray</li><li>Outdoor furniture, weightlifting equipment and dartboards</li><li>BBQ grills</li><li>Firearms, fireworks and utility knives over 3 inches</li><li>Alcohol containers and cannabis paraphernalia</li><li>Pets, except small fish</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Coffee makers and kettles</h3><p>Single use coffee makers like a Keurig and electric kettles that only heat water are allowed, plugged straight into a wall outlet with nothing within 6 inches.</p></div>
+    <p class="note">Unauthorized items are confiscated until the resident leaves the halls, with a $25 fine for a microwave and $10 for other items. Staff may enter rooms without notice for health and safety.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>An air fryer, toaster or hot plate.</b> <span>Heat producing cooking appliances are prohibited in rooms. Bellamy Hall has a kitchen with an air fryer, rice cooker and toaster.</span></li><li><b>A microwave for the bedroom.</b> <span>Fire code bars them, and the fine is $25.</span></li><li><b>Non-LED holiday lights.</b> <span>Only LED decorative lights are allowed.</span></li><li><b>A space heater or air conditioner.</b> <span>Both are prohibited.</span></li><li><b>Cinder blocks.</b> <span>Beds are raised by design. Use real risers up to 8 inches instead.</span></li><li><b>An e-bike, e-scooter or hoverboard.</b> <span>Lithium ion battery devices are banned.</span></li><li><b>Duct tape.</b> <span>On the banned list.</span></li></ul></details>
+    <p class="src">Source: <a href="https://mvcc.edu/housing/">MVCC: Housing and Residence Life</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to MVCC</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets and pillowcases</b><span>The mattress is 36 by 80 inches, Twin Extra Long. <a href="https://mvcc.edu/housing/what-to-bring.php">See MVCC&#x27;s What to Bring page</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits MVCC rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Mattress pad</b><span>On the linens list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits MVCC rules</span><b>Twin XL mattress pad</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Pillows, blankets and a comforter</b><span>On the linens list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>Power strip that meets MVCC specs</b><span>Needs over current protection, a 14 gauge cord, 15 amps and UL or ETL approval.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits MVCC rules</span><b>Power strip 15 amp 14 gauge UL listed</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Fan</b><span>On the electronics list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits MVCC rules</span><b>Desk fan</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Alarm clock, chargers and headphones</b><span>On the electronics list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Computer</b><span>On the electronics list. A desktop needs a wireless card.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-8"><div><b>Mini fridge, 1.6 to 1.7 cubic feet</b><span>MVCC recommends this size. The limit is 3.2 cubic feet.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits MVCC rules</span><b>Mini fridge 1.7 cu ft</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Single use coffee maker or electric kettle</b><span>Allowed if it only heats water and has auto shut off.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits MVCC rules</span><b>Electric kettle with auto shut off</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Iron with auto shut off</b><span>On the appliance list. Auto shut off is required.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits MVCC rules</span><b>Iron with auto shut off</b><button type="button" class="shop" id="shop-l10">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-11"><div><b>Shower caddy and shower shoes</b><span>On the toiletries list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Towels and washcloths</b><span>On the linens list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Laundry supplies</b><span>On the household list. Laundry is free.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-14"><div><b>Command Strips</b><span>Required for LED lights and allowed on doors.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Command strips</b><button type="button" class="shop" id="shop-l14">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-15"><div><b>LED decorative lights</b><span>Only LED lights are allowed, and not daisy chained.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>LED string lights</b><button type="button" class="shop" id="shop-l15">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Room safe</b><span>MVCC highly recommends one for documents and valuables.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits MVCC rules</span><b>Small security safe with cable</b><button type="button" class="shop" id="shop-l16">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-17"><div><b>Padlock</b><span>On the household list, for a dresser or closet.</span></div></label></li>
+<li><label><input type="checkbox" id="i-18"><div><b>Small rug, hangers and storage containers</b><span>All are on the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-19"><div><b>Kitchenware</b><span>On the household list.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Plug kettles and other small appliances straight into the wall, and keep 6 inches clear around them. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Up to 3.2 cu ft. Decide who brings it.</span></li><li><b>The microwave.</b> <span>Not in bedrooms. Leave it off both lists.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Mohawk+Valley+Community+College">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Mohawk+Valley+Community+College">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable MVCC checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every MVCC checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">MVCC move-in questions</h2>
+    <div><details id="faq-0"><summary>What are the residence halls?</summary><p>The FAQ names the North Halls (Butterfield and Penfield), the South Halls (Huntington and Daugherty) and Bellamy Hall. Quad singles are 10 by 15 feet, and Bellamy suite doubles are 10.5 by 14.5 feet.</p></details><details id="faq-1"><summary>What does it cost?</summary><p>The costs page lists $3,595 a semester for a double and $4,195 for a single. Resident Gold, the default meal plan, is $2,720 a semester. There is a $100 damage deposit, a $45 first semester orientation fee and a $35 social programming fee each semester.</p></details><details id="faq-2"><summary>When is move-in?</summary><p>For fall 2026, new students moved in Sunday, August 23. Fall 2027 dates are not posted yet.</p></details><details id="faq-3"><summary>Do the halls close for breaks?</summary><p>The halls stay open for Thanksgiving and spring break. Students have no hall access during other breaks.</p></details><details id="faq-4"><summary>How does mail work?</summary><p>Each student gets a mailbox. Mail comes Monday through Friday by 3 p.m., and packages must be picked up within a week or they go back.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">MVCC dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 19 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to MVCC?</summary><p>Yes, with limits. UL approved and no larger than 3.2 cubic feet, two per room at most. MVCC recommends 1.6 or 1.7 cubic feet.</p></details><details id="qa-1"><summary>Can you bring a microwave to MVCC?</summary><p>Yes, with limits. Not allowed in bedrooms. Each hall has common area microwaves. A Bellamy suite may register one of 1.1 cubic feet for its gathering room.</p></details><details id="qa-2"><summary>Can you bring air fryers and hot plates to MVCC?</summary><p>No. Any heat producing cooking appliance is prohibited in the rooms. The Bellamy Hall kitchen has an air fryer, rice cooker and toaster for residents.</p></details><details id="qa-3"><summary>Coffee maker and kettle at MVCC: what are the rules?</summary><p>Single use coffee makers and kettles that only heat water are allowed. Plug them straight into the wall, with nothing within 6 inches.</p></details><details id="qa-4"><summary>Can you hang string lights at MVCC?</summary><p>Yes, with limits. Only LED decorative lights, hung with Command Strips or fun tack and not daisy chained. Non-LED holiday lights are prohibited.</p></details><details id="qa-5"><summary>Halogen and lava lamps at MVCC: what are the rules?</summary><p>Both are prohibited. Ceiling lights must stay working.</p></details><details id="qa-6"><summary>Can you bring candles and incense to MVCC?</summary><p>No. Prohibited. Possession brings a warning and then a $10 fine, and burning one brings a $50 fine.</p></details><details id="qa-7"><summary>Can you bring heaters, AC units and heating pads to MVCC?</summary><p>No. Space heaters, air conditioners, electric blankets and heating pads are prohibited.</p></details><details id="qa-8"><summary>Can you bring power strips to MVCC?</summary><p>Yes, with limits. Only power strips or towers with over current protection, a 14 gauge cord, 15 amps and UL or ETL approval. Household extension cords and adapters are not allowed.</p></details><details id="qa-9"><summary>Hanging things at MVCC: what are the rules?</summary><p>Only paper wall decorations, up to half of any wall. Fun Tack or Command type products on doors. No nails, tacks, stickers or duct tape.</p></details><details id="qa-10"><summary>Can you hang curtains or a tapestry at MVCC?</summary><p>Yes, with limits. Not allowed unless they meet New York State Fire Code 807.3.</p></details><details id="qa-11"><summary>Can you bring bed risers and lofts to MVCC?</summary><p>Yes, with limits. Real bed risers up to 8 inches are allowed. No cinder blocks or homemade lofts, and only maintenance may bunk beds.</p></details><details id="qa-12"><summary>Can you bring irons and hair tools to MVCC?</summary><p>Yes, with limits. Allowed only with auto shut off.</p></details><details id="qa-13"><summary>Room safe at MVCC: what are the rules?</summary><p>Recommended for important papers and valuables, cabled to the bed frame.</p></details><details id="qa-14"><summary>Can you bring E-bikes and hoverboards to MVCC?</summary><p>No. E-bikes, e-scooters, hoverboards and other lithium ion battery devices are banned.</p></details><details id="qa-15"><summary>Can you bring wireless routers to MVCC?</summary><p>No. Banned. The halls have WiFi from Spectrum.</p></details><details id="qa-16"><summary>Are pets allowed at MVCC?</summary><p>Yes, with limits. Fish only, in a 2.5 gallon or smaller tank with no heater, filter or light. An approved emotional support animal is not counted as a pet.</p></details><details id="qa-17"><summary>Guests at MVCC: what are the rules?</summary><p>Visitors leave by 10 p.m. After that a guest needs a Guest Pass, valid up to 72 hours. Up to two guests at a time.</p></details><details id="qa-18"><summary>Smoking, vaping and cannabis at MVCC: what are the rules?</summary><p>The campus is smoke, tobacco and vape free, and cannabis is prohibited in the halls.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Mohawk Valley Community College's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>MVCC&#x27;s costs page shows no academic year and was last updated 9/8/26, so confirm current rates. It lists Resident Gold as the default meal plan but does not say a meal plan is required. The pages read do not cover first year cars or parking, and they describe the Utica campus halls only; the Rome (Griffiss) housing page was not checked.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>AADA New York</li><li>Adelphi</li><li>ACPHS</li><li>Alfred</li><li>Bard</li><li>Barnard</li><li>Binghamton</li><li>UB</li><li>Canisius</li><li>CIA</li><li>Clarkson</li><li>Colgate</li><li>Columbia</li><li>Cooper Union</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Mohawk Valley Community College. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://mvcc.edu/housing/">MVCC: Housing and Residence Life</a></li><li><a href="https://mvcc.edu/housing/what-to-bring.php">MVCC: What to Bring</a></li><li><a href="https://mvcc.edu/housing/future-students-faq.php">MVCC: FAQs for Future Students</a></li><li><a href="https://mvcc.edu/housing/costs.php">MVCC: Housing Costs</a></li><li><a href="https://www.mvcc.edu/student-handbook/residence-halls/rooms.php">MVCC eHandbook: Room Decoration and Safety Codes</a></li><li><a href="https://www.mvcc.edu/student-handbook/residence-halls/regulations.php">MVCC eHandbook: Residence Hall Regulations</a></li><li><a href="https://www.mvcc.edu/student-handbook/residence-halls/community-living.php">MVCC eHandbook: Community Living Standards</a></li><li><a href="https://www.mvcc.edu/student-handbook/residence-halls/facilities-services.php">MVCC eHandbook: Amenities and Services</a></li><li><a href="https://www.mvcc.edu/student-handbook/residence-halls/leaving.php">MVCC eHandbook: Leaving the Residence Halls</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-suny-mohawk-valley-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "limits", "Mini fridge", "UL approved and no larger than 3.2 cubic feet, two per room at most. MVCC recommends 1.6 or 1.7 cubic feet."], [["microwave"], "limits", "Microwave", "Not allowed in bedrooms. Each hall has common area microwaves. A Bellamy suite may register one of 1.1 cubic feet for its gathering room."], [["air fryer", "hot plate", "toaster", "rice cooker", "grill"], "no", "Air fryers and hot plates", "Any heat producing cooking appliance is prohibited in the rooms. The Bellamy Hall kitchen has an air fryer, rice cooker and toaster for residents."], [["coffee", "keurig", "kettle"], "limits", "Coffee maker and kettle", "Single use coffee makers and kettles that only heat water are allowed. Plug them straight into the wall, with nothing within 6 inches."], [["string light", "fairy light", "led", "christmas light"], "limits", "String lights", "Only LED decorative lights, hung with Command Strips or fun tack and not daisy chained. Non-LED holiday lights are prohibited."], [["lamp", "halogen", "lava"], "no", "Halogen and lava lamps", "Both are prohibited. Ceiling lights must stay working."], [["candle", "incense", "wax"], "no", "Candles and incense", "Prohibited. Possession brings a warning and then a $10 fine, and burning one brings a $50 fine."], [["heater", "space heater", "air conditioner", "electric blanket", "heating pad"], "no", "Heaters, AC units and heating pads", "Space heaters, air conditioners, electric blankets and heating pads are prohibited."], [["extension", "power strip", "surge", "outlet", "adapter"], "limits", "Power strips", "Only power strips or towers with over current protection, a 14 gauge cord, 15 amps and UL or ETL approval. Household extension cords and adapters are not allowed."], [["command", "tape", "tack", "poster", "hang", "nail"], "limits", "Hanging things", "Only paper wall decorations, up to half of any wall. Fun Tack or Command type products on doors. No nails, tacks, stickers or duct tape."], [["tapestry", "tapestries", "curtain"], "limits", "Curtains and tapestries", "Not allowed unless they meet New York State Fire Code 807.3."], [["riser", "loft", "cinder", "bunk"], "limits", "Bed risers and lofts", "Real bed risers up to 8 inches are allowed. No cinder blocks or homemade lofts, and only maintenance may bunk beds."], [["iron", "straightener", "curling"], "limits", "Irons and hair tools", "Allowed only with auto shut off."], [["safe", "lock box"], "yes", "Room safe", "Recommended for important papers and valuables, cabled to the bed frame."], [["hoverboard", "scooter", "e-bike", "segway"], "no", "E-bikes and hoverboards", "E-bikes, e-scooters, hoverboards and other lithium ion battery devices are banned."], [["router", "wifi"], "no", "Wireless routers", "Banned. The halls have WiFi from Spectrum."], [["pet", "dog", "cat", "fish", "esa", "emotional support"], "limits", "Pets", "Fish only, in a 2.5 gallon or smaller tank with no heater, filter or light. An approved emotional support animal is not counted as a pet."], [["guest", "visit", "visitor", "overnight"], "limits", "Guests", "Visitors leave by 10 p.m. After that a guest needs a Guest Pass, valid up to 72 hours. Up to two guests at a time."], [["smok", "vape", "cannabis"], "no", "Smoking, vaping and cannabis", "The campus is smoke, tobacco and vape free, and cannabis is prohibited in the halls."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "MVCC", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+<script>
+(function () {
+  var c = document.querySelector("[data-movein]");
+  if (!c) return;
+  var p = c.getAttribute("data-movein").split("-");
+  var day = new Date(+p[0], p[1] - 1, +p[2]), now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var n = Math.round((day - now) / 864e5);
+  if (n > 1) c.textContent = n + " days to move-in";
+  else if (n === 1) c.textContent = "Move-in is tomorrow";
+  else if (n === 0) c.textContent = "Move-in is today";
+  else { c.textContent = c.getAttribute("data-stamp"); c.className = "sample quiet"; c.removeAttribute("title"); }
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the residence halls?", "acceptedAnswer": {"@type": "Answer", "text": "The FAQ names the North Halls (Butterfield and Penfield), the South Halls (Huntington and Daugherty) and Bellamy Hall. Quad singles are 10 by 15 feet, and Bellamy suite doubles are 10.5 by 14.5 feet."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The costs page lists $3,595 a semester for a double and $4,195 for a single. Resident Gold, the default meal plan, is $2,720 a semester. There is a $100 damage deposit, a $45 first semester orientation fee and a $35 social programming fee each semester."}}, {"@type": "Question", "name": "When is move-in?", "acceptedAnswer": {"@type": "Answer", "text": "For fall 2026, new students moved in Sunday, August 23. Fall 2027 dates are not posted yet."}}, {"@type": "Question", "name": "Do the halls close for breaks?", "acceptedAnswer": {"@type": "Answer", "text": "The halls stay open for Thanksgiving and spring break. Students have no hall access during other breaks."}}, {"@type": "Question", "name": "How does mail work?", "acceptedAnswer": {"@type": "Answer", "text": "Each student gets a mailbox. Mail comes Monday through Friday by 3 p.m., and packages must be picked up within a week or they go back."}}, {"@type": "Question", "name": "Can you bring a mini fridge to MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. UL approved and no larger than 3.2 cubic feet, two per room at most. MVCC recommends 1.6 or 1.7 cubic feet."}}, {"@type": "Question", "name": "Can you bring a microwave to MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Not allowed in bedrooms. Each hall has common area microwaves. A Bellamy suite may register one of 1.1 cubic feet for its gathering room."}}, {"@type": "Question", "name": "Can you bring air fryers and hot plates to MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Any heat producing cooking appliance is prohibited in the rooms. The Bellamy Hall kitchen has an air fryer, rice cooker and toaster for residents."}}, {"@type": "Question", "name": "Coffee maker and kettle at MVCC: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Single use coffee makers and kettles that only heat water are allowed. Plug them straight into the wall, with nothing within 6 inches."}}, {"@type": "Question", "name": "Can you hang string lights at MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only LED decorative lights, hung with Command Strips or fun tack and not daisy chained. Non-LED holiday lights are prohibited."}}, {"@type": "Question", "name": "Halogen and lava lamps at MVCC: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Both are prohibited. Ceiling lights must stay working."}}, {"@type": "Question", "name": "Can you bring candles and incense to MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prohibited. Possession brings a warning and then a $10 fine, and burning one brings a $50 fine."}}, {"@type": "Question", "name": "Can you bring heaters, AC units and heating pads to MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Space heaters, air conditioners, electric blankets and heating pads are prohibited."}}, {"@type": "Question", "name": "Can you bring power strips to MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only power strips or towers with over current protection, a 14 gauge cord, 15 amps and UL or ETL approval. Household extension cords and adapters are not allowed."}}, {"@type": "Question", "name": "Hanging things at MVCC: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Only paper wall decorations, up to half of any wall. Fun Tack or Command type products on doors. No nails, tacks, stickers or duct tape."}}, {"@type": "Question", "name": "Can you hang curtains or a tapestry at MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Not allowed unless they meet New York State Fire Code 807.3."}}, {"@type": "Question", "name": "Can you bring bed risers and lofts to MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Real bed risers up to 8 inches are allowed. No cinder blocks or homemade lofts, and only maintenance may bunk beds."}}, {"@type": "Question", "name": "Can you bring irons and hair tools to MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Allowed only with auto shut off."}}, {"@type": "Question", "name": "Room safe at MVCC: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Recommended for important papers and valuables, cabled to the bed frame."}}, {"@type": "Question", "name": "Can you bring E-bikes and hoverboards to MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "No. E-bikes, e-scooters, hoverboards and other lithium ion battery devices are banned."}}, {"@type": "Question", "name": "Can you bring wireless routers to MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "No. Banned. The halls have WiFi from Spectrum."}}, {"@type": "Question", "name": "Are pets allowed at MVCC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Fish only, in a 2.5 gallon or smaller tank with no heater, filter or light. An approved emotional support animal is not counted as a pet."}}, {"@type": "Question", "name": "Guests at MVCC: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Visitors leave by 10 p.m. After that a guest needs a Guest Pass, valid up to 72 hours. Up to two guests at a time."}}, {"@type": "Question", "name": "Smoking, vaping and cannabis at MVCC: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "The campus is smoke, tobacco and vape free, and cannabis is prohibited in the halls."}}]}</script>

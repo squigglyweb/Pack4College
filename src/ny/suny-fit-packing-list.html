@@ -1,0 +1,510 @@
+<title>FIT Dorm Packing List</title>
+<meta name="description" content="The FIT dorm packing list: bed size, what to bring and what is banned in Fashion Institute of Technology residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Fashion Institute of Technology: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.sample { white-space: nowrap; }
+.brand b { white-space: nowrap; }
+.brand { flex-wrap: wrap; }
+@media (max-width: 430px) { .sample { font-size: 0.62rem; letter-spacing: 0.04em; padding: 3px 6px; } }
+a.sample { text-decoration: none; }
+a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
+.sample.quiet { background: transparent; color: var(--band-muted); box-shadow: inset 0 0 0 1px var(--band-muted); font-weight: 600; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample quiet">Rules checked Nov 2026</span></div>
+    <h1>What to pack for <em>Fashion Institute of Technology</em></h1>
+    <p class="lede">The FIT dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against FIT&#x27;s What to Bring list, its 2026 to 2027 Undergraduate Catalog and its Residence Halls Tech Guide on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against FIT housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">FIT dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin<small>The undated What to Bring list asks for standard twin size sheets.</small></dd></div><div><dt>Fridge</dt><dd>Traditional rooms<small>The list puts a refrigerator on the bring list for traditional rooms. It gives no size limit.</small></dd></div><div><dt>Microwave</dt><dd>Check your room type<small>The list marks a microwave as apartment only, and also lists a microwave oven for traditional rooms.</small></dd></div><div><dt>Fans</dt><dd>No window fans<small>Fans are on the bring list, but window fans are prohibited.</small></dd></div></dl><details class="fold"><summary>Show all 5 quick facts</summary><dl class="facts"><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">FIT has four residence halls with traditional rooms and apartments, all with laundry facilities and wireless internet. Traditional rooms have shared bathrooms. The pages read here do not list the furniture in each room.</p>
+    <p class="src">Source: <a href="https://www.fitnyc.edu/files/pdfs/What_to_Bring.pdf">FIT: What to Bring (PDF)</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Manhattan: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>40° high, 28° low</dd></div><div><dt>July</dt><dd>85° high</dd></div><div><dt>Snow</dt><dd>29.8 inches a year</dd></div><div><dt>Rain</dt><dd>50 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for the Central Park station (1991 to 2020 normals), the table used here for Manhattan, as listed in <a href="https://en.wikipedia.org/wiki/New_York_City">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">FIT rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Security</dt><dd>24 hour lobby officer<small>A security officer is posted in each residence hall lobby 24 hours a day when the halls are open.</small></dd></div><div><dt>Laundry</dt><dd>In every hall<small>All four residence halls have laundry facilities.</small></dd></div><div><dt>Internet</dt><dd>Wi-Fi and Ethernet<small>FITAIR is in each hall, and there is an Ethernet jack for each resident.</small></dd></div><div><dt>Printing</dt><dd>Kaufman Cyber Lounge<small>The Cyber Lounge in Kaufman Hall has one pay for print station.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://catalog.fitnyc.edu/undergraduate/enrollmentmanagementandstudentsuccess/services/">FIT Catalog: Student Services, Residential Life</a>, <a href="https://it.fitnyc.edu/residence-halls-tech-guide/">FIT Information Technology: Residence Halls Tech Guide</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">FIT page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for FIT.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to FIT?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="coffee maker">Coffee maker</button><button type="button" id="chip-3" data-q="fan">Fan</button><button type="button" id="chip-4" data-q="printer">Printer</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from FIT's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">What to leave at home</h2>
+    <ul class="banned"><li>Window fans</li><li>Halogen lamps, sun lamps and heat lamps</li><li>Candles and incense</li><li>Portable heaters</li><li>Amplified instruments and drum sets</li><li>Weapons, explosives and fireworks</li></ul><details class="fold"><summary>Show all 9</summary><ul class="banned"><li>Alcohol, drugs, illegal substances and paraphernalia</li><li>Tobacco (the halls are alcohol, drug and tobacco free)</li><li>Wireless printers, which the tech guide says cannot be used at FIT</li></ul></details><ul hidden></ul>
+    
+    <p class="note">FIT&#x27;s Guide to Living on Campus holds the full rules, but its text did not load for this page. Check it before packing anything not on the bring list.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A window fan.</b> <span>Window fans are prohibited.</span></li><li><b>A halogen or heat lamp.</b> <span>Listed as a fire hazard.</span></li><li><b>Candles or incense.</b> <span>Listed as fire hazards.</span></li><li><b>A portable heater.</b> <span>Listed as a fire hazard.</span></li><li><b>A wireless printer.</b> <span>The tech guide says it cannot be used at FIT.</span></li><li><b>A drum set or amplified instrument.</b> <span>On the leave at home list.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.fitnyc.edu/files/pdfs/What_to_Bring.pdf">FIT: What to Bring (PDF)</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to FIT</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Standard twin sheets, blanket, pillow and pillowcase</b><span>The undated list asks for standard twin size linens.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Twin sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-2"><div><b>Ethernet cord</b><span>Each resident has an Ethernet jack, and many game consoles need a wired connection. <a href="https://it.fitnyc.edu/residence-halls-tech-guide/">See FIT&#x27;s Residence Halls Tech Guide</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits FIT rules</span><b>Ethernet cable</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>Non halogen lamp</b><span>On the bring list. Halogen lamps are fire hazards.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits FIT rules</span><b>LED desk lamp</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Alarm clock</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Headphones</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Fan, not a window fan</b><span>Fans are on the list, but window fans are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Desk fan</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-7"><div><b>Refrigerator for a traditional room</b><span>On the list for traditional rooms. No size limit is given.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Mini fridge</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Coffee maker for a traditional room</b><span>On the list for traditional rooms.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Coffee maker</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-9"><div><b>Towels and shower shoes</b><span>Both are on the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Shower caddy and toiletries</b><span>Traditional rooms share bathrooms.</span></div></label></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Laundry bag</b><span>On the bring list. Every hall has laundry facilities.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-12"><div><b>Clothes hangers and a mirror</b><span>Both are on the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Wastebasket and cleaning supplies</b><span>Both are on the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Iron</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Pots, pans, dishes and flatware</b><span>On the list for apartment residents.</span></div></label></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Flashlight</b><span>On the emergency bag list.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Check your room type before you shop. The list is different for apartments and traditional rooms. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>Traditional rooms. Check your own hall, then decide who brings it.</span></li><li><b>The microwave.</b> <span>Check your room type. Decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Fashion+Institute+of+Technology">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Fashion+Institute+of+Technology">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable FIT checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every FIT checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">FIT move-in questions</h2>
+    <div><details id="faq-0"><summary>What are the residence halls?</summary><p>The 2026 to 2027 catalog lists Alumni Hall (quad apartments), Coed Hall (traditional doubles and triples and some apartments), Nagler Hall (female only, mostly traditional doubles without air conditioning) and Kaufman Hall (mostly double apartments).</p></details><details id="faq-1"><summary>What does it cost?</summary><p>The 2026 to 2027 catalog lists typical charges as of spring 2026 of $5,181 to $5,925 a semester for traditional rooms and $7,245 to $8,343 for apartments and suites. A $500 nonrefundable deposit is due with the housing application.</p></details><details id="faq-2"><summary>Is a meal plan required?</summary><p>The catalog says it two ways. One section says meal plans are required for all students in college housing. The housing rates section says they are required for new students, optional for returning students, and required in traditional rooms.</p></details><details id="faq-3"><summary>Who can live on campus?</summary><p>All matriculated, full time students may apply for FIT housing.</p></details><details id="faq-4"><summary>How does internet work?</summary><p>FITAIR Wi-Fi is in each hall, and each resident has an Ethernet jack. Wireless printers cannot be used, and Kaufman Hall has a pay for print station.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">FIT dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 15 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to FIT?</summary><p>Only in some housing. The What to Bring list puts a refrigerator on the list for traditional rooms. It gives no size limit.</p></details><details id="qa-1"><summary>Can you bring a microwave to FIT?</summary><p>Only in some housing. The list marks a microwave as apartment only, and also lists a microwave oven for traditional rooms. Check with Residential Life for your room.</p></details><details id="qa-2"><summary>Can you bring a coffee maker to FIT?</summary><p>Only in some housing. Coffee makers are on the list for traditional rooms.</p></details><details id="qa-3"><summary>Can you bring fans to FIT?</summary><p>Yes, with limits. Fans are on the bring list, but window fans are prohibited.</p></details><details id="qa-4"><summary>Can you bring lamps to FIT?</summary><p>Yes, with limits. A non halogen lamp is on the bring list. Halogen lamps, sun lamps and heat lamps are listed as fire hazards.</p></details><details id="qa-5"><summary>Can you bring candles and incense to FIT?</summary><p>No. Both are listed as fire hazards to leave at home.</p></details><details id="qa-6"><summary>Can you bring portable heaters to FIT?</summary><p>No. Portable heaters are listed as fire hazards to leave at home.</p></details><details id="qa-7"><summary>Can you bring amplified instruments to FIT?</summary><p>No. Amplified instruments and drum sets are on the leave at home list.</p></details><details id="qa-8"><summary>Can you bring wireless printers to FIT?</summary><p>No. The tech guide says wireless printers cannot be used at FIT. Kaufman Hall has a pay for print station.</p></details><details id="qa-9"><summary>Can you bring game consoles to FIT?</summary><p>Yes, with limits. Most consoles do not support the network standard FIT uses, so they need a wired connection. Each resident has an Ethernet jack.</p></details><details id="qa-10"><summary>Can you bring a TV to FIT?</summary><p>Yes, with limits. A coaxial cable and cable splitter are on the bring list. The tech guide points smart TVs to its wired network instructions.</p></details><details id="qa-11"><summary>Visitors at FIT: what are the rules?</summary><p>Visitors must show photo ID and be signed in by a resident. Lobby security holds the ID until the visitor leaves.</p></details><details id="qa-12"><summary>Alcohol and drugs at FIT: what are the rules?</summary><p>The residence halls are 100 percent alcohol and drug free.</p></details><details id="qa-13"><summary>Tobacco at FIT: what are the rules?</summary><p>The residence halls are 100 percent tobacco free.</p></details><details id="qa-14"><summary>Can you bring weapons and fireworks to FIT?</summary><p>No. Weapons, explosives and fireworks are on the leave at home list.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Fashion Institute of Technology's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>This page is thin. FIT&#x27;s residential life pages, including the Guide to Living on Campus, the FAQ and the rates page, returned only menu text, so their rules are not shown here. The What to Bring list is an undated PDF, and its layout did not come through clearly, so it was hard to tell which heading some items (such as wireless routers, a rug and a television) fall under. The 2026 to 2027 catalog gives two versions of the meal plan rule, and it places Kaufman Hall both on nearby West 31st Street and in Hudson Yards with shuttle service. Check the Guide to Living on Campus before packing.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>AADA New York</li><li>Adelphi</li><li>ACPHS</li><li>Alfred</li><li>Bard</li><li>Barnard</li><li>Binghamton</li><li>UB</li><li>Canisius</li><li>CIA</li><li>Clarkson</li><li>Colgate</li><li>Columbia</li><li>Cooper Union</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Fashion Institute of Technology. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.fitnyc.edu/files/pdfs/What_to_Bring.pdf">FIT: What to Bring (PDF)</a></li><li><a href="https://catalog.fitnyc.edu/pdf/2026-27%20Undergraduate%20Catalog-060426.pdf">FIT: 2026 to 2027 Undergraduate Catalog (PDF)</a></li><li><a href="https://catalog.fitnyc.edu/undergraduate/enrollmentmanagementandstudentsuccess/services/">FIT Catalog: Student Services, Residential Life</a></li><li><a href="https://it.fitnyc.edu/residence-halls-tech-guide/">FIT Information Technology: Residence Halls Tech Guide</a></li><li><a href="https://www.fitnyc.edu/documents/2025-clery-report.pdf">FIT: 2025 Annual Security and Fire Safety Report (PDF)</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-suny-fit-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "some", "Mini fridge", "The What to Bring list puts a refrigerator on the list for traditional rooms. It gives no size limit."], [["microwave"], "some", "Microwave", "The list marks a microwave as apartment only, and also lists a microwave oven for traditional rooms. Check with Residential Life for your room."], [["coffee", "keurig"], "some", "Coffee maker", "Coffee makers are on the list for traditional rooms."], [["fan", "window fan"], "limits", "Fans", "Fans are on the bring list, but window fans are prohibited."], [["lamp", "halogen", "heat lamp", "sun lamp"], "limits", "Lamps", "A non halogen lamp is on the bring list. Halogen lamps, sun lamps and heat lamps are listed as fire hazards."], [["candle", "incense", "wax"], "no", "Candles and incense", "Both are listed as fire hazards to leave at home."], [["heater", "space heater"], "no", "Portable heaters", "Portable heaters are listed as fire hazards to leave at home."], [["instrument", "drum", "amp", "speaker"], "no", "Amplified instruments", "Amplified instruments and drum sets are on the leave at home list."], [["printer"], "no", "Wireless printers", "The tech guide says wireless printers cannot be used at FIT. Kaufman Hall has a pay for print station."], [["xbox", "playstation", "console", "gaming", "ethernet"], "limits", "Game consoles", "Most consoles do not support the network standard FIT uses, so they need a wired connection. Each resident has an Ethernet jack."], [["tv", "television", "smart tv", "cable"], "limits", "TV", "A coaxial cable and cable splitter are on the bring list. The tech guide points smart TVs to its wired network instructions."], [["guest", "visit", "visitor"], "limits", "Visitors", "Visitors must show photo ID and be signed in by a resident. Lobby security holds the ID until the visitor leaves."], [["alcohol", "drug", "beer"], "no", "Alcohol and drugs", "The residence halls are 100 percent alcohol and drug free."], [["smok", "vape", "tobacco", "e-cig"], "no", "Tobacco", "The residence halls are 100 percent tobacco free."], [["weapon", "gun", "knife", "firework"], "no", "Weapons and fireworks", "Weapons, explosives and fireworks are on the leave at home list."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "FIT", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+<script>
+(function () {
+  var c = document.querySelector("[data-movein]");
+  if (!c) return;
+  var p = c.getAttribute("data-movein").split("-");
+  var day = new Date(+p[0], p[1] - 1, +p[2]), now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var n = Math.round((day - now) / 864e5);
+  if (n > 1) c.textContent = n + " days to move-in";
+  else if (n === 1) c.textContent = "Move-in is tomorrow";
+  else if (n === 0) c.textContent = "Move-in is today";
+  else { c.textContent = c.getAttribute("data-stamp"); c.className = "sample quiet"; c.removeAttribute("title"); }
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the residence halls?", "acceptedAnswer": {"@type": "Answer", "text": "The 2026 to 2027 catalog lists Alumni Hall (quad apartments), Coed Hall (traditional doubles and triples and some apartments), Nagler Hall (female only, mostly traditional doubles without air conditioning) and Kaufman Hall (mostly double apartments)."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The 2026 to 2027 catalog lists typical charges as of spring 2026 of $5,181 to $5,925 a semester for traditional rooms and $7,245 to $8,343 for apartments and suites. A $500 nonrefundable deposit is due with the housing application."}}, {"@type": "Question", "name": "Is a meal plan required?", "acceptedAnswer": {"@type": "Answer", "text": "The catalog says it two ways. One section says meal plans are required for all students in college housing. The housing rates section says they are required for new students, optional for returning students, and required in traditional rooms."}}, {"@type": "Question", "name": "Who can live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "All matriculated, full time students may apply for FIT housing."}}, {"@type": "Question", "name": "How does internet work?", "acceptedAnswer": {"@type": "Answer", "text": "FITAIR Wi-Fi is in each hall, and each resident has an Ethernet jack. Wireless printers cannot be used, and Kaufman Hall has a pay for print station."}}, {"@type": "Question", "name": "Can you bring a mini fridge to FIT?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. The What to Bring list puts a refrigerator on the list for traditional rooms. It gives no size limit."}}, {"@type": "Question", "name": "Can you bring a microwave to FIT?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. The list marks a microwave as apartment only, and also lists a microwave oven for traditional rooms. Check with Residential Life for your room."}}, {"@type": "Question", "name": "Can you bring a coffee maker to FIT?", "acceptedAnswer": {"@type": "Answer", "text": "Only in some housing. Coffee makers are on the list for traditional rooms."}}, {"@type": "Question", "name": "Can you bring fans to FIT?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Fans are on the bring list, but window fans are prohibited."}}, {"@type": "Question", "name": "Can you bring lamps to FIT?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A non halogen lamp is on the bring list. Halogen lamps, sun lamps and heat lamps are listed as fire hazards."}}, {"@type": "Question", "name": "Can you bring candles and incense to FIT?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both are listed as fire hazards to leave at home."}}, {"@type": "Question", "name": "Can you bring portable heaters to FIT?", "acceptedAnswer": {"@type": "Answer", "text": "No. Portable heaters are listed as fire hazards to leave at home."}}, {"@type": "Question", "name": "Can you bring amplified instruments to FIT?", "acceptedAnswer": {"@type": "Answer", "text": "No. Amplified instruments and drum sets are on the leave at home list."}}, {"@type": "Question", "name": "Can you bring wireless printers to FIT?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tech guide says wireless printers cannot be used at FIT. Kaufman Hall has a pay for print station."}}, {"@type": "Question", "name": "Can you bring game consoles to FIT?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Most consoles do not support the network standard FIT uses, so they need a wired connection. Each resident has an Ethernet jack."}}, {"@type": "Question", "name": "Can you bring a TV to FIT?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A coaxial cable and cable splitter are on the bring list. The tech guide points smart TVs to its wired network instructions."}}, {"@type": "Question", "name": "Visitors at FIT: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Visitors must show photo ID and be signed in by a resident. Lobby security holds the ID until the visitor leaves."}}, {"@type": "Question", "name": "Alcohol and drugs at FIT: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "The residence halls are 100 percent alcohol and drug free."}}, {"@type": "Question", "name": "Tobacco at FIT: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "The residence halls are 100 percent tobacco free."}}, {"@type": "Question", "name": "Can you bring weapons and fireworks to FIT?", "acceptedAnswer": {"@type": "Answer", "text": "No. Weapons, explosives and fireworks are on the leave at home list."}}]}</script>

@@ -1,0 +1,512 @@
+<title>SUNY Broome Dorm Packing List</title>
+<meta name="description" content="The SUNY Broome dorm packing list: bed size, what to bring and what is banned in SUNY Broome Community College residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for SUNY Broome Community College: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.sample { white-space: nowrap; }
+.brand b { white-space: nowrap; }
+.brand { flex-wrap: wrap; }
+@media (max-width: 430px) { .sample { font-size: 0.62rem; letter-spacing: 0.04em; padding: 3px 6px; } }
+a.sample { text-decoration: none; }
+a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
+.sample.quiet { background: transparent; color: var(--band-muted); box-shadow: inset 0 0 0 1px var(--band-muted); font-weight: 600; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample quiet">Rules checked Nov 2026</span></div>
+    <h1>What to pack for <em>SUNY Broome Community College</em></h1>
+    <p class="lede">The SUNY Broome dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against SUNY Broome&#x27;s Housing and Residential Life Handbook for the Student Village on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against SUNY Broome housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">SUNY Broome dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>Each resident gets one extra long twin bed, 80 by 36 inches. Mattresses stay on the provided frames.</small></dd></div><div><dt>Fridge</dt><dd>In the kitchen<small>Each apartment kitchen has a refrigerator. Refrigerators over 4.0 cubic feet are prohibited.</small></dd></div><div><dt>Microwave</dt><dd>Provided, no extras<small>The apartment kitchen has a microwave, and additional microwaves are prohibited.</small></dd></div><div><dt>Hanging things</dt><dd>Tape or Funtac<small>No nails. Use tape on concrete walls and Funtac on sheetrock, keep decorations 18 inches below the ceiling and cover no more than 20 percent of a wall.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Filterless fish only<small>Only fish in bowls that need no filter, heater or light. Service animals are allowed, and emotional support animals need College approval first.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Student Village apartments have four bedrooms, two bathrooms, a living room and a full kitchen with a refrigerator, stove and oven, microwave and dining set. Each bedroom has a Twin XL mattress, desk and chair, a closet and a small dresser.</p>
+    <p class="src">Source: <a href="https://sunybroome.edu/housing/">SUNY Broome: Student Housing</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Binghamton: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>30° high, 16° low</dd></div><div><dt>July</dt><dd>78° high</dd></div><div><dt>Snow</dt><dd>86.5 inches a year</dd></div><div><dt>Rain</dt><dd>42 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for the Greater Binghamton Airport station, the table used here for Binghamton, as listed in <a href="https://en.wikipedia.org/wiki/Binghamton,_New_York">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">SUNY Broome rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Lot 6<small>Register the car with Public Safety. Residents park in Lot 6 behind the Student Village.</small></dd></div><div><dt>Breaks</dt><dd>Winter closes<small>For 2025 to 2026, Thanksgiving and spring break stayed open with registration, and the Student Village closed for winter break.</small></dd></div><div><dt>Mail</dt><dd>Shared mailbox<small>Apartmentmates share a mailbox in the lobby, and packages are generally delivered to the building.</small></dd></div><div><dt>Laundry</dt><dd>Free<small>Laundry rooms are on all four floors, open 24 hours, with three washers and three dryers each.</small></dd></div><div><dt>Quiet hours</dt><dd>10 p.m. weeknights<small>Sunday to Thursday 10 p.m. to 9 a.m., Friday and Saturday midnight to 10 a.m., and 24 hours in the final week of classes.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://sunybroome.edu/housing/questions/">SUNY Broome: Housing FAQs</a>, <a href="https://sunybroome.edu/housing/opening-closing/">SUNY Broome: Opening and Closing</a>, <a href="https://sunybroome.edu/housing/handbook/">SUNY Broome: Housing and Residential Life Handbook</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">SUNY Broome page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for SUNY Broome.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to SUNY Broome?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="microwave">Microwave</button><button type="button" id="chip-2" data-q="air fryer">Air fryer</button><button type="button" id="chip-3" data-q="string lights">String lights</button><button type="button" id="chip-4" data-q="tapestry">Tapestry</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from SUNY Broome's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Prohibited items and behaviors</h2>
+    <ul class="banned"><li>Candles, oil lamps, incense and other combustible devices</li><li>Plug in air fresheners and wax warmers</li><li>Extension cords and multi plug outlets (power strips with surge protectors only)</li><li>Oil fryers, additional microwaves and refrigerators over 4.0 cubic feet</li><li>Charcoal and gas grills</li><li>Portable heaters and air conditioners</li></ul><details class="fold"><summary>Show all 22</summary><ul class="banned"><li>Halogen, lava, torchiere, spider and upward facing bowl lamps</li><li>Adhesive LED lights on college property</li><li>Hoverboards and lithium ion battery transportation devices</li><li>Bed lofts, bed risers and cinder blocks</li><li>Curtains and wall tapestries</li><li>Sofas, love seats and stuffed chairs</li><li>Weightlifting equipment, including free weights and pull up bars</li><li>Waterbeds, air mattresses and hot tubs</li><li>Wireless routers from outside providers</li><li>Electrically amplified instruments such as DJ gear, drum sets and electric guitars</li><li>Dartboards of any kind</li><li>Live cut Christmas trees and flammable decorations</li><li>Alcohol and anything tied to it, including empty bottles, shot glasses and non alcoholic beer</li><li>Hookahs, bongs, pipes and grinders</li><li>Firearms, replicas, BB and paintball guns, knives outside the kitchen and other weapons</li><li>Pets, except fish in bowls without filters, heaters or lights</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Kitchen appliances</h3><p>Toasters, coffee makers, blenders, hand mixers and food processors are on the bring list for kitchen use only.</p></div>
+    <p class="note">The College posts notice at least 24 hours before a general room inspection, and may enter without notice in an emergency. Damage from decorations is charged.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>A microwave.</b> <span>One is in the kitchen, and extra microwaves are prohibited.</span></li><li><b>Curtains or a tapestry.</b> <span>Both are prohibited.</span></li><li><b>A futon, sofa or stuffed chair.</b> <span>Prohibited.</span></li><li><b>An air mattress for guests.</b> <span>Air mattresses are prohibited.</span></li><li><b>Bed risers or a loft.</b> <span>Prohibited.</span></li><li><b>Extension cords.</b> <span>Bring a power strip with a surge protector instead.</span></li><li><b>A wireless router.</b> <span>Outside routers are prohibited.</span></li></ul></details>
+    <p class="src">Source: <a href="https://sunybroome.edu/housing/">SUNY Broome: Student Housing</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to SUNY Broome</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets and blankets</b><span>Each resident gets an extra long twin bed, 80 by 36 inches. <a href="https://sunybroome.edu/housing/handbook/">See SUNY Broome&#x27;s Housing and Residential Life Handbook</a></span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits SUNY Broome rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Mattress pad</b><span>On the bring list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits SUNY Broome rules</span><b>Twin XL mattress pad</b><button type="button" class="shop" id="shop-l2">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-3"><div><b>At least one pillow</b><span>On the bring list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>Power strip with surge protector</b><span>The handbook calls it essential. Extension cords are prohibited.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits SUNY Broome rules</span><b>Surge protector power strip</b><button type="button" class="shop" id="shop-l4">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Computer with wireless</b><span>Rooms have no Ethernet ports.</span></div></label></li>
+<li><label><input type="checkbox" id="i-6"><div><b>Alarm clock with battery backup</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Battery operated string lights</b><span>They have no limit. Plug in LED strings are limited to one strand per room.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits SUNY Broome rules</span><b>Battery operated string lights</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-8"><div><b>Toaster or coffee maker</b><span>On the bring list for kitchen use only.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits SUNY Broome rules</span><b>Coffee maker</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-9"><div><b>Blender, hand mixer or food processor</b><span>On the bring list for kitchen use only.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-10"><div><b>Towels and washcloths</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Plunger, toilet paper and bath rugs</b><span>All are on the bathroom list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-12"><div><b>Laundry basket and supplies</b><span>Laundry is free, on every floor and open 24 hours. Dye and bleach are prohibited.</span></div></label></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Rolls of quarters</b><span>The list says quarters are for vending, since laundry is free.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-14"><div><b>Pots, pans, dishes and utensils</b><span>You must bring the cooking equipment for the apartment kitchen.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Garbage bags, 45 gallon for the kitchen</b><span>The handbook recommends 45 gallon bags for the kitchen.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits SUNY Broome rules</span><b>45 gallon trash bags</b><button type="button" class="shop" id="shop-l15">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Cleaning supplies, mop, broom and vacuum</b><span>On the bring list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-17"><div><b>Funtac or tape</b><span>Use tape on concrete walls and Funtac on sheetrock. No nails.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits SUNY Broome rules</span><b>Funtac reusable adhesive</b><button type="button" class="shop" id="shop-l17">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-18"><div><b>Hangers</b><span>Each bedroom has a closet.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Plan the kitchen with apartmentmates. Each apartment already has a fridge, stove, oven and microwave. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge.</b> <span>In the kitchen. Nobody needs to bring one.</span></li><li><b>The microwave.</b> <span>Provided, no extras. Check your own hall, then decide who brings it.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+SUNY+Broome+Community+College">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+SUNY+Broome+Community+College">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable SUNY Broome checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every SUNY Broome checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">SUNY Broome move-in questions</h2>
+    <div><details id="faq-0"><summary>What is the Student Village?</summary><p>It is apartment style housing on campus. Each apartment has four bedrooms, a full kitchen, two bathrooms and a living room, plus free laundry on each floor, a fitness center and resident parking.</p></details><details id="faq-1"><summary>What does it cost?</summary><p>The housing page lists $4,568 a semester for a double and $5,583 for a single, subject to change. It does not say which year. A 14 meal plan is $1,995 a semester.</p></details><details id="faq-2"><summary>Is a meal plan required?</summary><p>Yes. The FAQ says students who sign up for housing are required to have a meal plan.</p></details><details id="faq-3"><summary>Does the Student Village stay open over breaks?</summary><p>For 2025 to 2026, it stayed open over Thanksgiving and spring break for residents who registered to stay, and closed for winter break. Dining was not open over break.</p></details><details id="faq-4"><summary>Can my student bring a car?</summary><p>Yes. Register the car with Public Safety. Residents park in Lot 6 behind the Student Village, and registration costs nothing extra.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">SUNY Broome dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 20 answers</summary><div><details id="qa-0"><summary>Can you bring a mini fridge to SUNY Broome?</summary><p>Yes, with limits. The kitchen has a refrigerator. Refrigerators over 4.0 cubic feet are prohibited.</p></details><details id="qa-1"><summary>Can you bring a microwave to SUNY Broome?</summary><p>No. Each kitchen has one, and additional microwaves are prohibited.</p></details><details id="qa-2"><summary>Toaster and coffee maker at SUNY Broome: what are the rules?</summary><p>Toasters, coffee makers, blenders, hand mixers and food processors are on the bring list, for kitchen use only.</p></details><details id="qa-3"><summary>Can you bring fryers to SUNY Broome?</summary><p>Yes, with limits. Oil fryers are prohibited. The handbook does not name air fryers, so ask Housing before bringing one.</p></details><details id="qa-4"><summary>Can you bring grills to SUNY Broome?</summary><p>Yes, with limits. Charcoal and gas grills are prohibited.</p></details><details id="qa-5"><summary>Can you hang string lights at SUNY Broome?</summary><p>Yes, with limits. One strand of LED string lights per room. Battery operated string lights have no limit. Adhesive LED lights are not permitted on college property.</p></details><details id="qa-6"><summary>Halogen and lava lamps at SUNY Broome: what are the rules?</summary><p>Halogen, lava, torchiere, spider and upward facing bowl lamps are prohibited.</p></details><details id="qa-7"><summary>Can you bring candles and wax warmers to SUNY Broome?</summary><p>No. Candles, incense, wax warmers and plug in air fresheners are prohibited. A non plug in air freshener is on the bring list.</p></details><details id="qa-8"><summary>Can you bring heaters and air conditioners to SUNY Broome?</summary><p>No. Portable heaters and air conditioners are prohibited. Apartments have controllable heat and air conditioning.</p></details><details id="qa-9"><summary>Can you bring power strips to SUNY Broome?</summary><p>Yes, with limits. A power strip with a surge protector is on the bring list. Extension cords and multi plug outlets are prohibited.</p></details><details id="qa-10"><summary>Hanging things at SUNY Broome: what are the rules?</summary><p>No nails, curtains or tapestries. Use tape on concrete and Funtac on sheetrock, 18 inches below the ceiling, on no more than 20 percent of a wall.</p></details><details id="qa-11"><summary>Can you bring lofts and risers to SUNY Broome?</summary><p>No. Bed lofts, bed risers and cinder blocks are prohibited.</p></details><details id="qa-12"><summary>Can you bring sofas and stuffed chairs to SUNY Broome?</summary><p>No. Sofas, love seats and stuffed chairs are prohibited. Other outside furniture that is not fire resistant is strongly discouraged.</p></details><details id="qa-13"><summary>Can you bring air mattresses to SUNY Broome?</summary><p>No. Air mattresses, waterbeds and hot tubs are prohibited.</p></details><details id="qa-14"><summary>Can you bring hoverboards to SUNY Broome?</summary><p>No. Hoverboards and lithium ion battery transportation devices are prohibited.</p></details><details id="qa-15"><summary>Can you bring weights to SUNY Broome?</summary><p>No. Weightlifting equipment and pull up bars are prohibited. The Student Village has a fitness center.</p></details><details id="qa-16"><summary>Can you bring wireless routers to SUNY Broome?</summary><p>No. Routers from outside providers are prohibited. Bring a computer with wireless, since there are no Ethernet ports.</p></details><details id="qa-17"><summary>Are pets allowed at SUNY Broome?</summary><p>Yes, with limits. Only fish in bowls with no filter, heater or light. Emotional support animals need College approval first.</p></details><details id="qa-18"><summary>Guests at SUNY Broome: what are the rules?</summary><p>Up to two day guests at a time. One overnight guest per resident, four per apartment, no more than three nights in a row or four nights in 14 days.</p></details><details id="qa-19"><summary>Smoking and vaping at SUNY Broome: what are the rules?</summary><p>Smoking, e-cigarettes, hookahs and cannabis are prohibited inside the Student Village.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from SUNY Broome Community College's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>SUNY Broome&#x27;s handbook page was last modified November 25, 2025 and its deadlines cover the 2025 to 2026 year. The break housing dates posted are also for 2025 to 2026. The housing page rates do not say which year they apply to. The handbook does not name air fryers. The light rule allows one strand of LED string lights per room but also says adhesive LED lights are not permitted on college property, so check before packing them.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>AADA New York</li><li>Adelphi</li><li>ACPHS</li><li>Alfred</li><li>Bard</li><li>Barnard</li><li>Binghamton</li><li>UB</li><li>Canisius</li><li>CIA</li><li>Clarkson</li><li>Colgate</li><li>Columbia</li><li>Cooper Union</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by SUNY Broome Community College. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://sunybroome.edu/housing/">SUNY Broome: Student Housing</a></li><li><a href="https://sunybroome.edu/housing/handbook/">SUNY Broome: Housing and Residential Life Handbook</a></li><li><a href="https://sunybroome.edu/housing/questions/">SUNY Broome: Housing FAQs</a></li><li><a href="https://sunybroome.edu/housing/opening-closing/">SUNY Broome: Opening and Closing</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-suny-broome-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge"], "limits", "Mini fridge", "The kitchen has a refrigerator. Refrigerators over 4.0 cubic feet are prohibited."], [["microwave"], "no", "Microwave", "Each kitchen has one, and additional microwaves are prohibited."], [["toaster", "coffee", "keurig", "blender", "mixer", "food processor"], "yes", "Toaster and coffee maker", "Toasters, coffee makers, blenders, hand mixers and food processors are on the bring list, for kitchen use only."], [["air fryer", "fryer", "deep fryer"], "limits", "Fryers", "Oil fryers are prohibited. The handbook does not name air fryers, so ask Housing before bringing one."], [["grill", "foreman"], "limits", "Grills", "Charcoal and gas grills are prohibited."], [["string light", "fairy light", "led strip", "neon", "curtain light"], "limits", "String lights", "One strand of LED string lights per room. Battery operated string lights have no limit. Adhesive LED lights are not permitted on college property."], [["lamp", "halogen", "lava", "torchiere"], "no", "Halogen and lava lamps", "Halogen, lava, torchiere, spider and upward facing bowl lamps are prohibited."], [["candle", "incense", "wax", "air freshener"], "no", "Candles and wax warmers", "Candles, incense, wax warmers and plug in air fresheners are prohibited. A non plug in air freshener is on the bring list."], [["heater", "space heater", "air conditioner"], "no", "Heaters and air conditioners", "Portable heaters and air conditioners are prohibited. Apartments have controllable heat and air conditioning."], [["extension", "power strip", "surge", "outlet"], "limits", "Power strips", "A power strip with a surge protector is on the bring list. Extension cords and multi plug outlets are prohibited."], [["tapestry", "tapestries", "curtain", "poster", "nail", "hang"], "limits", "Hanging things", "No nails, curtains or tapestries. Use tape on concrete and Funtac on sheetrock, 18 inches below the ceiling, on no more than 20 percent of a wall."], [["loft", "riser", "cinder", "block"], "no", "Lofts and risers", "Bed lofts, bed risers and cinder blocks are prohibited."], [["couch", "sofa", "futon", "chair", "furniture"], "no", "Sofas and stuffed chairs", "Sofas, love seats and stuffed chairs are prohibited. Other outside furniture that is not fire resistant is strongly discouraged."], [["air mattress", "waterbed"], "no", "Air mattresses", "Air mattresses, waterbeds and hot tubs are prohibited."], [["hoverboard", "scooter", "e-bike", "ebike"], "no", "Hoverboards", "Hoverboards and lithium ion battery transportation devices are prohibited."], [["weights", "dumbbell", "pull-up", "pull up"], "no", "Weights", "Weightlifting equipment and pull up bars are prohibited. The Student Village has a fitness center."], [["router", "wifi", "wi-fi"], "no", "Wireless routers", "Routers from outside providers are prohibited. Bring a computer with wireless, since there are no Ethernet ports."], [["pet", "dog", "cat", "fish", "esa"], "limits", "Pets", "Only fish in bowls with no filter, heater or light. Emotional support animals need College approval first."], [["guest", "visit", "visitor", "overnight"], "limits", "Guests", "Up to two day guests at a time. One overnight guest per resident, four per apartment, no more than three nights in a row or four nights in 14 days."], [["smok", "vape", "hookah", "e-cig"], "no", "Smoking and vaping", "Smoking, e-cigarettes, hookahs and cannabis are prohibited inside the Student Village."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "SUNY Broome", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+<script>
+(function () {
+  var c = document.querySelector("[data-movein]");
+  if (!c) return;
+  var p = c.getAttribute("data-movein").split("-");
+  var day = new Date(+p[0], p[1] - 1, +p[2]), now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var n = Math.round((day - now) / 864e5);
+  if (n > 1) c.textContent = n + " days to move-in";
+  else if (n === 1) c.textContent = "Move-in is tomorrow";
+  else if (n === 0) c.textContent = "Move-in is today";
+  else { c.textContent = c.getAttribute("data-stamp"); c.className = "sample quiet"; c.removeAttribute("title"); }
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Student Village?", "acceptedAnswer": {"@type": "Answer", "text": "It is apartment style housing on campus. Each apartment has four bedrooms, a full kitchen, two bathrooms and a living room, plus free laundry on each floor, a fitness center and resident parking."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The housing page lists $4,568 a semester for a double and $5,583 for a single, subject to change. It does not say which year. A 14 meal plan is $1,995 a semester."}}, {"@type": "Question", "name": "Is a meal plan required?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The FAQ says students who sign up for housing are required to have a meal plan."}}, {"@type": "Question", "name": "Does the Student Village stay open over breaks?", "acceptedAnswer": {"@type": "Answer", "text": "For 2025 to 2026, it stayed open over Thanksgiving and spring break for residents who registered to stay, and closed for winter break. Dining was not open over break."}}, {"@type": "Question", "name": "Can my student bring a car?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Register the car with Public Safety. Residents park in Lot 6 behind the Student Village, and registration costs nothing extra."}}, {"@type": "Question", "name": "Can you bring a mini fridge to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The kitchen has a refrigerator. Refrigerators over 4.0 cubic feet are prohibited."}}, {"@type": "Question", "name": "Can you bring a microwave to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each kitchen has one, and additional microwaves are prohibited."}}, {"@type": "Question", "name": "Toaster and coffee maker at SUNY Broome: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Toasters, coffee makers, blenders, hand mixers and food processors are on the bring list, for kitchen use only."}}, {"@type": "Question", "name": "Can you bring fryers to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Oil fryers are prohibited. The handbook does not name air fryers, so ask Housing before bringing one."}}, {"@type": "Question", "name": "Can you bring grills to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Charcoal and gas grills are prohibited."}}, {"@type": "Question", "name": "Can you hang string lights at SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. One strand of LED string lights per room. Battery operated string lights have no limit. Adhesive LED lights are not permitted on college property."}}, {"@type": "Question", "name": "Halogen and lava lamps at SUNY Broome: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Halogen, lava, torchiere, spider and upward facing bowl lamps are prohibited."}}, {"@type": "Question", "name": "Can you bring candles and wax warmers to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "No. Candles, incense, wax warmers and plug in air fresheners are prohibited. A non plug in air freshener is on the bring list."}}, {"@type": "Question", "name": "Can you bring heaters and air conditioners to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "No. Portable heaters and air conditioners are prohibited. Apartments have controllable heat and air conditioning."}}, {"@type": "Question", "name": "Can you bring power strips to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A power strip with a surge protector is on the bring list. Extension cords and multi plug outlets are prohibited."}}, {"@type": "Question", "name": "Hanging things at SUNY Broome: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "No nails, curtains or tapestries. Use tape on concrete and Funtac on sheetrock, 18 inches below the ceiling, on no more than 20 percent of a wall."}}, {"@type": "Question", "name": "Can you bring lofts and risers to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "No. Bed lofts, bed risers and cinder blocks are prohibited."}}, {"@type": "Question", "name": "Can you bring sofas and stuffed chairs to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sofas, love seats and stuffed chairs are prohibited. Other outside furniture that is not fire resistant is strongly discouraged."}}, {"@type": "Question", "name": "Can you bring air mattresses to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "No. Air mattresses, waterbeds and hot tubs are prohibited."}}, {"@type": "Question", "name": "Can you bring hoverboards to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hoverboards and lithium ion battery transportation devices are prohibited."}}, {"@type": "Question", "name": "Can you bring weights to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "No. Weightlifting equipment and pull up bars are prohibited. The Student Village has a fitness center."}}, {"@type": "Question", "name": "Can you bring wireless routers to SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "No. Routers from outside providers are prohibited. Bring a computer with wireless, since there are no Ethernet ports."}}, {"@type": "Question", "name": "Are pets allowed at SUNY Broome?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only fish in bowls with no filter, heater or light. Emotional support animals need College approval first."}}, {"@type": "Question", "name": "Guests at SUNY Broome: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Up to two day guests at a time. One overnight guest per resident, four per apartment, no more than three nights in a row or four nights in 14 days."}}, {"@type": "Question", "name": "Smoking and vaping at SUNY Broome: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Smoking, e-cigarettes, hookahs and cannabis are prohibited inside the Student Village."}}]}</script>
