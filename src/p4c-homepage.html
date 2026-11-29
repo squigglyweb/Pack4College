@@ -51,7 +51,7 @@ a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
 .hero h1 { font-size: clamp(2.7rem, 11vw, 5rem); }
 .hero h1 em { font-style: normal; color: var(--foam); }
 .hero .lede { margin-top: 0.9rem; max-width: 32rem; color: var(--band-muted); }
-.hand { width: clamp(84px, 24vw, 170px); height: auto; }
+.hand { width: clamp(110px, 32vw, 200px); height: auto; }
 .find { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 6px; max-width: 34rem; }
 .find label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--foam); }
 .find { --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6; color-scheme: light; scroll-margin-top: 1rem; }
@@ -69,7 +69,7 @@ section > h2 { font-size: 2.1rem; }
   .wrap { max-width: 1160px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
   .stages { grid-template-columns: repeat(4, 1fr); }
   .hero h1 { font-size: 5.5rem; }
-  .hand { width: 210px; }
+  .hand { width: 290px; }
 }
 .stages > li { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--foam); padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .stage-head { display: flex; align-items: baseline; gap: 10px; }
@@ -143,20 +143,8 @@ section > h2 { font-size: 2.1rem; }
 
 footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-img.logo { height: 52px; width: auto; display: block; }
+img.logo { height: 64px; width: auto; display: block; }
 </style>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="hand" viewBox="0 0 120 160">
-    <rect x="34" y="128" width="52" height="28" rx="5" fill="var(--foam)"/>
-    <rect x="22" y="72" width="76" height="66" rx="18" fill="var(--foam)"/>
-    <rect x="24" y="22" width="16" height="70" rx="8" fill="var(--foam)"/>
-    <rect x="43" y="8" width="16" height="84" rx="8" fill="var(--foam)"/>
-    <rect x="62" y="14" width="16" height="78" rx="8" fill="var(--foam)"/>
-    <rect x="81" y="32" width="16" height="60" rx="8" fill="var(--foam)"/>
-    <rect x="26" y="98" width="50" height="17" rx="8.5" fill="var(--foam)" stroke="var(--band)" stroke-width="3"/>
-  </symbol>
-</svg>
 
 <header class="hero">
   <div class="wrap">
