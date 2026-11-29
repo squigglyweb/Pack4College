@@ -1,0 +1,510 @@
+<title>Seton Hall Dorm Packing List</title>
+<meta name="description" content="The Seton Hall dorm packing list: bed size, what to bring and what is banned in Seton Hall University residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Seton Hall University: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.sample { white-space: nowrap; }
+.brand b { white-space: nowrap; }
+.brand { flex-wrap: wrap; }
+@media (max-width: 430px) { .sample { font-size: 0.62rem; letter-spacing: 0.04em; padding: 3px 6px; } }
+a.sample { text-decoration: none; }
+a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
+.sample.quiet { background: transparent; color: var(--band-muted); box-shadow: inset 0 0 0 1px var(--band-muted); font-weight: 600; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample quiet">Rules checked Nov 2026</span></div>
+    <h1>What to pack for <em>Seton Hall University</em></h1>
+    <p class="lede">The Seton Hall dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against Seton Hall Housing and Residence Life&#x27;s What to Pack page, FAQ and Fire Safety Policy on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Seton Hall housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Seton Hall dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Twin XL<small>The FAQ says each mattress is Twin XL, and the packing page lists Twin XL sheets.</small></dd></div><div><dt>Fridge and microwave</dt><dd>Optional, rental offered<small>The packing page lists a microwave and mini fridge as optional. Students may rent a MicroFridge combo unit from an approved campus partner.</small></dd></div><div><dt>Air conditioning</dt><dd>Every hall<small>Seton Hall says all residence halls are air conditioned.</small></dd></div><div><dt>Hanging things</dt><dd>Up to 25 percent of a wall<small>Posters, banners, flags and tapestries may not cover more than 25 percent of any wall.</small></dd></div></dl><details class="fold"><summary>Show all 6 quick facts</summary><dl class="facts"><div><dt>Pets</dt><dd>Fish only<small>Only fish that can live in a tank of 10 gallons or less. Approved service and support animals are separate.</small></dd></div><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">Each room has a bed, desk and drawer for every resident, and doubles and standard triples also get a wardrobe. Blinds are already installed.</p>
+    <p class="src">Source: <a href="https://www.shu.edu/residence-life/what-to-bring-to-college.html">Seton Hall Residence Life: What to Pack for Seton Hall Residence Halls</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in South Orange: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>40° high, 26° low</dd></div><div><dt>July</dt><dd>87° high</dd></div><div><dt>Snow</dt><dd>31.5 inches a year</dd></div><div><dt>Rain</dt><dd>47 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Summers are mild, and nights cool off early in the fall. Pack a sweatshirt for August.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for Newark Liberty Airport, the table used here for South Orange, as listed in <a href="https://en.wikipedia.org/wiki/Newark,_New_Jersey">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Seton Hall rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Cars</dt><dd>Seniors, or weekend permits<small>Senior residents with 90 or more credits, plus some program students and approved interns, may buy a parking permit. Other residents may buy a weekend permit for Friday 5 p.m. to Sunday 5 p.m., and daily permits up to five days a semester.</small></dd></div><div><dt>Breaks</dt><dd>Halls close<small>Halls close for Thanksgiving, winter, spring and summer breaks, and the FAQ also lists Easter. Break housing is $50 a night for students who qualify, and no guests are allowed. All belongings must come out for summer.</small></dd></div><div><dt>Mail</dt><dd>University Mailroom<small>All mail and packages go to the University Mailroom in Mooney Hall B-13. Pick up a mailbox key in Mooney Hall B-8.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://www.shu.edu/parking-services/parents-faqs.html">Seton Hall Parking Services: Parking FAQs for Parents</a>, <a href="https://www.shu.edu/residence-life/break-housing.html">Seton Hall Residence Life: Break Housing Information</a>, <a href="https://www.shu.edu/residence-life/faq.html">Seton Hall Residence Life: Frequently Asked Questions</a>, <a href="https://www.shu.edu/residence-life/housing-basics-for-new-students.html">Seton Hall Residence Life: Housing Basics for New Students</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Seton Hall page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Seton Hall.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Seton Hall?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like mini fridge" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="mini fridge">Mini fridge</button><button type="button" id="chip-1" data-q="air fryer">Air fryer</button><button type="button" id="chip-2" data-q="string lights">String lights</button><button type="button" id="chip-3" data-q="candles">Candles</button><button type="button" id="chip-4" data-q="guests">Guests</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Seton Hall's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Items not permitted</h2>
+    <ul class="banned"><li>Toasters, hot plates, air fryers, rice cookers, electric skillets and woks, deep fryers, grills, panini presses, griddles and anything with a heating element or open coils</li><li>Candles, incense, fireworks and other open flame items</li><li>Space heaters, unless issued by Facilities Engineering</li><li>LED strip lights and holiday or string lights</li><li>Halogen lamps, lava lamps and multi bulb lamps with plastic shades</li><li>Extension cords, multi plug adapters, and appliances or furniture with built in outlets or USB ports</li></ul><details class="fold"><summary>Show all 15</summary><ul class="banned"><li>Plug in air fresheners</li><li>Bed risers and cinder blocks</li><li>Curtains, shades, blinds or any window treatment</li><li>Wall decor covering more than 25 percent of a wall</li><li>Upholstered furniture larger than 40 inches wide by 36 inches high</li><li>Live Christmas trees, wreaths and garland</li><li>Lithium battery vehicles and chargers, including e-scooters, e-bikes and hoverboards</li><li>Pets other than fish in a 10 gallon or smaller tank</li><li>Firearms, explosives, other weapons and knives longer than 3 inches</li></ul></details><ul hidden></ul>
+    <div class="except"><h3>Battery fairy lights are fine</h3><p>Fairy lights with an attached battery pack are the one exception to the string light ban. Gaming chairs are also allowed.</p></div>
+    <p class="note">Staff remove prohibited appliances found during health and safety inspections. For any electrical item or furniture not on the list, Seton Hall asks you to call (973) 761-9172 first.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>An air fryer, toaster or rice cooker.</b> <span>Cooking appliances with heating elements are not permitted.</span></li><li><b>LED strip lights.</b> <span>Banned. Only battery fairy lights are allowed.</span></li><li><b>Curtains.</b> <span>Window treatments are banned, and blinds are already installed.</span></li><li><b>Bed risers.</b> <span>Not permitted.</span></li><li><b>A plug in air freshener.</b> <span>Not permitted.</span></li><li><b>An e-scooter or hoverboard.</b> <span>Lithium battery vehicles are not permitted.</span></li></ul></details>
+    <p class="src">Source: <a href="https://www.shu.edu/residence-life/what-to-bring-to-college.html">Seton Hall Residence Life: What to Pack for Seton Hall Residence Halls</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Seton Hall</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Twin XL sheets and a comforter or duvet</b><span>Each Seton Hall mattress is Twin XL.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Seton Hall rules</span><b>Twin XL sheet set</b><button type="button" class="shop" id="shop-l1">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-2"><div><b>Pillows and extra blankets</b><span>On the Seton Hall packing list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-3"><div><b>Surge protector power strip with an on and off switch</b><span>The packing page says it must have an on and off switch.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Seton Hall rules</span><b>Surge protector power strip with switch</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-4"><div><b>Phone charger, headphones and a Bluetooth speaker</b><span>On the Seton Hall packing list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-5"><div><b>Personal laptop or tablet, if wanted</b><span>Seton Hall says all students receive a school issued laptop.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-6"><div><b>Single cup coffee maker or electric kettle with automatic shut off</b><span>Optional on the packing list. It must shut off by itself.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Seton Hall rules</span><b>Electric kettle with auto shut off</b><button type="button" class="shop" id="shop-l6">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-7"><div><b>Small fan</b><span>Optional on the packing list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Seton Hall rules</span><b>Desk fan</b><button type="button" class="shop" id="shop-l7">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-8"><div><b>Single bulb floor or desk lamp</b><span>Multi bulb lamps with plastic shades are not allowed.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Seton Hall rules</span><b>Single bulb desk lamp</b><button type="button" class="shop" id="shop-l8">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-9"><div><b>Shower caddy and shower shoes</b><span>On the Seton Hall packing list.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Seton Hall rules</span><b>Shower caddy tote</b><button type="button" class="shop" id="shop-l9">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-10"><div><b>Towels, washcloths and a bath mat</b><span>On the Seton Hall packing list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-11"><div><b>Laundry bag or basket</b><span>On the Seton Hall packing list.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-12"><div><b>Small set of plates, bowls, cups and cutlery</b><span>On the Seton Hall packing list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-13"><div><b>Disinfectant wipes, trash bags, paper towels and a broom</b><span>On the Seton Hall packing list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-14"><div><b>Small waste bin</b><span>On the Seton Hall packing list.</span></div></label></li>
+<li><label><input type="checkbox" id="i-15"><div><b>Battery fairy lights</b><span>The only string lights allowed. They need an attached battery pack.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Seton Hall rules</span><b>Battery operated fairy lights</b><button type="button" class="shop" id="shop-l15">Shop this pick</button></div></div></li>
+<li><label><input type="checkbox" id="i-16"><div><b>Photos and canvas prints</b><span>Keep wall decor under 25 percent of any wall.</span></div></label></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Mail can go to your campus mailing address starting August 1, and you pick up a mailbox key in Mooney Hall B-8 once you arrive. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The fridge and microwave.</b> <span>Optional, rental offered. Decide whether to split the rental.</span></li><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Seton+Hall+University">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Seton+Hall+University">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Seton Hall checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Seton Hall checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Seton Hall move-in questions</h2>
+    <div><details id="faq-0"><summary>Is housing guaranteed?</summary><p>No. Seton Hall&#x27;s FAQ says housing is limited and not guaranteed, even after you apply and pay a deposit.</p></details><details id="faq-1"><summary>Where do first-year students live?</summary><p>Incoming students are randomly assigned to a first-year hall. The First-Year Area is Aquinas and Boland Halls.</p></details><details id="faq-2"><summary>Do the halls close over breaks?</summary><p>Yes. The break housing page lists Thanksgiving, winter, spring and summer. The FAQ also lists Easter. Students who live more than four hours away or have approved reasons can apply for break housing at $50 a night.</p></details><details id="faq-3"><summary>Can my student have a car?</summary><p>Full permits are for seniors with 90 or more credits and a few approved programs or internships. Other residents can buy a weekend permit for Friday 5 p.m. to Sunday 5 p.m., or a limited number of daily permits.</p></details><details id="faq-4"><summary>When is move-in?</summary><p>Fall 2026 new student move-in was August 26 and 27. Seton Hall has not posted 2027 dates.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Seton Hall dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 20 answers</summary><div><details id="qa-0"><summary>Mini fridge and microwave at Seton Hall: what are the rules?</summary><p>Optional on the packing page. You may rent a MicroFridge combo unit from an approved campus partner. The pages we read give no size or wattage limit.</p></details><details id="qa-1"><summary>Coffee maker and kettle at Seton Hall: what are the rules?</summary><p>A single cup coffee maker or an electric kettle is fine if it has automatic shut off.</p></details><details id="qa-2"><summary>Cooking appliances at Seton Hall: what are the rules?</summary><p>Toasters, hot plates, air fryers, rice cookers, skillets, woks, grills, panini presses, griddles and anything with a heating element are not permitted. The fire policy bans cooking with any appliance other than a microwave.</p></details><details id="qa-3"><summary>Can you bring candles and incense to Seton Hall?</summary><p>No. Candles, incense, fireworks and other open flame items are not permitted.</p></details><details id="qa-4"><summary>Can you bring space heaters to Seton Hall?</summary><p>No. Not allowed unless issued by the University Department of Facilities Engineering.</p></details><details id="qa-5"><summary>Can you hang string lights at Seton Hall?</summary><p>Yes, with limits. LED strip lights and holiday or string lights are banned. Fairy lights with an attached battery pack are allowed.</p></details><details id="qa-6"><summary>Can you bring lamps to Seton Hall?</summary><p>Yes, with limits. A single bulb floor or desk lamp is on the packing list. Halogen lamps, lava lamps and multi bulb lamps with plastic shades are not allowed.</p></details><details id="qa-7"><summary>Can you bring cords and power strips to Seton Hall?</summary><p>Yes, with limits. The packing page allows a surge protector power strip with an on and off switch, and bans extension cords and multi plug adapters. The Fire Safety Policy bans extension cords and multi plug outlets that are not surge protected.</p></details><details id="qa-8"><summary>Plug in air fresheners at Seton Hall: what are the rules?</summary><p>Not permitted.</p></details><details id="qa-9"><summary>Can you bring bed risers to Seton Hall?</summary><p>No. Bed risers and cinder blocks are not permitted.</p></details><details id="qa-10"><summary>Curtains and blinds at Seton Hall: what are the rules?</summary><p>Window treatments are not permitted. Blinds are already installed in each room.</p></details><details id="qa-11"><summary>Wall decor at Seton Hall: what are the rules?</summary><p>Wall decorations may not cover more than 25 percent of any wall.</p></details><details id="qa-12"><summary>Furniture at Seton Hall: what are the rules?</summary><p>Upholstered furniture may be no larger than 40 inches wide by 36 inches high and must carry the CAL TB117-2013 fire rating on its label. Gaming chairs are allowed.</p></details><details id="qa-13"><summary>Live trees and greenery at Seton Hall: what are the rules?</summary><p>Live Christmas trees, wreaths and garland are not permitted.</p></details><details id="qa-14"><summary>Can you bring E-scooters and hoverboards to Seton Hall?</summary><p>No. Lithium battery powered vehicles and their chargers are not permitted.</p></details><details id="qa-15"><summary>Are pets allowed at Seton Hall?</summary><p>Yes, with limits. Only fish that can live in a tank of 10 gallons or less. Dogs, cats, birds and other animals are banned unless approved as a service or support animal.</p></details><details id="qa-16"><summary>Guests at Seton Hall: what are the rules?</summary><p>Visitation runs 9 a.m. to 11:59 p.m. Sunday to Thursday and 9 a.m. to 2 a.m. Friday and Saturday. Up to 2 guests at a time, age 16 or older, signed in at the main desk and escorted.</p></details><details id="qa-17"><summary>Overnight guests at Seton Hall: what are the rules?</summary><p>Register at least 48 hours ahead. One guest at a time, of the same sex as the host, for up to two nights in a row. In Boland and Aquinas, Friday and Saturday nights only, with 10 visits a semester.</p></details><details id="qa-18"><summary>Alcohol at Seton Hall: what are the rules?</summary><p>Residents 21 or older may keep alcohol in their rooms under the Residence Hall Alcohol Policy. It is not allowed in hallways, restrooms, lounges or lobbies.</p></details><details id="qa-19"><summary>Are weapons allowed at Seton Hall?</summary><p>No. Firearms, explosives, other weapons, fireworks and knives longer than 3 inches are not allowed.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Seton Hall University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>Seton Hall&#x27;s Department of Housing and Residence Life runs its housing, and everything here comes from shu.edu. The packing page was updated July 30, 2026 and the Fire Safety Policy was amended July 9, 2026, but the guest policy dates from 2021 and the pet policy from 2020. The FAQ still shows 2021 deadlines. The packing page and the Fire Safety Policy word the extension cord rule differently, and the FAQ lists Easter break while the break housing page does not, so we show both. The pages we read do not give a fridge size, a microwave wattage, or a rule on whether first-year students must live on campus. Fall 2026 move-in was August 26 and 27, and Seton Hall has not posted 2027 dates.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Caldwell</li><li>Centenary</li><li>Drew</li><li>FDU Florham</li><li>FDU Metro</li><li>Felician</li><li>Georgian Court</li><li>Kean Jersey City</li><li>Kean</li><li>Monmouth</li><li>Montclair State</li><li>NJIT</li><li>Princeton</li><li>Ramapo</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Seton Hall University. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://www.shu.edu/residence-life/what-to-bring-to-college.html">Seton Hall Residence Life: What to Pack for Seton Hall Residence Halls</a></li><li><a href="https://www.shu.edu/residence-life/faq.html">Seton Hall Residence Life: Frequently Asked Questions</a></li><li><a href="https://www.shu.edu/policies/fire-safety.html">Seton Hall Policies: Fire Safety</a></li><li><a href="https://www.shu.edu/policies/health-and-safety-inspections.html">Seton Hall Policies: Health and Safety Inspections</a></li><li><a href="https://www.shu.edu/policies/guest-and-visitation-policy.html">Seton Hall Policies: Guest and Visitation Policy</a></li><li><a href="https://www.shu.edu/policies/pet-policy-residence-halls.html">Seton Hall Policies: Pet Policy (Residence Halls)</a></li><li><a href="https://www.shu.edu/documents/Student-Code-of-Conduct.pdf">Seton Hall: Student Code of Conduct (revised 8/1/2026)</a></li><li><a href="https://www.shu.edu/residence-life/housing-basics-for-new-students.html">Seton Hall Residence Life: Housing Basics for New Students</a></li><li><a href="https://www.shu.edu/residence-life/first-year-and-transfer-students-housing-selection.html">Seton Hall Residence Life: First-Year and Transfer Students Housing Selection</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-seton-hall-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["fridge", "refrigerator", "mini fridge", "microwave", "microfridge"], "yes", "Mini fridge and microwave", "Optional on the packing page. You may rent a MicroFridge combo unit from an approved campus partner. The pages we read give no size or wattage limit."], [["coffee", "keurig", "kettle"], "limits", "Coffee maker and kettle", "A single cup coffee maker or an electric kettle is fine if it has automatic shut off."], [["toaster", "air fryer", "rice cooker", "hot plate", "skillet", "grill", "panini", "griddle", "fryer"], "no", "Cooking appliances", "Toasters, hot plates, air fryers, rice cookers, skillets, woks, grills, panini presses, griddles and anything with a heating element are not permitted. The fire policy bans cooking with any appliance other than a microwave."], [["candle", "incense"], "no", "Candles and incense", "Candles, incense, fireworks and other open flame items are not permitted."], [["heater", "space heater"], "no", "Space heaters", "Not allowed unless issued by the University Department of Facilities Engineering."], [["string light", "led", "fairy", "holiday light"], "limits", "String lights", "LED strip lights and holiday or string lights are banned. Fairy lights with an attached battery pack are allowed."], [["lamp", "halogen", "lava"], "limits", "Lamps", "A single bulb floor or desk lamp is on the packing list. Halogen lamps, lava lamps and multi bulb lamps with plastic shades are not allowed."], [["extension cord", "power strip", "surge", "adapter"], "limits", "Cords and power strips", "The packing page allows a surge protector power strip with an on and off switch, and bans extension cords and multi plug adapters. The Fire Safety Policy bans extension cords and multi plug outlets that are not surge protected."], [["air freshener", "plug in"], "no", "Plug in air fresheners", "Not permitted."], [["bed riser", "riser", "cinder"], "no", "Bed risers", "Bed risers and cinder blocks are not permitted."], [["curtain", "blind", "shade", "window"], "no", "Curtains and blinds", "Window treatments are not permitted. Blinds are already installed in each room."], [["poster", "tapestry", "flag", "banner", "wall"], "limits", "Wall decor", "Wall decorations may not cover more than 25 percent of any wall."], [["furniture", "couch", "futon", "chair", "gaming chair"], "limits", "Furniture", "Upholstered furniture may be no larger than 40 inches wide by 36 inches high and must carry the CAL TB117-2013 fire rating on its label. Gaming chairs are allowed."], [["christmas tree", "wreath", "garland"], "no", "Live trees and greenery", "Live Christmas trees, wreaths and garland are not permitted."], [["scooter", "e-bike", "hoverboard", "lithium"], "no", "E-scooters and hoverboards", "Lithium battery powered vehicles and their chargers are not permitted."], [["pet", "fish", "aquarium", "dog", "cat"], "limits", "Pets", "Only fish that can live in a tank of 10 gallons or less. Dogs, cats, birds and other animals are banned unless approved as a service or support animal."], [["guest", "visitor", "visitation"], "limits", "Guests", "Visitation runs 9 a.m. to 11:59 p.m. Sunday to Thursday and 9 a.m. to 2 a.m. Friday and Saturday. Up to 2 guests at a time, age 16 or older, signed in at the main desk and escorted."], [["overnight", "sleepover"], "limits", "Overnight guests", "Register at least 48 hours ahead. One guest at a time, of the same sex as the host, for up to two nights in a row. In Boland and Aquinas, Friday and Saturday nights only, with 10 visits a semester."], [["alcohol", "beer"], "limits", "Alcohol", "Residents 21 or older may keep alcohol in their rooms under the Residence Hall Alcohol Policy. It is not allowed in hallways, restrooms, lounges or lobbies."], [["weapon", "gun", "firearm", "knife"], "no", "Weapons", "Firearms, explosives, other weapons, fireworks and knives longer than 3 inches are not allowed."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Seton Hall", FIRST = "mini fridge";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+<script>
+(function () {
+  var c = document.querySelector("[data-movein]");
+  if (!c) return;
+  var p = c.getAttribute("data-movein").split("-");
+  var day = new Date(+p[0], p[1] - 1, +p[2]), now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var n = Math.round((day - now) / 864e5);
+  if (n > 1) c.textContent = n + " days to move-in";
+  else if (n === 1) c.textContent = "Move-in is tomorrow";
+  else if (n === 0) c.textContent = "Move-in is today";
+  else { c.textContent = c.getAttribute("data-stamp"); c.className = "sample quiet"; c.removeAttribute("title"); }
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is housing guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Seton Hall's FAQ says housing is limited and not guaranteed, even after you apply and pay a deposit."}}, {"@type": "Question", "name": "Where do first-year students live?", "acceptedAnswer": {"@type": "Answer", "text": "Incoming students are randomly assigned to a first-year hall. The First-Year Area is Aquinas and Boland Halls."}}, {"@type": "Question", "name": "Do the halls close over breaks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The break housing page lists Thanksgiving, winter, spring and summer. The FAQ also lists Easter. Students who live more than four hours away or have approved reasons can apply for break housing at $50 a night."}}, {"@type": "Question", "name": "Can my student have a car?", "acceptedAnswer": {"@type": "Answer", "text": "Full permits are for seniors with 90 or more credits and a few approved programs or internships. Other residents can buy a weekend permit for Friday 5 p.m. to Sunday 5 p.m., or a limited number of daily permits."}}, {"@type": "Question", "name": "When is move-in?", "acceptedAnswer": {"@type": "Answer", "text": "Fall 2026 new student move-in was August 26 and 27. Seton Hall has not posted 2027 dates."}}, {"@type": "Question", "name": "Mini fridge and microwave at Seton Hall: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Optional on the packing page. You may rent a MicroFridge combo unit from an approved campus partner. The pages we read give no size or wattage limit."}}, {"@type": "Question", "name": "Coffee maker and kettle at Seton Hall: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "A single cup coffee maker or an electric kettle is fine if it has automatic shut off."}}, {"@type": "Question", "name": "Cooking appliances at Seton Hall: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Toasters, hot plates, air fryers, rice cookers, skillets, woks, grills, panini presses, griddles and anything with a heating element are not permitted. The fire policy bans cooking with any appliance other than a microwave."}}, {"@type": "Question", "name": "Can you bring candles and incense to Seton Hall?", "acceptedAnswer": {"@type": "Answer", "text": "No. Candles, incense, fireworks and other open flame items are not permitted."}}, {"@type": "Question", "name": "Can you bring space heaters to Seton Hall?", "acceptedAnswer": {"@type": "Answer", "text": "No. Not allowed unless issued by the University Department of Facilities Engineering."}}, {"@type": "Question", "name": "Can you hang string lights at Seton Hall?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. LED strip lights and holiday or string lights are banned. Fairy lights with an attached battery pack are allowed."}}, {"@type": "Question", "name": "Can you bring lamps to Seton Hall?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. A single bulb floor or desk lamp is on the packing list. Halogen lamps, lava lamps and multi bulb lamps with plastic shades are not allowed."}}, {"@type": "Question", "name": "Can you bring cords and power strips to Seton Hall?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. The packing page allows a surge protector power strip with an on and off switch, and bans extension cords and multi plug adapters. The Fire Safety Policy bans extension cords and multi plug outlets that are not surge protected."}}, {"@type": "Question", "name": "Plug in air fresheners at Seton Hall: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Not permitted."}}, {"@type": "Question", "name": "Can you bring bed risers to Seton Hall?", "acceptedAnswer": {"@type": "Answer", "text": "No. Bed risers and cinder blocks are not permitted."}}, {"@type": "Question", "name": "Curtains and blinds at Seton Hall: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Window treatments are not permitted. Blinds are already installed in each room."}}, {"@type": "Question", "name": "Wall decor at Seton Hall: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Wall decorations may not cover more than 25 percent of any wall."}}, {"@type": "Question", "name": "Furniture at Seton Hall: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Upholstered furniture may be no larger than 40 inches wide by 36 inches high and must carry the CAL TB117-2013 fire rating on its label. Gaming chairs are allowed."}}, {"@type": "Question", "name": "Live trees and greenery at Seton Hall: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Live Christmas trees, wreaths and garland are not permitted."}}, {"@type": "Question", "name": "Can you bring E-scooters and hoverboards to Seton Hall?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lithium battery powered vehicles and their chargers are not permitted."}}, {"@type": "Question", "name": "Are pets allowed at Seton Hall?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with limits. Only fish that can live in a tank of 10 gallons or less. Dogs, cats, birds and other animals are banned unless approved as a service or support animal."}}, {"@type": "Question", "name": "Guests at Seton Hall: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Visitation runs 9 a.m. to 11:59 p.m. Sunday to Thursday and 9 a.m. to 2 a.m. Friday and Saturday. Up to 2 guests at a time, age 16 or older, signed in at the main desk and escorted."}}, {"@type": "Question", "name": "Overnight guests at Seton Hall: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Register at least 48 hours ahead. One guest at a time, of the same sex as the host, for up to two nights in a row. In Boland and Aquinas, Friday and Saturday nights only, with 10 visits a semester."}}, {"@type": "Question", "name": "Alcohol at Seton Hall: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Residents 21 or older may keep alcohol in their rooms under the Residence Hall Alcohol Policy. It is not allowed in hallways, restrooms, lounges or lobbies."}}, {"@type": "Question", "name": "Are weapons allowed at Seton Hall?", "acceptedAnswer": {"@type": "Answer", "text": "No. Firearms, explosives, other weapons, fireworks and knives longer than 3 inches are not allowed."}}]}</script>

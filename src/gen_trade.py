@@ -1155,7 +1155,102 @@ ot['checked'] = 'November 28, 2026'
 ot['costhead'] = 'What it costs'
 ALL.append(ot)
 
-TRADE_STATES = {'ohio-tech': 'oh', 'lift-indy': 'in', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
+# Needs 'infinity-flight-trenton': 'nj' added to TRADE_STATES.
+# Infinity Flight Group, Trenton, New Jersey (flight school at Trenton-Mercer Airport). Facts checked November 29, 2026 against Infinity's
+# collegiate housing, home, FAST/FLEX TRACK and non-degree program pages on infinityflightgroup.com, the CHS Infinity Flight Group Trenton page,
+# the CHS Trenton pricing guide PDF that Infinity's housing page links to, the CHS suggested items and FAQ pages, and Wikipedia's climate table
+# for Trenton (Trenton-Mercer Airport). Infinity's housing page lists shared housing "starting at $749/month", but the CHS Trenton page lists
+# $1039 and $1199 for a shared bedroom and $2079 and $2299 for a private bedroom. The $749 matches the linked CHS guide, whose rates were good
+# from 7/1/24 thru 10/31/24, so both are shown with the date each was read. CHS gives a $200 program service fee, not the $180 the helper writes,
+# so every fee line is overridden. Infinity lists its New Jersey programs but no class start dates, so no start dates are shown.
+WEATHER['infinity-flight-trenton'] = ('Trenton', 'Trenton-Mercer Airport', 39.7, 24.3, 86.0, 45.47, 26.8, W + 'Trenton,_New_Jersey', True,
+    'Normals for Trenton-Mercer Airport, 1991 to 2020, from <a href="%sTrenton,_New_Jersey">Wikipedia\'s climate table for Trenton</a>' % W)
+IFH = 'https://infinityflightgroup.com/collegiate-housing/'
+IFC = 'https://www.housingservices.com/infinity-flight-group/tren/'
+IFPDF = 'https://marketing.housingservices.com/2024/SHO/IFG/IFG-TREN-7-1-9-30-2024-SR-SHO.pdf'
+FEES = ('There is also a $50 application fee, which is not refundable, and a $200 program service fee, '
+        'which is refundable up to 30 days before your originally scheduled move-in date.')
+ift = campus('Trenton', 'New Jersey', 'infinity-flight-trenton', IFH, IFC,
+     [('Budget', 'Not listed', 'Not listed'), ('Basic', '$1,039', '$2,079'), ('Moderate', '$1,199', '$2,299'), ('Premium', 'Not listed', 'Not listed'), ('Premium Plus', 'Not listed', 'Not listed')],
+     'a shared bedroom at $1039 (Basic) or $1199 (Moderate) and a private bedroom at $2079 (Basic) or $2299 (Moderate), with no billing period shown next to the prices',
+     'Infinity does not say whether you need a car in Trenton. CHS says its shared housing locations are close to campus, shopping and public transit. Ask about the commute from your apartment to Trenton-Mercer Airport before you move.',
+     'Infinity does not say. Its housing and program pages do not mention transit, parking or cars. CHS says its shared housing locations are close to campus, shopping and public transit. Ask about the commute from your apartment to Trenton-Mercer Airport before you sign.',
+     ['LIFT Academy', 'Skyborne Airline Academy', 'UTI Exton', 'UTI Mooresville', 'Tulsa Welding School', 'Escoffier'], checked='November 29, 2026')
+ift['short'] = 'Infinity Flight Group Trenton'
+ift['name'] = 'Infinity Flight Group Trenton'
+ift['metadesc'] = 'The Infinity Flight Group Trenton packing list: what a CHS student apartment near the Trenton-Mercer Airport flight school includes, what to bring for a New Jersey winter, what is not allowed, and what CHS lists for student housing.'
+ift['lede'] = ('Flight school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where Infinity Flight Group students in Trenton live. '
+              "Infinity's flagship location is at Trenton-Mercer Airport, and winters there bring real snow, about 27 inches a year.")
+FACT = {'Housing': ('Housing', 'Furnished shared apartments', 'Run by Collegiate Housing Services. CHS says its locations are close to campus, shopping and public transit.')}
+ift['facts'] = [FACT.get(f[0], f) for f in ift['facts']]
+ift['facts'] += [('Training at', 'Trenton-Mercer Airport', "Infinity's flagship location. Infinity calls itself the largest professional flight training provider in the Northeast."),
+                ('Programs', 'FAST/FLEX TRACK and more', 'Infinity lists FAST/FLEX TRACK, AA Cadet Academy, Rotary Transition and a two year Mercer County Community College program in New Jersey.'),
+                ('FAST/FLEX length', 'About 12 to 18 months', 'Private Pilot through CFI/CFII, per Infinity. FAST is 5 to 6 flight lessons a week, FLEX is 3 to 4.')]
+ift['factnote'] = ('CHS says most apartments include dishwashers and full-size appliances, and that communities typically have on-site laundry. '
+                  "The CHS Trenton page does not mention internet, and Infinity's page marks \"Furniture & Utilities Provided\" with an asterisk it does not explain, so ask before you sign.")
+ift['chslead'] = 'Infinity Flight Group has partnered with Collegiate Housing Services for student housing in Trenton. If you are moving to Trenton on your own for flight training, it is the housing we would choose, and we recommend it wholeheartedly. Here is why.'
+WHY = {'One payment covers it': 'Your monthly housing payment covers the apartment, a basic furniture package and utilities up to a generous allowance. There is no couch to buy.',
+       'There is someone to call': 'Infinity names CHS as its housing partner, CHS lists the number below, and CHS has Resident Assistants in most markets.'}
+ift['why'] = [(w[0], WHY.get(w[0], w[1])) for w in ift['why']]
+ift['versus'] = ('The other route is renting your own place. Infinity calls this referral housing: pre-screened communities, help with the search, and a direct lease with the landlord. '
+                'CHS also runs an Independent Housing program, which it says offers the flexibility to live on your own or with roommates. CHS says referral rent does not include utilities.')
+ift['pricenote'] = ('As listed on November 29, 2026. CHS shows no billing period next to these prices. The CHS Trenton page lists two apartment communities: '
+                   'The Crossings at Ewing (Basic) at $1039 for a shared bedroom and $2079 for a private bedroom, and Heritage Court (Moderate) at $1199 shared and $2299 private. '
+                   'It lists no Budget, Premium or Premium Plus price, and the same page also shows the message "No properties available at this time, please modify your selection," so check with CHS which communities are open when you apply. '
+                   'Infinity\'s own housing page, also read on November 29, 2026, lists shared housing "starting at $749/month" and referral housing "starting at $1443/month." '
+                   'Those figures match a CHS Trenton pricing guide that the page links to, which says its rates were good from 7/1/24 thru 10/31/24, so go by what CHS quotes when you apply. '
+                   'CHS places students by pricing category, not by apartment property, you pick your top three categories on the application, and CHS says categories tend to expire on a quarterly basis. ' + FEES)
+KNOW = []
+for k in ift['know']:
+    if k.startswith('Pets are not allowed'): k = 'Pets are on the CHS do-not-bring list.'
+    if k.startswith('Placement goes by'): k = 'CHS bases placement on the date you pay your Program Service Fee and your school start date, so earlier is better.'
+    if k.startswith('No smoking'): k = 'No smoking or vaping inside any CHS room or shared apartment. Some complexes ban it outdoors too.'
+    if k.startswith('CHS does not say whether internet'): k = 'The CHS Trenton page does not mention internet. Ask.'
+    KNOW.append(k)
+ift['know'] = (['On November 29, 2026, Infinity\'s housing page said shared housing starts at $749/month, while the CHS Trenton page listed $1039 and up for a shared bedroom. Go by what CHS quotes when you apply.'] + KNOW)
+for r in ift['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list.'
+    if r[2] == 'Smoking and vaping': r[3] = 'Not allowed inside any CHS room or shared apartment. Some complexes ban it outdoors as well.'
+ift['skip'] = [('A pet.', 'On the CHS do-not-bring list.') if x[0] == 'A pet.' else x for x in ift['skip']]
+faq = []
+for q, a in ift['faq']:
+    q = q.replace('UTI Trenton', 'Infinity Flight Group Trenton')
+    if q.startswith('Where do'):
+        a = ('Infinity Flight Group has partnered with Collegiate Housing Services. CHS says shared housing is its most popular option at Infinity Flight Group in Trenton: a furnished apartment shared with other students, '
+             'in locations CHS says are close to campus, shopping and public transit. Students who want their own place can use CHS Independent Housing, and Infinity also lists referral housing, with a direct lease with the landlord.')
+    if q.startswith('How much is housing'):
+        a = ('On November 29, 2026, the CHS Trenton page listed a shared bedroom at $1039 (Basic) or $1199 (Moderate) and a private bedroom at $2079 (Basic) or $2299 (Moderate), with no billing period shown next to the prices. '
+             'Infinity\'s own housing page, read the same day, says shared housing starts at $749/month; that matches a 2024 CHS pricing guide, so check current prices with CHS when you apply. '
+             'CHS says the housing payment covers a basic furniture package and utilities up to a generous allowance. ' + FEES)
+    if q.startswith('Is the apartment furnished'):
+        a = ('Yes. CHS says apartments typically include living room, dining room and bedroom furniture, twin beds, and heat and air conditioning with budgeted utility costs. '
+             'Infinity lists furniture and utilities as provided. You bring linens, cookware, food, clothes and cleaning supplies.')
+    if q.startswith('How many roommates'):
+        a = ('The CHS Trenton page says shared housing comes in two bedroom apartments with two to four occupants and three bedroom apartments with three to six. '
+             'Another part of the same page says two bedroom apartments are typically shared by three or four students and three and four bedroom apartments by four to six. '
+             'Shared bedrooms hold two students, and private bedrooms have limited availability.')
+    if q.startswith('Can you bring a pet'):
+        a = "Not to CHS shared housing, where animals are on the do-not-bring list. Infinity's housing page does not mention pets, so ask CHS before you plan around one."
+    faq.append((q, a))
+ift['faq'] = faq
+ift['trustnote'] = ('The CHS suggested items page lists toaster ovens under both what to bring and what not to bring.'
+                   ' On November 29, 2026, Infinity\'s housing page listed shared housing "starting at $749/month" and the CHS Trenton page listed $1039 and $1199 for a shared bedroom; the $749 matches a CHS pricing guide with rates good from 7/1/24 thru 10/31/24, so both are shown.'
+                   ' CHS shows no billing period next to its Trenton prices; the same page talks about your monthly housing payment, so confirm the billing period when you apply.'
+                   ' The CHS Trenton page also shows "No properties available at this time, please modify your selection," so ask CHS which communities are open.'
+                   ' The CHS Trenton page gives two occupancy ranges, and says shared apartments have two bedrooms minimum and three maximum while also mentioning three and four bedroom apartments, so the versions are shown together.'
+                   ' Infinity\'s housing page marks "Furniture & Utilities Provided" with an asterisk but gives no footnote.'
+                   " Infinity's pages list its programs but no class start dates, so none are shown.")
+ift['sources'] = [('Infinity Flight Group: Collegiate Housing', IFH),
+                 ('Collegiate Housing Services: Infinity Flight Group Trenton housing', IFC)] + ift['sources'][2:] + [
+                 ('Infinity Flight Group: home page', 'https://infinityflightgroup.com/'),
+                 ('Infinity Flight Group: FAST/FLEX TRACK', 'https://infinityflightgroup.com/fast-track/'),
+                 ('Infinity Flight Group: non-degree programs', 'https://infinityflightgroup.com/non-degree-program/'),
+                 ('Collegiate Housing Services: Trenton pricing guide, rates good 7/1/24 thru 10/31/24', IFPDF)]
+ift['checked'] = 'November 29, 2026'
+ift['costhead'] = 'What it costs'
+ALL.append(ift)
+
+TRADE_STATES = {'infinity-flight-trenton': 'nj', 'ohio-tech': 'oh', 'lift-indy': 'in', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)
