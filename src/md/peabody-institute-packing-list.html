@@ -1,0 +1,499 @@
+<title>Peabody Dorm Packing List</title>
+<meta name="description" content="The Peabody dorm packing list: bed size, what to bring and what is banned in Peabody Institute of the Johns Hopkins University residence halls, checked against the school's own housing rules.">
+<meta property="og:title" content="What to Pack for Peabody Institute of the Johns Hopkins University: Dorm Packing List and Banned Items">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column built like a packing slip. Ink-blue header band, a tag strip of quick facts, then ruled lists you tick off. Tape yellow is the only accent. */
+:root {
+  --bg: #10161f; --surface: #18202c; --ink: #e9ecf1; --muted: #9aa5b6; --rule: #2b3545;
+  --band: #0b1018; --band-ink: #f1f3f6; --band-muted: #9aa5b6;
+  --tape: #f2b705; --tape-ink: #2b2200; --no: #ff8a80; --no-bg: #3a1b19; --ok: #6fcf97; --warn: #f2c14e;
+  --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+/* one-look */
+section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper {
+  --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6;
+  --no: #b3261e; --no-bg: #fbeceb; --ok: #1d6b45; --warn: #8a5a00;
+  color-scheme: light; background: var(--bg); color: var(--ink);
+  margin-inline: -16px; padding: 24px 16px; border: 0;
+}
+@media (min-width: 760px) { section[aria-labelledby="facts-h"], section[aria-labelledby="list-h"], section[aria-labelledby="chart-h"], section[aria-labelledby="cmp-h"], section[aria-labelledby="gear-h"], section.trust, section#schools, .paper { margin-inline: 0; padding: 28px 26px; border-radius: 4px; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 720px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; line-height: 1; text-wrap: balance; margin: 0; }
+h3 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--tape); outline-offset: 2px; }
+
+.hero { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 2rem; }
+.brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--band-muted); }
+.brand b { font-family: var(--display); font-weight: 400; font-size: 1.35rem; letter-spacing: 0.04em; color: var(--band-ink); }
+.brand b span { color: var(--tape); }
+.sample { background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; }
+.sample { white-space: nowrap; }
+.brand b { white-space: nowrap; }
+.brand { flex-wrap: wrap; }
+@media (max-width: 430px) { .sample { font-size: 0.62rem; letter-spacing: 0.04em; padding: 3px 6px; } }
+a.sample { text-decoration: none; }
+a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
+.sample.quiet { background: transparent; color: var(--band-muted); box-shadow: inset 0 0 0 1px var(--band-muted); font-weight: 600; }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); margin-top: 1.75rem; }
+.hero h1 em { font-style: normal; color: var(--tape); }
+.hero .lede { margin-top: 0.9rem; max-width: 34rem; color: var(--band-muted); }
+.hero .checked { margin-top: 1rem; font-size: 0.8rem; color: var(--band-muted); }
+
+main { display: flex; flex-direction: column; gap: 2.75rem; padding-block: 2rem 3rem; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+section > h2 { font-size: 2rem; }
+.note { color: var(--muted); font-size: 0.92rem; max-width: 38rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--tape); margin: 0; }
+.facts div { padding: 14px 16px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); min-width: 0; }
+.facts dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.facts dd small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+.banned { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 24px; }
+.banned li { padding: 9px 0 9px 26px; border-bottom: 1px solid var(--rule); position: relative; }
+.banned li::before { content: "×"; position: absolute; left: 2px; top: 6px; font-weight: 700; font-size: 1.15rem; color: var(--no); }
+.except { background: var(--no-bg); border-left: 4px solid var(--no); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.except p { font-size: 0.95rem; }
+
+.progress { display: flex; align-items: center; gap: 12px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; border-bottom: 1px solid var(--rule); }
+.progress output { font-family: var(--display); font-size: 1.5rem; letter-spacing: 0.03em; white-space: nowrap; }
+.bar { flex: 1; height: 8px; background: var(--rule); min-width: 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--tape); transition: width 0.25s ease; }
+.progress button { font: inherit; font-size: 0.8rem; font-weight: 600; background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 10px; cursor: pointer; }
+.group { display: flex; flex-direction: column; gap: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { border-bottom: 1px solid var(--rule); }
+.items label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; cursor: pointer; align-items: start; }
+.items input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ok); }
+.items b { font-weight: 600; display: block; }
+.items span { color: var(--muted); font-size: 0.9rem; display: block; }
+.items input:checked + div b { text-decoration: line-through; color: var(--muted); }
+.pick { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; margin: 0 0 14px 36px; padding: 10px; background: var(--surface); border: 1px solid var(--rule); }
+.thumb { width: 56px; height: 56px; display: grid; place-items: center; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px); }
+.pick-body { min-width: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.items .pick-body b { font-size: 0.92rem; }
+.items .fits { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.shop { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.checker { background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.checker input { font: inherit; width: 100%; padding: 12px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.85rem; padding: 5px 11px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+.verdict { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--rule); min-height: 5.5rem; }
+.verdict .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.verdict strong { font-family: var(--display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; line-height: 1.05; }
+.verdict .yes { color: var(--ok); } .verdict .no { color: var(--no); } .verdict .limits { color: var(--warn); } .verdict .unknown { color: var(--muted); }
+.verdict p { font-size: 0.95rem; }
+.gear { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gear li { display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+.gear h3 { font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.gear p { color: var(--muted); font-size: 0.9rem; }
+.gear .pick { margin: 0; }
+.gear .pick-body b { font-size: 0.92rem; font-weight: 600; }
+.gear .fits { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ok); }
+.adslot { border: 1px dashed var(--rule); min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px; text-align: center; color: var(--muted); }
+.adslot span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.adslot small { font-size: 0.8rem; max-width: 26rem; }
+.src { font-size: 0.82rem; color: var(--muted); }
+.trust { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--ink); padding: 18px 16px; }
+.trustgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; }
+.trustgrid dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.trustgrid dd { margin: 2px 0 0; font-weight: 600; }
+.flag { border-left: 4px solid var(--warn); padding: 2px 0 2px 12px; font-size: 0.95rem; }
+.flag b { display: block; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--warn); }
+.fix { font: inherit; font-size: 0.88rem; font-weight: 600; align-self: flex-start; padding: 8px 14px; background: none; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; }
+.disclosure { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--tape); padding: 2px 0 2px 12px; max-width: 38rem; }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.plain b { font-weight: 600; }
+.plain span { color: var(--muted); }
+
+.signup { background: var(--band); color: var(--band-ink); padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+.signup h2 { font-size: 1.9rem; }
+.signup p { color: var(--band-muted); font-size: 0.95rem; }
+.signup form { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 11px 12px; border: 1px solid var(--band-muted); background: var(--band); color: var(--band-ink); }
+.signup button { font: inherit; font-weight: 700; padding: 11px 18px; border: 0; background: var(--tape); color: var(--tape-ink); cursor: pointer; }
+.signup [role="status"] { font-size: 0.9rem; color: var(--tape); min-height: 1.3em; }
+
+details { border-bottom: 1px solid var(--rule); }
+summary { padding: 13px 0; font-weight: 600; cursor: pointer; }
+details p { padding-bottom: 14px; color: var(--muted); max-width: 38rem; }
+
+.next { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.next li { border: 1px dashed var(--rule); padding: 7px 12px; font-size: 0.9rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
+footer ul { margin: 0; padding-left: 18px; }
+
+/* Jump links under the header, and wider layouts. Phone stays one column. Tablet pairs up short lists. Desktop adds a sticky checker beside the list. */
+h2 { scroll-margin-top: 16px; }
+[hidden] { display: none !important; }
+.jump { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; border-bottom: 1px solid var(--rule); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-decoration: none; padding: 6px 12px; border: 1px solid var(--rule); background: var(--surface); }
+.jump a:hover { border-color: var(--ink); }
+.items span a { color: var(--ink); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) {
+  .hero { padding-bottom: 2.75rem; }
+  .hero .lede { font-size: 1.08rem; }
+  .gear { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  .gear li { justify-content: space-between; }
+  .plain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  section[aria-labelledby="qa-h"] > div, section[aria-labelledby="qa-h"] .fold > div, section[aria-labelledby="faq-h"] > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; }
+  .signup { padding: 30px 32px; }
+}
+@media (min-width: 1040px) {
+  .wrap.wide { max-width: 1180px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .wrap.wide h1 { font-size: 5.25rem; max-width: 16ch; }
+  .wrap.wide .lede { max-width: 40rem; }
+  .wide > main { display: grid; grid-template-columns: minmax(0, 1fr) 350px; column-gap: 56px; row-gap: 0; align-items: start; }
+  .wide > main > * { grid-column: 1; margin-bottom: 3rem; }
+  .wide > main > section[aria-labelledby="check-h"] { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 20px; margin-bottom: 0; }
+  .wide > main > section[aria-labelledby="check-h"] > h2 { font-size: 1.7rem; }
+  .wide .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .wide .pick { margin-left: 36px; }
+}
+@media (min-width: 1040px) {
+  .wrap.mid { max-width: 920px; }
+  .wrap.mid h1 { font-size: 5rem; }
+}
+
+.sponsor { border: 1px solid var(--rule); border-left: 6px solid var(--tape); background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sponsor .tagline { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.sponsor p { font-size: 0.95rem; }
+.sponsor button { font: inherit; font-size: 0.88rem; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.signup .by { font-size: 0.8rem; border-top: 1px solid var(--band-muted); padding-top: 10px; }
+.group > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 12px; cursor: pointer; list-style: none; background: var(--surface); border: 1px solid var(--rule); }
+.group > summary::-webkit-details-marker { display: none; }
+.gc { display: inline-flex; align-items: center; gap: 10px; }
+.gc::after { content: "+"; display: inline-grid; place-items: center; width: 30px; height: 30px; background: var(--tape); color: var(--tape-ink); font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.group[open] > summary .gc::after { content: "\2212"; background: none; color: var(--ink); border: 2px solid var(--ink); }
+.group { border-bottom: 0; }
+.taphint { margin-top: -0.25rem; }
+@media (min-width: 1040px) { .taphint { display: none; } }
+.group > summary h3 { font-size: 0.95rem; color: var(--ink); }
+.gc { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.group[open] > summary { border-bottom: 1px solid var(--rule); }
+.fold > summary { display: inline-block; list-style: none; cursor: pointer; background: var(--tape); color: var(--tape-ink); font-weight: 700; font-size: 0.92rem; padding: 9px 14px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+ "; }
+.fold[open] > summary::before { content: "\2212  "; }
+.fold[open] > summary { margin-bottom: 8px; }
+.next li.on { border-style: solid; background: var(--surface); }
+.next li.on a { color: var(--ink); font-weight: 600; }
+.go { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.go a { font-weight: 700; }
+.go a.btn { background: var(--tape); color: var(--tape-ink); text-decoration: none; padding: 11px 16px; }
+.facts.tight div { padding: 10px 14px; }
+.facts.tight { grid-template-columns: 1fr 1fr; }
+@media (min-width: 700px) { .facts.tight { grid-template-columns: repeat(4, 1fr); } }
+.plain.wx { display: block; }
+.plain.wx li { padding: 9px 0; }
+.fold { border-bottom: 0; }
+.fold .banned, .fold .gear { margin-top: 4px; }
+.switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch button { font: inherit; font-weight: 600; flex: 1 1 110px; padding: 11px 12px; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.h4 { height: 1.12em; width: 0.84em; vertical-align: -0.16em; margin: 0 0.04em; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; animation: p4c-fall 2.1s ease-in forwards; }
+@keyframes p4c-fall { to { top: 105%; transform: rotate(700deg); } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap wide">
+    <div class="brand"><b>PACK<svg class="h4" viewBox="0 0 120 160" role="img" aria-label="4"><g fill="var(--tape)"><rect x="34" y="128" width="52" height="28" rx="5"/><rect x="22" y="72" width="76" height="66" rx="18"/><rect x="24" y="22" width="16" height="70" rx="8"/><rect x="43" y="8" width="16" height="84" rx="8"/><rect x="62" y="14" width="16" height="78" rx="8"/><rect x="81" y="32" width="16" height="60" rx="8"/><rect x="26" y="98" width="50" height="17" rx="8.5" stroke="var(--band)" stroke-width="4"/></g></svg>COLLEGE</b><span class="sample quiet">Rules checked Nov 2026</span></div>
+    <h1>What to pack for <em>Peabody Institute of the Johns Hopkins University</em></h1>
+    <p class="lede">The Peabody dorm packing list, built from the school's own housing rules. What to bring, what is banned in the residence halls, and what you can leave at home.</p>
+    <p class="checked">Facts checked against Peabody Housing and Residence Life&#x27;s Amenities and Rates, First-Year Students and Information and Resources pages on November 28, 2026. Product picks and photos are placeholders until the links are connected.</p>
+  </div>
+</header>
+
+<div class="wrap wide">
+<nav class="jump" aria-label="On this page"><a href="#facts-h">Quick facts</a><a href="#wx-h">Weather</a><a href="#check-h">Can I bring it?</a><a href="#banned-h">Not allowed</a><a href="#list-h">Packing list</a><a href="#faq-h">Questions</a></nav>
+<main>
+
+  <p class="disclosure">Some links on this page are affiliate links. If you buy through one, Pack4College may earn a commission at no extra cost to you. Every pick is checked against Peabody housing rules first.</p>
+
+  
+  <section aria-labelledby="facts-h">
+    <h2 id="facts-h">Peabody dorm quick facts</h2>
+    <dl class="facts"><div><dt>Bed size</dt><dd>Not stated<small>The Peabody pages we could open do not give the bed size. Ask Residence Life before you buy sheets.</small></dd></div><div><dt>Where first years live</dt><dd>Pages differ<small>The Amenities and Rates page says that starting fall 2026 students live in the Peabody Residential Commons in the former Waterloo complex, and that all first year students will be assigned to a two or three bedroom apartment. The First-Year Students page says incoming students are placed in the Peabody Residence Halls, in a double or triple room.</small></dd></div><div><dt>Kitchen and laundry</dt><dd>In every unit<small>The Residential Commons units have full kitchens and in unit washers and dryers.</small></dd></div><div><dt>Pets</dt><dd>None<small>No pets are allowed on campus, except service animals.</small></dd></div></dl><details class="fold"><summary>Show all 5 quick facts</summary><dl class="facts"><div><dt>Move-in</dt><dd>2027 dates not posted<small>Check back in spring.</small></dd></div></dl></details><dl hidden></dl>
+    <p class="note">The Peabody Residential Commons has fully furnished one, two and three bedroom units with air conditioning, full kitchens and in unit washers and dryers.</p>
+    <p class="src">Source: <a href="https://peabody.jhu.edu/life-at-peabody/student-affairs/residential-life/on-campus-housing-policies-2/buildings-rates/">Peabody Residential Life: Amenities and Rates</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="wx-h">
+    <h2 id="wx-h">Weather in Baltimore: what to pack for</h2>
+    <dl class="facts tight"><div><dt>January</dt><dd>43° high, 25° low</dd></div><div><dt>July</dt><dd>89° high</dd></div><div><dt>Snow</dt><dd>19.3 inches a year</dd></div><div><dt>Rain</dt><dd>45 inches a year</dd></div></dl>
+    <ul class="plain wx"><li>This is real winter. Pack a heavy coat, waterproof boots, gloves and a hat.</li><li>Move-in is hot. Bring a fan and a water bottle.</li><li>Pack an umbrella. Rain is spread through the year.</li></ul>
+    <p class="src">Numbers: NOAA 1991 to 2020 climate normals for the table used here for Baltimore, from Baltimore/Washington International Airport, as listed in <a href="https://en.wikipedia.org/wiki/Baltimore">Wikipedia's climate table</a>. The packing advice is ours. Checked November 2026.</p>
+  </section>
+
+  <section aria-labelledby="room-facts-h">
+    <h2 id="room-facts-h">Peabody rooms, cars and breaks</h2>
+    <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
+    <dl class="facts"><div><dt>Breaks</dt><dd>Closed winter and summer<small>The Commons is closed for winter break and summer break. Students staying for spring may leave things in their apartment over winter break. Over summer, everything must go, since Peabody offers no storage.</small></dd></div><div><dt>Mail</dt><dd>Mailbox plus package delivery<small>Student mailboxes stay in the basement of the former Residence Hall, but packages are delivered to the Peabody Residential Commons.</small></dd></div></dl>
+    <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
+    <p class="src">Sources: <a href="https://peabody.jhu.edu/life-at-peabody/student-affairs/residential-life/on-campus-housing-policies-2/information-resources/">Peabody Residential Life: Information and Resources</a>, <a href="https://peabody.jhu.edu/life-at-peabody/student-affairs/residential-life/on-campus-housing-policies-2/buildings-rates/">Peabody Residential Life: Amenities and Rates</a>. Checked November 26 and 27, 2026.</p>
+    </details>
+  </section>
+
+  <aside class="sponsor" aria-label="Page sponsor">
+    <span class="tagline">Peabody page sponsor</span>
+    <p><b>This spot is open.</b> One local business per school page, shown to families packing for Peabody.</p>
+    <button type="button" id="sponsor-btn">Sponsor this page</button>
+  </aside>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">Can I bring it to Peabody?</h2>
+    <div class="checker">
+      <input type="search" id="check-input" placeholder="Type an item, like candles" aria-label="Item to check" autocomplete="off">
+      <div class="chips" id="check-chips"><button type="button" id="chip-0" data-q="candles">Candles</button><button type="button" id="chip-1" data-q="pets">Pets</button><button type="button" id="chip-2" data-q="guests">Guests</button><button type="button" id="chip-3" data-q="laundry">Laundry</button><button type="button" id="chip-4" data-q="practice">Practice</button></div>
+      <div class="verdict" id="check-out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Answers come only from Peabody's published lists. If an item is not here, that does not mean it is allowed.</p>
+  </section>
+
+  <section aria-labelledby="banned-h">
+    <h2 id="banned-h">Not allowed in Peabody housing</h2>
+    <ul class="banned"><li>Candles and incense</li><li>Hookahs</li><li>Weapons of any type</li><li>Pets, except service animals</li><li>Smoking and all tobacco use inside Peabody buildings, including e-cigarettes</li></ul>
+    
+    <p class="note">This list is short because the Peabody pages we could read do not give a full banned items list. The candle, incense, hookah and weapon rules come from the 2023 to 2024 housing contract. Peabody mentions a List of Non-Approved Items and a Packing and Decorating Guide, but we could not find either one.</p>
+    <details class="fold"><summary>Things you can leave at home</summary><ul class="plain"><li><b>Candles, incense or a hookah.</b> <span>The housing contract we read prohibits them in Peabody housing.</span></li><li><b>A pet.</b> <span>No pets on campus, except service animals.</span></li><li><b>Vapes or cigarettes.</b> <span>All tobacco use is banned in University buildings, e-cigarettes included.</span></li><li><b>Plans to store things over summer.</b> <span>You must move out fully, and Peabody offers no storage.</span></li></ul></details>
+    <p class="src">Source: <a href="https://peabody.jhu.edu/life-at-peabody/student-affairs/residential-life/on-campus-housing-policies-2/buildings-rates/">Peabody Residential Life: Amenities and Rates</a>. Checked November 28, 2026.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">What to bring to Peabody</h2>
+    <div class="progress">
+      <output id="count" for="list">0 of 0 packed</output>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <button type="button" id="reset">Clear</button>
+    </div>
+    <p class="note taphint">Tap a section to open it.</p>
+    <div id="list" style="display:flex;flex-direction:column;gap:1.75rem">
+<details class="group"><summary><h3>Sleep</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-1"><div><b>Sheets</b><span>Peabody pages we read do not give the bed size. Ask Residence Life first.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Power and tech</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-2"><div><b>Photo ID</b><span>Guests must show a government issued photo ID if asked, so tell visitors to bring one.</span></div></label></li>
+</ul></details>
+<aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+<details class="group"><summary><h3>Small appliances</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-3"><div><b>Basic cookware</b><span>Every Residential Commons unit has a full kitchen.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><span class="fits">Fits Peabody rules</span><b>Apartment cookware set</b><button type="button" class="shop" id="shop-l3">Shop this pick</button></div></div></li>
+</ul></details>
+<details class="group"><summary><h3>Bath and laundry</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-4"><div><b>Laundry detergent</b><span>Residential Commons units have in unit washers and dryers.</span></div></label></li>
+</ul></details>
+<details class="group"><summary><h3>Room</h3><span class="gc"></span></summary><ul class="items">
+<li><label><input type="checkbox" id="i-5"><div><b>Storage you can take home</b><span>You must move everything out for summer, and Peabody offers no storage.</span></div></label><div class="pick"><div class="thumb" aria-hidden="true">Photo</div><div class="pick-body"><b>Collapsible storage bins</b><button type="button" class="shop" id="shop-l5">Shop this pick</button></div></div></li>
+</ul></details>
+
+    </div>
+    <p class="note"><b>Moving tip.</b> Check the Peabody academic calendar for move-in before you book travel. Packages go to the Peabody Residential Commons. <a href="https://claude.ai/artifact/X5Mioka6CJbfCvmGE2bUcW"><b>See what to pack it with</b></a>.</p>
+    <details class="fold"><summary>Sort this out with your roommate</summary><ul class="plain"><li><b>The TV, rug and vacuum.</b> <span>One of each is plenty for a shared room.</span></li><li><b>Cleaning supplies.</b> <span>Split a set instead of buying two.</span></li></ul></details>
+  </section>
+
+  <section aria-labelledby="go-h">
+    <h2 id="go-h">Getting there</h2>
+    <p class="note">Hotels near campus fill up for move-in weekend, so book early. On the live site the hotel button becomes a booking link.</p>
+    <div class="go">
+      <a class="btn" href="https://www.google.com/travel/hotels?q=hotels+near+Peabody+Institute+of+the+Johns+Hopkins+University">Find hotels near campus</a>
+      <a href="https://www.google.com/maps/search/Target+or+Walmart+near+Peabody+Institute+of+the+Johns+Hopkins+University">Find Target and Walmart nearby</a>
+    </div>
+  </section>
+
+  <section class="signup" aria-labelledby="signup-h">
+    <h2 id="signup-h">Get the printable Peabody checklist</h2>
+    <p>One page, sized for the fridge door. On the live site this form adds a parent to the email list.</p>
+    <p class="by">Checklist sponsor line: open. One business name prints at the bottom of every Peabody checklist.</p>
+    <form id="signup-form" novalidate>
+      <input type="email" id="signup-email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" id="signup-btn">Send it</button>
+    </form>
+    <div role="status" id="signup-status"></div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Peabody move-in questions</h2>
+    <div><details id="faq-0"><summary>Do freshmen have to live on campus?</summary><p>Yes. Full time first year undergraduates must live in on campus housing for their first 4 semesters at Peabody. Students living with a parent or guardian within commuting distance may ask for an exemption, but approval is not automatic.</p></details><details id="faq-1"><summary>Will my student live in the Residential Commons or the old residence halls?</summary><p>Peabody pages differ. The Amenities and Rates page says that beginning in fall 2026 students live in the Peabody Residential Commons in the former Waterloo complex, and all first year students will be assigned to a two or three bedroom apartment. The First-Year Students page says incoming students are placed in the Peabody Residence Halls, in a double or triple room. Ask Residence Life which applies.</p></details><details id="faq-2"><summary>Can friends stay over?</summary><p>Yes, within limits. Overnight guests need roommate approval and a signed form, and may stay no more than three nights in a fourteen day period.</p></details><details id="faq-3"><summary>Do the halls close for breaks?</summary><p>Yes. The Commons is closed for winter break and summer break, and card access is turned off over winter break.</p></details></div>
+  </section>
+
+  <aside class="adslot" aria-label="Advertising space"><span>Ad space</span><small>Empty in this sample. Reserved so the layout does not shift when ads are added.</small></aside>
+
+  <section aria-labelledby="qa-h">
+    <h2 id="qa-h">Peabody dorm rules, item by item</h2>
+    <p class="note">One direct answer per item, taken from the school's published lists.</p>
+    <details class="fold"><summary>Show all 12 answers</summary><div><details id="qa-0"><summary>Can you bring candles, incense and hookahs to Peabody?</summary><p>No. The 2023 to 2024 housing contract says hookahs, candles and incense are prohibited in Peabody housing and may be confiscated.</p></details><details id="qa-1"><summary>Are weapons allowed at Peabody?</summary><p>No. The 2023 to 2024 housing contract says weapons of any type are prohibited in Peabody housing.</p></details><details id="qa-2"><summary>Are pets allowed at Peabody?</summary><p>No. No pets are allowed on campus, with the exception of service animals.</p></details><details id="qa-3"><summary>Smoking and vaping at Peabody: what are the rules?</summary><p>Peabody prohibits all smoking and tobacco use in all University buildings. This includes e-cigarettes.</p></details><details id="qa-4"><summary>Guests at Peabody: what are the rules?</summary><p>Guests need the prior consent of everyone assigned to the apartment, must be with their host, and must show a government issued photo ID if asked. Non student visitors must leave by 11 p.m. unless a resident hosts them overnight.</p></details><details id="qa-5"><summary>Overnight guests at Peabody: what are the rules?</summary><p>Overnight guests need roommate approval and a signed Overnight Guest form. A guest may stay no more than three nights in a fourteen day period.</p></details><details id="qa-6"><summary>Kitchens at Peabody: what are the rules?</summary><p>Residential Commons units have full kitchens.</p></details><details id="qa-7"><summary>Laundry at Peabody: what are the rules?</summary><p>Residential Commons units have in unit washers and dryers.</p></details><details id="qa-8"><summary>Air conditioning at Peabody: what are the rules?</summary><p>Residential Commons units have air conditioning.</p></details><details id="qa-9"><summary>Practice rooms at Peabody: what are the rules?</summary><p>The student handbook says practice rooms located under the residence halls are open 24 hours a day.</p></details><details id="qa-10"><summary>Mail and packages at Peabody: what are the rules?</summary><p>Student mailboxes stay in the basement of the former Residence Hall, but packages are delivered to the Peabody Residential Commons.</p></details><details id="qa-11"><summary>Breaks and storage at Peabody: what are the rules?</summary><p>The Commons is closed for winter break and summer break. You may leave things in your apartment over winter break if you live there in spring, but you must move everything out for summer, since Peabody has no storage.</p></details></div></details>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">How this page was checked</h2>
+    <dl class="trustgrid">
+      <div><dt>Last checked</dt><dd>November 28, 2026</dd></div>
+      <div><dt>Next check</dt><dd>By May 2027</dd></div>
+      <div><dt>Editor</dt><dd>Bryan Somers</dd></div>
+    </dl>
+    <details class="fold"><summary>How we check</summary>
+    <p class="note">Every rule here comes from Peabody Institute of the Johns Hopkins University's own housing pages, which are linked at the bottom. Where the school does not say, this page says so. Where the school's pages disagree, both versions are shown. Product picks never change what the rules say.</p>
+    </details>
+    <p class="flag"><b>Worth knowing</b>This page is thin. Peabody&#x27;s Room Essentials Checklist, room dimensions file and Residential Commons project page would not load for us, and we could not find its List of Non-Approved Items or Packing and Decorating Guide. So there is no official bring list, bed size or appliance rule here. The candle, incense, hookah and weapon rules come from the 2023 to 2024 housing contract, written for the older residence halls. Two Peabody pages differ on where first year students live, and we show both. Housing is run by Peabody Housing and Residence Life, and the Waterloo page says Johns Hopkins acquired that building in fall 2024; no outside operator is named.</p>
+    <button type="button" class="fix" id="fix-btn">Report a correction</button>
+  </section>
+
+  <section aria-labelledby="next-h">
+    <h2 id="next-h">More schools</h2>
+    <p class="note">Other schools we have checked.</p>
+    <ul class="next"><li>Allegany</li><li>Bowie State</li><li>Capitol Tech</li><li>Coppin State</li><li>Frostburg</li><li>Garrett</li><li>Goucher</li><li>Hood</li><li>Johns Hopkins</li><li>Loyola Maryland</li><li>McDaniel</li><li>MICA</li><li>Morgan State</li><li>Mount St. Mary&#x27;s</li></ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Pack4College is independent and is not affiliated with or endorsed by Peabody Institute of the Johns Hopkins University. Rules change, so confirm with the school's housing office before you buy.</p>
+  <p>Sources:</p>
+  <ul><li><a href="https://peabody.jhu.edu/life-at-peabody/student-affairs/residential-life/on-campus-housing-policies-2/buildings-rates/">Peabody Residential Life: Amenities and Rates</a></li><li><a href="https://peabody.jhu.edu/life-at-peabody/student-affairs/residential-life/on-campus-housing-policies-2/how-to-apply/first-year-students/">Peabody Residential Life: First-Year Students</a></li><li><a href="https://peabody.jhu.edu/life-at-peabody/student-affairs/residential-life/on-campus-housing-policies-2/information-resources/">Peabody Residential Life: Information and Resources</a></li><li><a href="https://peabody.jhu.edu/life-at-peabody/student-handbook/policies/">Peabody Student Handbook: Policies</a></li><li><a href="https://peabody.jhu.edu/wp-content/uploads/2023/08/23-24-Housing-Contract-1.pdf">Peabody: 2023 to 2024 Room and Board Contract</a></li><li><a href="https://peabody.jhu.edu/explore-peabody/campus-transformation/student-housing-the-waterloo">Peabody Campus Transformation: Student Housing, the Waterloo</a></li></ul>
+</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "p4c-peabody-institute-packed";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".items input"));
+  var count = document.getElementById("count"), fill = document.getElementById("fill");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { var s = {}; boxes.forEach(function (b) { if (b.checked) s[b.id] = 1; }); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function burst() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = document.createElement("div"), cols = ["#f2b705", "#16233b", "#7fb2ff"];
+    box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement("i");
+      p.style.left = (Math.random() * 100) + "%"; p.style.background = cols[i % 3];
+      p.style.animationDelay = (Math.random() * 0.5) + "s"; p.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);
+  }
+  function render() {
+    var live = boxes.filter(function (b) { return !b.closest("li").hidden; });
+    var n = live.filter(function (b) { return b.checked; }).length;
+    count.textContent = n + " of " + live.length + " packed";
+    if (live.length && n === live.length) count.textContent = "High four! All " + n + " packed";
+    fill.style.width = (live.length ? (n / live.length) * 100 : 0) + "%";
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) {
+      var gb = Array.prototype.filter.call(gp.querySelectorAll("input"), function (b) { return !b.closest("li").hidden; });
+      gp.querySelector(".gc").textContent = gb.filter(function (b) { return b.checked; }).length + " of " + gb.length;
+    });
+  }
+  var saved = load();
+  boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; b.addEventListener("change", function () { save(); render(); if (boxes.every(function (x) { return x.checked || x.closest("li").hidden; })) burst(); }); });
+  document.getElementById("reset").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); save(); render(); });
+  document.getElementById("signup-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("signup-status").textContent = "Sample only. Nothing was sent, because signup is not connected yet.";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".shop"), function (b) {
+    b.addEventListener("click", function () { b.textContent = "Link not connected yet"; });
+  });
+  var RULES = [[["candle", "incense", "hookah"], "no", "Candles, incense and hookahs", "The 2023 to 2024 housing contract says hookahs, candles and incense are prohibited in Peabody housing and may be confiscated."], [["weapon", "gun", "knife"], "no", "Weapons", "The 2023 to 2024 housing contract says weapons of any type are prohibited in Peabody housing."], [["pet", "fish", "cat", "dog"], "no", "Pets", "No pets are allowed on campus, with the exception of service animals."], [["vape", "smoke", "cigarette", "tobacco"], "no", "Smoking and vaping", "Peabody prohibits all smoking and tobacco use in all University buildings. This includes e-cigarettes."], [["guest", "visitor"], "limits", "Guests", "Guests need the prior consent of everyone assigned to the apartment, must be with their host, and must show a government issued photo ID if asked. Non student visitors must leave by 11 p.m. unless a resident hosts them overnight."], [["overnight", "sleepover"], "limits", "Overnight guests", "Overnight guests need roommate approval and a signed Overnight Guest form. A guest may stay no more than three nights in a fourteen day period."], [["kitchen", "cook", "pots"], "yes", "Kitchens", "Residential Commons units have full kitchens."], [["laundry", "washer", "dryer"], "yes", "Laundry", "Residential Commons units have in unit washers and dryers."], [["air conditioning", "air conditioner", "fan"], "yes", "Air conditioning", "Residential Commons units have air conditioning."], [["practice", "instrument", "piano"], "yes", "Practice rooms", "The student handbook says practice rooms located under the residence halls are open 24 hours a day."], [["mail", "package"], "yes", "Mail and packages", "Student mailboxes stay in the basement of the former Residence Hall, but packages are delivered to the Peabody Residential Commons."], [["break", "winter", "summer", "storage"], "limits", "Breaks and storage", "The Commons is closed for winter break and summer break. You may leave things in your apartment over winter break if you live there in spring, but you must move everything out for summer, since Peabody has no storage."]];
+  var ROOMS = null, TYPE = null;
+  var SHORT = "Peabody", FIRST = "candles";
+  var WORD = { yes: "Yes", no: "No", limits: "Yes, with limits", some: "Some housing only" };
+  var CLS = { yes: "yes", no: "no", limits: "limits", some: "limits" };
+  var cin = document.getElementById("check-input"), cout = document.getElementById("check-out");
+  function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function check(q, example) {
+    q = (q || "").toLowerCase().trim();
+    if (!q) return;
+    var hit = null;
+    for (var x = 0; x < RULES.length && !hit; x++) { if (RULES[x][0].indexOf(q) !== -1) hit = RULES[x]; }
+    for (var i = 0; i < RULES.length && !hit; i++) {
+      for (var j = 0; j < RULES[i][0].length; j++) {
+        var k = RULES[i][0][j];
+        if (q.indexOf(k) !== -1 || (q.length > 2 && k.indexOf(q) === 0)) { hit = RULES[i]; break; }
+      }
+    }
+    if (hit) {
+      var st = hit[1], note = hit[3];
+      if (TYPE && hit[4] && hit[4][TYPE]) { st = hit[4][TYPE][0]; note = hit[4][TYPE][1]; }
+      cout.innerHTML = '<span class="tag">' + (example ? "Example: " : "") + esc(hit[2]) + '</span><strong class="' + CLS[st] + '">' + WORD[st] + '</strong><p>' + esc(note) + '</p>';
+    } else {
+      cout.innerHTML = '<span class="tag">' + esc(q) + '</span><strong class="unknown">Not on the ' + esc(SHORT) + ' list</strong><p>The school\'s list is not complete. Ask the housing office before you buy it.</p>';
+    }
+  }
+  cin.addEventListener("input", function () { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); });
+  Array.prototype.forEach.call(document.querySelectorAll("#check-chips button"), function (b) {
+    b.addEventListener("click", function () { cin.value = b.getAttribute("data-q"); check(cin.value, false); });
+  });
+  document.getElementById("sponsor-btn").addEventListener("click", function () { this.textContent = "Sample only. Checkout is not connected yet"; });
+  document.getElementById("fix-btn").addEventListener("click", function () { this.textContent = "Corrections form is not connected in this sample"; });
+  if (window.matchMedia && window.matchMedia("(min-width: 1040px)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("details.group, details.fold"), function (d) { d.open = true; });
+  }
+  function recheck() { if (cin.value.trim()) check(cin.value, false); else check(FIRST, true); }
+  function setType(t) {
+    TYPE = t;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-only]"), function (el) { el.hidden = el.getAttribute("data-only").split(" ").indexOf(t) === -1; });
+    Array.prototype.forEach.call(document.querySelectorAll(".group"), function (gp) { gp.hidden = !gp.querySelector("li:not([hidden])"); });
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === t ? "true" : "false"); });
+    document.getElementById("room-blurb").textContent = ROOMS.blurbs[t];
+    try { localStorage.setItem(KEY + "-room", t); } catch (e) {}
+    render(); recheck();
+  }
+  if (ROOMS) {
+    var start = ROOMS.first;
+    try { var sv = localStorage.getItem(KEY + "-room"); if (sv && ROOMS.blurbs[sv]) start = sv; } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("#room-switch button"), function (b) {
+      b.addEventListener("click", function () { setType(b.getAttribute("data-t")); });
+    });
+    setType(start);
+  } else { check(FIRST, true); render(); }
+})();
+</script>
+<button type="button" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v15M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></button>
+<style>
+#to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; display: grid; place-items: center; cursor: pointer; z-index: 25; border: 2px solid var(--ink, #16233b); background: var(--tape, var(--foam, #f2b705)); color: var(--tape-ink, var(--foam-ink, #2b2200)); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3); }
+#to-top[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var b = document.getElementById("to-top");
+  function show() { b.hidden = (window.scrollY || document.documentElement.scrollTop) < 700; }
+  window.addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+  show();
+})();
+</script>
+<script>
+(function () {
+  var c = document.querySelector("[data-movein]");
+  if (!c) return;
+  var p = c.getAttribute("data-movein").split("-");
+  var day = new Date(+p[0], p[1] - 1, +p[2]), now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var n = Math.round((day - now) / 864e5);
+  if (n > 1) c.textContent = n + " days to move-in";
+  else if (n === 1) c.textContent = "Move-in is tomorrow";
+  else if (n === 0) c.textContent = "Move-in is today";
+  else { c.textContent = c.getAttribute("data-stamp"); c.className = "sample quiet"; c.removeAttribute("title"); }
+})();
+</script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do freshmen have to live on campus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Full time first year undergraduates must live in on campus housing for their first 4 semesters at Peabody. Students living with a parent or guardian within commuting distance may ask for an exemption, but approval is not automatic."}}, {"@type": "Question", "name": "Will my student live in the Residential Commons or the old residence halls?", "acceptedAnswer": {"@type": "Answer", "text": "Peabody pages differ. The Amenities and Rates page says that beginning in fall 2026 students live in the Peabody Residential Commons in the former Waterloo complex, and all first year students will be assigned to a two or three bedroom apartment. The First-Year Students page says incoming students are placed in the Peabody Residence Halls, in a double or triple room. Ask Residence Life which applies."}}, {"@type": "Question", "name": "Can friends stay over?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, within limits. Overnight guests need roommate approval and a signed form, and may stay no more than three nights in a fourteen day period."}}, {"@type": "Question", "name": "Do the halls close for breaks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Commons is closed for winter break and summer break, and card access is turned off over winter break."}}, {"@type": "Question", "name": "Can you bring candles, incense and hookahs to Peabody?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 2023 to 2024 housing contract says hookahs, candles and incense are prohibited in Peabody housing and may be confiscated."}}, {"@type": "Question", "name": "Are weapons allowed at Peabody?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 2023 to 2024 housing contract says weapons of any type are prohibited in Peabody housing."}}, {"@type": "Question", "name": "Are pets allowed at Peabody?", "acceptedAnswer": {"@type": "Answer", "text": "No. No pets are allowed on campus, with the exception of service animals."}}, {"@type": "Question", "name": "Smoking and vaping at Peabody: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Peabody prohibits all smoking and tobacco use in all University buildings. This includes e-cigarettes."}}, {"@type": "Question", "name": "Guests at Peabody: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Guests need the prior consent of everyone assigned to the apartment, must be with their host, and must show a government issued photo ID if asked. Non student visitors must leave by 11 p.m. unless a resident hosts them overnight."}}, {"@type": "Question", "name": "Overnight guests at Peabody: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Overnight guests need roommate approval and a signed Overnight Guest form. A guest may stay no more than three nights in a fourteen day period."}}, {"@type": "Question", "name": "Kitchens at Peabody: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Residential Commons units have full kitchens."}}, {"@type": "Question", "name": "Laundry at Peabody: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Residential Commons units have in unit washers and dryers."}}, {"@type": "Question", "name": "Air conditioning at Peabody: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Residential Commons units have air conditioning."}}, {"@type": "Question", "name": "Practice rooms at Peabody: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "The student handbook says practice rooms located under the residence halls are open 24 hours a day."}}, {"@type": "Question", "name": "Mail and packages at Peabody: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "Student mailboxes stay in the basement of the former Residence Hall, but packages are delivered to the Peabody Residential Commons."}}, {"@type": "Question", "name": "Breaks and storage at Peabody: what are the rules?", "acceptedAnswer": {"@type": "Answer", "text": "The Commons is closed for winter break and summer break. You may leave things in your apartment over winter break if you live there in spring, but you must move everything out for summer, since Peabody has no storage."}}]}</script>

@@ -1155,7 +1155,6 @@ ot['checked'] = 'November 28, 2026'
 ot['costhead'] = 'What it costs'
 ALL.append(ot)
 
-# Needs 'infinity-flight-trenton': 'nj' added to TRADE_STATES.
 # Infinity Flight Group, Trenton, New Jersey (flight school at Trenton-Mercer Airport). Facts checked November 29, 2026 against Infinity's
 # collegiate housing, home, FAST/FLEX TRACK and non-degree program pages on infinityflightgroup.com, the CHS Infinity Flight Group Trenton page,
 # the CHS Trenton pricing guide PDF that Infinity's housing page links to, the CHS suggested items and FAQ pages, and Wikipedia's climate table
