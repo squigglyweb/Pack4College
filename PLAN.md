@@ -335,6 +335,29 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 - When to approach Imagine America, and what to ask for first.
 - Which high schools to start with.
 
+## Spanish pages pilot (decided December 2, 2026)
+
+**Its job: reach, with less competition.** Many first-generation families, parents especially, are more comfortable reading in Spanish, and dorm move-in is new territory for them. Spanish searches like "qué llevar a la universidad" likely have fewer strong, school-specific answers. That's a guess to check with real search data before building.
+
+**What it is.** A Spanish version of a school's page with the same rules, packing list, banned items and sources, at an address like pack4college.com/es/... Each English page and its Spanish version point to each other, so Google shows the right one to each family.
+
+**The pilot.**
+- 20 big schools first. Pick schools with many Spanish-speaking families, using enrollment data to choose.
+- A fluent speaker spot-checks every pilot page before it goes live, since these are rules and a mistranslation could cost a family money.
+- Measure Spanish search traffic for a season before expanding.
+
+**Rules.**
+- School sources stay linked as they are (usually in English), with a note saying so.
+- The "checked on" date and corrections process work the same as on English pages.
+- A rule change updates both versions at the same time.
+
+**How it earns.** The same as English pages: the school's sponsor slot and shop links. A Spanish Move-In Club email track can come later.
+
+**Open decisions for Bryan.**
+- Who does the spot-check (a paid reviewer, or someone Bryan knows).
+- Which 20 schools.
+- Whether trade school pages get Spanish versions in the pilot too.
+
 ## Revenue streams
 
 - **Local sponsors:** one per school. A slot covers the school page, the Move-In Club messages for that school, the printable planner, and the spring move-out season. Shown only once a page has real traffic.
