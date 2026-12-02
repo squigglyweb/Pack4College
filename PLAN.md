@@ -51,6 +51,30 @@ Bryan wants this built out properly, as well as it can possibly be done.
 
 **Target.** Sign-up live by spring, so the first families are on the list before the summer rush.
 
+## Roommate lists: plan with your roommate (decided December 2, 2026)
+
+**What it is.** The school matches roommates, usually over the summer, and students find out through their housing portal. Pack4College never does the matching. Once roommates know each other, one of them opens their school's page and taps "Plan with my roommate." That creates a private link they text to their roommates. Everyone who opens it sees the same list for that school and taps to claim the shared items: "I've got the fridge," "I've got the microwave," so nobody brings two rugs.
+
+**Works for any room size.** Two roommates or a suite of six all join the same link.
+
+**Built on each school's rules.** The shared list uses that school's own limits, such as fridge size and microwave rules, so whoever claims an item buys one that is allowed.
+
+**How it earns.**
+- Shop links: when someone claims the fridge, the list shows a dorm-approved fridge to buy. This is where most of the money is.
+- One local sponsor line per shared list, matched to the school, the same as the Move-In Club.
+- Joining a list offers the Move-In Club sign-up, so it feeds the email list.
+
+**Why it matters most.** It is a traffic engine more than a money-maker on its own: every student who uses it invites their roommates to the site.
+
+**Space on the site.** A "Plan with my roommate" button on every college school page, next to the existing "Sort this out with your roommate" section, plus a shared-list page for each link.
+
+**Open decisions for Bryan.**
+- Whether claiming an item needs a name only, or an email too.
+- How long a shared list stays open (for example, until a month after move-in).
+- Privacy wording, since lists hold students' first names.
+
+**Build note.** This needs a small database to keep each shared list, which the current site does not have. Plan it alongside the Move-In Club, since both need sign-ups and stored data.
+
 ## Revenue streams (dream case, not data)
 
 - Shop and affiliate links on guides and in emails.
