@@ -40,7 +40,7 @@ The running plan for pack4college.com. Newest decisions go at the top of each se
 - Sell next year's sponsor slots.
 
 **Later**
-- More pages from what schools publish (summer camps, orientation, mail, study abroad, meal plans, winter break, early arrival, bikes and cars, summer housing), international student sections, grad and transfer sections, rule change alerts (after the email tool), disability and medical needs sections, military schools, boarding and prep schools (Combine Academy first), room size planner, campus shop list, Spanish pages beyond the pilot, text add-on, school licensing, holiday gift guide (December 2027), AIM and CDL schools.
+- Editor's notes from Bryan on school pages, more pages from what schools publish (summer camps, orientation, mail, study abroad, meal plans, winter break, early arrival, bikes and cars, summer housing), international student sections, grad and transfer sections, rule change alerts (after the email tool), disability and medical needs sections, military schools, boarding and prep schools (Combine Academy first), room size planner, campus shop list, Spanish pages beyond the pilot, text add-on, school licensing, holiday gift guide (December 2027), AIM and CDL schools.
 
 ## Live now (December 2, 2026)
 
@@ -536,6 +536,19 @@ Every one of these follows the scope rule: built only from the school's own page
 **Order.** Start with the ones that fit the calendar: winter break closing for December, orientation and summer camps before spring, mail and meal plans before move-in.
 
 **Open decisions for Bryan.** Which to build first, and whether summer camps get their own pages or a section on each school's page.
+
+## Editor's notes (decided December 2, 2026)
+
+**Its job: trust.** A real person's tip is the human touch a copycat site can't fake, and Google looks for signs of first-hand experience.
+
+**What it is.** A short "Editor's note" on school pages, written by Bryan from his student housing background. For example, a practical move-in tip or something families often miss. Clearly labeled as Bryan's advice, separate from the school's rules.
+
+**Rules.**
+- Only real tips from Bryan, never written for him to sign off on as if they were his own experience.
+- Never contradicts or softens what the school's rules say.
+- Start with schools Bryan knows first-hand, and add more over time.
+
+**The bigger idea.** The plan holds more than a year of work on purpose. The site keeps improving every season, and fresh, growing sites tend to do better with Google.
 
 ## Revenue streams
 
