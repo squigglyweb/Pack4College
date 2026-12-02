@@ -304,6 +304,15 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 - No countdown timers, fake scarcity or pressure tactics.
 - Picks are never chosen because one store pays more.
 
+**How each page is built** (example: "Best dorm-approved mini fridges").
+1. A plain note at the top that links may earn Pack4College money.
+2. What matters, from the school data: size limits, power and noise.
+3. The ranking: each product scored by how many schools' rules it meets, with honest pros and cons.
+4. One clear pick, with a buy button on every product, not just the winner.
+5. "Check your school," linking to that school's page.
+
+**No new domain.** Keep these at pack4college.com/best/... A new domain starts from zero with Google, while these pages borrow the trust the school pages build.
+
 **Ties in with.** The grad gift guide and shop links on school pages.
 
 **Target.** Spring, once affiliate programs are approved and shop links are live.
@@ -444,15 +453,16 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 
 ## Dream forecast, year three (guesses, not data)
 
-Assumes about 4,000 schools, the site trusted by Google, roughly a million summer visitors, and the Move-In Club running. No display ads.
+Updated December 2, 2026. Assumes about 4,000 schools, the site trusted by Google, roughly a million summer visitors, and the Move-In Club running. No display ads.
 
 | Stream | Dream case |
 |---|---|
-| Sponsors (about 200 schools at about $800 a year) | about $160,000 |
+| Sponsors (about 200 schools at about $1,000 a year; the slot now also covers visit season, the campus shop list and move-out) | about $200,000 |
 | Shop links | $30,000 to $50,000 |
+| Hotel links from visit guides | $10,000 to $20,000 |
 | School licensing (about 30 schools at $1,000) | about $30,000 |
 | Texts and merch | a few thousand to $10,000 |
-| **Total** | **roughly $220,000 to $250,000 a year** |
+| **Total** | **roughly $270,000 to $310,000 a year** |
 
 What it hinges on: search traffic showing up, the email list growing, and selling about 200 sponsor slots, which is ambitious. Year one is far smaller, a few hundred to a couple of thousand dollars. Revisit these numbers once there is a full summer of real traffic.
 
