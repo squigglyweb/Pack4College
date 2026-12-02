@@ -139,7 +139,8 @@ section > h2 { font-size: 2.1rem; }
 .statebox .quiet { font-size: 0.85rem; }
 .schools li.off span { color: var(--muted); }
 .statebox .schools { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 16px; }
-@media (min-width: 900px) { #schools { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); column-gap: 40px; align-items: start; } #schools > h2, #schools > .note, #schools > .pick, #schools > .usmap { grid-column: 1; } #schools > .statebox { grid-column: 2; grid-row: 1 / span 5; border-top: 0; padding-top: 0; } }
+@media (min-width: 900px) { #schools { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); column-gap: 40px; align-items: start; } #schools > .mapside { grid-column: 1; position: sticky; top: 16px; } #schools > .statebox { grid-column: 2; grid-row: 1; border-top: 0; padding-top: 0; } }
+.mapside { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
 
 footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 10px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -224,12 +225,14 @@ img.logo { height: 64px; width: auto; display: block; }
   </section>
 
   <section id="schools" aria-labelledby="schools-h">
+    <div class="mapside">
     <h2 id="schools-h">Find your school by state</h2>
     <p class="note">Tap a state to see its schools. Yellow states have packing lists today.</p>
     <label class="pick"><span class="label">State</span>
       <select id="state-pick"><option value="">Choose a state</option></select>
     </label>
     <div class="usmap" id="usmap" role="group" aria-label="Map of states"></div>
+    </div>
     <div class="statebox" id="statebox" aria-live="polite" hidden></div>
   </section>
 
