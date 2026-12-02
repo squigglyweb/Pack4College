@@ -25,6 +25,16 @@ ICONS = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" 
 EXTRA_CSS = ('.editor{display:flex;align-items:center;gap:10px}.editor img{width:40px;height:40px;border-radius:50%;flex:none}'
              '.byline{display:flex;align-items:center;gap:10px;font-size:.9rem;margin:.9rem 0 0;color:inherit;opacity:.9}.byline img{width:36px;height:36px;border-radius:50%}.byline a{color:inherit}'
              '.footlinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:1rem}.footlinks a{color:inherit}')
+WAVELOGO = ('<span class="logo wavelogo" role="img" aria-label="Pack4College">'
+            '<img alt="" width="199" height="256" src="/logo-l.png"><img class="wave" alt="" width="202" height="256" src="/logo-hand.png">'
+            '<img alt="" width="287" height="256" src="/logo-r.png"></span>')
+WAVE_CSS = ('.logo.wavelogo{display:flex;gap:0;height:60px;width:auto;align-items:stretch}.wavelogo img{height:100%;width:auto;display:block;max-width:none}'
+            '.wave{transform-origin:50% 82%;position:relative;z-index:1}.hand{transform-origin:50% 85%}'
+            '@keyframes p4cwave{0%,100%{transform:rotate(0)}18%{transform:rotate(-13deg)}40%{transform:rotate(10deg)}62%{transform:rotate(-7deg)}82%{transform:rotate(4deg)}}'
+            '@keyframes p4cwave2{0%,100%{transform:rotate(0)}18%{transform:rotate(-13deg)}40%{transform:rotate(10deg)}62%{transform:rotate(-7deg)}82%{transform:rotate(4deg)}}'
+            '@media (prefers-reduced-motion:no-preference){.wave,.hand,.hero>.wrap.wide::after{animation:p4cwave 1.1s ease-in-out .35s 1 both}'
+            '.brand a:hover .wave,.wavelogo:hover .wave{animation:p4cwave2 1.1s ease-in-out 1}}'
+            '@media (max-width:430px){.logo.wavelogo{height:52px}}')
 EDITOR_DD = '<div><dt>Editor</dt><dd class="editor"><img src="/bryan-somers.jpg" alt="Bryan Somers" width="40" height="40"><a href="/about.html">Bryan Somers</a></dd></div>'
 BYLINE = '\n    <p class="byline"><img src="/bryan-somers.jpg" alt="" width="36" height="36"><span>By <a href="/about.html">Bryan Somers</a>, Editor. Updated December 2026.</span></p>'
 FOOTLINKS = '<p class="footlinks"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/#four">Guides</a><a href="/#schools">Find your school</a></p>\n'
@@ -143,11 +153,15 @@ def clean(t, rel):
     if '</footer>' in t and 'class="footlinks"' not in t:
         t = t.replace('</footer>', FOOTLINKS + '</footer>', 1)
     t = re.sub(r'(<div class="brand">)(<img class="logo"[^>]*>)', r'\1<a href="/" aria-label="Pack4College home">\2</a>', t, count=1)
+    t = re.sub(r'<img class="logo"[^>]*>', lambda m: WAVELOGO, t, count=1)
+    # the big hero hand on school pages becomes its own layer so it can wave
+    t = re.sub(r'\.hero > \.wrap\.wide \{ background: (url\([^)]*\)) no-repeat right 48px bottom 0 / auto 380px; min-height: 445px; \}',
+               lambda m: '.hero > .wrap.wide { position: relative; min-height: 445px; }\n  .hero > .wrap.wide::after { content: ""; position: absolute; right: 48px; bottom: 0; width: 299px; height: 380px; background: %s no-repeat center / contain; transform-origin: 50%% 85%%; pointer-events: none; }' % m.group(1), t)
     # Claude previews wrapped every page in a doctype, charset and viewport; a real server does not
     if not t.lstrip().lower().startswith('<!doctype'):
         t = ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n'
              '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-             '<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}' + EXTRA_CSS + '</style>\n') + t
+             '<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}' + WAVE_CSS + EXTRA_CSS + '</style>\n') + t
     if 'rel="icon"' not in t:
         t = t.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + ICONS, 1)
     canon = SITE + ('/' if rel == 'index.html' else '/' + rel)
