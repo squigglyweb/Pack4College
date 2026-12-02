@@ -135,13 +135,29 @@ REQUEST_HTML = ('<p class="note">Is your college or trade school missing? Email 
 
 OG = []   # (image path, kicker, big name, line) for og_render
 OG_PAGES = {
-    'index.html': ('Free for every family', 'Pack once. Pack right.', 'School-by-school packing lists for college and trade school'),
+    'index.html': ('Free for every family', 'Pack once.\nPack right.', 'Packing lists for college and trade school'),
     'most-banned.html': ('Dorm rules, counted', 'What colleges ban most', 'Candles, space heaters, air fryers and more'),
     'packing-gear.html': ('Moving day guide', 'Bags, carts and tape', 'What to pack your move with'),
     'nc-packing-lists.html': ('North Carolina', 'College packing lists', 'Dorm rules compared, school by school'),
 }
 DEFAULT_OG = '/og/pack4college.jpg'
-TRIM = ", checked against the school's own housing rules"
+SHORTEN = [
+    (r", checked against the school's own housing rules", ''),
+    (r'(what is banned) in .*? residence halls\.$', r'\1 in its residence halls.'),
+    (r'(CHS student apartment) near (?:the )?[^,]*? includes', r'\1 includes'),
+    (r' campus packing list:', ' packing list:'),
+    (r'^The Auguste Escoffier School of Culinary Arts', 'The Escoffier'),
+    (r'what is not allowed', "what's not allowed"),
+    (r', and monthly housing costs\.', ' and housing costs.'),
+    (r', and what student housing costs each month\.', ', and monthly housing costs.'),
+    (r', and what student housing costs\.', ', and housing costs.'),
+    (r', and what CHS lists for student housing\.', '.'),
+    (r' for (?:an? [\w .-]+? winter|the desert heat)', ''),
+    (r' for the Airline Career Pilot Program', ''),
+    (r'What to pack college move-in with', 'What to pack move-in with'),
+    (r' in the dorms, school by school', ', school by school'),
+    (r' in (\d+) states', ''),
+]
 
 def esc(v):
     return html.escape(v, quote=True)
@@ -150,8 +166,12 @@ def metadata(t, rel, canon):
     """Search snippet and social card tags for one page."""
     m = re.search(r'<meta name="description" content="([^"]*)">', t)
     desc = html.unescape(m.group(1)) if m else ''
-    if m and len(desc) > 160 and TRIM in desc:
-        desc = desc.replace(TRIM, '')
+    if m and len(desc) > 158:
+        # Google cuts snippets at about 155 to 160 characters, so shorten in steps until it fits
+        for a, b in SHORTEN:
+            if len(desc) <= 158:
+                break
+            desc = re.sub(a, b, desc)
         t = t.replace(m.group(0), '<meta name="description" content="%s">' % esc(desc), 1)
     ogt = re.search(r'<meta property="og:title" content="([^"]*)">', t)
     title = html.unescape(ogt.group(1)) if ogt else html.unescape(re.search(r'<title>(.*?)</title>', t, re.S).group(1))
@@ -159,6 +179,7 @@ def metadata(t, rel, canon):
     trade = 'aria-labelledby="chs-h"' in t
     if school:
         full = full_names.get(rel) or re.sub(r'^What to Pack for (.*?):.*$', r'\1', title)
+        full = re.sub(r'\s*\([^)]*\)', '', full)   # cards read better without the bracketed extras
         card = ('Trade school packing list' if trade else 'Dorm packing list', full,
                 'Housing, what to bring and the rules' if trade else 'Bed size, what to bring and what is banned')
     else:
@@ -358,7 +379,13 @@ OG.append((DEFAULT_OG[1:],) + OG_PAGES['index.html'])
 drawn = og_render.render(sorted(set(OG)), OUT, os.path.join(OUT, hand.lstrip('/')))
 print('%d share images (%d newly drawn)' % (len(set(OG)), drawn))
 
-if os.path.exists(ZIP):
-    os.remove(ZIP)
-subprocess.run(['zip', '-q', '-r', '-9', ZIP, '.'], cwd=OUT, check=True)
-print('%d pages, %d shared images, %.1f MB zip' % (len(urls), len(assets), os.path.getsize(ZIP) / 1e6))
+# Two zips: the site, and the share images. The images rarely change and are large,
+# so they upload once into /og and stay there between site uploads.
+OGZIP = os.path.join(D, '..', 'pack4college-og.zip')
+for z in (ZIP, OGZIP):
+    if os.path.exists(z):
+        os.remove(z)
+subprocess.run(['zip', '-q', '-r', '-9', ZIP, '.', '-x', 'og/*'], cwd=OUT, check=True)
+subprocess.run(['zip', '-q', '-r', '-0', OGZIP, 'og'], cwd=OUT, check=True)
+print('%d pages, %d shared images, %.1f MB site zip, %.1f MB share-image zip'
+      % (len(urls), len(assets), os.path.getsize(ZIP) / 1e6, os.path.getsize(OGZIP) / 1e6))

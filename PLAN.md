@@ -40,7 +40,7 @@ The running plan for pack4college.com. Newest decisions go at the top of each se
 - Sell next year's sponsor slots.
 
 **Later**
-- Room size planner, campus shop list, Spanish pages beyond the pilot, text add-on, school licensing, holiday gift guide (December 2027), AIM and CDL schools.
+- Disability and medical needs sections, military schools, boarding and prep schools (Combine Academy first), room size planner, campus shop list, Spanish pages beyond the pilot, text add-on, school licensing, holiday gift guide (December 2027), AIM and CDL schools.
 
 ## Live now (December 2, 2026)
 
@@ -441,6 +441,50 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 - Being on the list is never paid. Only the featured spot is.
 
 **Open decisions for Bryan.** How the featured shop shares the slot with the school's other sponsors (by season, or one combined slot).
+
+## The scope rule: any school that publishes what to bring (decided December 2, 2026)
+
+Bryan's rule: if a school publishes what to bring and what not to bring on its own site, Pack4College should have it, all in one place, so families don't have to hunt. College, trade school, military school, prep school or any other kind. Every page is still built only from the school's own published pages, with sources linked.
+
+## Students with disabilities and medical needs (decided December 2, 2026)
+
+**Its job: serve families nobody else serves well, and earn school links.** Disability services offices may link to a page that pulls their process together clearly.
+
+**What it is.** A section on each school page, built from the school's disability services and housing pages:
+- How to request a housing accommodation, and the deadline if the school lists one.
+- What the school says about medical equipment, mini fridges for medicine, service and support animals, and accessible rooms.
+- Who to contact, with the office's own link.
+- A general guide that explains how housing accommodations usually work, with links to each school's process.
+
+**Rules.**
+- Only what the school publishes. No medical or legal advice, and no guessing.
+- Plain, respectful wording. Check it with someone from the disability community before launch.
+
+**Open decisions for Bryan.** Which schools first; who reviews the wording.
+
+## Military schools, military colleges and ROTC (decided December 2, 2026)
+
+**Its job: a small but loyal set of searchers, with very detailed lists to match.**
+
+**What it covers.**
+- Service academies such as West Point and the Naval Academy, and military colleges such as The Citadel and VMI. These often publish strict, detailed lists of what to bring. The Citadel is already on the site, so start by checking its page against what it publishes for cadets.
+- ROTC students at regular colleges live in regular dorms, so their school's page already covers them. Add a short ROTC note only where a school publishes cadet-specific items.
+
+**Open decisions for Bryan.** Whether academies get their own section on the homepage or sit with colleges.
+
+## Boarding and prep schools (decided December 2, 2026)
+
+**Its job: a new audience a few years before college.** Families who use Pack4College for boarding school come back for college.
+
+**Why it fits.** Many boarding schools publish packing lists for students living in their dorms (for example Milton Academy, Deerfield, Phillips Exeter and Bridgton Academy), so they meet the scope rule.
+
+**Combine Academy (Lincolnton, NC).** A good fit to check. A 2021 news story described it as a boarding school for grades 9 to 12 plus a one-year postgraduate program, with most students living on campus in dorms. Those figures are from 2021. Build its page only if the school publishes what to bring and its dorm rules.
+
+**Accelerate Academy (Charlotte area).** Not confirmed. It appears on high school basketball schedules, and Accelerate Basketball in Indian Land is a training gym, but nothing found shows student housing. Skip it unless it turns out to house students.
+
+**Care.** Boarding school students are minors, so pages speak to parents, and nothing collects students' information.
+
+**Open decisions for Bryan.** Whether to start with sports academies near Charlotte or with the best-known boarding schools.
 
 ## Revenue streams
 

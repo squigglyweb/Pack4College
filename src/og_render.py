@@ -7,7 +7,7 @@ import base64, hashlib, json, os, shutil
 D = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(D, '.og_cache')
 FONT = os.path.join(D, 'fonts', 'bebas-neue-latin-400-normal.woff2')
-VERSION = 'v2'
+VERSION = 'v3'
 
 def b64(p):
     return base64.b64encode(open(p, 'rb').read()).decode()
@@ -24,8 +24,8 @@ html, body { margin: 0; }
 .logo img { height: 92px; width: auto; display: block; }
 .copy { position: absolute; left: 64px; top: 176px; width: 720px; }
 .kicker { font: 400 46px/1 Bebas, Impact, sans-serif; color: #f2b705; letter-spacing: 1.5px; }
-.name { font: 400 120px/0.92 Bebas, Impact, sans-serif; letter-spacing: .5px; margin-top: 14px; }
-.line { font-weight: 600; font-size: 30px; line-height: 1.3; color: #d5dbe5; margin-top: 22px; }
+.name { font: 400 120px/0.92 Bebas, Impact, sans-serif; letter-spacing: .5px; margin-top: 14px; white-space: pre-line; }
+.line { font-weight: 600; font-size: 30px; line-height: 1.3; color: #d5dbe5; margin-top: 22px; white-space: nowrap; }
 .foot { position: absolute; left: 64px; bottom: 46px; font-size: 24px; color: #9aa5b6; }
 .foot b { color: #fff; font-weight: 700; }
 .hand { position: absolute; right: 40px; bottom: 16px; height: 520px; width: auto; transform: rotate(8deg); transform-origin: 50%% 100%%; }
@@ -41,7 +41,10 @@ function set(k, n, ln) {
   document.getElementById("ln").textContent = ln;
   var size = 120;
   el.style.fontSize = size + "px";
-  while (size > 52 && (el.offsetHeight > 2 * size * 0.92 + 4 || el.scrollWidth > el.clientWidth)) { size -= 4; el.style.fontSize = size + "px"; }
+  var lines = n.split('\\n').length < 2 ? 2 : n.split('\\n').length;
+  while (size > 40 && (el.offsetHeight > lines * size * 0.92 + 4 || el.scrollWidth > el.clientWidth)) { size -= 4; el.style.fontSize = size + "px"; }
+  var l = document.getElementById("ln"), ls = 30; l.style.fontSize = '30px';
+  while (ls > 20 && l.scrollWidth > l.clientWidth) { ls -= 1; l.style.fontSize = ls + 'px'; }
   return document.fonts.ready.then(function () { return true; });
 }
 </script></body></html>''' % dict(font=b64(FONT), l=b64(os.path.join(icons, 'logo-l.png')), h=b64(os.path.join(icons, 'logo-hand.png')),
