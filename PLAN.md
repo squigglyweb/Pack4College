@@ -358,6 +358,41 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 - Which 20 schools.
 - Whether trade school pages get Spanish versions in the pilot too.
 
+## Yearly "State of Dorm Rules" report (decided December 2, 2026)
+
+**Its job: press and links from other sites, which help with Google.** Reporters, bloggers and school newspapers like fresh numbers.
+
+**What it is.** Once a year, a short report built from the site's own school data. For example: how many schools ban air fryers, how many allow microwaves, the most common fridge size limit, and what changed since last year. (Any numbers used in talking about this so far were examples, not real figures. The report uses only counts from the site's checked data.)
+
+**How.** Counts come straight from the school pages, with the date checked and how many schools were counted. Each number links to the method. Send it to education reporters and school newspapers in late spring, before move-in stories start.
+
+**Open decisions for Bryan.** Release month; whether it gets a printable or shareable graphic (Bryan's to design).
+
+## Room size planner (decided December 2, 2026)
+
+**Its job: return visits.** Families come back to check whether a rug, futon or shelf will fit.
+
+**What it is.** On a school page, a family picks their hall and sees the room size and the furniture the school provides, so they can tell what will fit.
+
+**The catch.** Many schools don't publish room sizes for every hall. The planner shows only sizes the school publishes, with the source, and says "not published" otherwise. Never guess a size.
+
+**How it earns.** Shop links for items that fit, such as rugs sized for that room.
+
+**Open decisions for Bryan.** Which schools first (those that publish room sizes); a simple size list, or a drawn room layout.
+
+## Campus shop list (decided December 2, 2026)
+
+**Its job: local sponsor money.** It gives local businesses near each campus a natural place to sponsor.
+
+**What it is.** A short list on each school page of the nearest stores families use on move-in weekend: big-box stores, hardware stores, storage places.
+
+**Rules.**
+- Name only businesses the page can confirm exist, and recheck them yearly.
+- One business can pay to be featured, clearly labeled as a sponsor, using the school's one sponsor slot.
+- Being on the list is never paid. Only the featured spot is.
+
+**Open decisions for Bryan.** How the featured shop shares the slot with the school's other sponsors (by season, or one combined slot).
+
 ## Revenue streams
 
 - **Local sponsors:** one per school. A slot covers the school page, the Move-In Club messages for that school, the printable planner, and the spring move-out season. Shown only once a page has real traffic.
