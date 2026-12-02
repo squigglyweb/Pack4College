@@ -22,6 +22,8 @@ The running plan for pack4college.com. Newest decisions go at the top of each se
 
 Bryan wants this built out properly, as well as it can possibly be done.
 
+**Its job: money and return visits.** It brings families back every week, right when they are buying.
+
 **What it is.** A family picks their school and signs up. Starting about eight weeks before that school's move-in, they get one short message a week, tied to their school: what to order now, what the school bans, what to leave home, with a link back to their school's page.
 
 **Why it matters.**
@@ -74,6 +76,30 @@ Bryan wants this built out properly, as well as it can possibly be done.
 - Privacy wording, since lists hold students' first names.
 
 **Build note.** This needs a small database to keep each shared list, which the current site does not have. Plan it alongside the Move-In Club, since both need sign-ups and stored data.
+
+## Parent groups and pinned posts (decided December 2, 2026)
+
+**Its job: trust and early traffic.** A parent vouching for the site in a group is worth more than any ad, and it costs nothing.
+
+**The setting.** Nearly every school has a Facebook group for incoming families, busy all summer with the same questions: can my kid bring an air fryer, what size sheets, how big a fridge. Each school page already answers those, with sources.
+
+**The big win: a pinned post.** Group admins can pin one post to the top, so every new member sees it first. Admins get tired of the same questions every summer, so the offer is simple: "I built a free packing list for your school, from the school's own housing rules, with sources. Want to pin it so parents stop asking the same thing?" One pinned post in a big school's group could bring visitors all season.
+
+**How to do it.**
+1. Start with schools close to home, like App State and UNC Charlotte, and the biggest schools on the site.
+2. Many groups only admit parents of incoming students. Do not join under a pretense. Message the admin directly, say who you are and that you run Pack4College, and offer the pinned post.
+3. Where you can take part, watch a week or two first to see what parents keep asking.
+4. Answer in the comment itself first, then add the link: "The full list for [school] is here."
+5. Always helpful, never spammy. One good answer beats ten links.
+
+**Later.** Parents who like the site will start sharing it themselves. A short "share this with your school's parent group" line on each page can help that along.
+
+**Space on the site.** Nothing new needed. The school pages are what gets shared.
+
+**Open decisions for Bryan.**
+- Which schools to start with.
+- Post as Bryan, or as a Pack4College page.
+- A short message template for admins (draft it together, opening "Hello [name],").
 
 ## Revenue streams (dream case, not data)
 
