@@ -147,13 +147,36 @@ Bryan wants this built out properly, as well as it can possibly be done.
 - Planner design. Bryan's graphic design background makes this his to shape.
 - Whether downloading asks for an email, or stays open with an optional sign-up.
 
-## Revenue streams (dream case, not data)
+## The ad rule (decided December 2, 2026)
 
-- Shop and affiliate links on guides and in emails.
-- Local sponsor slots per school page and per club message, gated until a page has real traffic.
-- School licensing: a school pays a yearly fee to host its own branded interactive packing list.
-- Merch: Move-In Crew, Dorm Dad and Dorm Mom tees, Richardson hats, stickers, zippered laundry bags.
-- Display ads only later, if at all, and never cluttering the facts.
+Pages must never feel covered in ads. Trust is the product.
+
+- **One sponsor box per page.** One local sponsor per school, clearly labeled.
+- **Shop links only on items already on the list.** A link sits next to an item the school's rules already say to bring. No extra product boxes.
+- **No banner or display ads.** No Google AdSense, no pop-ups, no auto-playing video.
+- **The facts come first.** No sponsor or link ever goes inside the rules, quick facts, or banned-items sections, and none ever changes what a school's rules say.
+
+## Revenue streams
+
+- **Local sponsors:** one per school. A slot covers the school page, the Move-In Club messages for that school, the printable planner, and the spring move-out season. Shown only once a page has real traffic.
+- **Shop links:** on list items, in guides, in club emails and on roommate lists.
+- **School licensing:** a school pays a yearly fee to host its own branded interactive packing list.
+- **Text add-on:** sponsors can add the club's text messages at a higher price.
+- **Merch:** Move-In Crew, Dorm Dad and Dorm Mom tees, Richardson hats, stickers, zippered laundry bags.
+
+## Dream forecast, year three (guesses, not data)
+
+Assumes about 4,000 schools, the site trusted by Google, roughly a million summer visitors, and the Move-In Club running. No display ads.
+
+| Stream | Dream case |
+|---|---|
+| Sponsors (about 200 schools at about $800 a year) | about $160,000 |
+| Shop links | $30,000 to $50,000 |
+| School licensing (about 30 schools at $1,000) | about $30,000 |
+| Texts and merch | a few thousand to $10,000 |
+| **Total** | **roughly $220,000 to $250,000 a year** |
+
+What it hinges on: search traffic showing up, the email list growing, and selling about 200 sponsor slots, which is ambitious. Year one is far smaller, a few hundred to a couple of thousand dollars. Revisit these numbers once there is a full summer of real traffic.
 
 ## Traffic ideas
 
