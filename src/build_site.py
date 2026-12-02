@@ -142,35 +142,57 @@ for f in sorted(glob.glob(os.path.join(D, '*.html')) + glob.glob(os.path.join(D,
         continue
     put(rel, open(f).read())
 
-logo = next((u for u in assets.values() if u.endswith('.png')), '')
-for h, u in assets.items():
-    if os.path.getsize(os.path.join(OUT, u.lstrip('/'))) < 20000:
-        logo = u
-open(os.path.join(OUT, '404.html'), 'w').write('''<!doctype html>
+from PIL import Image
+logo = hand = ''
+for u in assets.values():
+    w, h = Image.open(os.path.join(OUT, u.lstrip('/'))).size
+    if w > h: logo = u
+    else: hand = u
+open(os.path.join(OUT, '404.html'), 'w').write("""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Page Not Found | Pack4College</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap">
 <style>
-body { margin: 0; background: #10161f; color: #e9ecf1; font: 16px/1.5 Inter, system-ui, sans-serif; }
-main { max-width: 40rem; margin: 0 auto; padding: 48px 16px; display: flex; flex-direction: column; gap: 18px; }
-img { height: 60px; width: auto; align-self: flex-start; }
-h1 { font: 400 3rem/1 "Bebas Neue", Impact, sans-serif; margin: 12px 0 0; }
-a.btn { align-self: flex-start; background: #f2b705; color: #10161f; font-weight: 700; padding: 12px 18px; text-decoration: none; }
+body { margin: 0; background: #10161f; color: #e9ecf1; font: 16px/1.55 Inter, system-ui, sans-serif; }
+header { padding: 18px max(16px, env(safe-area-inset-left, 0px)) 0; max-width: 64rem; margin: 0 auto; }
+header img { height: 56px; width: auto; display: block; }
+main { max-width: 64rem; margin: 0 auto; padding: 40px max(16px, env(safe-area-inset-left, 0px)) 64px; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 24px 48px; }
+.copy { flex: 1 1 22rem; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.code { font: 400 clamp(5rem, 22vw, 9rem)/0.85 "Bebas Neue", Impact, sans-serif; color: #f2b705; letter-spacing: 2px; }
+h1 { font: 400 clamp(2.2rem, 7vw, 3.4rem)/1 "Bebas Neue", Impact, sans-serif; margin: 0; letter-spacing: 0.5px; }
+p { margin: 0; color: #b9c0cc; max-width: 34rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.btns a { font-weight: 700; padding: 13px 18px; text-decoration: none; }
+.go { background: #f2b705; color: #10161f; }
+.alt { color: #e9ecf1; border: 2px solid #e9ecf1; }
+.hand { flex: 0 1 260px; max-width: 60vw; height: auto; transform-origin: 50% 85%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hand { animation: wave 1.1s ease-in-out .3s 1 both; }
+}
+@keyframes wave { 0%,100% { transform: rotate(0); } 18% { transform: rotate(-13deg); } 40% { transform: rotate(10deg); } 62% { transform: rotate(-7deg); } 82% { transform: rotate(4deg); } }
 </style>
 </head>
 <body>
+<header><a href="/" aria-label="Pack4College home"><img src="LOGO" alt="Pack4College"></a></header>
 <main>
-<a href="/"><img src="%s" alt="Pack4College"></a>
-<h1>That page is not here</h1>
-<p>The link may be old, or the school may not have a list yet.</p>
-<a class="btn" href="/#schools">Find your school</a>
+<div class="copy">
+<div class="code" aria-hidden="true">4-0-4</div>
+<h1>Four fingers up, zero pages found.</h1>
+<p>That link is old, or this school does not have a list yet. Try the finder, or tell us which school to add next.</p>
+<div class="btns">
+<a class="go" href="/#schools">Find your school</a>
+<a class="alt" href="/#request">Request a school</a>
+</div>
+</div>
+<img class="hand" src="HAND" alt="The Pack4College foam hand, four fingers up" width="465" height="591">
 </main>
 </body>
 </html>
-''' % logo)
+""".replace('LOGO', logo).replace('HAND', hand))
 
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('<url><loc>%s%s</loc></url>\n' % (SITE, u) for u in urls) + '</urlset>\n')
