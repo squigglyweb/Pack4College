@@ -205,7 +205,7 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 
 **Rules.**
 - Pack4College branding only. No school names, logos or colors that copy a school's marks, since those need a license.
-- Before printing, check whether "Move-In Mom", "Dorm Dad" or the other names are already trademarked for apparel.
+- Before printing, check whether "Move-In Mom", "Dorm Dad" or the other names are already trademarked for apparel. A web search on December 2, 2026 found nothing either way, which does not mean they are clear. The sure check is the free trademark search at uspto.gov: search each phrase and look for clothing (Class 25) listings. For a real answer, ask a trademark attorney.
 - Merch shows up only where the ad rule allows: the sponsor slot when no sponsor has bought it, club emails, and a shop page. Never inside a school's rules.
 
 **Print-on-demand plan.**
@@ -267,6 +267,23 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 **Ties in with.** The grad gift guide and shop links on school pages.
 
 **Target.** Spring, once affiliate programs are approved and shop links are live.
+
+## Year-round money map (decided December 2, 2026)
+
+**Its job: earn something every season, so the site isn't a one-summer business.** Summer stays the big one. The other seasons are smaller, but they keep sponsors, shop links and the email list working all year. Everything here follows the ad rule.
+
+| Season | Months | What earns | What to have ready |
+|---|---|---|---|
+| **Winter** | Dec to Feb | Holiday gifts for college students (shop links). Packing for students who start or switch housing in January. | A holiday gift guide by early December. A "starting in January" packing guide. Move-In Club sign-ups open by spring. |
+| **Spring** | Mar to May | Grad gift guide. Move-out storage and shipping sponsors. "Best dorm-approved" guides. | Move-out sections and guide by March. Grad gift guide by early April. YouTube shorts start in April. |
+| **Summer** | Jun to Aug | The main rush: local sponsors, the Move-In Club, roommate lists, shop links, merch drop. | Sponsor slots sold by May. Merch drop designs and Printify listings ready by June. Dates rechecked. |
+| **Fall** | Sep to Nov | "What you forgot" and dorm upgrades after move-in (shop links). Parents' weekend and care package gifts. Selling next year's sponsor slots. | A "what you forgot" guide by late August. A care package guide by September. Sponsor outreach for next year starts in October. |
+
+**Fall is also the planning season:** collect a summer's real traffic numbers, revisit the forecast, and set sponsor prices for next year.
+
+**Open decisions for Bryan.**
+- Which off-season guides to write first.
+- Whether off-season sponsors are sold as their own slot or bundled with the summer slot.
 
 ## Revenue streams
 
