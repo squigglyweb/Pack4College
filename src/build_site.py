@@ -22,6 +22,12 @@ FIX_TO = 'corrections@pack4college.com'
 REQUEST_TO = 'requests@pack4college.com'
 ICONS = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">\n'
          '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">\n<meta name="theme-color" content="#10161f">\n')
+EXTRA_CSS = ('.editor{display:flex;align-items:center;gap:10px}.editor img{width:40px;height:40px;border-radius:50%;flex:none}'
+             '.byline{display:flex;align-items:center;gap:10px;font-size:.9rem;margin:.9rem 0 0;color:inherit;opacity:.9}.byline img{width:36px;height:36px;border-radius:50%}.byline a{color:inherit}'
+             '.footlinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:1rem}.footlinks a{color:inherit}')
+EDITOR_DD = '<div><dt>Editor</dt><dd class="editor"><img src="/bryan-somers.jpg" alt="Bryan Somers" width="40" height="40"><a href="/about.html">Bryan Somers</a></dd></div>'
+BYLINE = '\n    <p class="byline"><img src="/bryan-somers.jpg" alt="" width="36" height="36"><span>By <a href="/about.html">Bryan Somers</a>, Editor. Updated December 2026.</span></p>'
+FOOTLINKS = '<p class="footlinks"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/#four">Guides</a><a href="/#schools">Find your school</a></p>\n'
 BEACON = ('<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' '
           'data-cf-beacon=\'{"token": "541a20f810c842e0921a328d76edd9c4"}\'></script><!-- End Cloudflare Web Analytics -->')
 
@@ -67,6 +73,7 @@ STRIP = [
     r'<div class="thumb"[^>]*>.*?</div>',
     r'<button type="button" class="shop"[^>]*>.*?</button>',
     r'<div class="photo" role="img" aria-label="Photo placeholder">.*?</div>\s*',
+    r'\s*<p class="checked">Product picks and photos are placeholders until the links are connected\.</p>',
     r' Product picks and photos are placeholders until the links are connected\.',
     r' On the live site the hotel button becomes a booking link\.',
     r' Product picks never change what the rules say\.',
@@ -130,12 +137,17 @@ def clean(t, rel):
     t = re.sub(r'https://claude\.ai/artifact/(\w+)', lambda m: paths.get(m.group(1), m.group(0)), t)
     t = more_schools(t, rel)
     t = re.sub(r'data:([a-z/+.-]+);base64,([A-Za-z0-9+/=]+)', asset, t)
+    t = t.replace('<div><dt>Editor</dt><dd>Bryan Somers</dd></div>', EDITOR_DD)
+    if rel in ('most-banned.html', 'packing-gear.html'):
+        t = re.sub(r'(</h1>)', lambda m: m.group(1) + BYLINE, t, count=1)
+    if '</footer>' in t and 'class="footlinks"' not in t:
+        t = t.replace('</footer>', FOOTLINKS + '</footer>', 1)
     t = re.sub(r'(<div class="brand">)(<img class="logo"[^>]*>)', r'\1<a href="/" aria-label="Pack4College home">\2</a>', t, count=1)
     # Claude previews wrapped every page in a doctype, charset and viewport; a real server does not
     if not t.lstrip().lower().startswith('<!doctype'):
         t = ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n'
              '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-             '<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n') + t
+             '<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}' + EXTRA_CSS + '</style>\n') + t
     if 'rel="icon"' not in t:
         t = t.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + ICONS, 1)
     canon = SITE + ('/' if rel == 'index.html' else '/' + rel)
@@ -210,6 +222,12 @@ BEACON_HERE
 </body>
 </html>
 """.replace('BEACON_HERE', BEACON).replace('LOGO', logo).replace('HAND', hand))
+
+sys.path.insert(0, D)
+import site_pages
+for fname, title, h1, desc, body in site_pages.PAGES:
+    open(os.path.join(OUT, fname), 'w').write(site_pages.doc(title, h1, desc, body, ICONS, BEACON, FOOTLINKS, logo, SITE + '/' + fname))
+    urls.append('/' + fname)
 
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('<url><loc>%s%s</loc></url>\n' % (SITE, u) for u in urls) + '</urlset>\n')
