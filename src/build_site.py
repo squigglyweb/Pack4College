@@ -54,6 +54,7 @@ def asset(m):
     return assets[h]
 
 STRIP = [
+    r'<div class="pick">.*?</div></div>',
     r'<aside class="adslot".*?</aside>\s*',
     r'<aside class="sponsor".*?</aside>\s*',
     r'<section class="signup".*?</section>\s*',
@@ -65,6 +66,7 @@ STRIP = [
     r'<li>Since 1988</li><li>150\+ campuses</li>',
     r' Product picks and photos are placeholders until the links are connected\.',
     r' On the live site the hotel button becomes a booking link\.',
+    r' Product picks never change what the rules say\.',
     r'\s*<section id="check" aria-labelledby="check-h">.*?</section>',
     r'<a href="#check">Can I bring it\?</a>',
 ]
@@ -94,7 +96,7 @@ def more_schools(t, rel):
     li = ''.join('<li class="on"><a href="/%s">%s</a></li>' % (p, html.escape(s)) for s, p, _ in same)
     kind = 'trade schools' if trade_page else 'schools'
     sname = STATES.get(st.upper(), st.upper())
-    note = 'Every %s list we have for %s so far. <a href="/#schools">Find a school in another state</a>.' % (kind, sname)
+    note = 'Every %s list we have for %s so far. <a href="/#schools">Find a school in another state</a>.' % (kind[:-1], sname)
     return re.sub(r'(<section aria-labelledby="next-h">\s*<h2 id="next-h">)[^<]*(</h2>\s*<p class="note">).*?(</p>\s*<ul class="next">).*?(</ul>)',
                   lambda m: m.group(1) + 'More %s in %s' % (kind, sname) + m.group(2) + note + m.group(3) + li + m.group(4),
                   t, count=1, flags=re.S)
@@ -123,6 +125,11 @@ def clean(t, rel):
     t = more_schools(t, rel)
     t = re.sub(r'data:([a-z/+.-]+);base64,([A-Za-z0-9+/=]+)', asset, t)
     t = re.sub(r'(<div class="brand">)(<img class="logo"[^>]*>)', r'\1<a href="/" aria-label="Pack4College home">\2</a>', t, count=1)
+    # Claude previews wrapped every page in a doctype, charset and viewport; a real server does not
+    if not t.lstrip().lower().startswith('<!doctype'):
+        t = ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n'
+             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+             '<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n') + t
     canon = SITE + ('/' if rel == 'index.html' else '/' + rel)
     if '<link rel="canonical"' not in t:
         t = t.replace('<title>', '<link rel="canonical" href="%s">\n<title>' % canon, 1)
@@ -199,6 +206,7 @@ open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding=
 open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
 open(os.path.join(OUT, '.htaccess'), 'w').write('''# Pack4College
 ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
 Options -Indexes
 
 # Turn on once the SSL certificate shows as active in cPanel:
