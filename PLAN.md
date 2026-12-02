@@ -18,6 +18,34 @@ The running plan for pack4college.com. Newest decisions go at the top of each se
 3. Housing office emails asking schools to check their own page (drafted for Bryan's OK, opening "Hello [name],").
 4. Real crowd characters drawn by Bryan as layered SVG (spec to be written when he is ready).
 
+## Housing office partnerships (decided December 2, 2026)
+
+**Its job: trust and Google ranking, not direct money.**
+
+**The big goal is page one of search.** Not for one giant search, but for thousands of small ones, like "App State dorm packing list" or "can I bring a microwave to Clemson." Those have little competition, so a trusted, sourced page has a real shot at the top.
+
+**The idea.** Email each school's housing office: "We built a free packing list for your students from your own published rules. Would you check it, and link to it if it helps your families?" Some will correct a fact. Some will link to the page from their own move-in pages.
+
+**Why it matters.** Google treats a link from another site as a vote of confidence, and a link from a university's own .edu site counts far more than most. It lifts that school's page, and some of that trust spreads across the whole site. A few dozen school links could move pages from deep in the results to page one.
+
+**Also opens the door** to school licensing later, since those offices already know Pack4College.
+
+**Expect.** Most offices will not reply. That is fine, since it only takes a few.
+
+**How.** Drafted for Bryan's OK, opening "Hello [name],", starting with North Carolina, where the facts are most thoroughly checked. Never ask for a link in exchange for anything. Just offer something useful.
+
+## "Can I bring it?" answers: a tune-up, not a new build (checked December 2, 2026)
+
+**Its job: search traffic.** Parents type exact questions, like "can you bring an air fryer to Duke."
+
+**Already done.** Every school page has an FAQ plus item-by-item answers. All 1,622 school pages already carry the code that labels them as questions and answers for Google (checked December 2, 2026).
+
+**Left to do.**
+- Make sure each answer starts with a short, direct line ("Yes, if it's under 700 watts.") before any detail.
+- Do not make separate tiny pages for each item at each school. That is the thin, mass-made content Google pushes down. Keep the answers on the school page.
+
+**Worth knowing.** As far as I know, Google stopped showing FAQ drop-downs in results for most sites in 2023. The code still helps Google understand the page, but don't expect those drop-downs to appear.
+
 ## Move-In Club: weekly email, then text (decided December 2, 2026)
 
 Bryan wants this built out properly, as well as it can possibly be done.
