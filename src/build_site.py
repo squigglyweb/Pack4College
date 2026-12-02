@@ -20,6 +20,8 @@ ZIP = os.path.join(D, '..', 'pack4college-site.zip')
 SITE = 'https://pack4college.com'
 FIX_TO = 'corrections@pack4college.com'
 REQUEST_TO = 'requests@pack4college.com'
+BEACON = ('<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' '
+          'data-cf-beacon=\'{"token": "541a20f810c842e0921a328d76edd9c4"}\'></script><!-- End Cloudflare Web Analytics -->')
 
 paths = {}
 for line in open(os.path.join(D, '..', 'ARTIFACTS.md')):
@@ -133,6 +135,7 @@ def clean(t, rel):
     canon = SITE + ('/' if rel == 'index.html' else '/' + rel)
     if '<link rel="canonical"' not in t:
         t = t.replace('<title>', '<link rel="canonical" href="%s">\n<title>' % canon, 1)
+    t = re.sub(r'(</body>\s*</html>\s*)?$', lambda m: '\n' + BEACON + '\n' + (m.group(1) or ''), t.rstrip(), count=1)
     return guard(t)
 
 urls = []
@@ -197,9 +200,10 @@ p { margin: 0; color: #b9c0cc; max-width: 34rem; }
 </div>
 <img class="hand" src="HAND" alt="The Pack4College foam hand, four fingers up" width="465" height="591">
 </main>
+BEACON_HERE
 </body>
 </html>
-""".replace('LOGO', logo).replace('HAND', hand))
+""".replace('BEACON_HERE', BEACON).replace('LOGO', logo).replace('HAND', hand))
 
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('<url><loc>%s%s</loc></url>\n' % (SITE, u) for u in urls) + '</urlset>\n')
