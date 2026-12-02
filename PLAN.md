@@ -274,7 +274,7 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 
 | Season | Months | What earns | What to have ready |
 |---|---|---|---|
-| **Winter** | Dec to Feb | Holiday gifts for college students (shop links). Packing for students who start or switch housing in January. | A holiday gift guide by early December. A "starting in January" packing guide. Move-In Club sign-ups open by spring. |
+| **Winter** | Dec to Feb | Holiday gifts for college students (shop links). Packing for students who start or switch housing in January. | A holiday gift guide by early December (aim for December 2027; not rushed this year). A "starting in January" packing guide. Move-In Club sign-ups open by spring. |
 | **Spring** | Mar to May | Grad gift guide. Move-out storage and shipping sponsors. "Best dorm-approved" guides. | Move-out sections and guide by March. Grad gift guide by early April. YouTube shorts start in April. |
 | **Summer** | Jun to Aug | The main rush: local sponsors, the Move-In Club, roommate lists, shop links, merch drop. | Sponsor slots sold by May. Merch drop designs and Printify listings ready by June. Dates rechecked. |
 | **Fall** | Sep to Nov | "What you forgot" and dorm upgrades after move-in (shop links). Parents' weekend and care package gifts. Selling next year's sponsor slots. | A "what you forgot" guide by late August. A care package guide by September. Sponsor outreach for next year starts in October. |
@@ -285,9 +285,35 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 - Which off-season guides to write first.
 - Whether off-season sponsors are sold as their own slot or bundled with the summer slot.
 
+## College visit guides (decided December 2, 2026)
+
+**Its job: money and an earlier audience.** Families tour schools a year or more before move-in. If they find Pack4College then, they already trust it when packing time comes.
+
+**What it is.** A short "Visiting this school" section on each school page:
+- Visitor parking and tour info, taken from the school's own pages and linked.
+- Nearby hotels, with booking links.
+- A few places to eat near campus.
+
+**How it earns.**
+- Hotel booking links, through an affiliate program once one is approved. Check the terms before choosing one.
+- **A featured restaurant.** A local restaurant near campus pays to be the featured pick, clearly labeled as a sponsor. It uses the school's one sponsor slot, themed for visit season, so it fits the ad rule. There are many restaurants near every campus, so they should be easier to sell than storage companies.
+
+**Extra angles.**
+- **Visit checklist:** a free printable of questions to ask on the tour (room size, laundry, meal plans), carrying the sponsor. It fits with the printable planner.
+- **Visit-day email:** families who sign up get a short "your visit to [school]" email with parking, food and the hotel link. It feeds the Move-In Club list.
+- **Big weekends:** orientation, parents' weekend and graduation fill hotels near campus too, so the section earns all year, not just on tour days.
+
+**Upkeep.** Parking and tour details change, so they go on the yearly recheck list. Restaurants and hotels open and close, so they get rechecked too.
+
+**Open decisions for Bryan.**
+- Which hotel affiliate program to apply to.
+- How restaurant sponsors share the slot with the main school sponsor (same slot by season, or one combined slot).
+- Which schools get visit sections first.
+
 ## Revenue streams
 
 - **Local sponsors:** one per school. A slot covers the school page, the Move-In Club messages for that school, the printable planner, and the spring move-out season. Shown only once a page has real traffic.
+- **Visit season:** hotel links and a featured local restaurant in each school's visit section.
 - **Shop links:** on list items, in guides (including the spring grad gift guide), in club emails and on roommate lists.
 - **School licensing:** a school pays a yearly fee to host its own branded interactive packing list.
 - **Text add-on:** sponsors can add the club's text messages at a higher price.
