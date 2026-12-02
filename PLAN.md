@@ -184,13 +184,50 @@ Pages must never feel covered in ads. Trust is the product.
 - **No banner or display ads.** No Google AdSense, no pop-ups, no auto-playing video.
 - **The facts come first.** No sponsor or link ever goes inside the rules, quick facts, or banned-items sections, and none ever changes what a school's rules say.
 
+## Merch drops: the yearly move-in set (decided December 2, 2026)
+
+**Its job: money and brand.** Families take photos all through move-in day, so every shirt in those photos is an ad for Pack4College.
+
+**What it is.** A limited batch of move-in apparel each summer, carrying the year (for example "Move-In Crew 2027"), sold for a few weeks and then closed. The year makes it a keepsake, and the deadline gets people to buy.
+
+**The family set.**
+- Move-In Mom
+- Dorm Dad
+- Move-In Crew (for siblings and helpers)
+- Official Box Carrier
+
+Sold one at a time or as a family bundle, so one family buys three or four shirts instead of one.
+
+**How it gets made: pre-order, then print.** (Details in "Print-on-demand plan" below.)
+1. The drop opens for orders for a set window, for example two to three weeks in early summer.
+2. The window closes. Shirts are printed in one batch and shipped before most move-in dates.
+3. No inventory is bought before anyone pays.
+
+**Rules.**
+- Pack4College branding only. No school names, logos or colors that copy a school's marks, since those need a license.
+- Before printing, check whether "Move-In Mom", "Dorm Dad" or the other names are already trademarked for apparel.
+- Merch shows up only where the ad rule allows: the sponsor slot when no sponsor has bought it, club emails, and a shop page. Never inside a school's rules.
+
+**Print-on-demand plan.**
+- **Option A: a print-on-demand company.** A customer orders, the company prints and ships, and Pack4College keeps the difference between the sale price and the company's charge. No equipment time and no shipping work, but a smaller margin per shirt. Check each company's current fees before choosing.
+- **Option B: Bryan prints in-house.** Take pre-orders, then print the batch with his own heat press (DTF transfers) or his four-head screen printer, and ship. A bigger margin and full control of quality, but his time for printing, packing and shipping.
+- **Option C: both.** Bryan prints the yearly drop in-house, because a batch with one design suits screen printing. A print-on-demand company handles the year-round shop, with odd sizes and one-off orders.
+- **Store.** It must fit the rule of free tools until revenue covers costs. Compare: a free store option from a print-on-demand company, or a simple shop page on pack4college.com with payment links from Bryan's existing Stripe account. Stripe takes a per-sale fee, with no monthly cost to check. Check the fees before choosing.
+
+**Open decisions for Bryan.**
+- Option A, B or C.
+- Which store setup.
+- Drop dates, and the pre-order window.
+- Prices and bundle discount.
+- Designs: Bryan's to make, using the merch boards already started (back-shoulder logo, navy and gold swapped).
+
 ## Revenue streams
 
 - **Local sponsors:** one per school. A slot covers the school page, the Move-In Club messages for that school, the printable planner, and the spring move-out season. Shown only once a page has real traffic.
 - **Shop links:** on list items, in guides, in club emails and on roommate lists.
 - **School licensing:** a school pays a yearly fee to host its own branded interactive packing list.
 - **Text add-on:** sponsors can add the club's text messages at a higher price.
-- **Merch:** Move-In Crew, Dorm Dad and Dorm Mom tees, Richardson hats, stickers, zippered laundry bags.
+- **Merch:** the yearly move-in drop (Move-In Mom, Dorm Dad, Move-In Crew, Official Box Carrier), plus, Richardson hats, stickers, zippered laundry bags.
 
 ## Dream forecast, year three (guesses, not data)
 
