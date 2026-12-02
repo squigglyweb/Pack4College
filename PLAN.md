@@ -221,10 +221,34 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 - Prices and bundle discount.
 - Designs: Bryan's to make, using the merch boards already started (back-shoulder logo, navy and gold swapped).
 
+## Grad gift guide (decided December 2, 2026)
+
+**Its job: money in a second season.** It earns in April and May, right before the summer rush, and warms up traffic for it.
+
+**The setting.** Every spring, relatives look for graduation gifts for students heading to college or trade school.
+
+**What it is.** One guide, "What to buy your graduate for college," filled with dorm-approved picks:
+- A mini fridge that fits the size limits most schools set.
+- Good Twin XL bedding.
+- A shower caddy and other first-year basics.
+- Gift cards, such as for the campus bookstore.
+
+**Built on the rules.** Every pick is checked against school rules, the same as the packing lists. Where limits differ by school, the guide says so and links to "find your school."
+
+**How it earns.** Every pick is a shop link. It follows the ad rule: no banners or pop-ups. Merch from the yearly drop can be one of the picks.
+
+**Ties in with.** The comparison pages on the Later list (pack4college.com/best/...). The guide can link to them once they exist.
+
+**Open decisions for Bryan.**
+- Which picks, once affiliate programs are approved.
+- One guide for everyone, or a separate trade school version.
+
+**Target.** Live by early April.
+
 ## Revenue streams
 
 - **Local sponsors:** one per school. A slot covers the school page, the Move-In Club messages for that school, the printable planner, and the spring move-out season. Shown only once a page has real traffic.
-- **Shop links:** on list items, in guides, in club emails and on roommate lists.
+- **Shop links:** on list items, in guides (including the spring grad gift guide), in club emails and on roommate lists.
 - **School licensing:** a school pays a yearly fee to host its own branded interactive packing list.
 - **Text add-on:** sponsors can add the club's text messages at a higher price.
 - **Merch:** the yearly move-in drop (Move-In Mom, Dorm Dad, Move-In Crew, Official Box Carrier), plus Richardson hats, stickers, zippered laundry bags.
