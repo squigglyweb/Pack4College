@@ -214,9 +214,16 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 - **Option C: both.** Bryan prints the yearly drop in-house, because a batch with one design suits screen printing. A print-on-demand company handles the year-round shop, with odd sizes and one-off orders.
 - **Store.** It must fit the rule of free tools until revenue covers costs. Compare: a free store option from a print-on-demand company, or a simple shop page on pack4college.com with payment links from Bryan's existing Stripe account. Stripe takes a per-sale fee, with no monthly cost to check. Check the fees before choosing.
 
+**Decided: start with Printify (December 2, 2026).** Option A to begin, using Printify's Free plan and its free Pop-Up Store. Printify's pages, checked December 2, 2026, say:
+- The Free plan costs $0, with no listing fees, and allows up to 5 stores.
+- The Pop-Up Store has "no setup, listing, monthly, or commission fees."
+- Printify handles printing, shipping and customer support. It takes the product and shipping cost out of each sale and pays out the rest through Stripe on the 15th of the following month.
+- A custom domain (like shop.pack4college.com) is an optional extra. Its cost isn't listed, so check it before adding one.
+- Premium ($39 a month, or $24.99 a month billed yearly) cuts product costs by up to 20%. Worth it only once sales are steady.
+- The limited drop works by opening the listings for the drop window, then taking them down.
+- In-house printing (Option B or C) stays open for later, once a drop shows real demand.
+
 **Open decisions for Bryan.**
-- Option A, B or C.
-- Which store setup.
 - Drop dates, and the pre-order window.
 - Prices and bundle discount.
 - Designs: Bryan's to make, using the merch boards already started (back-shoulder logo, navy and gold swapped).
@@ -244,6 +251,22 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 - One guide for everyone, or a separate trade school version.
 
 **Target.** Live by early April.
+
+## "Best dorm-approved" guides (decided December 2, 2026)
+
+**Its job: money from shop links.** Inspired by the beetroot comparison page Bryan found, done honestly.
+
+**What it is.** A handful of guides, such as best mini fridges, microwaves and fans for dorms (pack4college.com/best/...). Each one ranks products by how many schools' rules they meet, with plain pros and cons and one clear pick. Only Pack4College can do this, since it already has every school's limits.
+
+**Honest by rule.**
+- A plain note at the top that links may earn Pack4College money.
+- No claims of testing that wasn't done. Say how picks were chosen: specs checked against school rules.
+- No countdown timers, fake scarcity or pressure tactics.
+- Picks are never chosen because one store pays more.
+
+**Ties in with.** The grad gift guide and shop links on school pages.
+
+**Target.** Spring, once affiliate programs are approved and shop links are live.
 
 ## Revenue streams
 
@@ -275,7 +298,6 @@ What it hinges on: search traffic showing up, the email list growing, and sellin
 
 ## Later list
 
-- Comparison pages for affiliate products, checked against school rules (pack4college.com/best/...).
 - AIM trade school pages, if the campuses share real student info.
 - CDL schools that house students.
 - Count-to-four hand animation, once there is a layered hand file.
