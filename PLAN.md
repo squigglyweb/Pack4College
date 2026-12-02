@@ -227,7 +227,7 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 - **Shop links:** on list items, in guides, in club emails and on roommate lists.
 - **School licensing:** a school pays a yearly fee to host its own branded interactive packing list.
 - **Text add-on:** sponsors can add the club's text messages at a higher price.
-- **Merch:** the yearly move-in drop (Move-In Mom, Dorm Dad, Move-In Crew, Official Box Carrier), plus, Richardson hats, stickers, zippered laundry bags.
+- **Merch:** the yearly move-in drop (Move-In Mom, Dorm Dad, Move-In Crew, Official Box Carrier), plus Richardson hats, stickers, zippered laundry bags.
 
 ## Dream forecast, year three (guesses, not data)
 
