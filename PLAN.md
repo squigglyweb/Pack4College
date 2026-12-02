@@ -2,6 +2,46 @@
 
 The running plan for pack4college.com. Newest decisions go at the top of each section.
 
+## One-page summary: what happens when
+
+**Now (winter 2026–27)**
+- Upload the latest site build.
+- Bryan's CHS review of the UTI Mooresville page.
+- Guides, starting with Twin XL explained.
+- Housing office emails (drafted for Bryan's OK).
+- Parent group admins: reach out and offer pinned posts.
+- Check "Move-In Mom" and "Dorm Dad" trademarks at uspto.gov.
+- Pick the email tool for the Move-In Club.
+
+**By March**
+- Move-out sections and the move-out guide.
+- Apply to affiliate programs (shop links, hotels).
+- Counselor kit ready; approach Imagine America once CHS is comfortable.
+- Choose the 20 schools for the Spanish pilot and check Spanish search data.
+
+**April–May**
+- Grad gift guide live by early April.
+- "Best dorm-approved" guides and shop links live.
+- Move-In Club sign-up live.
+- YouTube shorts start.
+- Sponsor slots sold for summer.
+- "State of Dorm Rules" report sent to reporters in late spring.
+- Visit guides on the first schools.
+
+**June–August (the main rush)**
+- Merch drop on Printify.
+- Move-In Club weekly emails.
+- Roommate lists, if the database is built.
+- Printable planner.
+
+**September–November**
+- "What you forgot" and care package guides.
+- Review the summer's real numbers and update the forecast.
+- Sell next year's sponsor slots.
+
+**Later**
+- Room size planner, campus shop list, Spanish pages beyond the pilot, text add-on, school licensing, holiday gift guide (December 2027), AIM and CDL schools.
+
 ## Live now (December 2, 2026)
 
 - 1,626 pages on pack4college.com, HTTPS on, submitted to Google Search Console and Bing.
@@ -362,7 +402,7 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 
 **Its job: press and links from other sites, which help with Google.** Reporters, bloggers and school newspapers like fresh numbers.
 
-**What it is.** Once a year, a short report built from the site's own school data. For example: how many schools ban air fryers, how many allow microwaves, the most common fridge size limit, and what changed since last year. (Any numbers used in talking about this so far were examples, not real figures. The report uses only counts from the site's checked data.)
+**What it is.** Once a year, a short report built from the site's own school data. For example: how many schools ban air fryers, how many allow microwaves, the most common fridge size limit, and what changed since last year. (Example from the live data, December 2, 2026: of 1,598 schools counted, 594 ban air fryers in standard dorm rooms, about 37%. Another 135 allow them with limits, 66 allow them, and the rest don't mention them. The report uses only counts like these, from the site's checked data.)
 
 **How.** Counts come straight from the school pages, with the date checked and how many schools were counted. Each number links to the method. Send it to education reporters and school newspapers in late spring, before move-in stories start.
 
