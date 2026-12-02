@@ -101,6 +101,32 @@ Bryan wants this built out properly, as well as it can possibly be done.
 - Post as Bryan, or as a Pack4College page.
 - A short message template for admins (draft it together, opening "Hello [name],").
 
+## Move-out season (decided December 2, 2026)
+
+**Its job: money in the off-season.** It gives sponsors and shop links a second season in spring, so the site earns twice a year instead of once.
+
+**The problem it solves.** In May, students often have a week or less to empty their room, many live too far to haul everything home, and some schools charge for anything left behind or for cleaning.
+
+**What each school page adds: a move-out section.**
+- Move-out dates and rules from the school's own pages: checkout steps, cleaning and leftover-item charges. Dates change every year, so this is a yearly check, the same as move-in.
+- Storage near campus. Name only companies the page can source. No prices unless they are checked and dated.
+- Shipping home: what kinds of services exist and what to compare.
+- A move-out checklist, the packing list in reverse.
+
+**The move-out guide.** "Move-out and summer storage" is already on the guides list. It becomes the hub that every school's move-out section links to.
+
+**How it earns.**
+- Storage and shipping sponsor slots per school, sold for spring, separate from the fall slots.
+- Referral or affiliate links where storage and shipping companies offer them.
+
+**Return visits come from the list, not from memory.** Most families forget a site after move-in. They come back in May only if reminded, so the Move-In Club sends a "move-out is coming" message for each family's school about four weeks before that school's move-out. Without the email list, May traffic is mostly new visitors from search.
+
+**Open decisions for Bryan.**
+- Whether storage and shipping sponsors are sold separately or bundled with the fall slot.
+- Which schools get move-out sections first (start with the biggest schools and those far from home for most students).
+
+**Target.** Move-out sections and the guide live by March, before families start planning in April.
+
 ## Revenue streams (dream case, not data)
 
 - Shop and affiliate links on guides and in emails.
@@ -113,7 +139,6 @@ Bryan wants this built out properly, as well as it can possibly be done.
 
 - YouTube shorts from April: five things you can't bring to [school], surprise bans, school versus school, move-in countdown, Dorm Dad tips.
 - Helpful posts in school parent groups.
-- Move-out season in May (storage and shipping).
 - Roommate lists: who brings the fridge, the TV, the rug.
 
 ## Later list
