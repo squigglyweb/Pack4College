@@ -67,7 +67,6 @@ STRIP = [
     r'<div class="thumb"[^>]*>.*?</div>',
     r'<button type="button" class="shop"[^>]*>.*?</button>',
     r'<div class="photo" role="img" aria-label="Photo placeholder">.*?</div>\s*',
-    r'<li>Since 1988</li><li>150\+ campuses</li>',
     r' Product picks and photos are placeholders until the links are connected\.',
     r' On the live site the hotel button becomes a booking link\.',
     r' Product picks never change what the rules say\.',
