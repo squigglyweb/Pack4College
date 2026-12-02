@@ -40,7 +40,7 @@ The running plan for pack4college.com. Newest decisions go at the top of each se
 - Sell next year's sponsor slots.
 
 **Later**
-- Disability and medical needs sections, military schools, boarding and prep schools (Combine Academy first), room size planner, campus shop list, Spanish pages beyond the pilot, text add-on, school licensing, holiday gift guide (December 2027), AIM and CDL schools.
+- International student sections, grad and transfer sections, rule change alerts (after the email tool), disability and medical needs sections, military schools, boarding and prep schools (Combine Academy first), room size planner, campus shop list, Spanish pages beyond the pilot, text add-on, school licensing, holiday gift guide (December 2027), AIM and CDL schools.
 
 ## Live now (December 2, 2026)
 
@@ -485,6 +485,37 @@ Bryan's rule: if a school publishes what to bring and what not to bring on its o
 **Care.** Boarding school students are minors, so pages speak to parents, and nothing collects students' information.
 
 **Open decisions for Bryan.** Whether to start with sports academies near Charlotte or with the best-known boarding schools.
+
+## International student pages (decided December 2, 2026)
+
+**Its job: reach.** A big audience, often searching from overseas, with few school-specific answers.
+
+**What it is.** A section on each school page, built from that school's international student office and arrival guide:
+- Documents to carry by hand, not in checked bags, as the school lists them.
+- Electronics: US outlets run at 120 volts, so some devices from home need a converter, not just a plug adapter.
+- What to buy after arriving instead of shipping, like bedding and kitchen basics.
+- Arrival details the school publishes: airport pickup, early move-in dates and orientation.
+
+**Rules.** Visa and immigration details come only from the school's own pages and official government links. No advice of our own on visas.
+
+**How it earns.** Shop links for converters, adapters and Twin XL bedding delivered to campus.
+
+## Rule change alerts (decided December 2, 2026)
+
+**Its job: return visits and email sign-ups.** No other site offers it, and every alert brings a family back to the page where the sponsor and shop links are.
+
+**What it is.** A "Follow this school" button. When something on that school's page changes, such as a newly banned item, the family gets a short email saying what changed, with a link.
+
+**What it needs.**
+- A way to spot changes on schools' pages between yearly checks. Today, pages are rechecked on a schedule; nothing watches for changes in between yet.
+- Alerts go out only after a change is confirmed on the school's own page. A false alarm hurts trust.
+- Built on the Move-In Club email list, so it waits for the email tool.
+
+## Grad and transfer students (decided December 2, 2026)
+
+**Its job: extra traffic from pages that mostly already exist.** Few sites cover these students, and they often buy more, like kitchen gear.
+
+**What it is.** A short "Transferring or in grad school?" section on each school page, from that school's own pages: which halls or apartments they usually live in and what's different from the first-year list, such as full kitchens or unfurnished rooms. If a school publishes nothing separate, the page says so.
 
 ## Revenue streams
 
