@@ -50,6 +50,7 @@ a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
 .pitch > div { min-width: 0; }
 .hero h1 { font-size: clamp(2.7rem, 11vw, 5rem); }
 .hero h1 em { font-style: normal; color: var(--foam); }
+.hero .sub { margin: 0.7rem 0 0; font-size: clamp(1.1rem, 4.2vw, 1.35rem); font-weight: 600; line-height: 1.35; max-width: 30rem; }
 .hero .lede { margin-top: 0.9rem; max-width: 32rem; color: var(--band-muted); }
 .hand { width: clamp(110px, 32vw, 200px); height: auto; }
 .find { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 6px; max-width: 34rem; }
@@ -156,14 +157,15 @@ img.logo { height: 64px; width: auto; display: block; }
     </div>
     <div class="pitch">
       <div>
-        <h1>Everything they need. <em>Nothing they'll send home.</em></h1>
+        <h1>Pack once. <em>Pack right.</em></h1>
+        <p class="sub">School-by-school packing lists, built from each school's own rules.</p>
         <div class="find" id="find">
           <label for="school-search">Find your school's list</label>
           <input type="search" id="school-search" placeholder="Type your school" autocomplete="off" aria-controls="school-hits">
           <ul class="hits" id="school-hits" aria-live="polite" hidden></ul>
           <a class="bystate" href="#schools">Or pick your state</a>
         </div>
-        <p class="lede">Free college packing lists by school. See what to bring to the dorm and what your college bans, checked against each school's own housing rules.</p>
+        <p class="lede">Free for every family. See what to bring to the dorm and what your college bans, with every source linked.</p>
         <p class="lede"><b>We search the internet for student housing information so you don't have to.</b></p>
         <p class="stat"><!--STAT-->1,622 schools in 43 states so far, and growing.<!--/STAT--></p>
       </div>
