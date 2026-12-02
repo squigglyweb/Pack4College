@@ -107,7 +107,7 @@ def tpage(s):
     why = ''.join('<li><details class="whyd"><summary><b>%s</b></summary><span>%s</span></details></li>' % (e(a), e(b)) for a, b in s['why'])
     know = ''.join('<li>%s</li>' % e(k) for k in s['know'])
     prices = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (e(a), e(b), e(c)) for a, b, c in s['prices'])
-    gear = [('Zip moving totes', 'Soft bags fold flat once they are empty, which matters in a shared apartment.', 'Heavy-duty zip moving totes, set of 4'),
+    gear = [('Zippered moving bags', 'Soft bags fold flat once they are empty, which matters in a shared apartment.', 'Heavy-duty zippered moving bags, set of 4'),
             ('Folding hand truck', 'Apartments can be a long walk from the parking lot, and some are upstairs.', 'Folding hand truck with bungee cords'),
             ('Packing tape and labels', 'Put your name on every bag. Up to five roommates are moving in around the same time.', 'Packing tape and adhesive labels')]
     gearhtml = ''.join('<li><div><h3>%s</h3><p>%s</p></div>%s</li>' % (e(a), e(b), pick('g%d' % i, c, False, short)) for i, (a, b, c) in enumerate(gear))

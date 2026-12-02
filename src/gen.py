@@ -378,7 +378,7 @@ def page(s):
     faq = ''.join('<details id="faq-%d"><summary>%s</summary><p>%s</p></details>' % (i, e(q), e(a)) for i, (q, a) in enumerate(s['faq']))
     srcs = ''.join('<li><a href="%s">%s</a></li>' % (e(u), e(t)) for t, u in s['sources'])
     others = ''.join('<li class="on"><a href="%s%s">%s</a></li>' % (ART, SCHOOL_URLS[o], e(o)) if o in SCHOOL_URLS else '<li>%s</li>' % e(o) for o in s['others'])
-    gear = [('Zip moving totes', 'Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled out.', 'Heavy-duty zip moving totes, set of 4', False),
+    gear = [('Zippered moving bags', 'Soft bags fold flat and slide under the bed until move-out. Cardboard boxes have to be broken down and hauled out.', 'Heavy-duty zippered moving bags, set of 4', False),
             ('Folding hand truck', 'One cart cuts the trips between the car and the room.', 'Folding hand truck with bungee cords', False),
             ('Packing tape and labels', s['tape_note'], 'Packing tape and adhesive labels', False),
             ('Small tool kit', 'For furniture and bed adjustments on move-in day.', 'Compact household tool kit', False)]
