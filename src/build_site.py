@@ -32,9 +32,13 @@ WAVE_CSS = ('.logo.wavelogo{display:flex;gap:0;height:60px;width:auto;align-item
             '.wave{transform-origin:50% 82%;position:relative;z-index:1}.hand{transform-origin:50% 85%}'
             '@keyframes p4cwave{0%,100%{transform:rotate(0)}18%{transform:rotate(-13deg)}40%{transform:rotate(10deg)}62%{transform:rotate(-7deg)}82%{transform:rotate(4deg)}}'
             '@keyframes p4cwave2{0%,100%{transform:rotate(0)}18%{transform:rotate(-13deg)}40%{transform:rotate(10deg)}62%{transform:rotate(-7deg)}82%{transform:rotate(4deg)}}'
-            '@media (prefers-reduced-motion:no-preference){.wave,.hand,.hero>.wrap.wide::after{animation:p4cwave 1.1s ease-in-out .35s 1 both}'
+            '@media (prefers-reduced-motion:no-preference){.wave{animation:p4cwave 1.1s ease-in-out .35s 1 both}'
             '.brand a:hover .wave,.wavelogo:hover .wave{animation:p4cwave2 1.1s ease-in-out 1}}'
-            '@media (max-width:430px){.logo.wavelogo{height:52px}}')
+            '@media (max-width:430px){.logo.wavelogo{height:52px}}'
+            '.highfour{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:0;z-index:60;width:150px;pointer-events:none;transform-origin:50% 90%;animation:p4cpop 2.6s ease-in-out both}'
+            '.highfour img{width:100%;height:auto;display:block}'
+            '.highfour b{position:absolute;right:-10px;top:-14px;background:#f2b705;color:#10161f;font:700 .85rem/1 Inter,system-ui,sans-serif;padding:7px 10px;white-space:nowrap}'
+            '@keyframes p4cpop{0%{transform:translateY(110%)}14%{transform:translateY(-4%)}20%{transform:translateY(0)}32%{transform:rotate(-12deg)}44%{transform:rotate(10deg)}56%{transform:rotate(-6deg)}66%{transform:rotate(0)}86%{transform:translateY(0)}100%{transform:translateY(110%)}}')
 EDITOR_DD = '<div><dt>Editor</dt><dd class="editor"><img src="/bryan-somers.jpg" alt="Bryan Somers" width="40" height="40"><a href="/about.html">Bryan Somers</a></dd></div>'
 BYLINE = '\n    <p class="byline"><img src="/bryan-somers.jpg" alt="" width="36" height="36"><span>By <a href="/about.html">Bryan Somers</a>, Editor. Updated December 2026.</span></p>'
 FOOTLINKS = '<p class="footlinks"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/#four">Guides</a><a href="/#schools">Find your school</a></p>\n'
@@ -154,6 +158,10 @@ def clean(t, rel):
         t = t.replace('</footer>', FOOTLINKS + '</footer>', 1)
     t = re.sub(r'(<div class="brand">)(<img class="logo"[^>]*>)', r'\1<a href="/" aria-label="Pack4College home">\2</a>', t, count=1)
     t = re.sub(r'<img class="logo"[^>]*>', lambda m: WAVELOGO, t, count=1)
+    t = t.replace('setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 3000);',
+                  'var hf = document.createElement("div"); hf.className = "highfour"; hf.setAttribute("aria-hidden", "true");'
+                  ' hf.innerHTML = \'<b>High four!</b><img src="/hand-pop.png" alt="">\'; document.body.appendChild(hf);'
+                  ' setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); if (hf.parentNode) hf.parentNode.removeChild(hf); }, 3000);', 1)
     # the big hero hand on school pages becomes its own layer so it can wave
     t = re.sub(r'\.hero > \.wrap\.wide \{ background: (url\([^)]*\)) no-repeat right 48px bottom 0 / auto 380px; min-height: 445px; \}',
                lambda m: '.hero > .wrap.wide { position: relative; min-height: 445px; }\n  .hero > .wrap.wide::after { content: ""; position: absolute; right: 48px; bottom: 0; width: 299px; height: 380px; background: %s no-repeat center / contain; transform-origin: 50%% 85%%; pointer-events: none; }' % m.group(1), t)
