@@ -20,6 +20,8 @@ ZIP = os.path.join(D, '..', 'pack4college-site.zip')
 SITE = 'https://pack4college.com'
 FIX_TO = 'corrections@pack4college.com'
 REQUEST_TO = 'requests@pack4college.com'
+ICONS = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">\n'
+         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">\n<meta name="theme-color" content="#10161f">\n')
 BEACON = ('<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' '
           'data-cf-beacon=\'{"token": "541a20f810c842e0921a328d76edd9c4"}\'></script><!-- End Cloudflare Web Analytics -->')
 
@@ -132,6 +134,8 @@ def clean(t, rel):
         t = ('<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n'
              '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
              '<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n') + t
+    if 'rel="icon"' not in t:
+        t = t.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + ICONS, 1)
     canon = SITE + ('/' if rel == 'index.html' else '/' + rel)
     if '<link rel="canonical"' not in t:
         t = t.replace('<title>', '<link rel="canonical" href="%s">\n<title>' % canon, 1)
@@ -164,7 +168,7 @@ open(os.path.join(OUT, '404.html'), 'w').write("""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Page Not Found | Pack4College</title>
+""" + ICONS + """<title>Page Not Found | Pack4College</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap">
 <style>
 body { margin: 0; background: #10161f; color: #e9ecf1; font: 16px/1.55 Inter, system-ui, sans-serif; }
@@ -228,6 +232,13 @@ ExpiresByType image/png "access plus 1 year"
 ExpiresByType text/html "access plus 1 hour"
 </IfModule>
 ''')
+
+for f in os.listdir(os.path.join(D, 'icons')):
+    shutil.copy(os.path.join(D, 'icons', f), os.path.join(OUT, f))
+open(os.path.join(OUT, 'site.webmanifest'), 'w').write(json.dumps({
+    'name': 'Pack4College', 'short_name': 'Pack4College', 'start_url': '/', 'display': 'browser',
+    'background_color': '#10161f', 'theme_color': '#10161f',
+    'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1))
 
 if os.path.exists(ZIP):
     os.remove(ZIP)
