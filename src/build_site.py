@@ -59,8 +59,10 @@ subprocess.run([sys.executable, 'gen_home.py'], cwd=D, check=True, stdout=subpro
 rows = json.loads(re.search(r'/\*FINDER-DATA\*/(.*?)/\*END-FINDER-DATA\*/', home, re.S).group(1))
 STATES = dict(re.findall(r'(\w\w):"([^"]+)"', re.search(r'var NAMES = \{(.*?)\}', home).group(1)))
 by_state = {}
+full_names = {}
 for short, full, st, slug, _, trade in rows:
     path = '%s/%s-packing-list.html' % (st.lower(), slug)
+    full_names[path] = full
     if os.path.exists(os.path.join(D, path)):
         by_state.setdefault(st.lower(), []).append((short, path, trade))
 
@@ -131,6 +133,74 @@ REQUEST_HTML = ('<p class="note">Is your college or trade school missing? Email 
                 '<a href="mailto:%s?subject=School%%20request">%s</a> and we will build its list from the school\'s own housing rules. '
                 'Requests decide which schools we add next.</p>') % (REQUEST_TO, REQUEST_TO)
 
+OG = []   # (image path, kicker, big name, line) for og_render
+OG_PAGES = {
+    'index.html': ('Free for every family', 'Pack once. Pack right.', 'School-by-school packing lists for college and trade school'),
+    'most-banned.html': ('Dorm rules, counted', 'What colleges ban most', 'Candles, space heaters, air fryers and more'),
+    'packing-gear.html': ('Moving day guide', 'Bags, carts and tape', 'What to pack your move with'),
+    'nc-packing-lists.html': ('North Carolina', 'College packing lists', 'Dorm rules compared, school by school'),
+}
+DEFAULT_OG = '/og/pack4college.jpg'
+TRIM = ", checked against the school's own housing rules"
+
+def esc(v):
+    return html.escape(v, quote=True)
+
+def metadata(t, rel, canon):
+    """Search snippet and social card tags for one page."""
+    m = re.search(r'<meta name="description" content="([^"]*)">', t)
+    desc = html.unescape(m.group(1)) if m else ''
+    if m and len(desc) > 160 and TRIM in desc:
+        desc = desc.replace(TRIM, '')
+        t = t.replace(m.group(0), '<meta name="description" content="%s">' % esc(desc), 1)
+    ogt = re.search(r'<meta property="og:title" content="([^"]*)">', t)
+    title = html.unescape(ogt.group(1)) if ogt else html.unescape(re.search(r'<title>(.*?)</title>', t, re.S).group(1))
+    school = rel.endswith('-packing-list.html')
+    trade = 'aria-labelledby="chs-h"' in t
+    if school:
+        full = full_names.get(rel) or re.sub(r'^What to Pack for (.*?):.*$', r'\1', title)
+        card = ('Trade school packing list' if trade else 'Dorm packing list', full,
+                'Housing, what to bring and the rules' if trade else 'Bed size, what to bring and what is banned')
+    else:
+        card = OG_PAGES.get(rel)
+    img = DEFAULT_OG
+    if card:
+        img = '/og/' + rel[:-5] + '.jpg'
+        OG.append((img[1:], ) + card)
+    alt = ('%s: %s' % (card[0], card[1])) if card else 'Pack4College: school-by-school packing lists'
+    tags = ''
+    if not ogt:
+        tags += '<meta property="og:title" content="%s">\n' % esc(title)
+    tags += ('<meta property="og:description" content="%s">\n'
+             '<meta property="og:url" content="%s">\n'
+             '<meta property="og:type" content="%s">\n'
+             '<meta property="og:site_name" content="Pack4College">\n'
+             '<meta property="og:locale" content="en_US">\n'
+             '<meta property="og:image" content="%s%s">\n'
+             '<meta property="og:image:width" content="1200">\n'
+             '<meta property="og:image:height" content="630">\n'
+             '<meta property="og:image:alt" content="%s">\n'
+             '<meta name="twitter:card" content="summary_large_image">\n'
+             '<meta name="theme-color" content="#16233b">\n') % (
+        esc(desc), canon, 'website' if rel == 'index.html' else 'article', SITE, img, esc(alt))
+    if rel == 'index.html':
+        tags += ('<script type="application/ld+json">%s</script>\n' % json.dumps({
+            '@context': 'https://schema.org', '@graph': [
+                {'@type': 'WebSite', 'name': 'Pack4College', 'alternateName': 'Pack 4 College', 'url': SITE + '/'},
+                {'@type': 'Organization', 'name': 'Pack4College', 'url': SITE + '/', 'logo': SITE + '/icon-512.png',
+                 'email': 'hello@pack4college.com'}]}))
+    elif school:
+        st = rel.split('/')[0] if '/' in rel else ''
+        crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'Pack4College', 'item': SITE + '/'}]
+        if st == 'nc':
+            crumbs.append({'@type': 'ListItem', 'position': 2, 'name': 'North Carolina', 'item': SITE + '/nc-packing-lists.html'})
+        crumbs.append({'@type': 'ListItem', 'position': len(crumbs) + 1, 'name': school_name(t) + ' packing list'})
+        tags += '<script type="application/ld+json">%s</script>\n' % json.dumps(
+            {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': crumbs})
+    if ogt:
+        return t.replace(ogt.group(0), ogt.group(0) + '\n' + tags.rstrip('\n'), 1)
+    return t.replace('<title>', tags + '<title>', 1)
+
 def clean(t, rel):
     for p in STRIP:
         t = re.sub(p, '', t, flags=re.S)
@@ -175,6 +245,7 @@ def clean(t, rel):
     canon = SITE + ('/' if rel == 'index.html' else '/' + rel)
     if '<link rel="canonical"' not in t:
         t = t.replace('<title>', '<link rel="canonical" href="%s">\n<title>' % canon, 1)
+    t = metadata(t, rel, canon)
     t = re.sub(r'(</body>\s*</html>\s*)?$', lambda m: '\n' + BEACON + '\n' + (m.group(1) or ''), t.rstrip(), count=1)
     return guard(t)
 
@@ -248,7 +319,7 @@ BEACON_HERE
 sys.path.insert(0, D)
 import site_pages
 for fname, title, h1, desc, body in site_pages.PAGES:
-    open(os.path.join(OUT, fname), 'w').write(site_pages.doc(title, h1, desc, body, ICONS, BEACON, FOOTLINKS, logo, SITE + '/' + fname))
+    open(os.path.join(OUT, fname), 'w').write(metadata(site_pages.doc(title, h1, desc, body, ICONS, BEACON, FOOTLINKS, logo, SITE + '/' + fname), fname, SITE + '/' + fname))
     urls.append('/' + fname)
 
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -281,6 +352,11 @@ open(os.path.join(OUT, 'site.webmanifest'), 'w').write(json.dumps({
     'name': 'Pack4College', 'short_name': 'Pack4College', 'start_url': '/', 'display': 'browser',
     'background_color': '#10161f', 'theme_color': '#10161f',
     'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1))
+
+import og_render
+OG.append((DEFAULT_OG[1:],) + OG_PAGES['index.html'])
+drawn = og_render.render(sorted(set(OG)), OUT, os.path.join(OUT, hand.lstrip('/')))
+print('%d share images (%d newly drawn)' % (len(set(OG)), drawn))
 
 if os.path.exists(ZIP):
     os.remove(ZIP)
