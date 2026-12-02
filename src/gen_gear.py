@@ -3,9 +3,9 @@ import os, re, html
 D = os.path.dirname(os.path.abspath(__file__))
 exec(open(D + '/gen.py').read().split("\nNO2027")[0])
 A = 'https://claude.ai/artifact/'
-GEAR = [('Zip moving totes', 'Soft bags fold flat and ride home with you. Cardboard boxes have to be broken down and hauled to a dumpster, and Clemson, for one, asks families to use as few boxes as possible.', 'Heavy-duty zip moving totes, set of 4'),
+GEAR = [('Zip moving totes', 'Soft bags fold flat and ride home with you. Cardboard has to be broken down and hauled to a dumpster, and some schools ask families to bring as few boxes as possible.', 'Heavy-duty zip moving totes, set of 4'),
         ('Folding hand truck', 'One cart cuts the trips between the car and the room.', 'Folding hand truck with bungee cords'),
-        ('Packing tape and labels', 'Label every bag with a name, the hall and the room number. UNC Charlotte asks for a cell phone number on each box too.', 'Packing tape and adhesive labels'),
+        ('Packing tape and labels', 'Label every bag with a name, the hall and the room number. Some schools also ask for a cell phone number on each box.', 'Packing tape and adhesive labels'),
         ('Small tool kit', 'For raising the bed, tightening furniture and assembling anything that arrives flat.', 'Compact household tool kit')]
 gear = ''.join('<li><div><h3>%s</h3><p>%s</p></div>%s</li>' % (e(a), e(b), pick('g%d' % i, c, False, '')) for i, (a, b, c) in enumerate(GEAR))
 PAGE = '''<title>Packing Gear Guide</title>
