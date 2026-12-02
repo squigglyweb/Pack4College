@@ -72,6 +72,8 @@ STRIP = [
     r' Product picks never change what the rules say\.',
     r'\s*<section id="check" aria-labelledby="check-h">.*?</section>',
     r'<a href="#check">Can I bring it\?</a>',
+    # the sample checker is gone from the homepage, so point its guide link at the school finder
+
 ]
 
 def guard(t):
@@ -122,6 +124,7 @@ def clean(t, rel):
     t = t.replace('.fix {', 'a.fix { text-decoration: none; display: inline-block; }\n.fix {', 1)
     t = re.sub(r'<p class="note">Is your college or trade school missing\?.*?</p>\s*<form id="request-form".*?</form>\s*<div role="status" id="request-status"></div>',
                REQUEST_HTML, t, flags=re.S)
+    t = t.replace('<li><a href="#check">Can I bring it? Check an item</a></li>', '<li><a href="#schools">Can I bring it? Check your school</a></li>')
     t = t.replace('Trade school lists we are building next. On the live site each one links to its own page.',
                   'More trade school lists are on the way.')
     t = re.sub(r'https://claude\.ai/artifact/(\w+)', lambda m: paths.get(m.group(1), m.group(0)), t)
