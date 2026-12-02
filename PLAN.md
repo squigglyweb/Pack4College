@@ -310,6 +310,31 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 - How restaurant sponsors share the slot with the main school sponsor (same slot by season, or one combined slot).
 - Which schools get visit sections first.
 
+## School counselor kit and Imagine America (decided December 2, 2026)
+
+**Its job: trust and traffic.** One high school counselor reaches a whole senior class, every year, for free.
+
+**What it is.** A simple free kit for high school counselors:
+- A printable "getting ready for the dorm" sheet with a scan code that takes each student to their school's page.
+- A short email counselors can forward to parents.
+- A trade school version: "getting ready for trade school."
+
+**How it earns.** Indirectly. A local sponsor can sit on the printable, the same as the planner, and the kit points families to the Move-In Club sign-up.
+
+**Where to start.** Close to home: Union County and Charlotte-area high schools.
+
+**The Imagine America Foundation angle.** Bryan has a contact there through his CHS work. The foundation runs scholarships for high school seniors going to career and trade schools, and already sends a flyer to high school counselors (checked December 2, 2026). Ways to work together:
+- They share the counselor kit, especially the trade school version, with their network.
+- Pack4College links to their scholarship page from trade school pages, where it helps families.
+- A link from their site to the trade school packing lists would be a strong, trusted link for Google.
+
+**Keep it clean.** The contact comes through CHS, so make sure CHS is comfortable with it before reaching out. Keep Pack4College neutral: the kit and the links cover every trade school, not only CHS ones.
+
+**Open decisions for Bryan.**
+- Kit design (Bryan's to shape).
+- When to approach Imagine America, and what to ask for first.
+- Which high schools to start with.
+
 ## Revenue streams
 
 - **Local sponsors:** one per school. A slot covers the school page, the Move-In Club messages for that school, the printable planner, and the spring move-out season. Shown only once a page has real traffic.
