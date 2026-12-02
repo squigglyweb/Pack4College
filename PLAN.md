@@ -40,7 +40,7 @@ The running plan for pack4college.com. Newest decisions go at the top of each se
 - Sell next year's sponsor slots.
 
 **Later**
-- International student sections, grad and transfer sections, rule change alerts (after the email tool), disability and medical needs sections, military schools, boarding and prep schools (Combine Academy first), room size planner, campus shop list, Spanish pages beyond the pilot, text add-on, school licensing, holiday gift guide (December 2027), AIM and CDL schools.
+- More pages from what schools publish (summer camps, orientation, mail, study abroad, meal plans, winter break, early arrival, bikes and cars, summer housing), international student sections, grad and transfer sections, rule change alerts (after the email tool), disability and medical needs sections, military schools, boarding and prep schools (Combine Academy first), room size planner, campus shop list, Spanish pages beyond the pilot, text add-on, school licensing, holiday gift guide (December 2027), AIM and CDL schools.
 
 ## Live now (December 2, 2026)
 
@@ -516,6 +516,26 @@ Bryan's rule: if a school publishes what to bring and what not to bring on its o
 **Its job: extra traffic from pages that mostly already exist.** Few sites cover these students, and they often buy more, like kitchen gear.
 
 **What it is.** A short "Transferring or in grad school?" section on each school page, from that school's own pages: which halls or apartments they usually live in and what's different from the first-year list, such as full kitchens or unfurnished rooms. If a school publishes nothing separate, the page says so.
+
+## More pages from what schools publish (decided December 2, 2026)
+
+Every one of these follows the scope rule: built only from the school's own pages, with sources linked, and the page says so when a school publishes nothing.
+
+**Its job, for all of them: more searches answered from pages and research that mostly already exist.**
+
+1. **Summer camps and programs.** Many colleges host overnight sports camps and summer programs for high schoolers, with their own what-to-bring lists. A younger audience whose parents come back for college later. Campers are minors, so pages speak to parents. This one could be the biggest of the group.
+2. **Orientation overnights.** Many schools run a one- or two-night orientation with a short packing list. A small section with steady searches each spring and summer.
+3. **Mail and packages.** The exact campus mailing address format and package rules. Searched constantly in the first weeks. Builds on the mail details already in the move-in stage of each page.
+4. **Study abroad.** Schools post packing and document lists for students heading overseas.
+5. **Meal plans explained.** What each plan includes, from the school's dining pages, which helps families decide what food and kitchen gear the room needs.
+6. **Winter break closing.** The checklist schools post for leaving the room over break: unplug, empty the fridge, take valuables and medicine home. Helps fill December.
+7. **Early arrival.** Athletes, band members and resident advisors who move in a week or two early, under separate dates and rules.
+8. **Bikes and cars.** First-year parking rules, permit details and bike registration, answering "can my student bring a car?"
+9. **Summer housing.** Students staying for summer classes or internships, often in different halls with different rules.
+
+**Order.** Start with the ones that fit the calendar: winter break closing for December, orientation and summer camps before spring, mail and meal plans before move-in.
+
+**Open decisions for Bryan.** Which to build first, and whether summer camps get their own pages or a section on each school's page.
 
 ## Revenue streams
 
