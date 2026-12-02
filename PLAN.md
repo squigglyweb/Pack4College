@@ -127,6 +127,26 @@ Bryan wants this built out properly, as well as it can possibly be done.
 
 **Target.** Move-out sections and the guide live by March, before families start planning in April.
 
+## Printable move-in planner, free and sponsor-paid (decided December 2, 2026)
+
+**Its job: makes the sponsor slot worth more, while keeping the "free for every family" promise.** Selling a printable version of the free list would feel like a bait and switch, so the planner is free to every family and the school's local sponsor pays for it.
+
+**What it is.** A printable planner built for each school, to print and stick on the fridge:
+- That school's packing list and its banned items.
+- A move-in day timeline.
+- A roommate split sheet: who brings the fridge, the TV, the rug.
+- A simple budget page.
+
+**How it earns.** The school's local sponsor is printed on every copy. If nobody has bought that school's slot, it carries a national sponsor or Pack4College merch instead. The planner download can also offer the Move-In Club sign-up.
+
+**Rule.** The packing list itself, and any printable of it, stays free forever. Nothing on a school page goes behind a paywall.
+
+**Space on the site.** A "Print your planner" button on each school page, next to the packing list.
+
+**Open decisions for Bryan.**
+- Planner design. Bryan's graphic design background makes this his to shape.
+- Whether downloading asks for an email, or stays open with an optional sign-up.
+
 ## Revenue streams (dream case, not data)
 
 - Shop and affiliate links on guides and in emails.
