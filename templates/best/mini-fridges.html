@@ -1,0 +1,470 @@
+<title>Best Dorm Fridges Sample</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Mini fridges ranked by how many colleges' published size limits they fit, with a school-by-school check. Built from each school's own housing rules.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"ItemList","name":"Best dorm-approved mini fridges","itemListOrder":"https://schema.org/ItemListOrderAscending","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Sample fridge B, 3.1 cubic feet"},
+{"@type":"ListItem","position":2,"name":"Sample fridge A, 1.7 cubic feet"},
+{"@type":"ListItem","position":3,"name":"Sample fridge C, 4.4 cubic feet"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What size mini fridge can I bring to college?","acceptedAnswer":{"@type":"Answer","text":"It depends on the school. Among schools on Pack4College that publish a limit, a fridge of 3.1 cubic feet or smaller fits most of them. Check your school's own rule before you buy."}},
+{"@type":"Question","name":"Do all colleges allow mini fridges?","acceptedAnswer":{"@type":"Answer","text":"No. Some provide a fridge in the room, some ban personal fridges or require renting one, and some do not say. Read your school's own rule before you buy."}},
+{"@type":"Question","name":"Do colleges limit anything besides size?","acceptedAnswer":{"@type":"Answer","text":"Some do. A number of schools also limit amps or height, so check every limit your school lists, not just cubic feet."}},
+{"@type":"Question","name":"Can my roommate and I each bring a fridge?","acceptedAnswer":{"@type":"Answer","text":"Many schools allow only one fridge per room, so agree on who brings it before you buy."}}]}]}
+</script>
+<style>
+:root { --navy: #16233b; --ink: #16233b; --gold: #f2b705; --page: #10161f; --paper: #ffffff; --muted: #55607a; --line: #e3e7ee; --soft: #f5f7fa; --good: #1f7a4d; --bad: #a1321f; --warn: #9a5b00; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: #e9ecf1; font: 17px/1.6 Inter, system-ui, sans-serif; }
+.pad { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.demo { background: var(--gold); color: var(--navy); text-align: center; font-weight: 700; font-size: .88rem; padding-block: 8px; }
+header, main, footer { max-width: 52rem; margin: 0 auto; }
+header { padding-block: 18px 0; font: 400 2rem/1 "Bebas Neue", Impact, sans-serif; letter-spacing: .5px; color: #fff; }
+header b { color: var(--gold); font-weight: 400; }
+main { background: var(--paper); color: var(--ink); margin-top: 18px; padding-block: 26px 40px; }
+@media (min-width: 760px) { main { padding: 40px 48px 48px; } }
+.crumbs { font-size: .85rem; color: var(--muted); margin: 0 0 10px; }
+.crumbs a { color: inherit; }
+h1 { font: 400 clamp(2.3rem, 8vw, 3.4rem)/1 "Bebas Neue", Impact, sans-serif; margin: 0 0 12px; letter-spacing: .5px; text-wrap: balance; }
+h2 { font: 400 1.9rem/1.1 "Bebas Neue", Impact, sans-serif; margin: 2.4rem 0 .6rem; letter-spacing: .5px; scroll-margin-top: 12px; }
+h3 { font: 400 1.5rem/1.1 "Bebas Neue", Impact, sans-serif; margin: 0; letter-spacing: .5px; }
+p, li { max-width: 42rem; }
+.lede { font-size: 1.12rem; margin: 0 0 14px; }
+.small { font-size: .88rem; color: var(--muted); }
+.byline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); border-block: 1px solid var(--line); padding-block: 10px; margin: 6px 0 20px; }
+.byline img { width: 44px; height: 44px; border-radius: 50%; }
+.byline b { color: var(--ink); }
+.byline a { color: var(--ink); }
+.note { background: var(--soft); border-left: 4px solid var(--gold); padding: 12px 16px; font-size: .92rem; margin: 18px 0; }
+.note b { display: block; }
+
+/* quick answer */
+.answer { display: grid; grid-template-columns: 1fr; gap: 16px; border: 3px solid var(--gold); padding: 16px; margin: 8px 0 10px; }
+@media (min-width: 640px) { .answer { grid-template-columns: 170px 1fr; } }
+.answer .kick { font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--warn); }
+.answer h2 { margin: 2px 0 6px; }
+.answer p { margin: 0 0 10px; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.buy { display: inline-block; background: var(--navy); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 16px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.buy small { font-weight: 400; opacity: .8; }
+.ghost { display: inline-block; background: transparent; color: var(--navy); border: 2px solid var(--navy); padding: 8px 14px; font-weight: 700; text-decoration: none; }
+
+/* photo placeholders */
+.photo { position: relative; background: repeating-linear-gradient(45deg, #f5f7fa 0 10px, #eef1f5 10px 20px); border: 2px dashed #c3cad6; aspect-ratio: 1 / 1; max-width: 100%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 28px; }
+@media (max-width: 639px) { .photo { aspect-ratio: 16 / 9; } }
+.photo svg { height: 70%; width: auto; }
+.photo .tag { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.photo .badge { position: absolute; top: 8px; left: 8px; background: var(--navy); color: #fff; font-size: .72rem; font-weight: 700; padding: 3px 7px; }
+.top .photo .badge, .answer .photo .badge { background: var(--gold); color: var(--navy); }
+
+/* school check */
+.check { background: var(--navy); color: #fff; padding: 20px 16px; margin: 22px 0 8px; scroll-margin-top: 12px; }
+@media (min-width: 640px) { .check { padding: 24px; } }
+.check h2 { margin: 0 0 4px; color: var(--gold); }
+.check p { margin: 0 0 12px; color: #d5dbe5; font-size: .95rem; }
+.combo { position: relative; }
+.combo input { width: 100%; font: inherit; padding: 12px 14px; border: 0; background: #fff; color: var(--ink); }
+.combo ul { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; background: #fff; color: var(--ink); max-height: 280px; overflow-y: auto; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.combo li { padding: 9px 14px; cursor: pointer; border-top: 1px solid var(--line); max-width: none; }
+.combo li small { color: var(--muted); margin-left: 6px; }
+.combo li[aria-selected="true"], .combo li:hover { background: #fff6d6; }
+.result { background: #fff; color: var(--ink); margin-top: 14px; padding: 16px; }
+.result h3 { font-size: 1.7rem; }
+.rule { border-left: 4px solid var(--gold); background: var(--soft); padding: 10px 14px; margin: 10px 0 12px; font-size: .95rem; }
+.rule b { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.verdicts { display: grid; gap: 8px; margin: 0 0 12px; }
+.v { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); }
+.v .mark { width: 30px; height: 30px; display: grid; place-items: center; font-weight: 700; color: #fff; }
+.v.yes .mark { background: var(--good); }
+.v.no .mark { background: var(--bad); }
+.v.ask .mark { background: var(--muted); }
+.v b { display: block; }
+.v span { font-size: .9rem; color: var(--muted); }
+.result a { color: var(--ink); font-weight: 700; }
+.check .result p { color: var(--muted); }
+
+/* stats and charts */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2px; margin: 16px 0; background: var(--navy); border: 2px solid var(--navy); }
+.fact { background: var(--navy); color: #fff; padding: 16px 18px; }
+.fact .big { font: 400 3.1rem/1 "Bebas Neue", Impact, sans-serif; display: block; color: var(--gold); }
+.fact span { font-size: .9rem; color: #d5dbe5; }
+.viz { border: 1px solid var(--line); padding: 16px; margin: 14px 0 6px; }
+.viz .sub { margin: 2px 0 10px; font-size: .92rem; color: var(--muted); }
+.readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 6px 0 4px; }
+.readout .pct { font: 400 3.4rem/1 "Bebas Neue", Impact, sans-serif; }
+.slider { width: 100%; accent-color: var(--navy); margin: 8px 0 2px; }
+.ticks { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+svg text { font-family: Inter, system-ui, sans-serif; }
+.chartbox { position: relative; }
+.tip { position: absolute; pointer-events: none; background: var(--navy); color: #fff; font-size: .82rem; padding: 6px 9px; white-space: nowrap; transform: translate(-50%, -115%); }
+.split { display: flex; height: 26px; margin: 10px 0 6px; }
+.split i { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .88rem; }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+
+/* ranking */
+.pick { border: 2px solid var(--navy); margin: 18px 0; scroll-margin-top: 12px; }
+.pick.top { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.pick .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; background: var(--navy); color: #fff; padding: 10px 16px; }
+.pick.top .head { background: var(--gold); color: var(--navy); }
+.pick .rank { font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+.pick .body { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 16px; }
+@media (min-width: 640px) { .pick .body { grid-template-columns: 190px 1fr; } }
+.info { min-width: 0; }
+.fitline { font-weight: 700; }
+.icons { display: flex; gap: 5px; margin: 6px 0 2px; flex-wrap: wrap; align-items: center; }
+.icons svg { width: 24px; height: 32px; }
+.specs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 0; list-style: none; }
+.specs li { background: var(--soft); border: 1px solid var(--line); padding: 3px 9px; font-size: .85rem; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 4px 20px; }
+.cols h4 { margin: .4rem 0 .2rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.cols ul { margin: 0; padding-left: 1.1rem; font-size: .95rem; }
+.pro h4 { color: var(--good); }
+.con h4 { color: var(--warn); }
+.mine { margin-top: 10px; font-size: .92rem; font-weight: 700; }
+.mine.yes { color: var(--good); } .mine.no { color: var(--bad); }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 6px; }
+.gallery div { background: repeating-linear-gradient(45deg, #f5f7fa 0 10px, #eef1f5 10px 20px); border: 2px dashed #c3cad6; aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 4px 8px; font-size: .7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; text-align: center; }
+.gallery svg { height: 52%; width: auto; margin-bottom: 6px; }
+
+/* table */
+.tablewrap { overflow-x: auto; margin: 10px 0; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--soft); }
+td.best { font-weight: 700; }
+.thumb { width: 40px; height: 40px; background: repeating-linear-gradient(45deg, #f5f7fa 0 6px, #eef1f5 6px 12px); border: 1px dashed #c3cad6; display: inline-flex; align-items: flex-end; justify-content: center; vertical-align: middle; margin-right: 10px; padding-bottom: 3px; }
+.thumb svg { height: 80%; width: auto; }
+
+details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+summary { font-weight: 700; cursor: pointer; }
+details p { margin: 8px 0 0; }
+footer { padding-block: 20px 48px; color: #b9c0cc; font-size: .88rem; }
+</style>
+
+<div class="demo pad">Template sample for Bryan. Products, specs and prices are placeholders. School rules are real.</div>
+<header class="pad">Pack<b>4</b>College</header>
+
+<main class="pad">
+  <p class="crumbs"><a href="#">Pack4College</a> › <a href="#">Best dorm-approved</a> › Mini fridges</p>
+  <h1>Best dorm-approved mini fridges</h1>
+  <p class="lede">Most colleges cap fridge size. We checked the limits schools publish, then ranked fridges by how many schools they actually fit.</p>
+  <div class="byline">
+    <img src="bryan-somers.jpg" alt="Bryan Somers" width="44" height="44">
+    <div><b>By Bryan Somers</b>, founder and editor · Rules checked December 2, 2026 · <a href="#how">How we rank</a></div>
+  </div>
+
+  <section class="answer" aria-labelledby="ans-h">
+    <div class="photo"><span class="badge">Our pick</span><span data-fridge="0.72"></span><span class="tag">Product photo</span></div>
+    <div>
+      <div class="kick">The short answer</div>
+      <h2 id="ans-h">Sample fridge B, 3.1 cu ft</h2>
+      <p>It fits <b data-pct="B">most</b> of the schools on Pack4College that publish a fridge limit. Go bigger and you lose schools fast.</p>
+      <div class="btnrow"><button class="buy" type="button">Check price <small>(shop link)</small></button><a class="ghost" href="#check">Check your school</a></div>
+    </div>
+  </section>
+
+  <div class="note"><b>How this page makes money</b>Some links may earn Pack4College a small commission, at no extra cost to you. That never changes the ranking: fridges are ranked only by how many schools' rules they fit.</div>
+
+  <section class="check" id="check" aria-labelledby="check-h">
+    <h2 id="check-h">Check your school</h2>
+    <p>Type your school. We'll show its fridge rule, in its own words, and which fridges on this page fit.</p>
+    <div class="combo">
+      <input id="q" type="text" autocomplete="off" placeholder="Start typing, like App State or Clemson" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" aria-label="Your school">
+      <ul id="list" role="listbox" hidden></ul>
+    </div>
+    <div class="result" id="result" hidden aria-live="polite"></div>
+  </section>
+
+  <h2>By the numbers</h2>
+  <div class="facts">
+    <div class="fact"><span class="big" id="nLimit">…</span><span>schools publish a fridge size limit</span></div>
+    <div class="fact"><span class="big" id="mid">…</span><span>the middle limit: half of those schools allow less</span></div>
+    <div class="fact"><span class="big" id="pB">…</span><span>fit our pick, counting size, amps and height</span></div>
+  </div>
+
+  <div class="viz">
+    <h3>Not every school publishes a size</h3>
+    <p class="sub" id="splitSub">Of the school pages on Pack4College</p>
+    <div class="split" id="split" role="img"></div>
+    <div class="legend" id="legend"></div>
+    <p class="small" style="margin:.6rem 0 0">Schools without a size may provide a fridge, ban personal ones, require a rental, or not say. Always read your school's rule in the check above.</p>
+  </div>
+
+  <h2>The fridge-size cliff</h2>
+  <div class="viz">
+    <h3>Drag to pick a fridge size</h3>
+    <p class="sub">Share of schools with a published size limit that allow a fridge this big (cubic feet only)</p>
+    <div class="readout"><span class="pct" id="pct">…</span><span id="what"></span></div>
+    <div class="chartbox" id="cliffbox"><svg id="cliff" viewBox="0 0 640 260" width="100%" role="img" aria-label="Line chart: share of schools allowing each fridge size, falling steeply just past 3.0, 4.0 and 5.0 cubic feet"></svg><div class="tip" id="tip" hidden></div></div>
+    <input class="slider" id="size" type="range" min="1.0" max="6.0" step="0.1" value="3.1" aria-label="Fridge size in cubic feet">
+    <div class="ticks"><span>1 cu ft</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 cu ft</span></div>
+  </div>
+  <p class="small">Many schools set their limit at a round number, so a fridge a tenth of a foot over can lose a lot of schools.</p>
+
+  <div class="viz">
+    <h3>Where schools set the limit</h3>
+    <p class="sub">Number of schools by published fridge size limit, in cubic feet</p>
+    <svg id="hist" viewBox="0 0 640 250" width="100%" role="img" aria-label="Bar chart of schools by published fridge size limit"></svg>
+  </div>
+
+  <h2>What matters</h2>
+  <ul>
+    <li><b>Size, in cubic feet.</b> The number most schools check. It's on the box and in the listing.</li>
+    <li><b>Amps and height.</b> Some schools also limit power draw or how tall a fridge can be. The ranking below counts those too.</li>
+    <li><b>One per room.</b> Many schools allow only one, so agree with your roommate first.</li>
+    <li><b>Noise.</b> Your bed is a few feet away. Quieter models are worth it.</li>
+  </ul>
+
+  <h2 id="ranking">Our ranking</h2>
+  <p class="small">Ranked by the share of schools whose published limits the fridge meets: size, plus amps and height where a school lists them.</p>
+  <div id="picks"></div>
+
+  <h2>Side by side</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Fridge</th><th>Fits</th><th>Size</th><th>Height</th><th>Width</th><th>Amps</th><th>Freezer</th><th>Price</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="small">Specs and prices here are placeholders. Real pages show each product's listed specs, and prices come from the store at the time you click.</p>
+
+  <h2>Questions families ask</h2>
+  <details><summary>What size mini fridge can I bring to college?</summary><p>It depends on the school. Among schools that publish a limit, a fridge of 3.1 cubic feet or smaller fits <b data-pct="B">most</b> of them. Check your school above before you buy.</p></details>
+  <details><summary>Do all colleges allow mini fridges?</summary><p>No. Some provide one in the room, some ban personal fridges or require a rental, and some don't say. The check above shows your school's rule in its own words.</p></details>
+  <details><summary>Do colleges limit anything besides size?</summary><p>Yes. <b id="nAmps">Some</b> schools on file also limit amps and <b id="nHt">some</b> limit height. The ranking counts both.</p></details>
+  <details><summary>Can my roommate and I each bring a fridge?</summary><p>Many schools allow only one per room. Agree on who brings it before you buy.</p></details>
+
+  <h2 id="how">How we rank</h2>
+  <p>We did not test these fridges in a lab. For each fridge, we compare its listed size, amps and height against the fridge limits each school publishes, and count how many schools it fits. Where a school's own pages disagree, we use the stricter number. Pros and cons come from each fridge's listed specs.</p>
+  <p>The limits come from the school pages on Pack4College, each built from that school's own housing rules and linked to its sources. When a school changes its rule, the count changes with it.</p>
+  <p class="small">Rules change. Always confirm with your school's housing office before you buy.</p>
+</main>
+
+<footer class="pad">Pack4College is independent and is not affiliated with or endorsed by any school or store.</footer>
+
+<script>
+var F = [
+  { id: "B", name: "Sample fridge B", c: 3.1, h: 33.5, w: 18.5, a: 1.1, freezer: "Small section", price: "$$", rank: "Our pick", badge: "Our pick", top: true, fill: 0.72,
+    pro: ["Fits most schools' limits", "Room for drinks, leftovers and snacks", "Usually has a small freezer section"],
+    con: ["Too tall for a few schools with height limits", "The small freezer won't keep ice cream hard"] },
+  { id: "A", name: "Sample fridge A", c: 1.7, h: 19.4, w: 17.5, a: 0.9, freezer: "None", price: "$", rank: "Fits the most schools", badge: "Fits the most", fill: 0.48,
+    pro: ["Fits almost every school with a limit", "Small enough for a desk or shelf"],
+    con: ["Holds drinks and snacks, not much else", "No real freezer"] },
+  { id: "C", name: "Sample fridge C", c: 4.4, h: 33.9, w: 19.4, a: 1.3, freezer: "Separate door", price: "$$$", rank: "Only if your school allows it", badge: "Check first", fill: 0.96,
+    pro: ["Room for real groceries", "Good for a shared suite, where allowed"],
+    con: ["Too big for most schools with a limit", "Check your school's limit before you buy"] }
+];
+var D = [], LIM = [], picked = null;
+var NS = "http://www.w3.org/2000/svg";
+function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function fridgeSvg(h) {
+  var H = 100 * h, y = 100 - H, s = el("svg", { viewBox: "0 0 60 100", "aria-hidden": "true" });
+  el("rect", { x: 6, y: y, width: 48, height: H, rx: 4, fill: "#16233b" }, s);
+  el("line", { x1: 6, x2: 54, y1: y + H * .3, y2: y + H * .3, stroke: "#fff", "stroke-width": 1.5 }, s);
+  el("rect", { x: 45, y: y + H * .38, width: 3, height: Math.max(6, H * .18), rx: 1.5, fill: "#fff" }, s);
+  return s;
+}
+function fits(f, r) {
+  if (r.k !== "limit") return null;
+  var why = [];
+  if (f.c > r.c) why.push(f.c + " cu ft is over the " + r.c + " cu ft limit");
+  if (r.a && f.a > r.a) why.push(f.a + " amps is over the " + r.a + " amp limit");
+  if (r.h && f.h > r.h) why.push(f.h + " inches tall is over the " + r.h + " inch limit");
+  return why;
+}
+function pctFit(f) { var n = 0; LIM.forEach(function (r) { if (fits(f, r).length === 0) n++; }); return 100 * n / LIM.length; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function nm(r) { return r.l || r.n; }
+
+fetch("fridge-data.json").then(function (x) { return x.json(); }).then(function (d) {
+  D = d; LIM = D.filter(function (r) { return r.k === "limit"; });
+  F.forEach(function (f) { f.pct = pctFit(f); });
+  stats(); split(); cliff(); hist(); picks(); table(); combo();
+}).catch(function () {
+  document.getElementById("result").hidden = false;
+  document.getElementById("result").textContent = "The school data didn't load. Refresh to try again.";
+});
+
+function stats() {
+  var cs = LIM.map(function (r) { return r.c; }).sort(function (a, b) { return a - b; });
+  var mid = cs.length % 2 ? cs[(cs.length - 1) / 2] : (cs[cs.length / 2 - 1] + cs[cs.length / 2]) / 2;
+  document.getElementById("nLimit").textContent = LIM.length.toLocaleString();
+  document.getElementById("mid").textContent = mid.toFixed(1) + " cu ft";
+  document.getElementById("pB").textContent = Math.round(F[0].pct) + "%";
+  document.querySelectorAll('[data-pct="B"]').forEach(function (e) { e.textContent = Math.round(F[0].pct) + "%"; });
+  document.getElementById("nAmps").textContent = LIM.filter(function (r) { return r.a; }).length;
+  document.getElementById("nHt").textContent = LIM.filter(function (r) { return r.h; }).length;
+}
+
+function split() {
+  var other = D.length - LIM.length, box = document.getElementById("split"), lg = document.getElementById("legend");
+  [[LIM.length, "#16233b", "Publish a size limit"], [other, "#c3cad6", "No size on file"]].forEach(function (p) {
+    var i = document.createElement("i"); i.style.width = (100 * p[0] / D.length) + "%"; i.style.background = p[1]; box.appendChild(i);
+    var s = document.createElement("span"); s.style.setProperty("--c", p[1]); s.textContent = p[2] + ": " + p[0].toLocaleString(); lg.appendChild(s);
+  });
+  box.setAttribute("aria-label", LIM.length + " of " + D.length + " schools publish a size limit");
+  document.getElementById("splitSub").textContent = "Of the " + D.length.toLocaleString() + " school pages on Pack4College";
+}
+
+function cliff() {
+  var W = 640, H = 260, L = 44, R = 16, T = 14, B = 30, svg = document.getElementById("cliff");
+  function X(v) { return L + (v - 1) / 5 * (W - L - R); }
+  function Y(p) { return T + (100 - p) / 100 * (H - T - B); }
+  var C = [];
+  for (var x = 10; x <= 60; x++) { var v = x / 10, n = 0; LIM.forEach(function (r) { if (r.c >= v - 1e-9) n++; }); C.push([v, 100 * n / LIM.length]); }
+  function val(v) { var r = C[0][1]; C.forEach(function (c) { if (c[0] <= v + 1e-9) r = c[1]; }); return r; }
+  [0, 25, 50, 75, 100].forEach(function (p) {
+    el("line", { x1: L, x2: W - R, y1: Y(p), y2: Y(p), stroke: "#e3e7ee" }, svg);
+    el("text", { x: L - 8, y: Y(p) + 4, "text-anchor": "end", "font-size": 12, fill: "#55607a" }, svg).textContent = p + "%";
+  });
+  [1, 2, 3, 4, 5, 6].forEach(function (v) { el("text", { x: X(v), y: H - 8, "text-anchor": "middle", "font-size": 12, fill: "#55607a" }, svg).textContent = v; });
+  function path(upTo) { var d = "M" + X(C[0][0]) + "," + Y(C[0][1]); for (var i = 1; i < C.length && C[i][0] <= upTo + 1e-9; i++) d += "H" + X(C[i][0]) + "V" + Y(C[i][1]); return d; }
+  el("path", { d: path(6) + "V" + Y(0) + "H" + X(1) + "Z", fill: "#16233b", opacity: .1 }, svg);
+  el("path", { d: path(6), fill: "none", stroke: "#16233b", "stroke-width": 2 }, svg);
+  var on = el("path", { fill: "#f2b705", opacity: .4 }, svg);
+  var guide = el("line", { stroke: "#16233b", "stroke-dasharray": "3 3" }, svg);
+  F.forEach(function (f) {
+    el("circle", { cx: X(f.c), cy: Y(val(f.c)), r: 4, fill: "#16233b" }, svg);
+    el("text", { x: X(f.c) + 7, y: Y(val(f.c)) - 8, "font-size": 12, "font-weight": 700, fill: "#16233b" }, svg).textContent = "Fridge " + f.id;
+  });
+  var dot = el("circle", { r: 7, fill: "#f2b705", stroke: "#fff", "stroke-width": 2 }, svg);
+  var sl = document.getElementById("size"), tip = document.getElementById("tip");
+  function show(v) {
+    v = Math.round(v * 10) / 10; var p = val(v);
+    on.setAttribute("d", path(v) + "V" + Y(0) + "H" + X(1) + "Z");
+    guide.setAttribute("x1", X(v)); guide.setAttribute("x2", X(v)); guide.setAttribute("y1", Y(p)); guide.setAttribute("y2", Y(0));
+    dot.setAttribute("cx", X(v)); dot.setAttribute("cy", Y(p));
+    document.getElementById("pct").textContent = Math.round(p) + "%";
+    document.getElementById("what").innerHTML = "allow a <b>" + v.toFixed(1) + " cu ft</b> fridge";
+    return p;
+  }
+  sl.addEventListener("input", function () { show(+sl.value); });
+  svg.addEventListener("pointermove", function (e) {
+    var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W;
+    var v = Math.min(6, Math.max(1, Math.round(((x - L) / (W - L - R) * 5 + 1) * 10) / 10));
+    sl.value = v; var p = show(v);
+    tip.hidden = false; tip.textContent = v.toFixed(1) + " cu ft: " + Math.round(p) + "% of schools";
+    tip.style.left = (X(v) / W * r.width) + "px"; tip.style.top = (Y(p) / H * r.height) + "px";
+  });
+  svg.addEventListener("pointerleave", function () { tip.hidden = true; });
+  show(3.1);
+}
+
+function hist() {
+  var bins = [["Under 2.5", 0, 2.5], ["2.5–2.9", 2.5, 3], ["3.0–3.4", 3, 3.5], ["3.5–3.9", 3.5, 4], ["4.0–4.4", 4, 4.5], ["4.5–4.9", 4.5, 5], ["5.0 and up", 5, 99]];
+  bins.forEach(function (b) { b[3] = LIM.filter(function (r) { return r.c >= b[1] && r.c < b[2]; }).length; });
+  var max = Math.max.apply(null, bins.map(function (b) { return b[3]; }));
+  var hs = document.getElementById("hist"), hw = 640, hh = 250, hb = 34, ht = 22, bw = (hw - 20) / bins.length;
+  bins.forEach(function (b, i) {
+    var h = b[3] / max * (hh - hb - ht), x = 10 + i * bw + 4, y = hh - hb - h;
+    var r = el("rect", { x: x, y: y, width: bw - 8, height: h, rx: 4, fill: b[3] === max ? "#f2b705" : "#16233b" }, hs);
+    el("title", {}, r).textContent = b[0] + " cu ft: " + b[3] + " schools";
+    el("text", { x: x + (bw - 8) / 2, y: y - 6, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#16233b" }, hs).textContent = b[3];
+    el("text", { x: x + (bw - 8) / 2, y: hh - 12, "text-anchor": "middle", "font-size": 12, fill: "#55607a" }, hs).textContent = b[0];
+  });
+  hs.setAttribute("aria-label", "Bar chart of schools by published fridge size limit: " + bins.map(function (b) { return b[0] + ", " + b[3]; }).join("; "));
+}
+
+function picks() {
+  var box = document.getElementById("picks");
+  F.forEach(function (f, i) {
+    var a = document.createElement("article"); a.className = "pick" + (f.top ? " top" : ""); a.id = "fridge-" + f.id;
+    a.innerHTML = '<div class="head"><h3>' + (i + 1) + ". " + f.name + ", " + f.c + ' cu ft</h3><span class="rank">' + f.rank + '</span></div>' +
+      '<div class="body"><div class="photo"><span class="badge">' + f.badge + '</span><span class="tag">Product photo</span></div><div class="info">' +
+      '<div class="fitline">Fits ' + Math.round(f.pct) + '% of schools with a published limit</div><div class="icons"></div>' +
+      '<ul class="specs"><li>' + f.c + ' cu ft</li><li>' + f.h + ' in tall</li><li>' + f.a + ' amps</li><li>Freezer: ' + f.freezer + '</li></ul>' +
+      '<div class="cols"><div class="pro"><h4>Good</h4><ul>' + f.pro.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ul></div>' +
+      '<div class="con"><h4>Watch for</h4><ul>' + f.con.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ul></div></div>' +
+      '<div class="mine" data-mine="' + f.id + '"></div>' +
+      '<button class="buy" type="button" style="margin-top:12px">Check price <small>(shop link)</small></button></div></div>';
+    a.querySelector(".photo").insertBefore(fridgeSvg(f.fill), a.querySelector(".photo .tag"));
+    var row = a.querySelector(".icons"), fit = f.pct / 10;
+    for (var k = 0; k < 10; k++) {
+      var part = Math.max(0, Math.min(1, fit - k)), s = el("svg", { viewBox: "0 0 26 34", "aria-hidden": "true" }, row), id = "g" + f.id + k;
+      var g = el("linearGradient", { id: id, x1: 0, x2: 1, y1: 0, y2: 0 }, el("defs", {}, s));
+      el("stop", { offset: part, "stop-color": "#16233b" }, g); el("stop", { offset: part, "stop-color": "#e3e7ee" }, g);
+      el("rect", { x: 1, y: 1, width: 24, height: 32, rx: 3, fill: "url(#" + id + ")" }, s);
+      el("line", { x1: 1, x2: 25, y1: 12, y2: 12, stroke: "#fff", "stroke-width": 1.5 }, s);
+    }
+    var cap = document.createElement("span"); cap.className = "small"; cap.textContent = "about " + (Math.round(fit * 10) / 10) + " of every 10"; row.appendChild(cap);
+    box.appendChild(a);
+    if (f.top) {
+      var gal = document.createElement("div");
+      gal.innerHTML = '<p class="small">Real pages show the pick in a dorm room, with the door open, and next to a desk, so families can see the size.</p><div class="gallery"><div>In a dorm room</div><div>Door open</div><div>Next to a desk</div></div>';
+      gal.querySelectorAll(".gallery div").forEach(function (d) { d.insertBefore(fridgeSvg(f.fill), d.firstChild); });
+      box.appendChild(gal);
+    }
+  });
+  var big = document.querySelector('.answer .photo');
+  big.replaceChild(fridgeSvg(.72), big.querySelector("[data-fridge]"));
+}
+
+function table() {
+  var tb = document.getElementById("tbody");
+  F.forEach(function (f) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td><span class="thumb"></span><a href="#fridge-' + f.id + '" style="color:inherit">' + f.name + '</a></td><td class="best">' + Math.round(f.pct) + '%</td><td>' + f.c + ' cu ft</td><td>' + f.h + ' in</td><td>' + f.w + ' in</td><td>' + f.a + '</td><td>' + f.freezer + '</td><td>' + f.price + ' <span class="small">(sample)</span></td>';
+    tr.querySelector(".thumb").appendChild(fridgeSvg(f.fill)); tb.appendChild(tr);
+  });
+}
+
+function combo() {
+  var q = document.getElementById("q"), list = document.getElementById("list"), sel = -1, items = [];
+  var idx = D.map(function (r) { return { r: r, k: (nm(r) + " " + r.n + " " + r.s).toLowerCase() }; });
+  function close() { list.hidden = true; q.setAttribute("aria-expanded", "false"); sel = -1; }
+  function render() {
+    var t = q.value.trim().toLowerCase();
+    if (t.length < 2) { close(); return; }
+    var words = t.split(/\s+/);
+    items = idx.filter(function (x) { return words.every(function (w) { return x.k.indexOf(w) > -1; }); })
+      .sort(function (a, b) { return (b.r.n.toLowerCase().indexOf(t) === 0) - (a.r.n.toLowerCase().indexOf(t) === 0) || nm(a.r).length - nm(b.r).length; })
+      .slice(0, 8);
+    list.innerHTML = "";
+    if (!items.length) { list.innerHTML = '<li aria-disabled="true">No match yet. Try another spelling.</li>'; }
+    items.forEach(function (x, i) {
+      var li = document.createElement("li"); li.setAttribute("role", "option"); li.id = "opt" + i;
+      li.innerHTML = esc(nm(x.r)) + "<small>" + x.r.s + "</small>";
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); choose(x.r); });
+      list.appendChild(li);
+    });
+    list.hidden = false; q.setAttribute("aria-expanded", "true"); sel = -1;
+  }
+  function mark() { [].forEach.call(list.children, function (li, i) { li.setAttribute("aria-selected", i === sel ? "true" : "false"); }); if (sel > -1) q.setAttribute("aria-activedescendant", "opt" + sel); }
+  q.addEventListener("input", render);
+  q.addEventListener("keydown", function (e) {
+    if (list.hidden) return;
+    if (e.key === "ArrowDown") { sel = Math.min(items.length - 1, sel + 1); mark(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { sel = Math.max(0, sel - 1); mark(); e.preventDefault(); }
+    else if (e.key === "Enter") { if (items[sel > -1 ? sel : 0]) choose(items[sel > -1 ? sel : 0].r); e.preventDefault(); }
+    else if (e.key === "Escape") close();
+  });
+  q.addEventListener("blur", function () { setTimeout(close, 150); });
+  function choose(r) { q.value = nm(r); close(); picked = r; show(r); }
+}
+
+function show(r) {
+  var out = document.getElementById("result"), h = "<h3>" + esc(nm(r)) + "</h3>";
+  if (r.k === "none" || !r.f) {
+    h += '<div class="rule"><b>Its rule</b>Our page for this school has no fridge rule yet. Check with its housing office before you buy.</div>';
+  } else {
+    h += '<div class="rule"><b>Its rule, from its own pages</b>' + esc(r.f) + "</div>";
+  }
+  h += '<div class="verdicts">';
+  F.forEach(function (f) {
+    var w = fits(f, r);
+    if (w === null) h += '<div class="v ask"><div class="mark">?</div><div><b>' + f.name + ", " + f.c + ' cu ft</b><span>No size limit on file. Read the rule above before you buy.</span></div></div>';
+    else if (!w.length) h += '<div class="v yes"><div class="mark">&#10003;</div><div><b>' + f.name + ", " + f.c + ' cu ft</b><span>Fits every limit we have on file.</span></div></div>';
+    else h += '<div class="v no"><div class="mark">&#10005;</div><div><b>' + f.name + ", " + f.c + ' cu ft</b><span>' + esc(w.join(". ")) + ".</span></div></div>";
+  });
+  h += '</div><p class="small" style="margin:0">Hall rules can differ. <a href="https://pack4college.com' + r.u + '" target="_blank" rel="noopener">See the full ' + esc(r.n) + ' packing list and its sources</a>.</p>';
+  out.innerHTML = h; out.hidden = false;
+  F.forEach(function (f) {
+    var m = document.querySelector('[data-mine="' + f.id + '"]'), w = fits(f, r);
+    m.className = "mine" + (w === null ? "" : w.length ? " no" : " yes");
+    m.textContent = w === null ? "At " + r.n + ": no size limit on file, check the rule." : w.length ? "Too big for " + r.n + "." : "Fits " + r.n + "'s limits.";
+  });
+}
+</script>

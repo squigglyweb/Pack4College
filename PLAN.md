@@ -311,6 +311,8 @@ Sold one at a time or as a family bundle, so one family buys three or four shirt
 4. One clear pick, with a buy button on every product, not just the winner.
 5. "Check your school," linking to that school's page.
 
+**Working template (December 3, 2026).** templates/best/mini-fridges.html is the guide for every "best" page. It has: the short answer and pick at the top; a byline with Bryan's photo and the date checked; the money note; a working "Check your school" search that shows the school's rule in its own words and a fit or no-fit for each product with the reason; stats, the size "cliff" chart and the limits bar chart, all computed from the school data; ranked product cards with photo spots, a 10-icon fit row, specs and pros and cons; a specs table; an FAQ; how we rank; and search code for the ranked list and FAQ. Products, specs and prices are placeholders until affiliate programs approve. The school fridge data (fridge-data.json) is pulled automatically from the school pages' fridge facts, so hand-check it before launch.
+
 **No new domain.** Keep these at pack4college.com/best/... A new domain starts from zero with Google, while these pages borrow the trust the school pages build.
 
 **Ties in with.** The grad gift guide and shop links on school pages.
