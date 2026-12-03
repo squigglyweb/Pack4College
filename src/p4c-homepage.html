@@ -84,6 +84,17 @@ a.sample:hover, a.sample:focus-visible { filter: brightness(1.1); }
 @keyframes p4ccheer { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-16px); } }
 @keyframes p4cflap { 0%, 100% { transform: rotate(0); } 45% { transform: rotate(-18deg); } }
 @media (min-width: 701px) { .crowd { width: 100%; margin-left: 0; } }
+/* phones: text uses the full width; the hand sits beside the school count, standing on the stands */
+@media (max-width: 700px) {
+  .pitch { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 0; margin-top: 1.4rem; }
+  .pitch > div { display: contents; }
+  .pitch > div > * { grid-column: 1 / -1; }
+  .pitch > div > .stat { grid-column: 1; align-self: center; margin: 0.9rem 0 0; }
+  .pitch > .hand { grid-column: 2; width: clamp(120px, 38vw, 170px); margin-top: 0.6rem; }
+  .find { max-width: none; }
+  .hero .sub, .hero .lede { max-width: none; }
+  .hero .lede { font-size: 1rem; margin-top: 0.8rem; }
+}
 .find { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 6px; max-width: 34rem; }
 .find label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--foam); }
 .find { --bg: #ffffff; --surface: #f4f5f1; --ink: #16233b; --muted: #55607a; --rule: #d9dcd6; color-scheme: light; scroll-margin-top: 1rem; }
