@@ -44,6 +44,13 @@ BYLINE = '\n    <p class="byline"><img src="/bryan-somers.jpg" alt="" width="36"
 FOOTLINKS = '<p class="footlinks"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/#four">Guides</a><a href="/#schools">Find your school</a></p>\n'
 BEACON = ('<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' '
           'data-cf-beacon=\'{"token": "541a20f810c842e0921a328d76edd9c4"}\'></script><!-- End Cloudflare Web Analytics -->')
+# Google Analytics 4 measurement ID for the Pack4College property (G-...). Empty means no Google tag is added.
+GA_ID = ''
+if GA_ID:
+    # Google signals and ad personalization stay off, so the Privacy page's "no advertising trackers" stays true
+    BEACON += ('\n<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
+               '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());'
+               'gtag("config","%s",{allow_google_signals:false,allow_ad_personalization_signals:false});</script><!-- End Google tag -->') % (GA_ID, GA_ID)
 
 paths = {}
 for line in open(os.path.join(D, '..', 'ARTIFACTS.md')):
@@ -340,6 +347,8 @@ BEACON_HERE
 sys.path.insert(0, D)
 import site_pages
 for fname, title, h1, desc, body in site_pages.PAGES:
+    if GA_ID and fname == 'privacy.html':
+        body = site_pages.with_google_analytics(body)
     open(os.path.join(OUT, fname), 'w').write(metadata(site_pages.doc(title, h1, desc, body, ICONS, BEACON, FOOTLINKS, logo, SITE + '/' + fname), fname, SITE + '/' + fname))
     urls.append('/' + fname)
 

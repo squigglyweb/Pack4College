@@ -117,3 +117,22 @@ footer { max-width: 46rem; margin: 0 auto; padding: 24px max(16px, env(safe-area
 <footer>%s</footer>
 %s
 ''' % (icons, canon, title, desc, logo, h1, body, footlinks, beacon)
+
+
+def with_google_analytics(body):
+    """The Privacy page once build_site.py adds the Google tag (GA_ID set)."""
+    swaps = [
+        ('Last updated December 2, 2026.', 'Last updated December 2026.'),
+        ('and counts visits without cookies.</p>',
+         'and counts visits with Cloudflare Web Analytics and Google Analytics.</p>'),
+        ('Cloudflare says it does this without cookies and without tracking individual visitors.</li>',
+         'Cloudflare says it does this without cookies and without tracking individual visitors.</li>\n'
+         '  <li><b>Google Analytics.</b> We also use Google Analytics to count visits and see how people find and use the site. '
+         'It sets cookies in your browser to tell new visits from returning ones. Google signals and ad personalization are turned off. '
+         'Google explains how it uses this data at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com</a>, '
+         'and its <a href="https://tools.google.com/dlpage/gaoptout">opt-out browser add-on</a> stops it.</li>'),
+    ]
+    for old, new in swaps:
+        assert old in body, old
+        body = body.replace(old, new, 1)
+    return body
