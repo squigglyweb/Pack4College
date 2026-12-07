@@ -1411,7 +1411,197 @@ upx['sources'] = upx['sources'] + [('UTI: Phoenix campus', 'https://www.uti.edu/
 upx['checked'] = 'November 29, 2026'
 ALL.append(upx)
 
-TRADE_STATES = {'tws-phoenix': 'az', 'uti-phoenix': 'az', 'infinity-flight-trenton': 'nj', 'ohio-tech': 'oh', 'lift-indy': 'in', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co'}
+# UTI Long Beach (California). Facts checked December 1, 2026 against UTI's Long Beach housing assistance page, UTI's Long Beach campus pages,
+# UTI's Long Beach housing overview on utigo.uti.edu, the CHS UTI Long Beach page, the CHS suggested items and FAQ pages, and Wikipedia's
+# climate table for Long Beach (Long Beach Airport). Needs 'uti-long-beach': 'ca' added to TRADE_STATES.
+# The CHS Long Beach page returned server errors on several tries and was read on the fourth try. It lists two communities, both in the
+# Moderate shared bedroom group at $1359, then "No properties available at this time", and no other category or private bedroom price.
+# CHS gives $50 and $180 fees here, which match what campus() writes. UTI's Long Beach campus page listed only July and August 2026 start
+# dates when read on December 1, 2026, so no start dates are shown. UTI's housing page lists nearby cities with distances; they are left out.
+WEATHER['uti-long-beach'] = ('Long Beach', 'Long Beach Airport', 67.4, 46.9, 81.4, 12.02, None, W + 'Long_Beach,_California', True,
+    '1991 to 2020 normals from the Long Beach Airport table in <a href="%sLong_Beach,_California">Wikipedia\'s article on Long Beach</a>, the table used here for Long Beach. The table has no snowfall row' % W)
+ULBH = 'https://www.uti.edu/support-services/housing-assistance/long-beach-student-housing'
+ULBC = 'https://www.housingservices.com/uti/long-beach-ca/'
+ULBG = 'https://utigo.uti.edu/visitor/housing_assistance/_/long_beach_ca_24'
+ulb = campus('Long Beach', 'California', 'uti-long-beach', ULBH, ULBC,
+     [('Budget', 'Not listed', 'Not listed'), ('Basic', 'Not listed', 'Not listed'), ('Moderate', '$1,359', 'Not listed'), ('Premium', 'Not listed', 'Not listed'), ('Premium Plus', 'Not listed', 'Not listed')],
+     'a shared bedroom at $1,359 in the Moderate category, with no billing period shown next to the price. No other category and no private bedroom price was listed',
+     'UTI says Long Beach Transit runs about 38 bus routes through Long Beach, Signal Hill and Lakewood, with a bus stop near campus, and that many students bike. UTI does not mention parking.',
+     'Not always. UTI says Long Beach Transit provides about 38 bus routes throughout Long Beach, Signal Hill and Lakewood, that there is a bus stop near campus, and that many students bike to school because Long Beach is a bicycle-friendly city. UTI does not mention parking or a carpool list. Ask about the commute from your apartment before you sign.',
+     ['UTI Avondale', 'UTI Phoenix', 'UTI Houston', 'UTI Mooresville', 'Tulsa Welding School'], checked='December 1, 2026')
+ulb['metadesc'] = 'The UTI Long Beach packing list: what a CHS student apartment near the Long Beach, California campus includes, what to bring, what is not allowed, and what CHS lists for student housing.'
+ulb['lede'] = ('Trade school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where UTI Long Beach students live. '
+               'UTI says Long Beach sits between Los Angeles and Orange County, and it barely rains here, about 12 inches a year.')
+ulb['facts'] = [('Housing', 'Furnished shared apartments', 'Run by Collegiate Housing Services, typically within 10 miles of campus.') if f[0] == 'Housing' else f for f in ulb['facts']]
+ulb['facts'] += [('Programs', 'Auto, diesel, welding, aviation and more', 'Also auto body, HVACR, and electrical, electronics, industrial and robotics programs, per UTI.'),
+                 ('Campus', 'East Conant Street', '4175 East Conant Street, Long Beach. UTI says a bus stop is near campus.')]
+ulb['factnote'] = 'CHS says most apartments include dishwashers and full-size appliances, and lists on-site laundry, clubhouses, pools or exercise facilities among typical community features. CHS does not say whether internet is included, so ask before you sign.'
+ulb['chslead'] = "At the Long Beach campus, UTI's Student Services team teams with Collegiate Housing Services to help students who need housing. If you are moving to Long Beach on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why."
+ULBWHY = {'One payment covers it': 'UTI says apartment rent, furniture, basic utilities and roommate matching are all included in your monthly housing payment. There is no power bill to split and no couch to buy.',
+          'Your lease is yours alone': 'UTI says all students are on individual leases, which locks in pricing that is not affected by roommates.',
+          'Roommates are sorted for you': 'CHS coordinates roommates by lifestyle preferences, and friends can apply together by listing each other on their applications. UTI says some CHS arrangements allow private rooms or 21-and-older options.',
+          'There is someone to call': 'UTI lists a Long Beach housing coordinator at the number below, which is also the CHS number, and CHS has Resident Assistants in most markets.'}
+ulb['why'] = [(w[0], ULBWHY.get(w[0], w[1])) for w in ulb['why']]
+ulb['versus'] = ('The other route is independent housing: an apartment of your own or a rented room. UTI says it tends to be more expensive, so budget before you arrive. '
+                 'It is the better fit if you are bringing someone with you or a pet, and CHS can help with that search too.')
+ulb['pricenote'] = ('As listed on December 1, 2026. CHS shows no billing period next to this price. The CHS Long Beach page lists two apartment communities, both in the Moderate shared bedroom category at $1359, '
+                    'then the message "No properties available at this time, please modify your selection." It lists no Budget, Basic, Premium or Premium Plus price and no private bedroom price, so ask CHS which categories are open. '
+                    'CHS places students by price category, not by a specific apartment community, you pick your top three categories on the application, and CHS says categories tend to expire each quarter. '
+                    'There is also a $50 application fee, which is not refundable, and a $180 program service fee, which is refundable up to 30 days before your originally scheduled move-in.')
+ULBKNOW = []
+for k in ulb['know']:
+    if k.startswith('Pets are not allowed'): k = 'Pets are on the CHS do-not-bring list. UTI points students bringing pets to independent housing.'
+    if k.startswith('Placement goes by'): k = 'Placement priority goes by the date you apply and pay the program service fee, so earlier is better.'
+    ULBKNOW.append(k)
+ulb['know'] = ['On December 1, 2026, the CHS Long Beach page listed only the Moderate shared bedroom category and also showed "No properties available at this time." Ask CHS what is open for your class start.'] + ULBKNOW
+for r in ulb['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list. UTI points students bringing pets to independent housing.'
+ulb['skip'] = [('A pet.', 'On the CHS do-not-bring list.') if x[0] == 'A pet.' else x for x in ulb['skip']]
+faq = []
+for q, a in ulb['faq']:
+    if q.startswith('Where do'): a = ("UTI Long Beach's Student Services team works with Collegiate Housing Services. CHS offers shared housing, a furnished full-size apartment shared with other students, which UTI says is typically within 10 miles of campus. "
+                                     'Students who want their own place, or who are bringing someone with them or a pet, can use independent housing, and CHS can help with that search too.')
+    if q.startswith('How much is housing'): a = ('On December 1, 2026, the CHS Long Beach page listed a shared bedroom at $1359 in the Moderate category, with no billing period shown next to the price, and no other category or private bedroom price. '
+                                                 'UTI says rent, furniture, basic utilities and roommate matching are all included in your monthly housing payment. There is also a $50 application fee and a $180 program service fee.')
+    if q.startswith('How many roommates'): a = ('UTI says the typical setup is four students in a two-bedroom apartment. The CHS FAQ says a two-bedroom holds two to four students and a three-bedroom holds three to six. '
+                                                'The CHS Long Beach page says two-bedrooms are typically shared by three or four students and three and four bedroom apartments by four to six. Shared bedrooms hold two students.')
+    if q.startswith('Do you need a car'): q = 'Do you need a car in Long Beach?'
+    if q.startswith('Can you bring a pet'): a = 'Not to CHS shared housing, where animals are on the do-not-bring list. UTI suggests independent housing for students bringing pets, and CHS can help with that search.'
+    faq.append((q, a))
+ulb['faq'] = faq
+ulb['trustnote'] += (' CHS shows no billing period next to its Long Beach price; the same page talks about your monthly housing payment, so confirm the billing period when you apply.'
+                     ' The CHS Long Beach page lists two communities in one category and also shows "No properties available at this time," so ask CHS which are open.'
+                     ' The same page says shared apartments have two bedrooms minimum and three maximum, but also mentions three and four bedroom apartments.'
+                     ' The CHS Long Beach page returned server errors on several tries before it could be read on December 1, 2026.'
+                     " UTI's Long Beach campus page listed only July and August 2026 start dates when we checked, so no class start dates are shown."
+                     " UTI's two Long Beach housing pages describe the buses slightly differently (about 38 routes with a stop near campus, and more than 30 routes with a stop less than a 15-minute walk away); the housing assistance page's version is used.")
+ulb['sources'] = ulb['sources'] + [('UTI: Long Beach campus', 'https://www.uti.edu/locations/california/long-beach/uti-long-beach-campus'),
+                                   ('UTI: Long Beach housing overview', ULBG)]
+ulb['checked'] = 'December 1, 2026'
+ulb['costhead'] = 'What it costs'
+ALL.append(ulb)
+
+# Westcliff University, Irvine, California. Facts checked December 1, 2026 against Westcliff's student housing page, its Irvine campus page,
+# its 2026 housing resources guide, the CHS housing proposal that Westcliff's housing page links as "View Services & Pricing", the CHS WCU Irvine
+# page that Westcliff links as its application, the CHS suggested items and FAQ pages, and Wikipedia's climate table for Irvine (Irvine Ranch).
+# Needs 'westcliff-university': 'ca' added to TRADE_STATES. Westcliff's housing page spells the partner three different ways; the page uses the
+# correct name, Collegiate Housing Services, and does not quote the misspellings. CHS gives a $200 program service fee here, not the $180 the
+# helper writes, so every fee line is overridden. The CHS proposal PDF shows no date; its file name says 2026-27.
+# Westcliff is a university, not a trade school. The template hard-codes the trade school track label, tagline and a few trade school phrases,
+# so tpage() is wrapped once, below, to apply a page's own 'swaps' list. Pages without 'swaps' render exactly as before.
+if not getattr(tpage, 'wcf_wrapped', False):
+    wcf_tpage0 = tpage
+    def tpage(s):
+        out = wcf_tpage0(s)
+        for a, b in s.get('swaps', []):
+            assert a in out, a
+            out = out.replace(a, b)
+        return out
+    tpage.wcf_wrapped = True
+WEATHER['westcliff-university'] = ('Irvine', 'Irvine Ranch', 69.0, 48.6, 88.1, 13.06, None, W + 'Irvine,_California', True,
+    '1991 to 2020 normals from the Irvine Ranch table in <a href="%sIrvine,_California">Wikipedia\'s article on Irvine</a>, the table used here for Irvine. The table has no snowfall row' % W)
+WCFH = 'https://westcliff.edu/life-at-westcliff/housing'
+WCFC = 'https://www.housingservices.com/wcu/wcu-irv/'
+WCFPDF = 'https://www.westcliff.edu/wp-content/uploads/2026/10/CHS-Presentation-2026-27-WCAG.pdf'
+WCFCAMP = 'https://westcliff.edu/campus/irvine/'
+WCFGUIDE = 'https://www.westcliff.edu/wp-content/uploads/2026/07/Westcliff-Universitys-Housing-Resources-2026.pdf'
+WCFFEES = ('There is also a $50 application fee, which is not refundable, and a $200 program service fee, '
+           'which is refundable up to 30 days before your originally scheduled move-in date.')
+WCFP = ('a shared bedroom at $1,235 to $1,715 a month, depending on the category and apartment size, and a private bedroom at $2,425 to $3,095 a month. '
+        'CHS shows no billing period next to the prices on its page; the CHS proposal that Westcliff links labels its own prices as per student monthly rates')
+NOT_RESP = 'The university is not responsible for housing transactions and encourages you to research thoroughly before committing to any agreement.'
+wcf = campus('Irvine', 'California', 'westcliff-university', WCFH, WCFC,
+     [('Budget', '$1,385 (2BR)', 'Not listed'), ('Basic', '$1,555 (2BR), $1,235 (3BR)', '$2,425 (3BR)'), ('Moderate', '$1,715 (2BR), $1,395 (3BR)', '$2,775 (2BR)'),
+      ('Premium', 'Not listed', '$3,095 (2BR)'), ('Premium Plus', 'Not listed', 'Not listed')],
+     WCFP,
+     'CHS says its locations are close to campus, shopping and public transit, and its Westcliff proposal says the communities are 0.3 to 11.3 miles from campus, 3.3 miles on average. Neither Westcliff nor CHS says anything about parking.',
+     'Neither Westcliff nor CHS says. CHS says its locations are close to campus, shopping and public transit, and its Westcliff proposal says the communities are 0.3 to 11.3 miles from campus, averaging 3.3 miles. Westcliff\'s pages do not mention parking, buses or shuttles for the Irvine campus. Ask about the commute from your apartment before you sign.',
+     ['UTI Long Beach', 'UTI Avondale', 'UTI Phoenix', 'Escoffier', 'Tulsa Welding School'], checked='December 1, 2026')
+wcf = swap(wcf, 'UTI Irvine', 'Westcliff University')
+wcf.update(short='Westcliff University', name='Westcliff University')
+wcf['metadesc'] = 'The Westcliff University packing list: what a CHS student apartment near the Irvine campus includes, what to bring, what is not allowed, and what CHS lists for student housing.'
+wcf['lede'] = ('Westcliff does not offer on-campus housing, so student housing here is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, '
+               'and where Westcliff University students in Irvine live. Westcliff calls Irvine its main campus.')
+WCFFACT = {'Housing': ('Housing', 'Furnished shared apartments', 'Run by Collegiate Housing Services, 0.3 to 11.3 miles from campus, per CHS.')}
+wcf['facts'] = [WCFFACT.get(f[0], f) for f in wcf['facts']]
+wcf['facts'] += [('Lease', '11 months', 'Westcliff and CHS both describe 11-month leases. CHS says the lease can be tailored to your graduation date.'),
+                 ('Campus', 'Von Karman Ave, Irvine', '17877 Von Karman Ave, 4th Floor. Westcliff calls Irvine its main campus.'),
+                 ('Programs', 'Business, technology, education', "Bachelor's, master's and doctoral degrees and certificates, in three colleges at the Irvine campus.")]
+wcf['factnote'] = ('CHS says most apartments include dishwashers and full-size appliances, and that communities typically have on-site laundry. '
+                   'The CHS page does not mention internet; the CHS proposal that Westcliff links says Wi-Fi may be added for an additional $120 per unit, split evenly between roommates, so ask before you sign.')
+wcf['chslead'] = ('Westcliff University partners with Collegiate Housing Services for student housing near its Irvine campus, open to domestic and international students alike. '
+                  'If you are moving to Irvine on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why.')
+wcf['why'] = [('One payment covers it', 'CHS says your monthly price includes apartment rent, furnishings and budgeted utilities: electric, gas, water, sewer and trash, up to a monthly allowance. There is no power bill to split and no couch to buy.'),
+              ('Your lease is yours alone', 'Every student signs an individual CHS lease, and CHS says the monthly price includes roommate nonpayment protection.'),
+              ('The lease fits your program', 'Westcliff and CHS both describe 11-month leases, and CHS says a shorter program can get a lease that matches it.'),
+              ('It is close to campus', 'CHS says its Westcliff communities are 0.3 to 11.3 miles from campus, 3.3 miles on average.'),
+              ('It is furnished before you get there', 'Living room, dining room and bedroom furniture, with twin beds. You carry in bags, not a mattress.'),
+              ('Roommates are matched for you', 'Westcliff says you pick a room and a number of roommates that match your criteria, and CHS coordinates roommates by lifestyle preferences.'),
+              ('International students are welcome', 'Westcliff says the service is open to domestic and international students alike, and CHS says international and military applicants are accepted without a credit deposit or guarantor.'),
+              ('There is someone to call', 'CHS lists the number below and has Resident Assistants in most markets.')]
+wcf['versus'] = ('The other route is finding a place on your own. Westcliff lists other apartments near campus and roommate sites, and says they are unaffiliated with Westcliff. '
+                 "If you go that way, Westcliff says to expect a security deposit, typically one or two months' rent, and to watch for housing scams.")
+wcf['pricenote'] = ('As listed on December 1, 2026. CHS shows no billing period next to the prices on its page; the CHS proposal that Westcliff links labels its own prices as per student monthly rates. '
+                    'Prices depend on the category and on whether the apartment has two or three bedrooms (2BR or 3BR). The CHS page lists one community at $2524 for a 3BR private bedroom in the Basic category, where the others in that category show $2425, '
+                    'and it shows "No properties available at this time, please modify your selection" in one community\'s listing, so ask CHS which are open. '
+                    'The undated CHS proposal that Westcliff links lists more prices than the CHS page, including a Budget private bedroom at $1,965 and Premium shared bedrooms at $1,925 (2BR) and $1,625 (3BR); go by what CHS quotes when you apply. '
+                    'CHS places students by price category, not by a specific apartment community. ' + WCFFEES +
+                    ' CHS may ask for a refundable $250 credit deposit from applicants without an acceptable credit history or a qualified guarantor or co-signer, and it lists a two-month lease cancellation fee.')
+WCFKNOW = []
+for k in wcf['know']:
+    if k.startswith('Pets are not allowed'): k = 'Pets are on the CHS do-not-bring list. Neither Westcliff nor the CHS Westcliff page mentions pets, so ask CHS before you plan around one.'
+    if k.startswith('Placement goes by'): k = 'CHS bases placement on the date you pay your program service fee and your school start date, so earlier is better.'
+    if k.startswith('CHS does not say whether internet'): k = 'Internet is not included in the price. The CHS proposal says Wi-Fi may be added for $120 per unit, split evenly between roommates.'
+    WCFKNOW.append(k)
+wcf['know'] = (['Westcliff says: "%s" Take lease and payment questions to CHS.' % NOT_RESP] + WCFKNOW +
+               ['CHS lists a two-month lease cancellation fee if you end your lease early.'])
+for r in wcf['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list.'
+wcf['skip'] = [('A pet.', 'On the CHS do-not-bring list.') if x[0] == 'A pet.' else x for x in wcf['skip']]
+faq = []
+for q, a in wcf['faq']:
+    if q.startswith('Where do'):
+        a = ('Westcliff does not offer on-campus housing. It partners with Collegiate Housing Services, which offers furnished apartments shared with other Westcliff students, 0.3 to 11.3 miles from campus per CHS, on 11-month leases. '
+             'Westcliff also lists other apartments and roommate sites, which it says are unaffiliated with Westcliff.')
+    if q.startswith('How much is housing'):
+        a = ('On December 1, 2026, the CHS Westcliff page listed a shared bedroom at $1385 to $1715 in a two-bedroom apartment or $1235 to $1395 in a three-bedroom, '
+             'and a private bedroom at $2425 to $3095, depending on the category. The CHS proposal that Westcliff links labels its prices as per student monthly rates. '
+             'That covers rent, furniture and a utility allowance. ' + WCFFEES)
+    if q.startswith('How many roommates'):
+        a = ('The CHS FAQ says a two-bedroom holds two to four students and a three-bedroom holds three to six. The CHS Westcliff page also says two-bedrooms are typically shared by three or four students and three and four bedroom apartments by four to six. '
+             'Shared bedrooms hold two students. Westcliff says you can pick a room and a number of roommates that match your criteria.')
+    if q.startswith('Can you bring a pet'):
+        a = "Not to CHS shared housing, where animals are on the do-not-bring list. Westcliff's housing page does not mention pets, so ask CHS before you plan around one."
+    faq.append((q, a))
+    if q.startswith('How many roommates'):
+        faq.append(('Is Westcliff responsible for your housing?', 'No. Westcliff says: "%s" CHS is the housing partner Westcliff names, so take lease and payment questions to CHS.' % NOT_RESP))
+        faq.append(('Can international students live in CHS housing?', 'Yes. Westcliff says the service is open to domestic and international students alike, and CHS says international and military applicants are accepted without a credit deposit or guarantor.'))
+wcf['faq'] = faq
+wcf['trustnote'] = ('Westcliff says on its housing page: "%s" It also says the other apartments it lists are unaffiliated with Westcliff.' % NOT_RESP +
+                    " Westcliff's housing page names its partner in three different ways; the company is Collegiate Housing Services."
+                    ' CHS shows no billing period next to its Westcliff prices; the CHS proposal that Westcliff links labels its own prices as per student monthly rates, but that proposal shows no date and lists some prices the CHS page does not, so both are described and the CHS page is used for the table.'
+                    ' The CHS Westcliff page lists one Basic 3BR private bedroom at $2524 while the others show $2425, and shows "No properties available at this time" in one listing.'
+                    ' The same CHS page gives two occupancy ranges, so both are shown.'
+                    ' The CHS suggested items page lists toaster ovens under both what to bring and what not to bring.'
+                    " Westcliff's pages do not mention parking or public transit for the Irvine campus, so none is described.")
+wcf['sources'] = [('Westcliff University: student housing', WCFH),
+                  ('Collegiate Housing Services: Westcliff University Irvine housing', WCFC)] + wcf['sources'][2:] + [
+                  ('Collegiate Housing Services: student housing proposal for Westcliff (linked by Westcliff as View Services & Pricing)', WCFPDF),
+                  ('Westcliff University: Irvine main campus', WCFCAMP),
+                  ("Westcliff University: housing resources 2026", WCFGUIDE)]
+wcf['swaps'] = [('<span class="track">Trade school</span>', '<span class="track">University</span>'),
+                ('<p class="tagline">We search the internet for student housing information so you don\'t have to.</p>',
+                 '<p class="tagline">We search the internet for university housing information so you don\'t have to.</p>'),
+                ('Most trade school students drive in with everything in one vehicle, so pack it to carry in two or three trips.',
+                 'Whether you drive in or fly in, pack so you can carry everything in two or three trips.'),
+                ('That is how we know trade school housing,', 'That is how we know student housing,'),
+                ('<h2 id="next-h">More trade schools</h2>', '<h2 id="next-h">More schools</h2>'),
+                ('Trade school lists we are building next.', 'School lists we are building next.')]
+wcf['checked'] = 'December 1, 2026'
+wcf['costhead'] = 'What it costs'
+ALL.append(wcf)
+
+TRADE_STATES = {'tws-phoenix': 'az', 'uti-phoenix': 'az', 'infinity-flight-trenton': 'nj', 'ohio-tech': 'oh', 'lift-indy': 'in', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co', 'uti-long-beach': 'ca', 'westcliff-university': 'ca'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)
