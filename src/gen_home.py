@@ -37,6 +37,9 @@ def put(t, a, b, value):
     return t[:i] + value + t[j:]
 t = put(t, '/*FINDER-DATA*/', '/*END-FINDER-DATA*/', json.dumps(rows, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 t = put(t, '/*MODE*/', '/*END-MODE*/', json.dumps(MODE))
-t = put(t, '<!--STAT-->', '<!--/STAT-->', '{:,} schools in {} states so far, and growing.'.format(len(rows), len(states)))
+n_states = len([s for s in states if s != 'DC'])          # DC is not a state, so count it apart
+where = 'all 50 states' if n_states == 50 else '{} states'.format(n_states)
+if 'DC' in states: where += ' and DC'
+t = put(t, '<!--STAT-->', '<!--/STAT-->', '{:,} schools in {}{}, and growing.'.format(len(rows), where, '' if n_states == 50 else ' so far'))
 open(p, 'w').write(t)
 print(MODE, len(rows), 'schools,', len(states), 'states,', sum(1 for r in rows if r[4]), 'with a preview link,', sum(1 for r in rows if r[5]), 'trade,', os.path.getsize(p), 'bytes')
