@@ -1601,7 +1601,218 @@ wcf['checked'] = 'December 1, 2026'
 wcf['costhead'] = 'What it costs'
 ALL.append(wcf)
 
-TRADE_STATES = {'tws-phoenix': 'az', 'uti-phoenix': 'az', 'infinity-flight-trenton': 'nj', 'ohio-tech': 'oh', 'lift-indy': 'in', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co', 'uti-long-beach': 'ca', 'westcliff-university': 'ca'}
+
+# LIFT Academy Galveston (Texas), flight school at Scholes International Airport Galveston. Checked December 7, 2026.
+# Read on December 7, 2026: LIFT's "Find the Right Housing at LIFT Academy" post (published October 7, 2024, LIFT's newest housing page;
+# it names CHS for "Indianapolis, Galveston or Myrtle Beach"), LIFT's "Which Campus Is Right for You?" post (October 18, 2024),
+# LIFT's "Galveston Flight School Offers Cutting-Edge Training" post (November 14, 2024), the CHS suggested items and FAQ pages,
+# and Wikipedia's climate table for Galveston (Scholes Int'l, 1991 to 2020 normals). Needs 'lift-galveston': 'tx' added to TRADE_STATES.
+# The CHS LIFT Academy Galveston shared housing page (housingservices.com/lift-academy/galveston/shared/) showed a 404 page in a browser on
+# December 7, 2026, so it is not linked. The CHS "Landing Page LIFT-GAL" page, read live in a browser the same day, is used instead. It names
+# neither LIFT nor Galveston in its text, lists no properties or prices, and gives the $50 and $180 fees that campus() writes, so no fee line
+# is overridden. Every price is 'Not listed'.
+# LIFT's FAQ page on where LIFT is located came back only as a copy retrieved November 28, 2026; it lists "Galveston, TX (Scholes International
+# Airport Galveston)". LIFT's locations page renders with JavaScript and could not be read, so no class start dates are shown.
+# LIFT's 2023 housing post (prices and WiFi) does not mention Galveston and is not used here.
+WEATHER['lift-galveston'] = ('Galveston', "Scholes International Airport", 63.2, 48.9, 91.3, 47.22, 0.1, W + 'Galveston,_Texas', True,
+    'Normals for Scholes International Airport, 1991 to 2020, from <a href="%sGalveston,_Texas">Wikipedia\'s climate table for Galveston</a>' % W)
+LGH = 'https://flywithlift.com/life-at-lift/find-the-right-housing-at-lift-academy/'
+LGL = 'https://www.housingservices.com/landing-page-lift-gal/'
+lg = campus('Galveston', 'Texas', 'lift-galveston', LGH, LGL,
+     [('Budget', 'Not listed', 'Not listed'), ('Basic', 'Not listed', 'Not listed'), ('Moderate', 'Not listed', 'Not listed'), ('Premium', 'Not listed', 'Not listed'), ('Premium Plus', 'Not listed', 'Not listed')],
+     'no prices and no available properties for Galveston',
+     'LIFT does not say whether you need a car in Galveston. LIFT says that with its shared housing you will never have to worry about long commutes, and CHS says its locations are close to campus, shopping and public transit. Ask about the commute from your apartment before you move.',
+     'LIFT does not say. Its Galveston and housing pages do not mention transit, parking or cars. LIFT says that with its shared housing you will never have to worry about long commutes, and CHS says its locations are close to campus, shopping and public transit. Ask about the commute from your apartment before you sign.',
+     ['LIFT Academy Indianapolis', 'UTI Houston', 'TWS Houston', 'UTI Dallas', 'Escoffier Austin', 'Skyborne Airline Academy'], checked='December 7, 2026')
+lg['short'] = 'LIFT Academy Galveston'
+lg['name'] = 'LIFT Academy Galveston'
+lg['metadesc'] = 'The LIFT Academy Galveston packing list: what a CHS student apartment near Scholes International Airport includes, what to bring for the Gulf Coast, what is not allowed, and what CHS lists for student housing.'
+lg['lede'] = ('Flight school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where LIFT Academy students in Galveston live. '
+              'LIFT trains at Scholes International Airport Galveston, and says the campus lets students fly right along the Gulf of Mexico.')
+lg['facts'] = [('Housing', 'Furnished shared apartments', 'Through Collegiate Housing Services, which LIFT names as its housing partner for Galveston.') if f[0] == 'Housing' else f for f in lg['facts']]
+lg['facts'] += [('Training at', 'Scholes International Airport', 'LIFT says its Galveston campus opened in December 2023.'),
+                ('Program', 'Pilot flight training', 'LIFT describes a defined pathway to a career as a commercial pilot at Republic Airways.')]
+lg['factnote'] = ('CHS says most apartments include dishwashers and full-size appliances, and that communities typically have on-site laundry. '
+                  'The CHS pages read for this list do not mention internet, so ask before you sign.')
+lg['chslead'] = ('LIFT Academy partners with Collegiate Housing Services, and names Galveston as one of the places students can find housing through CHS. '
+                 'If you are moving to Galveston on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why.')
+WHY = {'One payment covers it': 'Your monthly housing payment covers the apartment, a basic furniture package and utilities up to a generous allowance. LIFT says a monthly utility allowance pays for all utilities up to a cap.',
+       'There is someone to call': 'LIFT names CHS as its housing partner, CHS lists the number below, and LIFT says shared housing gives students access to resident assistants and resident life programming.'}
+lg['why'] = [(w[0], WHY.get(w[0], w[1])) for w in lg['why']]
+lg['versus'] = ('The other route is renting your own place. LIFT calls this referral housing: CHS connects you with local landlords, and you sign a lease directly with the landlord. '
+                'LIFT says it is perfect for students with good credit who might be moving families or pets.')
+lg['pricenote'] = ('No prices are shown here. On December 7, 2026, the CHS LIFT Galveston page listed no properties and no prices. Check prices and openings with CHS when you apply. '
+                   'CHS places students by price category, not by apartment property, and you select your top three categories on the application. '
+                   'That page lists a $50 application fee, which is not refundable, and a $180 program service fee, which is refundable up to 30 days before your originally scheduled move-in date.')
+KNOW = []
+for k in lg['know']:
+    if k.startswith('Pets are not allowed'): k = 'Pets are on the CHS do-not-bring list. LIFT says its referral housing, a lease directly with a local landlord, suits students moving with families or pets.'
+    if k.startswith('No smoking'): k = 'No smoking or vaping inside any CHS room or shared apartment.'
+    if k.startswith('CHS does not say whether internet'): k = 'The CHS pages read for this list do not mention internet. Ask when you apply.'
+    KNOW.append(k)
+lg['know'] = ['CHS listed no Galveston properties or prices when last read. Ask CHS about openings for your class start before you plan your move.'] + KNOW
+for r in lg['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list. LIFT says referral housing suits students moving with pets.'
+    if r[2] == 'Smoking and vaping': r[3] = 'Not allowed inside any CHS room or shared apartment.'
+lg['skip'] = [('A pet.', 'On the CHS do-not-bring list.') if x[0] == 'A pet.' else x for x in lg['skip']]
+faq = []
+for q, a in lg['faq']:
+    q = q.replace('UTI Galveston', 'LIFT Academy Galveston')
+    if q.startswith('Where do'): a = ('LIFT Academy partners with Collegiate Housing Services, and names Galveston as one of the places students can find housing through CHS. '
+                                      'Shared housing is a furnished two or three bedroom apartment shared with roommates. Students who would rather rent on their own, or who are moving with family or pets, '
+                                      'can use referral housing, where CHS connects them with local landlords.')
+    if q.startswith('How much is housing'): a = ('This page shows no prices. On December 7, 2026, the CHS LIFT Galveston page listed no properties and no prices. Check prices and openings with CHS when you apply. '
+                                                 'That page lists a $50 application fee, which is not refundable, and a $180 program service fee, which is refundable up to 30 days before your originally scheduled move-in date.')
+    if q.startswith('Is the apartment furnished'): a = 'Yes. CHS says apartments typically include living room, dining room and bedroom furniture, twin beds, and a generous utility allowance. You bring linens, cookware, food, clothes and cleaning supplies.'
+    if q.startswith('How many roommates'): a = ('LIFT says you share a two or three bedroom apartment with roommates. CHS says two bedroom apartments are typically shared by three or four students and three and four bedroom apartments by four to six, '
+                                                'and its FAQ says two to four students in a two bedroom and three to six in a three bedroom. Shared bedrooms hold two students.')
+    if q.startswith('Can you bring a pet'): a = 'Not to CHS shared housing, where animals are on the do-not-bring list. LIFT says referral housing, where you lease directly from a local landlord, is perfect for students with good credit who might be moving families or pets.'
+    faq.append((q, a))
+    if q.startswith('How many roommates'):
+        faq.append(('Where does LIFT train in Galveston?', 'LIFT lists its Galveston location at Scholes International Airport Galveston. LIFT says the campus opened in December 2023, lets students fly right along the Gulf of Mexico, '
+                                                          'and that students can go from Galveston to downtown Houston in just about an hour.'))
+lg['faq'] = faq
+lg['trustnote'] = ('LIFT\'s newest housing page, dated October 7, 2024, names Collegiate Housing Services for Galveston. On December 7, 2026, the CHS LIFT Galveston page listed no properties and no prices, so this page shows no prices.'
+                   ' The CHS pages give two occupancy ranges, so both are shown.'
+                   ' The CHS suggested items page lists toaster ovens under both what to bring and what not to bring.'
+                   " LIFT's locations page could not be read, so class start dates are not shown.")
+lg['sources'] = [('LIFT Academy: find the right housing at LIFT Academy (October 7, 2024)', LGH),
+                 ('Collegiate Housing Services: LIFT Galveston housing', LGL)] + lg['sources'][2:] + [
+                 ('LIFT Academy: which campus is right for you', 'https://flywithlift.com/life-at-lift/which-campus-is-right-for-you/'),
+                 ('LIFT Academy: Galveston flight school student life', 'https://flywithlift.com/life-at-lift/flight-school-student-life-in-galveston/'),
+                 ('LIFT Academy: where is LIFT located', 'https://flywithlift.com/faqs/where-is-lift-located-are-classes-on-site-or-remote/')]
+lg['checked'] = 'December 7, 2026'
+lg['costhead'] = 'What it costs'
+ALL.append(lg)
+
+
+# Concorde Career Institute, Miramar campus (Florida), a healthcare career school. Checked December 7, 2026. Needs 'concorde-miramar': 'fl' added to TRADE_STATES.
+# Read on December 7, 2026: Concorde's Miramar campus page (concorde.edu/campus/miramar-florida; its page title is "Concorde Career Institute Miramar"),
+# the Concorde Miramar catalog's General Information, Dress Code (effective 08/02/2022) and Uniforms pages on miramar-catalogs.concorde.edu,
+# the CHS suggested items and FAQ pages, and Wikipedia's climate table for Fort Lauderdale (Fort Lauderdale-Hollywood International Airport, 1991 to 2020),
+# the same station the uti-miramar block uses. The CHS Concorde Career College Miramar page (housingservices.com/ccc/miramar/) was read live in a browser on
+# December 7, 2026: seven communities with shared bedroom prices, the $50 and $150 fees, and no "No properties available" line.
+# Concorde's catalog says: "While the school does not offer on-campus housing for its students, living accommodations are available within a convenient
+# distance of the school." and "Students must arrange for their own housing." Concorde's campus page and catalog do not mention CHS or any housing partner.
+# CHS says it "partnered with Concorde Career College" (CHS's name for the school) and lists 7 communities with shared bedroom prices only. Both sides are shown. Bryan (CHS) confirmed on December 7, 2026
+# that CHS houses students at Concorde Miramar.
+# CHS gives a $150 program service fee here, not the $180 that campus() writes, so every fee line is overridden. CHS shows no billing period next to the prices.
+# The tool and multimeter items are removed. The school section uses only what Concorde's catalog says students wear or furnish. The "Miramar Campus
+# Textbook List" link (an outside viewer) was not opened. Concorde posts no class start dates ("frequent start dates - begin when you are ready").
+WEATHER['concorde-miramar'] = ('Miramar', 'Fort Lauderdale-Hollywood International Airport', 75.6, 60.9, 90.0, 60.95, None, W + 'Fort_Lauderdale,_Florida', True,
+    'Normals for Fort Lauderdale-Hollywood International Airport, the nearest major station to Miramar, from <a href="%sFort_Lauderdale,_Florida">Wikipedia\'s climate table</a>' % W)
+CMC = 'https://www.concorde.edu/campus/miramar-florida'
+CMG = 'https://miramar-catalogs.concorde.edu/general-information-miramar'
+CMD = 'https://miramar-catalogs.concorde.edu/dress-code-miramar'
+CMU = 'https://miramar-catalogs.concorde.edu/uniforms-miramar'
+CMH = 'https://www.housingservices.com/ccc/miramar/'
+CMFEES = ('There is also a $50 application fee, which is not refundable, and a $150 program service fee, '
+          'which is refundable up to 30 days before your originally scheduled move-in date.')
+CMP = ('a shared bedroom at $1,149 to $1,289, depending on the category, with no billing period shown next to the prices. '
+       'No private bedroom price was listed')
+cm = campus('Miramar', 'Florida', 'concorde-miramar', CMG, CMH,
+     [('Budget', 'Not listed', 'Not listed'), ('Basic', '$1,149', 'Not listed'), ('Moderate', '$1,199', 'Not listed'), ('Premium', '$1,289', 'Not listed'), ('Premium Plus', 'Not listed', 'Not listed')],
+     CMP,
+     'Concorde does not say whether you need a car. It says on-site parking is available for students and visitors, and its catalog says students park at their own risk. CHS says its locations are close to campus, shopping and public transit. Ask about the commute from your apartment before you move.',
+     'Concorde does not say. It says on-site parking is available for students and visitors, and that the campus is minutes from the Ronald Reagan Turnpike and Interstate 75. CHS says its locations are close to campus, shopping and public transit. Ask about the commute from your apartment before you sign.',
+     ['UTI Miramar', 'UTI Orlando', 'TWS Jacksonville', 'UTI Mooresville', 'Tulsa Welding School'], checked='December 7, 2026')
+cm = swap(cm, 'UTI Miramar', 'Concorde Miramar')
+cm['others'] = ['UTI Miramar', 'UTI Orlando', 'TWS Jacksonville', 'UTI Mooresville', 'Tulsa Welding School']
+cm['short'] = 'Concorde Miramar'
+cm['name'] = 'Concorde Career Institute Miramar'
+cm['metadesc'] = 'The Concorde Miramar packing list: what Concorde says about housing, what a CHS student apartment near the Miramar campus includes, what to bring for class and clinicals, what is not allowed, and what CHS lists for student housing.'
+cm['lede'] = ('Concorde does not offer on-campus housing, so students who move to Miramar find their own place. Here is what Concorde says, what a furnished CHS student apartment already has, '
+              'what to bring for class and clinicals, and what CHS lists for Concorde students.')
+CMFACT = {'Housing': ('Housing', 'You arrange your own', 'Concorde has no on-campus housing. CHS lists furnished shared apartments for Concorde Miramar students.'),
+          'Already there': ('Already there', 'Furniture and utilities', 'In a CHS apartment: a basic furniture package with twin beds, and a generous utility allowance.')}
+cm['facts'] = [CMFACT.get(f[0], f) for f in cm['facts']]
+cm['facts'] += [('Programs', 'Healthcare', 'Concorde lists 13 programs for Miramar, from Cardiovascular Sonography to Surgical Technologist.'),
+                ('Uniform', 'Required, varies by program', 'Concorde requires the designated school uniform in class and on externship or clinical experience.'),
+                ('Class starts', 'Frequent start dates', 'Concorde posts no dates. It says students can begin when they are ready.')]
+cm['factnote'] = ('CHS says most apartments include dishwashers and full-size appliances, and that communities typically have on-site laundry. '
+                  'The CHS page does not mention internet, so ask before you sign.')
+cm['chslead'] = ('Concorde\'s catalog says the school does not offer on-campus housing and that students must arrange for their own housing; Concorde\'s pages do not name a housing partner. '
+                 'Collegiate Housing Services says it has partnered with Concorde to offer off-campus housing in Miramar, and lists furnished apartments for Concorde students. '
+                 'If you are moving to Miramar on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why.')
+WHY = {'One payment covers it': 'CHS says your monthly housing payment covers the apartment, a basic furniture package and utilities up to a generous allowance. There is no power bill to split and no couch to buy.',
+       'There is someone to call': 'CHS lists the number below, and says the housing payment provides Resident Assistants in most markets.'}
+cm['why'] = [(w[0], WHY.get(w[0], w[1])) for w in cm['why']]
+cm['versus'] = ('The other route is finding a place on your own, which is what Concorde\'s catalog describes: it says living accommodations are available within a convenient distance of the school. '
+                'CHS also runs an independent housing program for students who want to look on their own.')
+cm['pricenote'] = ('As listed on the CHS Concorde page on December 7, 2026. CHS shows no billing period next to these prices. '
+                   'CHS lists seven apartment communities, all with shared bedroom prices: $1,149 for a three bedroom apartment in the Basic group, $1,199 in the Moderate group '
+                   '(three bedroom apartments, plus one two bedroom), and $1,289 for a two bedroom apartment in the Premium group. '
+                   'It lists no private bedroom price. '
+                   'CHS places students by pricing category, not by apartment property, you select your top three categories on the application, and CHS says categories tend to expire on a quarterly basis. ' + CMFEES)
+CMKNOW = []
+for k in cm['know']:
+    if k.startswith('Pets are not allowed'): k = 'Pets are on the CHS do-not-bring list. The CHS Concorde page does not mention pets, so ask CHS before you plan around one.'
+    if k.startswith('Placement goes by'): k = 'CHS bases placement priority on the date of your application and program service fee payment, so earlier is better.'
+    if k.startswith('No smoking'): k = 'No smoking or vaping inside any CHS room or shared apartment.'
+    if k.startswith('CHS does not say whether internet'): k = 'The CHS page does not mention internet. Ask.'
+    CMKNOW.append(k)
+cm['know'] = ['Concorde says students must arrange for their own housing. CHS is one way to do that; Concorde itself does not run or name a housing program.'] + CMKNOW
+for r in cm['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list.'
+    if r[2] == 'Smoking and vaping': r[3] = 'Not allowed inside any CHS room or shared apartment.'
+cm['chips'] = ['Air fryer', 'Toaster oven', 'Pets', 'Extension cord', 'Grill']
+cm['listnote'] = ('Built from the CHS suggested items list, plus a section from Concorde\'s catalog for class and clinicals. '
+                  'For shared things like a vacuum or a TV, see what your roommates bring before you buy.')
+school = ('Class and clinicals', [('Uniform or scrubs for your program', 'Concorde says uniforms vary by program, and requires the designated school uniform in class and on externship or clinical experience. Ask your program what to buy.'),
+                                  ('Clothing your clinical site requires', 'Concorde says students in programs that require uniforms for clinical rotations provide their own clothing, following the policies of the site where they complete their clinicals.'),
+                                  ('Closed-toe, closed-heel shoes, leather or vinyl', 'Concorde\'s dress code says shoes must be leather or vinyl, OSHA compliant, closed-toed and closed heel. Some clinical sites may require white shoes.'),
+                                  ('Paper, notebooks, pencils and pens', 'Concorde expects students to furnish these. Textbooks and curriculum materials are provided.')])
+lst = []
+for gname, items in cm['list']:
+    if gname.startswith('Power'): gname = 'Power and school'
+    lst.append((gname, items))
+lst.insert(2, school)
+cm['list'] = lst
+cm['skip'] = [('A pet.', 'On the CHS do-not-bring list.') if x[0] == 'A pet.' else x for x in cm['skip']] + [
+              ('Textbooks.', 'Concorde says textbooks and curriculum materials are provided. Lost books are yours to buy at cost.'),
+              ('Cologne and perfume for class.', 'Concorde\'s dress code says not to wear them.'),
+              ('Extra jewelry for class.', 'With the uniform, Concorde allows one pair of small stud earrings, one ring, a watch and a single necklace that does not dangle.')]
+faq = []
+for q, a in cm['faq']:
+    if q.startswith('Where do'):
+        faq.append(('Does Concorde Miramar have student housing?', 'No. Concorde\'s catalog says the school does not offer on-campus housing, that living accommodations are available within a convenient distance of the school, '
+                                                               'and that students must arrange for their own housing. Concorde\'s pages do not name a housing partner.'))
+        a = ('Concorde students arrange their own housing. Collegiate Housing Services says it has partnered with Concorde to offer off-campus housing in Miramar, and lists furnished apartments shared with other students. '
+             'Students who want to look on their own can use CHS independent housing.')
+    if q.startswith('How much is housing'):
+        a = 'On December 7, 2026, the CHS Concorde page listed %s. CHS says the monthly housing payment covers the apartment, a basic furniture package and utilities up to a generous allowance. %s' % (CMP, CMFEES)
+    if q.startswith('Is the apartment furnished'): a = 'Yes, in CHS housing. CHS says apartments typically include living room, dining room and bedroom furniture, twin beds, and a generous utility allowance. You bring linens, cookware, food, clothes and cleaning supplies.'
+    if q.startswith('How many roommates'):
+        a = ('The CHS Concorde page says two bedroom apartments are typically shared by three or four students and three and four bedroom apartments by four to six. '
+             'The CHS FAQ says two to four students in a two bedroom and three to six in a three bedroom. Shared bedrooms hold two students, and there are no private bathrooms in any CHS shared apartment.')
+    if q.startswith('Can you bring a pet'): a = 'Not to CHS shared housing, where animals are on the do-not-bring list. The CHS Concorde page does not mention pets, so ask CHS before you plan around one.'
+    faq.append((q, a))
+    if q.startswith('How many roommates'):
+        faq.append(('What do you wear to class at Concorde?', 'Concorde requires the designated school uniform in class and on externship or clinical experience, and says uniforms vary by program. '
+                                                             'Shoes must be leather or vinyl, OSHA compliant, closed-toed and closed heel, and some clinical sites may require white shoes. The ID badge is part of the uniform.'))
+cm['faq'] = faq
+cm['trustnote'] = ('Concorde and CHS describe housing differently. Concorde\'s catalog says the school does not offer on-campus housing and that students must arrange for their own housing, and Concorde\'s pages do not mention CHS. '
+                   'CHS says it has partnered with Concorde Career College, the name CHS uses for the school, and the editor, who works for CHS, confirms CHS houses Concorde Miramar students. Both are shown.'
+                   ' The CHS Concorde page shows no billing period next to its prices and lists no private bedroom price.'
+                   ' The CHS page gives two occupancy ranges, so both are shown.'
+                   ' The CHS suggested items page lists toaster ovens under both what to bring and what not to bring.')
+cm['sources'] = [('Concorde Miramar catalog: general information (student housing)', CMG),
+                 ('Collegiate Housing Services: Concorde Career College Miramar housing', CMH),
+                 ('Collegiate Housing Services: suggested items to bring', CHSL), ('Collegiate Housing Services: FAQ', 'https://www.housingservices.com/faq/'),
+                 ('Concorde Career Institute: Miramar campus', CMC),
+                 ('Concorde Miramar catalog: dress code', CMD),
+                 ('Concorde Miramar catalog: uniforms', CMU)]
+cm['swaps'] = [('<span class="track">Trade school</span>', '<span class="track">Healthcare school</span>'),
+               ('Most trade school students drive in with everything in one vehicle, so pack it to carry in two or three trips.',
+                'Pack so you can carry everything in two or three trips.'),
+               ('That is how we know trade school housing,', 'That is how we know student housing,'),
+               ('<h2 id="chs-h">Where Concorde Miramar students live: Collegiate Housing Services</h2>',
+                '<h2 id="chs-h">Housing for Concorde Miramar students: Collegiate Housing Services</h2>')]
+cm['checked'] = 'December 7, 2026'
+cm['costhead'] = 'What it costs'
+ALL.append(cm)
+
+TRADE_STATES = {'tws-phoenix': 'az', 'uti-phoenix': 'az', 'infinity-flight-trenton': 'nj', 'ohio-tech': 'oh', 'lift-indy': 'in', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co', 'uti-long-beach': 'ca', 'westcliff-university': 'ca', 'lift-galveston': 'tx', 'concorde-miramar': 'fl'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)

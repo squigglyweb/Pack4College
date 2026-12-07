@@ -781,6 +781,78 @@ ROOMSRC['johns-hopkins'] = [('JHU Facilities and Real Estate: Parking Options', 
 TRUSTNOTE['johns-hopkins'] = "JHU's What to Pack PDF and its Residential Policies page would not load for us, so this page has no official bring list and no bed size. The What Not to Pack guide shows no date. Two JHU pages disagree on how long new students must live on campus: one says first year students, the other says two years. The first year page we read was written for fall 2025, and the Move-In page still shows the fall 2025 date. Housing is run by JHU On-Campus Living; no outside operator is named."
 WEATHER['johns-hopkins'] = ('Baltimore', 'the table used here for Baltimore, from Baltimore/Washington International Airport', 43.2, 25.4, 88.8, 45.00, 19.3, 'https://en.wikipedia.org/wiki/Baltimore', True)
 
+# ---- lincoln-tech-columbia ----
+# Checked December 7, 2026. Read: Lincoln Tech's campus housing page (lists Columbia, MD among the 8 EduRent campuses and links
+# EduRent's Columbia listings), the Columbia campus page (address only; no housing or parking text), the Columbia consumer info
+# page, the Columbia Annual Security Report (reporting year 2025, dated September 30, 2026), Lincoln Tech's FAQ page (housing and
+# dress code answers), the July 9, 2024 housing article, the 2024-2026 Columbia catalog (tools paragraph and Relocation Assistance
+# Grant) and its addendum, and EduRent's Columbia listing page plus its January 5, 2027 class start listing (read in a browser; a
+# plain fetch returns an empty JavaScript shell). Could not read: the catalog's Tools and Student Conduct sections (only their table
+# of contents lines came through; the tools sentences quoted here are from the tuition and equipment policy). Not stated anywhere
+# read: the apartment names or addresses (every EduRent listing gives the campus address), laundry, parking at the apartments or on
+# campus, apartment rules, and whether the rent is per month (the search page shows "/mo", the listing says "per bed").
+# Weather: Wikipedia's Baltimore table (BWI Airport, 1991-2020), the same one other Maryland pages use.
+S.append(dict(slug='lincoln-tech-columbia', checked='December 7, 2026', short='Lincoln Tech Columbia', name='Lincoln College of Technology, Columbia campus', srcname="Lincoln Tech's campus housing page, its Columbia campus, security report and catalog, its FAQ and housing article, and EduRent's Columbia listings",
+  facts=[('Housing', 'Through EduRent', 'Lincoln Tech says it has partnered with EduRent, a housing provider, and lists Columbia, MD among the 8 campuses EduRent serves.'),
+         ('Bed size', 'Twin', "EduRent's Columbia listing says each occupant has a twin-sized bed, a dresser and shared living room furniture."),
+         ('Utilities', 'Electricity and water', 'Both Lincoln Tech and the EduRent listing say these are included in the rent.'),
+         ('Leases', 'Individual', 'You are not responsible for empty beds or for roommates who fall behind.'),
+         ('Listed rent', '$1,050 shared, $2,100 private', 'Per bed in a 2 bedroom, 2 bath unit, as EduRent lists it. The search page shows it as a monthly range.'),
+         NO2027],
+  factnote="Lincoln Tech does not run housing at Columbia. Its security report calls the campus essentially a non residential school, and its housing pages point students to EduRent. EduRent lists one Columbia offering per class start date, posted under the name Rent.Live, and says the apartments are within 1 to 16 miles of campus. The listings give the campus address, not the apartment addresses. The January 2027 listing names A/C, 24 hour emergency maintenance and online rent payment as amenities.",
+  bannedtitle='Not allowed on the Lincoln Tech Columbia campus',
+  banned=['Drugs that are not medical', 'Alcohol'],
+  bannednote="The Columbia security report says students must not have or use alcohol, or have, use or share non medical drugs, and that anyone under the influence faces immediate discipline. Apartment rules come with the EduRent lease, and neither Lincoln Tech's nor EduRent's pages list them.",
+  chips=['Sheets', 'Utilities', 'Tools', 'Alcohol', 'Car'],
+  rules=[[['sheets', 'bed size', 'twin', 'mattress', 'bedding'], 'yes', 'Twin bed', "EduRent's Columbia listing says each occupant has a twin-sized bed. Buy twin sheets, and check the lease paperwork in case your apartment differs."],
+         [['couch', 'sofa', 'furniture', 'bed', 'dresser'], 'yes', 'Furniture', 'The EduRent listing says each occupant has a bed and a dresser, with shared living room furniture. Lincoln Tech describes a couch in the living room.'],
+         [['utilities', 'electric', 'water', 'power bill'], 'yes', 'Utilities', 'Electricity and water are included in the rent, per Lincoln Tech and the EduRent listing.'],
+         [['lease', 'roommate'], 'yes', 'Individual leases', 'Each occupant has an individual lease and is not responsible for vacant beds or late roommates.'],
+         [['private room', 'single room', 'shared room'], 'some', 'Private or shared room', 'The EduRent listing offers a shared room or a private room in a 2 bedroom, 2 bath unit.'],
+         [['air condition', 'a/c', 'fan', 'ac unit'], 'yes', 'Air conditioning', 'The EduRent Columbia listing names A/C as an amenity.'],
+         [['laundry', 'washer', 'detergent'], 'some', 'Laundry', 'Not listed for Columbia. Lincoln Tech says some EduRent properties have laundry facilities. Ask before you pack.'],
+         [['tool', 'toolbox', 'wrench'], 'limits', 'Tools', 'The 2024-2026 catalog says all tools and materials for the programs must be purchased by the student, and special tools are loaned by the school. Ask admissions what your program includes.'],
+         [['uniform', 'work clothes', 'dress code'], 'yes', 'Uniforms', "Lincoln Tech's FAQ says students wear industry-standard uniforms for their program, and the cost is included in the student's charges."],
+         [['dorm', 'residence hall', 'on campus'], 'no', 'On campus housing', 'The security report describes Columbia as essentially a non residential school.'],
+         [['car', 'parking', 'vehicle'], 'limits', 'Cars', 'The security report mentions parking regulations and says to keep your vehicle locked with valuables out of sight. It gives no parking costs.'],
+         [['alcohol', 'beer'], 'no', 'Alcohol', 'Students must not have or use any alcoholic products on campus.'],
+         [['drug', 'marijuana', 'weed'], 'no', 'Drugs', 'Students must not have, use or share non medical drugs in any form.']],
+  list=[('Sleep', [('Twin sheets, a blanket and a pillow', "EduRent's Columbia listing says each occupant has a twin-sized bed.")]),
+        ('Bath and laundry', [('Towels and bath supplies', 'Not listed as included.'),
+                              ('Laundry detergent and a basket', 'The Columbia listing does not say where laundry is. Ask EduRent.')]),
+        ('Room', [('Kitchen basics for a shared apartment', 'The listing names the bedroom and living room furniture only. Ask what the kitchen has.')])],
+  tape_note="To arrange housing, Lincoln Tech says to contact the administration at the campus you plan to attend. Its FAQ says the school can provide EduRent's contact information.",
+  skip=[('A bed, dresser or couch.', 'The EduRent listing and Lincoln Tech both say the unit is furnished.'),
+        ('Plans to set up electric or water service.', 'Both are included in the rent.'),
+        ('Work uniforms.', "Lincoln Tech's FAQ says the uniform cost is included in the student's charges."),
+        ('Alcohol.', 'Students must not have or use it on campus.'),
+        ('Drugs that are not medical.', 'Not allowed on campus.')],
+  links={'Twin sheets, a blanket and a pillow': ("See EduRent's Columbia listings", 'https://www.edurent.com/search-properties/campus/178/lincoln-tech---columbia-maryland')},
+  faq=[('Who provides housing for Lincoln Tech Columbia?', "EduRent, a housing provider Lincoln Tech says it has partnered with. Lincoln Tech's housing page lists Columbia, MD among the campuses EduRent serves and links to EduRent's Columbia listings."),
+       ('Does the campus have dorms?', 'No dorms are described. The security report calls Columbia essentially a non residential school.'),
+       ('What does EduRent list for Columbia?', 'One listing for each class start date, from September 15, 2026 to August 10, 2027, each showing a 2 bedroom, 2 bath unit at $1,050 to $2,100. The January 5, 2027 listing offers a shared room at $1,050 per bed or a private room at $2,100 per bed, in a 1000 square foot unit.'),
+       ('What comes with the apartment?', 'The EduRent listing says each occupant has a twin-sized bed and a dresser, with shared living room furniture, and that electricity and water are included in the rent.'),
+       ('How far are the apartments from campus?', 'The EduRent listing says within 1 to 16 miles. It does not name the apartments.'),
+       ('Is there help with housing costs?', 'The 2024-2026 catalog describes a Relocation Assistance Grant of up to $1,000 for students relocating 50 miles or more, for expenses related to Lincoln Tech-owned housing, on or off campus. It does not say whether EduRent housing counts. Ask financial aid.'),
+       ('Are leases shared?', 'No. Each occupant has an individual lease and is not responsible for vacant beds or for roommates who fall behind.')],
+  sources=[('Lincoln Tech: Campus Housing', 'https://www.lincolntech.edu/campus-housing'),
+           ('Lincoln Tech: Columbia, MD campus', 'https://www.lincolntech.edu/campus/columbia-md'),
+           ('Lincoln Tech: Frequently Asked Questions', 'https://www.lincolntech.edu/about/frequently-asked-questions-about-lincoln-tech'),
+           ('Lincoln Tech: Relocating to Attend School at Lincoln Tech (July 2024)', 'https://www.lincolntech.edu/news/featured/relocating-to-attend-school'),
+           ('Lincoln Tech: Columbia Student Consumer Information', 'https://www.lincolntech.edu/campus/columbia-md/consumer-info'),
+           ('Lincoln Tech: Columbia Annual Security Report (PDF)', 'https://www.lincolntech.edu/sites/default/files/download/consumer/Columbia_HS_ASR.pdf'),
+           ('Lincoln Tech: Columbia 2024-2026 School Catalog (PDF)', 'https://www.lincolntech.edu/sites/default/files/download/consumer/Columbia_GII_CSC.pdf'),
+           ('EduRent: listings for Lincoln Tech Columbia', 'https://www.edurent.com/search-properties/campus/178/lincoln-tech---columbia-maryland'),
+           ('EduRent: Lincoln Tech Columbia, January 5, 2027 class start listing', 'https://www.edurent.com/property-details/1141/lincoln-tech-columbia---january-5-2027-class-start-date')]))
+WEATHER['lincoln-tech-columbia'] = ('Columbia', 'Baltimore/Washington International Airport, the table used here for Columbia', 43.2, 25.4, 88.8, 45.00, 19.3, 'https://en.wikipedia.org/wiki/Baltimore', True)
+ROOM['lincoln-tech-columbia'] = [('Campus', '9325 Snowden River Parkway, Columbia', 'The address on the campus page and the security report.'),
+                                 ('Housing contact', 'The campus administration', 'Lincoln Tech says to contact the campus you plan to attend for housing information.'),
+                                 ('Tools', 'Bought by the student', 'The 2024-2026 catalog says all tools and materials must be purchased by the student. Special tools are loaned.')]
+ROOMCHECKED['lincoln-tech-columbia'] = 'December 7, 2026'
+ROOMSRC['lincoln-tech-columbia'] = [('Lincoln Tech campus housing', 'https://www.lincolntech.edu/campus-housing'),
+                                    ("EduRent's Columbia listings", 'https://www.edurent.com/search-properties/campus/178/lincoln-tech---columbia-maryland')]
+TRUSTNOTE['lincoln-tech-columbia'] = "The rent, bed size, distance and amenities come from EduRent's own Columbia listing, read on December 7, 2026. That listing gives the campus address instead of the apartment address, does not name the apartments, and shows prices per bed without saying per month, though EduRent's search page shows them as a monthly range. Lincoln Tech's furniture and amenity details come from a July 2024 article written for all its EduRent campuses. The catalog quoted here is the 2024-2026 edition, and its conduct section could not be read. Confirm the details with admissions and EduRent."
+
 # ---- loyola-maryland ----
 S.append(dict(slug='loyola-maryland', short='Loyola Maryland', name='Loyola University Maryland', srcname="Loyola Residence Life and Housing's What Do I Bring to Loyola page and First-Year FAQ",
   facts=[('Bed size', 'Twin XL', 'Loyola says the beds are extra long and need extra long (80 inch) twin sheets.'),
@@ -2240,7 +2312,9 @@ TRUSTNOTE['washington-college-md'] = "Washington College's own pages disagree in
 WEATHER['washington-college-md'] = ('Chestertown', 'the table used here for Chestertown', 40.8, 27.1, 86.6, 45.96, 16.7, 'https://en.wikipedia.org/wiki/Chestertown,_Maryland', True)
 
 def others(me): return [x for x in [] + [s['short'] for s in S] if x != me][:14]
+BASE_CHECKED = CHECKED
 for s in S:
+    CHECKED = s.get('checked', BASE_CHECKED)   # a school rechecked later carries its own date
     s.setdefault('others', others(s['short']))
     out = outfile(s['slug'], 'md')
     open(out, 'w').write(page(s))
