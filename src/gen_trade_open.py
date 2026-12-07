@@ -150,10 +150,109 @@ OPEN = [
         ('Manassas', 'Reagan National Airport in Washington, about 30 miles east, the nearest station in our records', 44.8, 30.1, 89.6, 41.82, 13.7, W + 'Washington,_D.C.', True)),
 ]
 
+# LIFT Academy, Indianapolis and Galveston. Rebuilt December 7, 2026 as neutral pages: Bryan says CHS does not provide housing
+# for LIFT schools, so these pages name no housing company and link only to LIFT's own housing page. LIFT's "Find the Right
+# Housing at LIFT Academy" post (published October 7, 2024), read live in a browser on December 7, 2026, still names a housing
+# partner; the page says so without naming it and tells students to ask LIFT. Everything else comes from LIFT's own pages.
+LIH = 'https://flywithlift.com/life-at-lift/find-the-right-housing-at-lift-academy/'
+LIC = 'https://flywithlift.com/life-at-lift/which-campus-is-right-for-you/'
+LIL = 'https://flywithlift.com/faqs/where-is-lift-located-are-classes-on-site-or-remote/'
+WEATHER['lift-indy'] = ('Indianapolis', 'Indianapolis International Airport', 36.1, 20.9, 85.2, 43.63, 25.5, W + 'Indianapolis', True,
+    'Normals for Indianapolis International Airport, 1991 to 2020, from <a href="%sIndianapolis">Wikipedia\'s climate table for Indianapolis</a>' % W)
+WEATHER['lift-galveston'] = ('Galveston', "Scholes International Airport", 63.2, 48.9, 91.3, 47.22, 0.1, W + 'Galveston,_Texas', True,
+    'Normals for Scholes International Airport, 1991 to 2020, from <a href="%sGalveston,_Texas">Wikipedia\'s climate table for Galveston</a>' % W)
+
+def lift(slug, city, st, airport, facts_extra, lede_extra, carnote, faq_extra, sources_extra, others, unread):
+    short = 'LIFT Academy %s' % city
+    return dict(
+        slug=slug, short=short, name=short, partner='LIFT Academy', pshort='LIFT', checked='December 7, 2026', state=st,
+        metadesc='The %s packing list: the student housing options LIFT describes, what to bring to a furnished shared apartment, and what LIFT does not say.' % short,
+        lede=('Flight school housing is a furnished apartment, not a dorm. Here is what LIFT says about housing for students in %s, and a starting list of what to bring. %s') % (city, lede_extra),
+        facts=[('Housing', 'Shared or referral', 'LIFT describes furnished shared apartments, or a lease you sign directly with a local landlord.'),
+               ('Shared apartment', 'Two or three bedrooms', 'Shared and private bedrooms, depending on the unit, LIFT says.'),
+               ('Included', 'Furniture, utilities to a cap', 'LIFT says shared units come fully furnished, with a monthly utility allowance.'),
+               ('Prices', 'Not listed', "LIFT's housing page lists no prices.")] + facts_extra + [
+               ('Car', 'LIFT does not say', 'LIFT says shared housing means you never have to worry about long commutes.')],
+        factnote="LIFT's housing page does not say what size the beds are, what the kitchen has or whether internet is included. Ask LIFT before you buy.",
+        chslead='', why=[], versus='', prices=[], pricenote='', know=[], applyurl=LIH, phone='',
+        chips=['Pets'], rules=[], banned=[], bannednote='',
+        housing=dict(
+            title='Where %s students live' % short,
+            lead=("LIFT's housing page says students can find housing in Indianapolis, Galveston or Myrtle Beach while they complete flight training, "
+                  'and describes two options: shared housing and referral housing.'),
+            includes=['Shared housing: a two or three bedroom apartment shared with roommates, with shared and private bedrooms depending on the unit.',
+                      'Fully furnished, so you do not buy furniture, LIFT says.',
+                      'A monthly utility allowance that pays for all utilities up to a cap.',
+                      'Roommate coordination, resident assistants and resident life programming.',
+                      'Different monthly pricing groups to fit your budget.'],
+            cost="LIFT's housing page lists no prices. Ask LIFT what housing costs for your class start before you plan your move.",
+            other=('Referral housing: you give your budget and the amenities you want, a housing consultant finds prescreened options from local landlords, '
+                   'and you sign a lease directly with the landlord. LIFT says it suits students with good credit who might be moving families or pets.'),
+            links=[('See LIFT housing', LIH)],
+            contact='Ask LIFT who provides housing for your class start.'),
+        rulestitle='House rules in LIFT housing',
+        rulesnote=("LIFT's housing page publishes no house rules or banned-items list, so this page does not guess. "
+                   'Ask LIFT before you bring a pet, a grill, a space heater or anything else you are unsure about.'),
+        listnote=("LIFT's pages read for this list do not include a packing list, so this is Pack4College's own starting list for a furnished shared apartment, "
+                  'the setup LIFT describes. Check with your roommates before you buy shared things like a vacuum or a TV.'),
+        list=[('Bedroom', [('Sheets that fit your bed', 'LIFT does not say what size the beds are. Ask before you buy.'),
+                           ('Pillow, blankets and a comforter', 'LIFT says the apartment is furnished, but does not mention linens.')]),
+              ('Bathroom', [('Towels', 'Not mentioned by LIFT.'),
+                            ('Shower liner and a bathroom rug', 'You and your roommates set up the bathroom.'),
+                            ('Toiletries and a hair dryer', 'Nobody supplies them.'),
+                            ('First aid kit and medications', 'Bring what you take.')]),
+              ('Kitchen', [('Pots, pans, dishes and silverware', 'LIFT does not say what the kitchen has. Ask before you pack a full set.'),
+                           ('Food for the first few days', 'You may not have found the grocery store yet.')]),
+              ('Cleaning and laundry', [('Laundry basket and detergent', 'LIFT does not say where laundry is. Ask.'),
+                                        ('Hangers', 'For the closet in your bedroom.'),
+                                        ('Cleaning supplies and a waste basket', 'Not mentioned by LIFT.'),
+                                        ('Vacuum (check with roommates)', 'A shared item. One per apartment is enough.')]),
+              ('Power and school', [('Power strip', 'Shared apartments rarely have enough outlets.'),
+                                    ('Laptop, phone and chargers', 'Ask LIFT what your program requires.')])],
+        skip=[('Furniture.', 'LIFT says shared housing units come fully furnished.'),
+              ('A pet, until you ask.', 'LIFT does not publish pet rules for shared housing. It says referral housing suits students moving with pets.')],
+        faq=[('Where do %s students live?' % short, "LIFT's housing page describes two options. Shared housing is a furnished two or three bedroom apartment shared with roommates. "
+                                                    'Referral housing connects students with local landlords, and you sign a lease directly with the landlord. Ask LIFT who provides housing for your class start.'),
+             ('How much is housing at %s?' % short, "LIFT's housing page lists no prices. It says shared housing has different monthly pricing groups. Ask LIFT before you plan your move."),
+             ('Is the shared apartment furnished?', 'Yes. LIFT says all shared housing units come fully furnished, with a monthly utility allowance that pays for all utilities up to a cap.'),
+             ('How many roommates will you have?', 'LIFT says you share a two or three bedroom apartment with roommates, with shared and private bedrooms depending on the unit.'),
+             ('Can you bring a pet?', 'LIFT does not publish pet rules for shared housing, so ask first. LIFT says referral housing, a lease directly with a local landlord, suits students with good credit who might be moving families or pets.'),
+             ('Do you need a car in %s?' % city, carnote)] + faq_extra,
+        trustnote=("LIFT's housing page, published October 7, 2024, names a housing company. Pack4College could not confirm that company houses LIFT students today, "
+                   'so this page does not name it. Ask LIFT who provides housing for your class start. ' + unread),
+        sources=[('LIFT Academy: which campus is right for you', LIC),
+                 ('LIFT Academy: find the right housing at LIFT Academy (October 7, 2024)', LIH),
+                 ('LIFT Academy: where is LIFT located', LIL)] + sources_extra,
+        others=others)
+
+OPEN += [
+    lift('lift-indy', 'Indianapolis', 'IN', 'Indianapolis International Airport',
+         [('Training at', 'Indianapolis International Airport', "LIFT's headquarters. LIFT says it was founded there in 2018."),
+          ('Program', 'Pilot flight training', 'LIFT describes a defined career pathway. The airport is the base of operation for Republic Airways.')],
+         'LIFT is headquartered at Indianapolis International Airport, and winters there bring real snow, about 25 inches a year.',
+         'LIFT does not say. Its housing and campus pages do not mention transit, parking or cars in Indianapolis. LIFT says housing options are only minutes away from the airport. Ask about the commute before you sign.',
+         [],
+         [('LIFT Academy: housing options at LIFT Academy (2023)', 'https://flywithlift.com/life-at-lift/housing-options-at-lift-academy/')],
+         ['Skyborne Airline Academy', 'UTI Lisle', 'UTI Canton', 'UTI Mooresville', 'Tulsa Welding School', 'Escoffier'],
+         "LIFT's Indianapolis location page could not be read, so programs and class start dates are not shown."),
+    lift('lift-galveston', 'Galveston', 'TX', 'Scholes International Airport',
+         [('Training at', 'Scholes International Airport', 'LIFT says its Galveston campus opened in December 2023.'),
+          ('Program', 'Pilot flight training', 'LIFT describes a defined pathway to a career as a commercial pilot at Republic Airways.')],
+         'LIFT trains at Scholes International Airport Galveston, and says the campus lets students fly right along the Gulf of Mexico.',
+         'LIFT does not say. Its Galveston and housing pages do not mention transit, parking or cars. LIFT says that with its shared housing you will never have to worry about long commutes. Ask about the commute before you sign.',
+         [('Where does LIFT train in Galveston?', 'LIFT lists its Galveston location at Scholes International Airport Galveston. LIFT says the campus opened in December 2023, lets students fly right along the Gulf of Mexico, '
+                                                  'and that students can go from Galveston to downtown Houston in just about an hour.')],
+         [('LIFT Academy: Galveston flight school student life', 'https://flywithlift.com/life-at-lift/flight-school-student-life-in-galveston/')],
+         ['LIFT Academy Indianapolis', 'UTI Houston', 'TWS Houston', 'UTI Dallas', 'Escoffier Austin', 'Skyborne Airline Academy'],
+         "LIFT's locations page could not be read, so class start dates are not shown."),
+]
+
 for d in OPEN:
     CHECKED = d['checked']
     out = outfile(d['slug'], d['state'].lower())
     page = neutral(d)
-    assert '<aside class="chsad' not in page and 'Collegiate Housing' not in page, (d['slug'], re.findall(r'.{60}Collegiate Housing.{60}', page))
+    if d['slug'].startswith('lift-'):   # the packing list is Pack4College's own, so no LIFT page is cited as its source
+        page = page.replace('\n    ' + srcline(*d['sources'][2]), '', 1)
+    assert '<aside class="chsad' not in page and 'Collegiate Housing' not in page and 'housingservices' not in page and 'CHS' not in re.sub(r'<style>.*?</style>', '', page, flags=re.S), (d['slug'], re.findall(r'.{60}Collegiate Housing.{60}', page))
     open(out, 'w').write(page)
     print(out, len(page))
