@@ -437,6 +437,77 @@ ROOMSRC['fairfield-university'] = [('Fairfield University: Transportation and Pa
 TRUSTNOTE['fairfield-university'] = "The Fall Welcome page lists Class of 2031 move-in on September 3 and says Fall Welcome ends September 6, 2027, but its event tables are still labeled 2023 and it mentions older classes, so confirm the schedule with Residence Life. The page does not give a year for the August 24 package date. On LED strip lights, the Fall Welcome page says not to bring them, while the Residential Guidelines call them highly discouraged, so we show both. The Residential Guidelines mention university leased housing and lessors without naming any, and we used no lessor rules. The housing pages we read do not mention the Bellarmine campus."
 WEATHER['fairfield-university'] = ('Fairfield', 'the table used here for Fairfield, from Bridgeport Sikorsky Airport', 38.4, 24.4, 83.4, 44.09, 33.6, 'https://en.wikipedia.org/wiki/Bridgeport,_Connecticut', True)
 
+# ---- lincoln-tech-east-windsor ----
+# Checked December 7, 2026. Read: Lincoln Tech's campus housing page (lists East Windsor, CT among the 8 EduRent campuses and
+# links EduRent's East Windsor listings), the East Windsor campus page (address and one line on housing options; no parking text),
+# the East Windsor consumer info page, the East Windsor Annual Security Report (reporting year 2025, dated September 30, 2026),
+# Lincoln Tech's FAQ page (housing and dress code answers), the July 9, 2024 housing article, the 2026-2028 East Windsor catalog and
+# its November 2026 addendum, and EduRent's East Windsor listing page plus its January 5, 2027 class start listing (read in a
+# browser; a plain fetch returns an empty JavaScript shell). Could not read: the catalog's Student Housing and Student Conduct
+# sections (only their table of contents lines came through). Not stated anywhere read: the apartment names or addresses (every
+# EduRent listing gives the campus address), laundry, parking at the apartments or on campus, apartment rules, and whether the
+# rent is per month (the search page shows "/mo", the listing says "per bed"). The January 2027 listing labels its shared room
+# "January 6, 2026", which looks like a leftover date. Weather: Wikipedia's Hartford table (Bradley International Airport,
+# 1991-2020), the same one other Connecticut pages use.
+S.append(dict(slug='lincoln-tech-east-windsor', checked='December 7, 2026', short='Lincoln Tech East Windsor', name='Lincoln Technical Institute, East Windsor campus', srcname="Lincoln Tech's campus housing page, its East Windsor campus and security report pages, its FAQ and housing article, and EduRent's East Windsor listings",
+  facts=[('Housing', 'Through EduRent', 'Lincoln Tech says it has partnered with EduRent, a housing provider, and lists East Windsor, CT among the 8 campuses EduRent serves.'),
+         ('Bed size', 'Twin', "EduRent's East Windsor listing says each occupant has a twin-sized bed, a dresser and shared living room furniture."),
+         ('Utilities', 'Electricity and water', 'Both Lincoln Tech and the EduRent listing say these are included in the rent.'),
+         ('Leases', 'Individual', 'You are not responsible for empty beds or for roommates who fall behind.'),
+         ('Listed rent', '$975 shared, $1,800 private', 'Per bed in a 2 bedroom, 2 bath unit, as EduRent lists it. The search page shows it as a monthly range.'),
+         NO2027],
+  factnote="Lincoln Tech does not run housing at East Windsor. Its security report calls the campus essentially a non residential school, and its housing pages point students to EduRent. EduRent lists one East Windsor offering per class start date, posted under the name Rent.Live, and says the apartments are within 4 to 15 miles of campus. The listings give the campus address, not the apartment addresses. The January 2027 listing names A/C, online rent payment and 24 hour emergency maintenance as amenities.",
+  bannedtitle='Not allowed on the Lincoln Tech East Windsor campus',
+  banned=['Drugs that are not medical', 'Alcohol'],
+  bannednote="The East Windsor security report says students must not have or use alcohol, or have, use or share non medical drugs, and that anyone under the influence faces immediate discipline. Apartment rules come with the EduRent lease, and neither Lincoln Tech's nor EduRent's pages list them.",
+  chips=['Sheets', 'Utilities', 'Car', 'Alcohol', 'Couch'],
+  rules=[[['sheets', 'bed size', 'twin', 'mattress', 'bedding'], 'yes', 'Twin bed', "EduRent's East Windsor listing says each occupant has a twin-sized bed. Buy twin sheets, and check the lease paperwork in case your apartment differs."],
+         [['couch', 'sofa', 'furniture', 'bed', 'dresser'], 'yes', 'Furniture', 'The EduRent listing says each occupant has a bed and a dresser, with shared living room furniture. Lincoln Tech describes a couch in the living room.'],
+         [['utilities', 'electric', 'water', 'power bill'], 'yes', 'Utilities', 'Electricity and water are included in the rent, per Lincoln Tech and the EduRent listing.'],
+         [['lease', 'roommate'], 'yes', 'Individual leases', 'Each occupant has an individual lease and is not responsible for vacant beds or late roommates.'],
+         [['private room', 'single room', 'shared room'], 'some', 'Private or shared room', 'The EduRent listing offers a shared room or a private room in a 2 bedroom, 2 bath unit.'],
+         [['air condition', 'a/c', 'fan', 'ac unit'], 'yes', 'Air conditioning', 'The EduRent East Windsor listing names A/C as an amenity.'],
+         [['laundry', 'washer', 'detergent'], 'some', 'Laundry', 'Not listed for East Windsor. Lincoln Tech says some EduRent properties have laundry facilities. Ask before you pack.'],
+         [['uniform', 'work clothes', 'dress code'], 'yes', 'Uniforms', "Lincoln Tech's FAQ says students wear industry-standard uniforms for their program, and the cost is included in the student's charges."],
+         [['dorm', 'residence hall', 'on campus'], 'no', 'On campus housing', 'The security report describes East Windsor as essentially a non residential school.'],
+         [['car', 'parking', 'vehicle', 'commute'], 'limits', 'Cars', 'EduRent says the apartments are 4 to 15 miles from campus, so plan how you will get to class. The security report mentions parking regulations and says to keep your vehicle locked. No parking costs are given.'],
+         [['alcohol', 'beer'], 'no', 'Alcohol', 'Students must not have or use any alcoholic products on campus.'],
+         [['drug', 'marijuana', 'weed'], 'no', 'Drugs', 'Students must not have, use or share non medical drugs in any form.']],
+  list=[('Sleep', [('Twin sheets, a blanket and a pillow', "EduRent's East Windsor listing says each occupant has a twin-sized bed.")]),
+        ('Bath and laundry', [('Towels and bath supplies', 'Not listed as included.'),
+                              ('Laundry detergent and a basket', 'The East Windsor listing does not say where laundry is. Ask EduRent.')]),
+        ('Room', [('Kitchen basics for a shared apartment', 'The listing names the bedroom and living room furniture only. Ask what the kitchen has.')])],
+  tape_note="To arrange housing, Lincoln Tech says to contact the administration at the campus you plan to attend. Its FAQ says the school can provide EduRent's contact information.",
+  skip=[('A bed, dresser or couch.', 'The EduRent listing and Lincoln Tech both say the unit is furnished.'),
+        ('Plans to set up electric or water service.', 'Both are included in the rent.'),
+        ('Work uniforms.', "Lincoln Tech's FAQ says the uniform cost is included in the student's charges."),
+        ('Alcohol.', 'Students must not have or use it on campus.'),
+        ('Drugs that are not medical.', 'Not allowed on campus.')],
+  links={'Twin sheets, a blanket and a pillow': ("See EduRent's East Windsor listings", 'https://www.edurent.com/search-properties/campus/177/lincoln-tech---east-windsor-connecticut')},
+  faq=[('Who provides housing for Lincoln Tech East Windsor?', "EduRent, a housing provider Lincoln Tech says it has partnered with. Lincoln Tech's housing page lists East Windsor, CT among the campuses EduRent serves and links to EduRent's East Windsor listings."),
+       ('Does the campus have dorms?', 'No dorms are described. The security report calls East Windsor essentially a non residential school.'),
+       ('What does EduRent list for East Windsor?', 'One listing for each class start date, from September 15, 2026 to October 19, 2027, each showing a 2 bedroom, 2 bath unit at $975 to $1,800. The January 5, 2027 listing offers a shared room at $975 per bed or a private room at $1,800 per bed, in a 1000 square foot unit.'),
+       ('What comes with the apartment?', 'The EduRent listing says each occupant has a twin-sized bed and a dresser, with shared living room furniture, and that electricity and water are included in the rent.'),
+       ('How far are the apartments from campus?', 'The EduRent listing says within 4 to 15 miles. It does not name the apartments.'),
+       ('Are leases shared?', 'No. Each occupant has an individual lease and is not responsible for vacant beds or for roommates who fall behind.')],
+  sources=[('Lincoln Tech: Campus Housing', 'https://www.lincolntech.edu/campus-housing'),
+           ('Lincoln Tech: East Windsor, CT campus', 'https://www.lincolntech.edu/campus/east-windsor-ct'),
+           ('Lincoln Tech: Frequently Asked Questions', 'https://www.lincolntech.edu/about/frequently-asked-questions-about-lincoln-tech'),
+           ('Lincoln Tech: Relocating to Attend School at Lincoln Tech (July 2024)', 'https://www.lincolntech.edu/news/featured/relocating-to-attend-school'),
+           ('Lincoln Tech: East Windsor Student Consumer Information', 'https://www.lincolntech.edu/campus/east-windsor-ct/consumer-info'),
+           ('Lincoln Tech: East Windsor Annual Security Report (PDF)', 'https://www.lincolntech.edu/sites/default/files/download/consumer/East-Windsor_HS_ASR.pdf'),
+           ('Lincoln Tech: East Windsor 2026-2028 School Catalog (PDF)', 'https://www.lincolntech.edu/sites/default/files/download/consumer/East-Windsor_GII_CSC.pdf'),
+           ('EduRent: listings for Lincoln Tech East Windsor', 'https://www.edurent.com/search-properties/campus/177/lincoln-tech---east-windsor-connecticut'),
+           ('EduRent: Lincoln Tech East Windsor, January 5, 2027 class start listing', 'https://www.edurent.com/property-details/1081/lincoln-tech-east-windsor---january-5-2027-class-start-date')]))
+WEATHER['lincoln-tech-east-windsor'] = ('East Windsor', 'Bradley International Airport, the table used here for East Windsor', 35.8, 18.8, 85.2, 47.05, 51.7, 'https://en.wikipedia.org/wiki/Hartford,_Connecticut', True)
+ROOM['lincoln-tech-east-windsor'] = [('Campus', '97 Newberry Road, East Windsor', 'The address on the campus page and the security report.'),
+                                     ('Housing contact', 'The campus administration', 'Lincoln Tech says to contact the campus you plan to attend for housing information.'),
+                                     ('Commute', '4 to 15 miles', 'The distance from campus that EduRent gives for its East Windsor apartments.')]
+ROOMCHECKED['lincoln-tech-east-windsor'] = 'December 7, 2026'
+ROOMSRC['lincoln-tech-east-windsor'] = [('Lincoln Tech campus housing', 'https://www.lincolntech.edu/campus-housing'),
+                                        ("EduRent's East Windsor listings", 'https://www.edurent.com/search-properties/campus/177/lincoln-tech---east-windsor-connecticut')]
+TRUSTNOTE['lincoln-tech-east-windsor'] = "The rent, bed size, distance and amenities come from EduRent's own East Windsor listing, read on December 7, 2026. That listing gives the campus address instead of the apartment address, does not name the apartments, shows prices per bed without saying per month (EduRent's search page shows them as a monthly range), and labels its January 2027 shared room with a January 2026 date. Lincoln Tech's furniture and amenity details come from a July 2024 article written for all its EduRent campuses. The housing and conduct sections of the 2026-2028 catalog could not be read. Confirm the details with admissions and EduRent."
+
 # ---- mitchell-college-ct ----
 S.append(dict(slug='mitchell-college-ct', short='Mitchell', name='Mitchell College', srcname="Mitchell College's Housing Policies and Procedures and its 2025 Mariner Suites what to bring list",
   facts=[('Bed size', 'Twin XL', 'Mitchell says all residence hall beds and mattresses are Twin XL and adjustable in height.'),
@@ -1792,7 +1863,9 @@ TRUSTNOTE['yale-university'] = "Yale's two main pages disagree on fridges and mi
 WEATHER['yale-university'] = ('New Haven', 'the table used here for New Haven', 38.1, 23.0, 82.1, 41.79, 35.4, 'https://en.wikipedia.org/wiki/New_Haven,_Connecticut', True)
 
 def others(me): return [x for x in [] + [s['short'] for s in S] if x != me][:14]
+BASE_CHECKED = CHECKED
 for s in S:
+    CHECKED = s.get('checked', BASE_CHECKED)   # a school rechecked later carries its own date
     s.setdefault('others', others(s['short']))
     out = outfile(s['slug'], 'ct')
     open(out, 'w').write(page(s))

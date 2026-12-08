@@ -993,76 +993,6 @@ uc['checked'] = 'November 28, 2026'
 uc['costhead'] = 'What it costs'
 ALL.append(uc)
 
-# LIFT Academy Indianapolis (Indiana). Facts checked November 28, 2026 against LIFT's housing, campus and location FAQ pages on flywithlift.com,
-# the CHS LIFT Academy Indianapolis page, the CHS suggested items and FAQ pages, and Wikipedia's climate table for Indianapolis
-# (Indianapolis International Airport). Needs 'lift-indy': 'in' added to TRADE_STATES.
-# The CHS Indianapolis page shows "No properties available at this time" and lists no rents, so every price is 'Not listed'.
-# LIFT's only Indianapolis price is in a 2023 blog post and is left off the page on purpose.
-# LIFT's own Indianapolis location page and FAQ page render with JavaScript and could not be read, so no programs or class dates are shown.
-WEATHER['lift-indy'] = ('Indianapolis', 'Indianapolis International Airport', 36.1, 20.9, 85.2, 43.63, 25.5, W + 'Indianapolis', True,
-    'Normals for Indianapolis International Airport, 1991 to 2020, from <a href="%sIndianapolis">Wikipedia\'s climate table for Indianapolis</a>' % W)
-LIH = 'https://flywithlift.com/life-at-lift/find-the-right-housing-at-lift-academy/'
-LIC = 'https://www.housingservices.com/lift-academy/indy/'
-la = campus('Indianapolis', 'Indiana', 'lift-indy', LIH, LIC,
-     [('Budget', 'Not listed', 'Not listed'), ('Basic', 'Not listed', 'Not listed'), ('Moderate', 'Not listed', 'Not listed'), ('Premium', 'Not listed', 'Not listed'), ('Premium Plus', 'Not listed', 'Not listed')],
-     'no current prices and no available properties for Indianapolis',
-     'LIFT does not say whether you need a car in Indianapolis. CHS says its shared housing locations are close to campus, shopping and public transit, and LIFT says housing options are only minutes away from the airport. Ask about the commute from your apartment before you move.',
-     'LIFT does not say. Its housing and campus pages do not mention transit, parking or cars in Indianapolis. CHS says its shared housing locations are close to campus, shopping and public transit, and LIFT says housing options are only minutes away from the airport or the Republic Aviation Campus. Ask about the commute from your apartment before you sign.',
-     ['Skyborne Airline Academy', 'UTI Lisle', 'UTI Canton', 'UTI Mooresville', 'Tulsa Welding School', 'Escoffier'], checked='November 28, 2026')
-la['short'] = 'LIFT Academy Indianapolis'
-la['name'] = 'LIFT Academy Indianapolis'
-la['metadesc'] = 'The LIFT Academy Indianapolis packing list: what a CHS student apartment near Indianapolis International Airport includes, what to bring for an Indiana winter, what is not allowed, and what CHS lists for student housing.'
-la['lede'] = 'Flight school housing is a furnished apartment, not a dorm. Here is what the apartment already has, what to bring, and where LIFT Academy students in Indianapolis live. LIFT is headquartered at Indianapolis International Airport, and winters there bring real snow, about 25 inches a year.'
-la['facts'] = [('Housing', 'Furnished shared apartments', 'Run by Collegiate Housing Services. LIFT says options are only minutes away from the airport.') if f[0] == 'Housing' else f for f in la['facts']]
-la['facts'] += [('Training at', 'Indianapolis International Airport', "LIFT's headquarters. LIFT says it was founded there in 2018."),
-                ('Program', 'Pilot flight training', 'LIFT describes a defined career pathway. The airport is the base of operation for Republic Airways.')]
-la['factnote'] = "CHS says most apartments include dishwashers and full-size appliances, and that communities typically have on-site laundry. The CHS page does not mention internet. LIFT's 2023 housing post says CHS utilities include WiFi, so confirm before you sign."
-la['chslead'] = 'LIFT Academy partners with Collegiate Housing Services for student housing in Indianapolis. If you are moving to Indianapolis on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why.'
-WHY = {'One payment covers it': 'Your monthly housing payment covers the apartment, a basic furniture package and utilities up to a generous allowance. There is no couch to buy.',
-       'There is someone to call': 'LIFT names CHS as its housing partner, CHS lists the number below, and CHS has Resident Assistants in most markets.'}
-la['why'] = [(w[0], WHY.get(w[0], w[1])) for w in la['why']]
-la['versus'] = 'The other route is renting your own place. CHS calls this independent housing, and LIFT calls it referral housing: CHS connects you with local landlords and you sign a lease directly with the landlord. LIFT says it suits students with good credit who might be moving families or pets.'
-la['pricenote'] = ('As checked on November 28, 2026, the CHS Indianapolis page lists no current prices and says no properties are available at this time. Check prices with CHS when you apply. '
-                   'CHS places students by price category (Budget, Basic, Moderate, Premium and Premium Plus), not by apartment property, and you select your top three categories on the application. '
-                   'There is also a $50 application fee, which is not refundable, and a $180 program service fee, which is refundable up to 30 days before your originally scheduled move-in date.')
-KNOW = []
-for k in la['know']:
-    if k.startswith('Pets are not allowed'): k = 'Pets are on the CHS do-not-bring list. LIFT says CHS referral housing suits students moving with families or pets.'
-    if k.startswith('No smoking'): k = 'No smoking or vaping inside any CHS room or shared apartment.'
-    if k.startswith('CHS does not say whether internet'): k = "The CHS page does not mention internet. LIFT's 2023 housing post says CHS utilities include WiFi. Confirm when you apply."
-    KNOW.append(k)
-la['know'] = ['On November 28, 2026, the CHS Indianapolis page showed no properties available and listed no prices. Ask CHS about openings for your class start.'] + KNOW
-for r in la['rules']:
-    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list. LIFT says CHS referral housing suits students moving with pets.'
-    if r[2] == 'Smoking and vaping': r[3] = 'Not allowed inside any CHS room or shared apartment.'
-la['skip'] = [('A pet.', 'On the CHS do-not-bring list.') if x[0] == 'A pet.' else x for x in la['skip']]
-faq = []
-for q, a in la['faq']:
-    q = q.replace('UTI Indianapolis', 'LIFT Academy Indianapolis')
-    if q.startswith('Where do'): a = ('LIFT Academy partners with Collegiate Housing Services. CHS says shared housing is its most popular option at LIFT Academy in Indianapolis: a furnished apartment shared with other students, '
-                                      'with options LIFT says are only minutes away from the airport. Students who want their own place, or who are moving with family or pets, can use CHS independent housing, which LIFT calls referral housing.')
-    if q.startswith('How much is housing'): a = ('On November 28, 2026, the CHS Indianapolis page listed no current prices and said no properties were available at this time. Check prices and openings with CHS when you apply. '
-                                                 'CHS lists a $50 application fee, which is not refundable, and a $180 program service fee, which is refundable up to 30 days before your originally scheduled move-in date.')
-    if q.startswith('Is the apartment furnished'): a = 'Yes. CHS says apartments typically include living room, dining room and bedroom furniture, twin beds, and heat and air conditioning with budgeted utility costs. You bring linens, cookware, food, clothes and cleaning supplies.'
-    if q.startswith('How many roommates'): a = ('LIFT says you share a two or three bedroom apartment, with shared and private bedrooms depending on the unit. The CHS Indianapolis page says two bedroom apartments are typically shared by three or four students '
-                                                'and three and four bedroom apartments by four to six. Its FAQ section says two to four students in a two bedroom and three to six in a three bedroom. Shared bedrooms hold two students.')
-    if q.startswith('Can you bring a pet'): a = 'Not to CHS shared housing, where animals are on the do-not-bring list. LIFT says CHS referral housing, which connects students with local landlords, suits students with good credit who might be moving families or pets.'
-    faq.append((q, a))
-la['faq'] = faq
-la['trustnote'] = ('The CHS suggested items page lists toaster ovens under both what to bring and what not to bring.'
-                   ' On November 28, 2026, the CHS Indianapolis page listed no prices and showed no properties available, so this page shows no prices. LIFT gives an Indianapolis price only in a 2023 blog post, which may be out of date.'
-                   ' The CHS Indianapolis page gives two occupancy ranges, and says shared apartments have two bedrooms minimum and three maximum while also mentioning three and four bedroom apartments, so the versions are shown together.'
-                   " LIFT's 2023 housing post says CHS utilities include WiFi, but the current CHS page does not mention internet."
-                   " LIFT's Indianapolis location page could not be read, so programs and class start dates are not shown.")
-la['sources'] = [('LIFT Academy: find the right housing at LIFT Academy', LIH),
-                 ('Collegiate Housing Services: LIFT Academy Indianapolis housing', LIC)] + la['sources'][2:] + [
-                 ('LIFT Academy: housing options at LIFT Academy (2023)', 'https://flywithlift.com/life-at-lift/housing-options-at-lift-academy/'),
-                 ('LIFT Academy: which campus is right for you', 'https://flywithlift.com/life-at-lift/which-campus-is-right-for-you/'),
-                 ('LIFT Academy: where is LIFT located', 'https://flywithlift.com/faqs/where-is-lift-located-are-classes-on-site-or-remote/')]
-la['checked'] = 'November 28, 2026'
-la['costhead'] = 'What it costs'
-ALL.append(la)
-
 # Ohio Technical College (Ohio Tech), Cleveland, Ohio. Facts checked November 28, 2026 against Ohio Tech's student housing and programs pages
 # and its 2026 to 2027 catalog on ohiotech.edu, the CHS Ohio Technical College Cleveland page, the CHS suggested items and FAQ pages,
 # and Wikipedia's climate table for Cleveland (Hopkins Airport). Needs 'ohio-tech': 'oh' added to TRADE_STATES.
@@ -1601,7 +1531,134 @@ wcf['checked'] = 'December 1, 2026'
 wcf['costhead'] = 'What it costs'
 ALL.append(wcf)
 
-TRADE_STATES = {'tws-phoenix': 'az', 'uti-phoenix': 'az', 'infinity-flight-trenton': 'nj', 'ohio-tech': 'oh', 'lift-indy': 'in', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co', 'uti-long-beach': 'ca', 'westcliff-university': 'ca'}
+
+# Concorde Career Institute, Miramar campus (Florida), a healthcare career school. Checked December 7, 2026. Needs 'concorde-miramar': 'fl' added to TRADE_STATES.
+# Read on December 7, 2026: Concorde's Miramar campus page (concorde.edu/campus/miramar-florida; its page title is "Concorde Career Institute Miramar"),
+# the Concorde Miramar catalog's General Information, Dress Code (effective 08/02/2022) and Uniforms pages on miramar-catalogs.concorde.edu,
+# the CHS suggested items and FAQ pages, and Wikipedia's climate table for Fort Lauderdale (Fort Lauderdale-Hollywood International Airport, 1991 to 2020),
+# the same station the uti-miramar block uses. The CHS Concorde Career College Miramar page (housingservices.com/ccc/miramar/) was read live in a browser on
+# December 7, 2026: seven communities with shared bedroom prices, the $50 and $150 fees, and no "No properties available" line.
+# Concorde's catalog says: "While the school does not offer on-campus housing for its students, living accommodations are available within a convenient
+# distance of the school." and "Students must arrange for their own housing." Concorde's campus page and catalog do not mention CHS or any housing partner.
+# CHS says it "partnered with Concorde Career College" (CHS's name for the school) and lists 7 communities with shared bedroom prices only. Both sides are shown. Bryan (CHS) confirmed on December 7, 2026
+# that CHS houses students at Concorde Miramar.
+# CHS gives a $150 program service fee here, not the $180 that campus() writes, so every fee line is overridden. CHS shows no billing period next to the prices.
+# The tool and multimeter items are removed. The school section uses only what Concorde's catalog says students wear or furnish. The "Miramar Campus
+# Textbook List" link (an outside viewer) was not opened. Concorde posts no class start dates ("frequent start dates - begin when you are ready").
+WEATHER['concorde-miramar'] = ('Miramar', 'Fort Lauderdale-Hollywood International Airport', 75.6, 60.9, 90.0, 60.95, None, W + 'Fort_Lauderdale,_Florida', True,
+    'Normals for Fort Lauderdale-Hollywood International Airport, the nearest major station to Miramar, from <a href="%sFort_Lauderdale,_Florida">Wikipedia\'s climate table</a>' % W)
+CMC = 'https://www.concorde.edu/campus/miramar-florida'
+CMG = 'https://miramar-catalogs.concorde.edu/general-information-miramar'
+CMD = 'https://miramar-catalogs.concorde.edu/dress-code-miramar'
+CMU = 'https://miramar-catalogs.concorde.edu/uniforms-miramar'
+CMH = 'https://www.housingservices.com/ccc/miramar/'
+CMFEES = ('There is also a $50 application fee, which is not refundable, and a $150 program service fee, '
+          'which is refundable up to 30 days before your originally scheduled move-in date.')
+CMP = ('a shared bedroom at $1,149 to $1,289, depending on the category, with no billing period shown next to the prices. '
+       'No private bedroom price was listed')
+cm = campus('Miramar', 'Florida', 'concorde-miramar', CMG, CMH,
+     [('Budget', 'Not listed', 'Not listed'), ('Basic', '$1,149', 'Not listed'), ('Moderate', '$1,199', 'Not listed'), ('Premium', '$1,289', 'Not listed'), ('Premium Plus', 'Not listed', 'Not listed')],
+     CMP,
+     'Concorde does not say whether you need a car. It says on-site parking is available for students and visitors, and its catalog says students park at their own risk. CHS says its locations are close to campus, shopping and public transit. Ask about the commute from your apartment before you move.',
+     'Concorde does not say. It says on-site parking is available for students and visitors, and that the campus is minutes from the Ronald Reagan Turnpike and Interstate 75. CHS says its locations are close to campus, shopping and public transit. Ask about the commute from your apartment before you sign.',
+     ['UTI Miramar', 'UTI Orlando', 'TWS Jacksonville', 'UTI Mooresville', 'Tulsa Welding School'], checked='December 7, 2026')
+cm = swap(cm, 'UTI Miramar', 'Concorde Miramar')
+cm['others'] = ['UTI Miramar', 'UTI Orlando', 'TWS Jacksonville', 'UTI Mooresville', 'Tulsa Welding School']
+cm['short'] = 'Concorde Miramar'
+cm['name'] = 'Concorde Career Institute Miramar'
+cm['metadesc'] = 'The Concorde Miramar packing list: what Concorde says about housing, what a CHS student apartment near the Miramar campus includes, what to bring for class and clinicals, what is not allowed, and what CHS lists for student housing.'
+cm['lede'] = ('Concorde does not offer on-campus housing, so students who move to Miramar find their own place. Here is what Concorde says, what a furnished CHS student apartment already has, '
+              'what to bring for class and clinicals, and what CHS lists for Concorde students.')
+CMFACT = {'Housing': ('Housing', 'You arrange your own', 'Concorde has no on-campus housing. CHS lists furnished shared apartments for Concorde Miramar students.'),
+          'Already there': ('Already there', 'Furniture and utilities', 'In a CHS apartment: a basic furniture package with twin beds, and a generous utility allowance.')}
+cm['facts'] = [CMFACT.get(f[0], f) for f in cm['facts']]
+cm['facts'] += [('Programs', 'Healthcare', 'Concorde lists 13 programs for Miramar, from Cardiovascular Sonography to Surgical Technologist.'),
+                ('Uniform', 'Required, varies by program', 'Concorde requires the designated school uniform in class and on externship or clinical experience.'),
+                ('Class starts', 'Frequent start dates', 'Concorde posts no dates. It says students can begin when they are ready.')]
+cm['factnote'] = ('CHS says most apartments include dishwashers and full-size appliances, and that communities typically have on-site laundry. '
+                  'The CHS page does not mention internet, so ask before you sign.')
+cm['chslead'] = ('Concorde\'s catalog says the school does not offer on-campus housing and that students must arrange for their own housing; Concorde\'s pages do not name a housing partner. '
+                 'Collegiate Housing Services says it has partnered with Concorde to offer off-campus housing in Miramar, and lists furnished apartments for Concorde students. '
+                 'If you are moving to Miramar on your own, it is the housing we would choose, and we recommend it wholeheartedly. Here is why.')
+WHY = {'One payment covers it': 'CHS says your monthly housing payment covers the apartment, a basic furniture package and utilities up to a generous allowance. There is no power bill to split and no couch to buy.',
+       'There is someone to call': 'CHS lists the number below, and says the housing payment provides Resident Assistants in most markets.'}
+cm['why'] = [(w[0], WHY.get(w[0], w[1])) for w in cm['why']]
+cm['versus'] = ('The other route is finding a place on your own, which is what Concorde\'s catalog describes: it says living accommodations are available within a convenient distance of the school. '
+                'CHS also runs an independent housing program for students who want to look on their own.')
+cm['pricenote'] = ('As listed on the CHS Concorde page on December 7, 2026. CHS shows no billing period next to these prices. '
+                   'CHS lists seven apartment communities, all with shared bedroom prices: $1,149 for a three bedroom apartment in the Basic group, $1,199 in the Moderate group '
+                   '(three bedroom apartments, plus one two bedroom), and $1,289 for a two bedroom apartment in the Premium group. '
+                   'It lists no private bedroom price. '
+                   'CHS places students by pricing category, not by apartment property, you select your top three categories on the application, and CHS says categories tend to expire on a quarterly basis. ' + CMFEES)
+CMKNOW = []
+for k in cm['know']:
+    if k.startswith('Pets are not allowed'): k = 'Pets are on the CHS do-not-bring list. The CHS Concorde page does not mention pets, so ask CHS before you plan around one.'
+    if k.startswith('Placement goes by'): k = 'CHS bases placement priority on the date of your application and program service fee payment, so earlier is better.'
+    if k.startswith('No smoking'): k = 'No smoking or vaping inside any CHS room or shared apartment.'
+    if k.startswith('CHS does not say whether internet'): k = 'The CHS page does not mention internet. Ask.'
+    CMKNOW.append(k)
+cm['know'] = ['Concorde says students must arrange for their own housing. CHS is one way to do that; Concorde itself does not run or name a housing program.'] + CMKNOW
+for r in cm['rules']:
+    if r[2] == 'Pets': r[3] = 'Animals are on the CHS do-not-bring list.'
+    if r[2] == 'Smoking and vaping': r[3] = 'Not allowed inside any CHS room or shared apartment.'
+cm['chips'] = ['Air fryer', 'Toaster oven', 'Pets', 'Extension cord', 'Grill']
+cm['listnote'] = ('Built from the CHS suggested items list, plus a section from Concorde\'s catalog for class and clinicals. '
+                  'For shared things like a vacuum or a TV, see what your roommates bring before you buy.')
+school = ('Class and clinicals', [('Uniform or scrubs for your program', 'Concorde says uniforms vary by program, and requires the designated school uniform in class and on externship or clinical experience. Ask your program what to buy.'),
+                                  ('Clothing your clinical site requires', 'Concorde says students in programs that require uniforms for clinical rotations provide their own clothing, following the policies of the site where they complete their clinicals.'),
+                                  ('Closed-toe, closed-heel shoes, leather or vinyl', 'Concorde\'s dress code says shoes must be leather or vinyl, OSHA compliant, closed-toed and closed heel. Some clinical sites may require white shoes.'),
+                                  ('Paper, notebooks, pencils and pens', 'Concorde expects students to furnish these. Textbooks and curriculum materials are provided.')])
+lst = []
+for gname, items in cm['list']:
+    if gname.startswith('Power'): gname = 'Power and school'
+    lst.append((gname, items))
+lst.insert(2, school)
+cm['list'] = lst
+cm['skip'] = [('A pet.', 'On the CHS do-not-bring list.') if x[0] == 'A pet.' else x for x in cm['skip']] + [
+              ('Textbooks.', 'Concorde says textbooks and curriculum materials are provided. Lost books are yours to buy at cost.'),
+              ('Cologne and perfume for class.', 'Concorde\'s dress code says not to wear them.'),
+              ('Extra jewelry for class.', 'With the uniform, Concorde allows one pair of small stud earrings, one ring, a watch and a single necklace that does not dangle.')]
+faq = []
+for q, a in cm['faq']:
+    if q.startswith('Where do'):
+        faq.append(('Does Concorde Miramar have student housing?', 'No. Concorde\'s catalog says the school does not offer on-campus housing, that living accommodations are available within a convenient distance of the school, '
+                                                               'and that students must arrange for their own housing. Concorde\'s pages do not name a housing partner.'))
+        a = ('Concorde students arrange their own housing. Collegiate Housing Services says it has partnered with Concorde to offer off-campus housing in Miramar, and lists furnished apartments shared with other students. '
+             'Students who want to look on their own can use CHS independent housing.')
+    if q.startswith('How much is housing'):
+        a = 'On December 7, 2026, the CHS Concorde page listed %s. CHS says the monthly housing payment covers the apartment, a basic furniture package and utilities up to a generous allowance. %s' % (CMP, CMFEES)
+    if q.startswith('Is the apartment furnished'): a = 'Yes, in CHS housing. CHS says apartments typically include living room, dining room and bedroom furniture, twin beds, and a generous utility allowance. You bring linens, cookware, food, clothes and cleaning supplies.'
+    if q.startswith('How many roommates'):
+        a = ('The CHS Concorde page says two bedroom apartments are typically shared by three or four students and three and four bedroom apartments by four to six. '
+             'The CHS FAQ says two to four students in a two bedroom and three to six in a three bedroom. Shared bedrooms hold two students, and there are no private bathrooms in any CHS shared apartment.')
+    if q.startswith('Can you bring a pet'): a = 'Not to CHS shared housing, where animals are on the do-not-bring list. The CHS Concorde page does not mention pets, so ask CHS before you plan around one.'
+    faq.append((q, a))
+    if q.startswith('How many roommates'):
+        faq.append(('What do you wear to class at Concorde?', 'Concorde requires the designated school uniform in class and on externship or clinical experience, and says uniforms vary by program. '
+                                                             'Shoes must be leather or vinyl, OSHA compliant, closed-toed and closed heel, and some clinical sites may require white shoes. The ID badge is part of the uniform.'))
+cm['faq'] = faq
+cm['trustnote'] = ('Concorde and CHS describe housing differently. Concorde\'s catalog says the school does not offer on-campus housing and that students must arrange for their own housing, and Concorde\'s pages do not mention CHS. '
+                   'CHS says it has partnered with Concorde Career College, the name CHS uses for the school, and the editor, who works for CHS, confirms CHS houses Concorde Miramar students. Both are shown.'
+                   ' The CHS Concorde page shows no billing period next to its prices and lists no private bedroom price.'
+                   ' The CHS page gives two occupancy ranges, so both are shown.'
+                   ' The CHS suggested items page lists toaster ovens under both what to bring and what not to bring.')
+cm['sources'] = [('Concorde Miramar catalog: general information (student housing)', CMG),
+                 ('Collegiate Housing Services: Concorde Career College Miramar housing', CMH),
+                 ('Collegiate Housing Services: suggested items to bring', CHSL), ('Collegiate Housing Services: FAQ', 'https://www.housingservices.com/faq/'),
+                 ('Concorde Career Institute: Miramar campus', CMC),
+                 ('Concorde Miramar catalog: dress code', CMD),
+                 ('Concorde Miramar catalog: uniforms', CMU)]
+cm['swaps'] = [('<span class="track">Trade school</span>', '<span class="track">Healthcare school</span>'),
+               ('Most trade school students drive in with everything in one vehicle, so pack it to carry in two or three trips.',
+                'Pack so you can carry everything in two or three trips.'),
+               ('That is how we know trade school housing,', 'That is how we know student housing,'),
+               ('<h2 id="chs-h">Where Concorde Miramar students live: Collegiate Housing Services</h2>',
+                '<h2 id="chs-h">Housing for Concorde Miramar students: Collegiate Housing Services</h2>')]
+cm['checked'] = 'December 7, 2026'
+cm['costhead'] = 'What it costs'
+ALL.append(cm)
+
+TRADE_STATES = {'tws-phoenix': 'az', 'uti-phoenix': 'az', 'infinity-flight-trenton': 'nj', 'ohio-tech': 'oh', 'uti-canton': 'mi', 'uti-lisle': 'il', 'uti-mooresville': 'nc', 'uti-houston': 'tx', 'uti-exton': 'pa', 'uti-avondale': 'az', 'tws-atlanta': 'ga', 'uti-orlando': 'fl', 'uti-miramar': 'fl', 'tws-jacksonville': 'fl', 'tws-tulsa': 'ok', 'uti-dallas': 'tx', 'uti-san-antonio': 'tx', 'tws-houston': 'tx', 'tws-dallas': 'tx', 'escoffier-austin': 'tx', 'escoffier-boulder': 'co', 'uti-long-beach': 'ca', 'westcliff-university': 'ca', 'concorde-miramar': 'fl'}
 CHECKED0 = CHECKED
 for d in ALL:
     CHECKED = d.get('checked', CHECKED0)

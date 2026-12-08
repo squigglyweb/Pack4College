@@ -1826,6 +1826,78 @@ ROOMSRC['iusb'] = [('IU South Bend Housing: FAQ', 'https://southbend.iu.edu/hous
 TRUSTNOTE['iusb'] = "This page is thin. IU South Bend posts no packing list, so the bring list here is only what the furnishings and rules make clear. The Residence Hall Policies and Procedures is undated and mentions a 2021 to 2022 contract, and the housing terms are undated too. The FAQ says no pets, while the older policies allow small fish tanks. One FAQ answer from the pandemic says outside guests are not allowed, while another says guests 18 and older may visit. The FAQ's yearly total for the two bedroom, two bath option ($8,380) does not match twice its semester rate ($4,180). The pages do not say whether there is laundry or air conditioning in the apartments."
 WEATHER['iusb'] = ('South Bend', 'South Bend Regional Airport (the Wikipedia table uses 1981 to 2010 normals)', 31.2, 17.0, 82.7, 39.23, 64.5, 'https://en.wikipedia.org/wiki/South_Bend,_Indiana', True)
 
+# ---- lincoln-tech-indianapolis ----
+# Checked December 7, 2026. Read: Lincoln Tech's campus housing page (lists Indianapolis, IN among the 8 EduRent campuses and links
+# EduRent's Indianapolis listings), the Indianapolis campus page (address only; no housing or parking text), the Indianapolis
+# consumer info page, the Indianapolis Annual Security Report (reporting year 2025, dated September 30, 2026), Lincoln Tech's FAQ
+# page (housing and dress code answers), the July 9, 2024 housing article, the 2026-2028 Indianapolis catalog and its addendum, and
+# EduRent's Indianapolis listing page plus its January 5, 2027 and August 10, 2027 class start listings (read in a browser; a plain
+# fetch returns an empty JavaScript shell). Could not read: the catalog's Housing and Student Conduct sections (only their table of
+# contents lines came through). Unlike the other Lincoln Tech campuses, the Indianapolis listings do not give a bed size,
+# furniture or utilities; the furniture, utility and lease details here are Lincoln Tech's general description from the July 2024
+# article. The January 2027 listing gives two distances (3 to 8 miles and 1 to 20 miles) and lists four amenities; the August 2027
+# listing says it has no amenities. Not stated anywhere read: the apartment names or addresses (every listing gives the campus
+# address), bed size, laundry, apartment rules, and whether the rent is per month (the search page shows "/mo", the listing says
+# "per bed"). Weather: Wikipedia's Indianapolis table (Indianapolis International Airport, 1991-2020).
+S.append(dict(slug='lincoln-tech-indianapolis', checked='December 7, 2026', short='Lincoln Tech Indianapolis', name='Lincoln College of Technology, Indianapolis campus', srcname="Lincoln Tech's campus housing page, its Indianapolis campus and security report pages, its FAQ and housing article, and EduRent's Indianapolis listings",
+  facts=[('Housing', 'Through EduRent', 'Lincoln Tech says it has partnered with EduRent, a housing provider, and lists Indianapolis, IN among the 8 campuses EduRent serves.'),
+         ('Furniture', 'Beds, dressers and a couch', "Lincoln Tech's general description of EduRent units. The Indianapolis listings do not list the furniture."),
+         ('Utilities', 'Electricity and water', "Lincoln Tech says these are included in EduRent rent. The Indianapolis listings do not say."),
+         ('Leases', 'Individual', 'Lincoln Tech says you are not responsible for empty beds or for roommates who fall behind.'),
+         ('Listed rent', '$800 shared, $1,600 private', 'Per bed in a 2 bedroom, 2 bath unit, as EduRent lists it. The search page shows it as a monthly range.'),
+         NO2027],
+  factnote="Lincoln Tech does not run housing at Indianapolis. Its security report calls the campus essentially a non residential school, and its housing pages point students to EduRent. EduRent lists one Indianapolis offering per class start date, posted under the name Rent.Live. The listings give the campus address, not the apartment addresses, and do not name the apartments.",
+  bannedtitle='Not allowed on the Lincoln Tech Indianapolis campus',
+  banned=['Drugs that are not medical', 'Alcohol'],
+  exception=('The listings disagree', "EduRent's January 5, 2027 Indianapolis listing says the apartments are 3 to 8 miles from campus in one paragraph and 1 to 20 miles in the next. It lists A/C, parking, online rent payment and 24 hour emergency maintenance, while the August 10, 2027 listing says the property has no amenities. Ask EduRent which applies to your start date."),
+  bannednote="The Indianapolis security report says students must not have or use alcohol, or have, use or share non medical drugs. Apartment rules come with the EduRent lease, and neither Lincoln Tech's nor EduRent's pages list them.",
+  chips=['Sheets', 'Couch', 'Utilities', 'Alcohol', 'Car'],
+  rules=[[['sheets', 'bed size', 'twin', 'mattress', 'bedding'], 'limits', 'Bed size', "Not stated. Lincoln Tech says EduRent units come with beds, and EduRent's other Lincoln Tech listings say twin, but the Indianapolis listings do not give a size. Ask EduRent before buying sheets."],
+         [['couch', 'sofa', 'furniture', 'bed', 'dresser'], 'yes', 'Furniture', 'Lincoln Tech says EduRent units come fully furnished with beds, dressers and a couch in the living room. The Indianapolis listings do not list the furniture.'],
+         [['utilities', 'electric', 'water', 'power bill'], 'yes', 'Utilities', 'Lincoln Tech says electricity and water are included in EduRent rent. The Indianapolis listings do not say, so confirm on the lease.'],
+         [['lease', 'roommate'], 'yes', 'Individual leases', 'Lincoln Tech says each student has an individual lease and is not responsible for vacant beds or late roommates.'],
+         [['private room', 'single room', 'shared room'], 'some', 'Private or shared room', 'The EduRent listings offer a shared room or a private bedroom in a 2 bedroom, 2 bath unit.'],
+         [['air condition', 'a/c', 'fan', 'ac unit'], 'some', 'Air conditioning', 'The January 2027 listing names A/C. The August 2027 listing names no amenities.'],
+         [['laundry', 'washer', 'detergent'], 'some', 'Laundry', 'Not listed for Indianapolis. Lincoln Tech says some EduRent properties have laundry facilities. Ask before you pack.'],
+         [['uniform', 'work clothes', 'dress code'], 'yes', 'Uniforms', "Lincoln Tech's FAQ says students wear industry-standard uniforms for their program, and the cost is included in the student's charges."],
+         [['dorm', 'residence hall', 'on campus'], 'no', 'On campus housing', 'The security report describes Indianapolis as essentially a non residential school.'],
+         [['car', 'parking', 'vehicle', 'commute'], 'limits', 'Cars', 'The January 2027 listing names parking as an amenity. The security report mentions parking regulations on campus and says to keep your vehicle locked. No parking costs are given.'],
+         [['alcohol', 'beer'], 'no', 'Alcohol', 'Students must not have or use any alcoholic products on campus.'],
+         [['drug', 'marijuana', 'weed'], 'no', 'Drugs', 'Students must not have, use or share non medical drugs in any form.']],
+  list=[('Sleep', [('Sheets, a blanket and a pillow', "Beds come with the unit, per Lincoln Tech, but the Indianapolis listings do not give the bed size. Ask EduRent before buying sheets.")]),
+        ('Bath and laundry', [('Towels and bath supplies', 'Not listed as included.'),
+                              ('Laundry detergent and a basket', 'The Indianapolis listings do not say where laundry is. Ask EduRent.')]),
+        ('Room', [('Kitchen basics for a shared apartment', 'Neither Lincoln Tech nor the listings say what the kitchen has.')])],
+  tape_note="To arrange housing, Lincoln Tech says to contact the administration at the campus you plan to attend. Its FAQ says the school can provide EduRent's contact information.",
+  skip=[('A bed, dresser or couch.', 'Lincoln Tech says EduRent units come with them.'),
+        ('Work uniforms.', "Lincoln Tech's FAQ says the uniform cost is included in the student's charges."),
+        ('Alcohol.', 'Students must not have or use it on campus.'),
+        ('Drugs that are not medical.', 'Not allowed on campus.')],
+  links={'Sheets, a blanket and a pillow': ("See EduRent's Indianapolis listings", 'https://www.edurent.com/search-properties/campus/175/lincoln-tech---indianapolis-indiana')},
+  faq=[('Who provides housing for Lincoln Tech Indianapolis?', "EduRent, a housing provider Lincoln Tech says it has partnered with. Lincoln Tech's housing page lists Indianapolis, IN among the campuses EduRent serves and links to EduRent's Indianapolis listings."),
+       ('Does the campus have dorms?', 'No dorms are described. The security report calls Indianapolis essentially a non residential school.'),
+       ('What does EduRent list for Indianapolis?', 'One listing for each class start date, from September 15, 2026 to October 19, 2027, each showing a 2 bedroom, 2 bath unit at $800 to $1,600. The January 5, 2027 listing offers a shared room at $800 per bed or a private room at $1,600 per bed, in a 1000 square foot unit.'),
+       ('What comes with the apartment?', 'Lincoln Tech says EduRent units are fully furnished with beds, dressers and a couch, with electricity and water included in rent. The Indianapolis listings do not repeat this, so confirm it on the lease.'),
+       ('How far are the apartments from campus?', 'The January 2027 listing gives both 3 to 8 miles and 1 to 20 miles. It does not name the apartments. Ask EduRent.'),
+       ('Are leases shared?', 'No. Lincoln Tech says the leases are individual, so a student is not responsible for empty beds or roommates who fall behind.')],
+  sources=[('Lincoln Tech: Campus Housing', 'https://www.lincolntech.edu/campus-housing'),
+           ('Lincoln Tech: Indianapolis, IN campus', 'https://www.lincolntech.edu/campus/indianapolis-in'),
+           ('Lincoln Tech: Frequently Asked Questions', 'https://www.lincolntech.edu/about/frequently-asked-questions-about-lincoln-tech'),
+           ('Lincoln Tech: Relocating to Attend School at Lincoln Tech (July 2024)', 'https://www.lincolntech.edu/news/featured/relocating-to-attend-school'),
+           ('Lincoln Tech: Indianapolis Student Consumer Information', 'https://www.lincolntech.edu/campus/indianapolis-in/consumer-info'),
+           ('Lincoln Tech: Indianapolis Annual Security Report (PDF)', 'https://www.lincolntech.edu/sites/default/files/download/consumer/Indy_HS_ASR.pdf'),
+           ('Lincoln Tech: Indianapolis 2026-2028 School Catalog (PDF)', 'https://www.lincolntech.edu/sites/default/files/download/consumer/Indy_GII_CSC.pdf'),
+           ('EduRent: listings for Lincoln Tech Indianapolis', 'https://www.edurent.com/search-properties/campus/175/lincoln-tech---indianapolis-indiana'),
+           ('EduRent: Lincoln Tech Indianapolis, January 5, 2027 class start listing', 'https://www.edurent.com/property-details/1096/lincoln-tech-indianapolis-january-5-2027-class-start-date'),
+           ('EduRent: Lincoln Tech Indianapolis, August 10, 2027 class start listing', 'https://www.edurent.com/property-details/1138/lincoln-tech-indianapolis---august-10-2027-class-start-date')]))
+WEATHER['lincoln-tech-indianapolis'] = ('Indianapolis', 'Indianapolis International Airport', 36.1, 20.9, 85.2, 43.63, 25.5, 'https://en.wikipedia.org/wiki/Indianapolis', True)
+ROOM['lincoln-tech-indianapolis'] = [('Campus', '7225 Winton Drive, Building 128', 'The address on the campus page and the security report.'),
+                                     ('Housing contact', 'The campus administration', 'Lincoln Tech says to contact the campus you plan to attend for housing information.')]
+ROOMCHECKED['lincoln-tech-indianapolis'] = 'December 7, 2026'
+ROOMSRC['lincoln-tech-indianapolis'] = [('Lincoln Tech campus housing', 'https://www.lincolntech.edu/campus-housing'),
+                                        ("EduRent's Indianapolis listings", 'https://www.edurent.com/search-properties/campus/175/lincoln-tech---indianapolis-indiana')]
+TRUSTNOTE['lincoln-tech-indianapolis'] = "The rent and room types come from EduRent's own Indianapolis listings, read on December 7, 2026. Those listings give the campus address instead of the apartment address, do not name the apartments, give two different distances, disagree with each other on amenities, and do not state a bed size, furniture or utilities. The furniture, utility and lease details shown here are Lincoln Tech's general description from a July 2024 article written for all its EduRent campuses. The housing and conduct sections of the 2026-2028 catalog could not be read. Confirm the details with admissions and EduRent."
+
 # ---- manchester ----
 S.append(dict(slug='manchester', short='Manchester', name='Manchester University', srcname="Manchester's Residence Hall Planning Information page",
   facts=[('Bed size', '36 by 80 inches', 'Every hall uses a 36 by 80 inch mattress, the usual Twin XL size.'),
@@ -3423,7 +3495,9 @@ TRUSTNOTE['wabash'] = "Wabash posts no residence hall rules page. The What to Br
 WEATHER['wabash'] = ('Crawfordsville', 'the W Lafayette 6 NW weather station, the nearest climate table used here (the Crawfordsville page has none)', 32.4, 16.3, 83.0, 39.70, 18.9, 'https://en.wikipedia.org/wiki/West_Lafayette,_Indiana', True)
 
 def others(me): return [x for x in [] + [s['short'] for s in S] if x != me][:14]
+BASE_CHECKED = CHECKED
 for s in S:
+    CHECKED = s.get('checked', BASE_CHECKED)   # a school rechecked later carries its own date
     s.setdefault('others', others(s['short']))
     out = outfile(s['slug'], 'in')
     open(out, 'w').write(page(s))

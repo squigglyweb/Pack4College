@@ -253,6 +253,7 @@ LOCAL = {'appstate': 'The Blue Ridge Parkway is minutes away. Pack hiking shoes.
          'clemson': 'Campus sits on Lake Hartwell. Pack a swimsuit.', 'wcu': 'The Smokies are close. Pack hiking shoes.',
          'uti-mooresville': 'Lake Norman is next door. Pack a swimsuit.',
          'uti-avondale': 'Highs stay at or above 100 degrees from June through August. If you drive, a windshield sunshade earns its keep.'}
+ROOMCHECKED = {}   # slug -> date, for a school whose rooms panel was checked later than the rest
 def room(slug, short, base):
     if slug not in ROOM: return ''
     facts = ''.join('<div><dt>%s</dt><dd>%s<small>%s</small></dd></div>' % (e(a), e(b), e(c)) for a, b, c in ROOM[slug])
@@ -263,10 +264,10 @@ def room(slug, short, base):
     <details class="fold"><summary>Show rooms, cars, mail and breaks</summary>
     <dl class="facts">%s</dl>
     <p class="note">This is what the school's pages say. Where a topic is missing, the pages we read did not cover it.</p>
-    <p class="src">Sources: %s. Checked November 26 and 27, 2026.</p>
+    <p class="src">Sources: %s. Checked %s.</p>
     </details>
   </section>
-""" % (e(short), facts, links)
+""" % (e(short), facts, links, ROOMCHECKED.get(slug, 'November 26 and 27, 2026'))
 SPLIT = [  # (case-insensitive pattern, case-sensitive pattern or None, line)
  (r'roommate', None, '%s.'),
  (r'\brent', None, '%s. Decide whether to split the rental.'),
