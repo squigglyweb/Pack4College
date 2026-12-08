@@ -25,6 +25,14 @@ ICONS = ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" 
 EXTRA_CSS = ('.editor{display:flex;align-items:center;gap:10px}.editor img{width:40px;height:40px;border-radius:50%;flex:none}'
              '.byline{display:flex;align-items:center;gap:10px;font-size:.9rem;margin:.9rem 0 0;color:inherit;opacity:.9}.byline img{width:36px;height:36px;border-radius:50%}.byline a{color:inherit}'
              '.footlinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:1rem}.footlinks a{color:inherit}')
+# The "On this page" tabs scroll sideways on phones; a fade on the edge with more tabs shows that
+JUMP_CSS = ('<style>.jumpwrap{position:relative}.jumpwrap::before,.jumpwrap::after{content:"";position:absolute;top:1px;bottom:1px;width:44px;'
+            'pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}.jumpwrap::before{left:0;background:linear-gradient(to left,transparent,var(--bg,#fff))}'
+            '.jumpwrap::after{right:0;background:linear-gradient(to right,transparent,var(--bg,#fff))}'
+            '.jumpwrap.more-r::after,.jumpwrap.more-l::before{opacity:1}</style>\n')
+JUMP_JS = ('\n<script>(function(){var w=document.querySelector(".jumpwrap"),n=w&&w.querySelector(".jump");if(!n)return;'
+           'function f(){var r=n.scrollWidth-n.clientWidth-n.scrollLeft>4,l=n.scrollLeft>4;w.classList.toggle("more-r",r);w.classList.toggle("more-l",l);}'
+           'n.addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f();})();</script>\n')
 WAVELOGO = ('<span class="logo wavelogo" role="img" aria-label="Pack4College">'
             '<img alt="" width="199" height="256" src="/logo-l.png"><img class="wave" alt="" width="202" height="256" src="/logo-hand.png">'
             '<img alt="" width="287" height="256" src="/logo-r.png"></span>')
@@ -274,6 +282,11 @@ def clean(t, rel):
     if '<link rel="canonical"' not in t:
         t = t.replace('<title>', '<link rel="canonical" href="%s">\n<title>' % canon, 1)
     t = metadata(t, rel, canon)
+    if '<nav class="jump"' in t:
+        t = t.replace('<nav class="jump"', '<div class="jumpwrap"><nav class="jump"', 1)
+        t = re.sub(r'(<nav class="jump".*?</nav>)', r'\1</div>', t, count=1, flags=re.S)
+        t = t.replace('</head>', JUMP_CSS + '</head>', 1) if '</head>' in t else t.replace('<title>', JUMP_CSS + '<title>', 1)
+        t = t.rstrip() + JUMP_JS
     t = re.sub(r'(</body>\s*</html>\s*)?$', lambda m: '\n' + BEACON + '\n' + (m.group(1) or ''), t.rstrip(), count=1)
     return guard(t)
 
