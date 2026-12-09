@@ -90,8 +90,17 @@ CHS_SUBS = [
     (r'which (?:UTI|TWS) says is typically within 10 miles of campus', 'up to 25 miles from campus'),
     (r'(?:usually|typically) within 10 miles of (?:the [\w ]+? campus|campus)', 'up to 25 miles from campus'),
     (r'Most students who move alone choose', 'Students who move alone can choose'),
+    (r'Rent, furniture and basic utilities are in a single monthly payment', 'Rent, furniture and utilities, up to a generous monthly cap, are in a single monthly payment'),
     (r'Students moving alone usually choose', 'Students moving alone can choose'),
 ]
+# How CHS differs from renting an apartment alone (confirmed with CHS, December 9, 2026)
+CHS_WHY = [('A housing program, not just an apartment',
+            'Most apartment communities ask for big deposits, a credit history or proof of income. Most students moving in '
+            'do not have those yet, so CHS does not require them and takes on that risk itself.'),
+           ('Leaving early costs two months, not the rest of the lease',
+            'If you need to leave, CHS charges a two-month fee. Most apartment communities charge for the rest of the lease.'),
+           ('Life outside class',
+            'CHS holds resident life events every month and has Resident Assistants, so a new city has people in it from day one.')]
 def chs_update(s):
     import copy as _copy, re as _re
     if s.get('pshort') != 'CHS':
@@ -118,7 +127,11 @@ def chs_update(s):
     if not any(x[0] == CHS_TRANSFER[0] for x in faq):
         faq.append(CHS_TRANSFER)
     s['faq'] = faq
-    s['sources'] = list(s.get('sources', [])) + [('Collegiate Housing Services: distance and transfer policy, confirmed with CHS on ' + CHS_CONFIRMED,
+    if 'why' in s and not any(w[0] == CHS_WHY[0][0] for w in s['why']):
+        s['why'] = CHS_WHY + list(s['why'])
+    if s.get('pricenote') and 'prices can change each quarter' not in s['pricenote']:
+        s['pricenote'] = s['pricenote'].rstrip() + ' CHS says prices can change each quarter.'
+    s['sources'] = list(s.get('sources', [])) + [('Collegiate Housing Services: distance, transfers, deposits and early leave, confirmed with CHS on ' + CHS_CONFIRMED,
                                                   'https://www.housingservices.com/')]
     return s
 
