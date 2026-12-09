@@ -90,6 +90,7 @@ CHS_SUBS = [
     (r'which (?:UTI|TWS) says is typically within 10 miles of campus', 'up to 25 miles from campus'),
     (r'(?:usually|typically) within 10 miles of (?:the [\w ]+? campus|campus)', 'up to 25 miles from campus'),
     (r'Most students who move alone choose', 'Students who move alone can choose'),
+    (r'No apartment has a private bathroom\.', 'No CHS Shared Housing property offers a private bathroom.'),
     (r'Rent, furniture and basic utilities are in a single monthly payment', 'Rent, furniture and utilities, up to a generous monthly cap, are in a single monthly payment'),
     (r'Students moving alone usually choose', 'Students moving alone can choose'),
 ]
