@@ -584,6 +584,7 @@ What it hinges on: search traffic showing up, the email list growing, and sellin
 
 ## Later list
 
+- **Bold homepage look (saved December 9, 2026).** A sample in the Inktrap style, kept for later: navy and gold, the giant word "pack" with the foam hand as the 4, "COLLEGE" tucked under it, and the school search on the first screen. Saved in templates/bold-homepage/. It would mean a brand change (Inter Tight instead of Bebas Neue), so it would need to carry through to the school pages too.
 - AIM trade school pages, if the campuses share real student info.
 - CDL schools that house students.
 - Count-to-four hand animation, once there is a layered hand file.

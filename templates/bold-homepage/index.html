@@ -1,0 +1,127 @@
+<title>Pack4College Bold Look</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800;900&display=swap">
+<style>
+:root { --blue: #16233b; --blue-deep: #0f1829; --pink: #fbf3e4; --gold: #f2b705; --ink: #0f1829; --cream: #fff8f2; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--blue); color: #fff; font: 500 17px/1.55 "Inter Tight", Inter, system-ui, sans-serif; overflow-x: hidden; }
+.pad { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 900px) { .pad { padding-left: max(48px, env(safe-area-inset-left, 0px)); padding-right: max(48px, env(safe-area-inset-right, 0px)); } }
+a { color: inherit; }
+
+/* nav */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; max-width: 1240px; margin: 0 auto; }
+.logo { display: flex; height: 40px; }
+.logo img { height: 100%; width: auto; display: block; }
+.links { display: none; gap: 30px; font-weight: 600; font-size: .95rem; }
+.links a { text-decoration: none; opacity: .92; }
+.links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 900px) { .links { display: flex; } }
+.right { display: flex; align-items: center; gap: 10px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 9px 18px; font: 700 .9rem/1 "Inter Tight", sans-serif; text-decoration: none; white-space: nowrap; }
+.pill.line { border: 1.5px solid rgba(255,255,255,.85); }
+.pill.gold { background: var(--gold); color: var(--ink); }
+.req { display: none; }
+@media (min-width: 640px) { .req { display: inline-flex; } }
+
+/* hero */
+.hero { position: relative; max-width: 1240px; margin: 0 auto; padding-block: 10px 56px; overflow-x: clip; }
+html { overflow-x: clip; }
+.giant { font-weight: 900; color: var(--pink); font-size: clamp(7.5rem, 33vw, 27rem); line-height: .78; letter-spacing: -.065em; margin: 0 0 0 -.04em; display: flex; align-items: flex-end; user-select: none; padding-bottom: .19em; }
+.giant .four { display: inline-block; height: .98em; width: auto; margin: 0 -.02em -.04em .02em; transform: rotate(-6deg); transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .giant .four { animation: wave 2.4s ease-in-out 0.6s 2 both; }
+  @keyframes wave { 0%,100% { transform: rotate(-6deg); } 20% { transform: rotate(8deg); } 40% { transform: rotate(-10deg); } 60% { transform: rotate(6deg); } }
+  .sticker { animation: spin 22s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+}
+.sticker { position: relative; flex: none; width: clamp(104px, 15vw, 150px); aspect-ratio: 1; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; }
+.sticker svg { width: 100%; height: 100%; }
+.sticker b { position: absolute; font: 900 clamp(1.5rem, 3.4vw, 2.1rem)/1 "Inter Tight", sans-serif; letter-spacing: -.03em; }
+.under { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 44px; align-items: end; }
+@media (min-width: 900px) { .under { grid-template-columns: minmax(0, 1.1fr) auto; margin-top: 34px; } }
+h1 { font: 900 clamp(2rem, 6vw, 3.1rem)/1.02 "Inter Tight", sans-serif; letter-spacing: -.035em; margin: 0 0 14px; color: var(--pink); max-width: 15em; text-wrap: balance; }
+.def { max-width: 30rem; margin: 0; font-size: 1.02rem; }
+.def b { color: var(--gold); }
+.side { display: flex; flex-wrap: wrap-reverse; align-items: flex-end; justify-content: space-between; gap: 20px; }
+@media (min-width: 900px) { .side { flex-direction: column; flex-wrap: nowrap; align-items: flex-end; } }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; font: 800 1rem/1 "Inter Tight", sans-serif; text-decoration: none; border-radius: 4px; }
+.btn.gold { background: var(--gold); color: var(--ink); }
+.btn.line { border: 2px solid #fff; }
+
+
+.giant { position: relative; }
+.college { position: absolute; left: calc(clamp(7.5rem, 33vw, 27rem) * .29); bottom: calc(clamp(7.5rem, 33vw, 27rem) * .015); font: 900 calc(clamp(7.5rem, 33vw, 27rem) * .175)/1 "Inter Tight", sans-serif; letter-spacing: .045em; color: var(--pink); }
+.find { margin: 18px 0 0 calc(clamp(7.5rem, 33vw, 27rem) * .29); max-width: 640px; }
+.find .box { display: flex; align-items: center; gap: 14px; background: #fff; border-bottom: 6px solid var(--gold); padding: 0 18px; }
+.find svg { width: 22px; height: 22px; flex: none; }
+.find input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--ink); font: 600 1.15rem "Inter Tight", sans-serif; padding: 20px 0; }
+.find input::placeholder { color: #55607a; opacity: 1; }
+.find a { display: inline-block; margin-top: 10px; font-weight: 600; font-size: .95rem; color: #b9c0cc; text-underline-offset: 3px; }
+@media (max-width: 560px) { .find { margin-left: 0; } }
+
+/* search strip */
+.strip { background: var(--cream); color: var(--ink); }
+.strip .in { max-width: 1240px; margin: 0 auto; padding-block: 48px 56px; display: grid; gap: 22px; }
+.strip h2 { font: 900 clamp(1.8rem, 5vw, 2.6rem)/1 "Inter Tight", sans-serif; letter-spacing: -.035em; margin: 0; }
+.strip .in > * { min-width: 0; }
+.search { width: 100%; display: flex; align-items: center; gap: 12px; background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: 6px 6px 6px 22px; max-width: 720px; }
+.search input { flex: 1; min-width: 0; border: 0; font: 600 1.1rem "Inter Tight", sans-serif; background: transparent; color: var(--ink); padding: 12px 0; outline: none; }
+.search button { border: 0; background: var(--blue); color: #fff; font: 800 1rem "Inter Tight", sans-serif; padding: 14px 22px; border-radius: 999px; cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .9rem; }
+
+/* numbers */
+.nums { background: var(--ink); }
+.nums .in { max-width: 1240px; margin: 0 auto; padding-block: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 28px; }
+.num b { display: block; font: 900 clamp(3rem, 9vw, 4.6rem)/.9 "Inter Tight", sans-serif; letter-spacing: -.05em; color: var(--gold); }
+.num span { font-weight: 600; color: #b9c0cc; }
+.foot { max-width: 1240px; margin: 0 auto; padding-block: 18px 40px; font-size: .85rem; color: #b9c0cc; }
+</style>
+
+<header class="pad">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#" aria-label="Pack4College home"><img src="logo-l.png" alt=""><img src="logo-hand.png" alt=""><img src="logo-r.png" alt=""></a>
+    <div class="links"><a href="#">Schools</a><a href="#">Guides</a><a href="#">Banned items</a><a href="#">Gear</a><a href="#">About</a></div>
+    <div class="right"><a class="pill line req" href="#">Request a school</a><a class="pill gold" href="#find">Find your school</a></div>
+  </nav>
+</header>
+
+<section class="hero pad" aria-labelledby="h">
+  <div class="giant" aria-hidden="true">pack<img class="four" src="hand-pop.png" alt=""><span class="college">COLLEGE</span></div>
+  <form class="find" id="find" onsubmit="return false" role="search">
+    <label class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#0f1829" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" placeholder="Type your school" aria-label="Type your school"></label>
+    <a href="#">Or pick your state</a>
+  </form>
+  <div class="under">
+    <div>
+      <h1 id="h">Packing lists made for the school you're actually going to.</h1>
+      <p class="def"><b>Pack4College.</b> One list per school, built from that school's own housing rules, so nothing you buy gets sent back home on move-in day.</p>
+    </div>
+    <div class="side">
+      <div class="sticker" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+      <text font-family="Inter Tight, sans-serif" font-weight="800" font-size="10.5" letter-spacing="1.9" fill="#0f1829"><textPath href="#c">1,856 SCHOOLS · 50 STATES + DC · </textPath></text></svg>
+    <b>Free</b>
+  </div>
+    <div class="ctas"><a class="btn line" href="#">Can I bring it? <span aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip pad" aria-labelledby="f">
+  <div class="in">
+    <h2 id="f">Pack once. Pack right.</h2>
+    <div class="chips"><span>Twin XL or Twin?</span><span>Microwave allowed?</span><span>Fridge size limit</span><span>Air fryers</span></div>
+  </div>
+</section>
+
+<section class="nums pad" aria-label="By the numbers">
+  <div class="in">
+    <div class="num"><b>1,856</b><span>school packing lists</span></div>
+    <div class="num"><b>51</b><span>states plus DC</span></div>
+    <div class="num"><b>$0</b><span>for every family, always</span></div>
+  </div>
+  <p class="foot">Sample look only. Not the live site.</p>
+</section>
