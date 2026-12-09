@@ -53,7 +53,7 @@ FOOTLINKS = '<p class="footlinks"><a href="/about.html">About</a><a href="/priva
 BEACON = ('<!-- Cloudflare Web Analytics --><script type=\'module\' src=\'https://static.cloudflareinsights.com/beacon.min.js\' '
           'data-cf-beacon=\'{"token": "541a20f810c842e0921a328d76edd9c4"}\'></script><!-- End Cloudflare Web Analytics -->')
 # Google Analytics 4 measurement ID for the Pack4College property (G-...). Empty means no Google tag is added.
-GA_ID = ''
+GA_ID = 'G-R4LSXC49BC'
 if GA_ID:
     # Google signals and ad personalization stay off, so the Privacy page's "no advertising trackers" stays true
     BEACON += ('\n<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
