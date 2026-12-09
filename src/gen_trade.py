@@ -77,7 +77,53 @@ def chsad(s, slim=False):
             '<div class="row"><a class="go" rel="sponsored" href="%s">Find your %s housing</a>'
             '<span class="tel">Or call <b>%s</b></span></div></aside>') % (e(s['partner']), a[1], a[0], a[1], e(s['phone']))
 
+# CHS policy confirmed with CHS on December 9, 2026: properties can be up to 25 miles from campus,
+# not every student uses CHS, and the first transfer to another CHS property is free ($25 after that).
+CHS_CONFIRMED = 'December 9, 2026'
+CHS_TRANSFER = ('Can I move to a different CHS property?',
+                'Yes. Your first transfer to another CHS property is free, and later transfers cost $25 each. '
+                'Students often move to be closer to work, or to room with friends they have met.')
+CHS_NOT_ALL = (' Not every student uses CHS. Some live locally and some find housing on their own. '
+               'For students who want help, CHS finds housing that fits their budget, preferences and needs.')
+CHS_SUBS = [
+    (r'(TWS|UTI) says apartments are typically within 10 miles of campus', 'CHS says its properties can be up to 25 miles from campus'),
+    (r'which (?:UTI|TWS) says is typically within 10 miles of campus', 'up to 25 miles from campus'),
+    (r'(?:usually|typically) within 10 miles of (?:the [\w ]+? campus|campus)', 'up to 25 miles from campus'),
+    (r'Most students who move alone choose', 'Students who move alone can choose'),
+    (r'Students moving alone usually choose', 'Students moving alone can choose'),
+]
+def chs_update(s):
+    import copy as _copy, re as _re
+    if s.get('pshort') != 'CHS':
+        return s
+    s = _copy.deepcopy(s)
+    def walk(x):
+        if isinstance(x, str):
+            for a, b in CHS_SUBS:
+                x = _re.sub(a, b, x)
+            return x
+        if isinstance(x, list): return [walk(v) for v in x]
+        if isinstance(x, tuple): return tuple(walk(v) for v in x)
+        return x
+    for k in list(s):
+        if k not in ('trustnote',) and k not in ('sources', 'slug', 'applyurl'):
+            s[k] = walk(s[k])
+    faq = []
+    for q, a in s.get('faq', []):
+        if q.startswith('Where do') and 'Not every student uses CHS' not in a:
+            a = a.rstrip() + CHS_NOT_ALL
+        faq.append((q, a))
+        if q.startswith('Where do') and not any(x[0] == CHS_TRANSFER[0] for x in s.get('faq', [])):
+            faq.append(CHS_TRANSFER)
+    if not any(x[0] == CHS_TRANSFER[0] for x in faq):
+        faq.append(CHS_TRANSFER)
+    s['faq'] = faq
+    s['sources'] = list(s.get('sources', [])) + [('Collegiate Housing Services: distance and transfer policy, confirmed with CHS on ' + CHS_CONFIRMED,
+                                                  'https://www.housingservices.com/')]
+    return s
+
 def tpage(s):
+    s = chs_update(s)
     short = s['short']
     n = 0
     groups = ''
